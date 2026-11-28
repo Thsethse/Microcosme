@@ -1,6 +1,6 @@
 import {references, skinColour, standardTones, toLab} from './colour.mjs';
 import {skinPaint, studyNoseColours} from './projection.mjs';
-import {luminance} from '../../bio-col-01/palette.mjs';
+import {contrast} from '../../bio-col-01/palette.mjs';
 
 let compressed = 0, reversals = 0, maximumReversal = 0, maxTonalDrift = 0;
 const asChannels = colour => colour.match(/[\d.]+/g).map(Number);
@@ -9,7 +9,7 @@ const distance = (a, b) => 100 * Math.hypot(...a.map((value, i) => value - b[i])
 const lightRange = [Infinity, -Infinity];
 let noseReduced = 0, noseCeiling = 0;
 const backgrounds = ['#fffdf8', '#474c55'];
-const contrast = Object.fromEntries(backgrounds.map(colour => [colour, {ratio: Infinity}]));
+const outlineContrast = Object.fromEntries(backgrounds.map(colour => [colour, {ratio: Infinity}]));
 for (let tonality = 0; tonality <= 100; tonality++) {
   let previous = Infinity;
   for (let step = 0; step <= 1000; step++) {
@@ -36,9 +36,8 @@ for (const {id, position} of references) for (const tone of standardTones) {
   noseCeiling += Number(peak >= 255);
   const outline = skinPaint(hex).palette.contour;
   for (const background of backgrounds) {
-    const a = luminance(outline), b = luminance(background);
-    const ratio = (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
-    if (ratio < contrast[background].ratio) contrast[background] = {id, tone, outline, ratio};
+    const ratio = contrast(outline, background);
+    if (ratio < outlineContrast[background].ratio) outlineContrast[background] = {id, tone, outline, ratio};
   }
 }
 const table = references.map(({id, position}) => {
@@ -47,5 +46,5 @@ const table = references.map(({id, position}) => {
     extremeDistance: distance(toLab(samples[0].hex), toLab(samples[4].hex))};
 });
 console.log(JSON.stringify({
-  samples: 101101, compressed, reversals, maximumReversal, maxTonalDrift, lightRange, noseReduced, noseCeiling, contrast, table
+  samples: 101101, compressed, reversals, maximumReversal, maxTonalDrift, lightRange, noseReduced, noseCeiling, contrast: outlineContrast, table
 }, (key, value) => typeof value === 'number' ? Number(value.toFixed(5)) : value, 2));

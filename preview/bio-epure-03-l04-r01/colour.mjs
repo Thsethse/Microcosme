@@ -1,3 +1,7 @@
+import {oklab as toLab, srgbFromOKLab} from '../../bio-col-01/palette.mjs';
+
+export {toLab};
+
 export const references = [
   ['Ivoire rosé', '#f5e1d3'], ['Beige rosé', '#edcbb8'], ['Beige pêche', '#e5bba0'],
   ['Beige doré', '#dbbf88'], ['Beige chaud', '#cfa77e'], ['Beige ambré', '#bc906b'],
@@ -10,54 +14,23 @@ export const references = [
 export const historical = references[3];
 export const standardTones = [0, 25, 50, 75, 100];
 
-const dot = (a, b, c, vector) => a * vector[0] + b * vector[1] + c * vector[2];
-const linear = n => n <= .04045 ? n / 12.92 : ((n + .055) / 1.055) ** 2.4;
-const srgb = n => n <= .0031308 ? 12.92 * n : 1.055 * n ** (1 / 2.4) - .055;
-const rgb = hex => hex.slice(1).match(/../g).map(channel => Number.parseInt(channel, 16) / 255);
 const hexOf = channels => '#' + channels.map(channel =>
   Math.round(Math.max(0, Math.min(1, channel)) * 255).toString(16).padStart(2, '0')).join('');
-
-export function toLab(hex) {
-  const input = rgb(hex).map(linear);
-  const cone = [
-    dot(.4122214708, .5363325363, .0514459929, input),
-    dot(.2119034982, .6806995451, .1073969566, input),
-    dot(.0883024619, .2817188376, .6299787005, input)
-  ].map(Math.cbrt);
-  return [
-    dot(.2104542553, .7936177850, -.0040720468, cone),
-    dot(1.9779984951, -2.4285922050, .4505937099, cone),
-    dot(.0259040371, .7827717662, -.8086757660, cone)
-  ];
-}
-
-function fromLab(lab) {
-  const cone = [
-    dot(1, .3963377774, .2158037573, lab),
-    dot(1, -.1055613458, -.0638541728, lab),
-    dot(1, -.0894841775, -1.2914855480, lab)
-  ].map(value => value ** 3);
-  return [
-    dot(4.0767416621, -3.3077115913, .2309699292, cone),
-    dot(-1.2684380046, 2.6097574011, -.3413193965, cone),
-    dot(-.0041960863, -.7034186147, 1.7076147010, cone)
-  ].map(srgb);
-}
 
 const inGamut = channels => channels.every(channel => channel >= -1e-7 && channel <= 1 + 1e-7);
 
 export function renderColour(lab) {
-  let channels = fromLab(lab);
+  let channels = srgbFromOKLab(lab);
   if (inGamut(channels)) return {hex: hexOf(channels), compressed: false};
   const [light, a, b] = lab;
   let low = 0, high = 1;
   for (let i = 0; i < 24; i++) {
     const middle = (low + high) / 2;
-    channels = fromLab([light, a * middle, b * middle]);
+    channels = srgbFromOKLab([light, a * middle, b * middle]);
     if (inGamut(channels)) low = middle;
     else high = middle;
   }
-  return {hex: hexOf(fromLab([light, a * low, b * low])), compressed: true};
+  return {hex: hexOf(srgbFromOKLab([light, a * low, b * low])), compressed: true};
 }
 
 const anchors = references.map(({hex}) => toLab(hex));
