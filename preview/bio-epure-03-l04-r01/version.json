@@ -1,0 +1,10 @@
+{
+  "mission": "BIO-EPURE-03-L04-R01",
+  "sourceCommit": "02eddbbe9e6836e5e11b264dace534f32f5c848c",
+  "startup": "pigment-89cbde3ebb644826.js",
+  "files": {
+    "index.html": "0e9946858a0ead40769c71f909580897e721724ca410666127afde6f2bb071bc",
+    "style.css": "88c419345cd766e72a43066bd875d634ceaeaa5dacb1d0042ecec1e378df6fa5",
+    "pigment-89cbde3ebb644826.js": "89cbde3ebb644826f9eebb1c39f60e0044e49dd156a510532c18393a6fb8647a"
+  }
+}

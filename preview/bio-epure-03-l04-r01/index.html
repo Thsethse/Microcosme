@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pigmentation naturelle · Étude Microcosme</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="project">Microcosme · Étude graphique</p>
+      <h1>Pigmentation naturelle</h1>
+      <p>Comparez les teintes sur les SVG de l’atelier et essayez les deux curseurs sur un même personnage.</p>
+    </header>
+    <section class="control-panel" aria-label="Réglages de l’étude">
+      <div id="swatches" class="swatches" aria-label="Douze références naturelles"></div>
+      <div class="editor">
+        <div class="ranges">
+          <label for="pigment">Pigmentation <output id="pigment-value" for="pigment"></output></label>
+          <input id="pigment" type="range" min="0" max="100" step="any" aria-describedby="current-colour">
+          <label for="tone">Tonalité <output id="tone-value" for="tone"></output></label>
+          <input id="tone" type="range" min="0" max="100" step="1" value="50">
+          <div class="range-note"><span>Rosée</span><span>Naturelle</span><span>Dorée</span></div>
+          <button id="reset-tone" type="button">Rétablir la tonalité naturelle</button>
+        </div>
+        <div class="live" aria-label="Aperçu du réglage en cours">
+          <div id="live-svg" class="render mini" aria-hidden="true"></div>
+          <output id="current-colour" aria-live="polite"></output>
+        </div>
+      </div>
+      <div class="selectors">
+        <label>Base <select id="body"><option value="adult-h">H adulte</option><option value="adult-f">F adulte</option></select></label>
+        <label>Morphologie <select id="morph"></select></label>
+        <label>Échelle des nuanciers <select id="scale"></select></label>
+        <label>Fond <select id="background"><option value="light">Ivoire</option><option value="dark">Ardoise</option></select></label>
+      </div>
+    </section>
+    <nav aria-label="Planches comparatives">
+      <button type="button" data-board="palette" aria-pressed="true">Références H/F</button>
+      <button type="button" data-board="tones" aria-pressed="false">Tonalités</button>
+      <button type="button" data-board="details" aria-pressed="false">Anatomie et détails</button>
+      <button type="button" data-board="historical" aria-pressed="false">Comparaison historique</button>
+    </nav>
+    <noscript>JavaScript est nécessaire pour calculer les SVG.</noscript>
+    <section id="board" aria-label="Planche courante"></section>
+    <footer><a href="https://github.com/Thsethse/Microcosme/blob/codex/bio-epure-03-l04-r01/docs/ai/bio-epure-03/l04/RAPPORT_R01.md">Rapport, mesures et parcours iPad</a></footer>
+  </main>
+  <script defer src="pigment-89cbde3ebb644826.js"></script>
+</body>
+</html>
