@@ -2,7 +2,7 @@ import {palette, swatch} from '../bio-col-01/palette.mjs';
 import {choices, ordinaryChoices, choice, restoreSelection, selectOrdinary, exportSelection} from './catalogue.mjs';
 import {controls, bodies, model, presets} from '../preview/bio-vis-p5-i6/model.mjs';
 import {priorityCase} from '../preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/coverage.mjs';
-import {renderView, r02RenderVersion, workshopRenderVersion} from './render-profile.mjs';
+import {hasNaturalEyes, renderView, workshopProfile} from './render-profile.mjs';
 import {adultBodies, isAdultBody} from './adult-body.mjs';
 import {mountBodyStudy, mountStudyPanel, renderBodyStudy} from './body-study.mjs';
 import {referenceStructure, structureControls} from './body-structure.mjs';
@@ -45,14 +45,20 @@ import {eyeControls, eyePresets, eyesFor, normalizeEyes} from './eyes.mjs';
 import {mountEditorSpaces} from './editor-spaces.mjs';
 import {initialAdultBody, mountCommandLayout, saveAdultBody, syncConditionalCommands} from './editor-commands.mjs';
 import {initialProceduralFace} from './procedural-face.mjs';
+import {mountSkinEditor} from './skin-editor.mjs';
+import {historicalSkin} from './skin-settings.mjs';
 
 const q = selector => document.querySelector(selector);
 const spacesTemplate = q('#editor-spaces');
 const commandLayout = spacesTemplate?.hasAttribute('data-command-layout');
 const proceduralFace = commandLayout && spacesTemplate.hasAttribute('data-procedural-face');
+const globalSkin = commandLayout && spacesTemplate.hasAttribute('data-global-skin');
 const inCreation = trigger => commandLayout && trigger?.closest('[data-editor-space=creation]');
 const studyOpen = panel => panel.open && !panel.closest('[data-editor-space][hidden]');
 const naturalEyes = q('#atelier').hasAttribute('data-natural-eyes');
+let characterNaturalEyes = naturalEyes;
+let skin = globalSkin ? {...historicalSkin} : undefined;
+let skinFrame;
 const eyeFormat = new Intl.NumberFormat('fr-FR', {minimumFractionDigits: 1, maximumFractionDigits: 1});
 const format = new Intl.NumberFormat('fr-FR', {maximumFractionDigits: 2});
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
@@ -108,7 +114,7 @@ function inputFor(key) {
   return characterInput(selection, key);
 }
 
-function svg({key, body, structure, corpulence, chest, pectorals, thoraxDetails, abdominals, pubicHairLength, chestStudySkin, chestRevision, beforeCorpulenceCorrection, boneReliefs = body===undefined, bellyFinish = body===undefined, pelvicDetails = body===undefined, view = 'head', value = eyes, frame, guides = false, hair = activeColour(), decorative = false, fixedBase = false, pigment = null, details = null, brows = null, mouth = null, nose = null, beard = null, beardCategory, marks = null, scars = null, makeup = null} = {}) {
+function svg({key, body, structure, corpulence, chest, pectorals, thoraxDetails, abdominals, pubicHairLength, chestStudySkin, chestRevision, beforeCorpulenceCorrection, boneReliefs = body===undefined, bellyFinish = body===undefined, pelvicDetails = body===undefined, view = 'head', value = eyes, frame, guides = false, hair = activeColour(), decorative = false, fixedBase = false, pigment = null, details = null, brows = null, mouth = null, nose = null, beard = null, beardCategory, marks = null, scars = null, makeup = null, skin: paintSkin = skin, eyeProfile = characterNaturalEyes} = {}) {
   const input = inputFor(key);
   if (body !== undefined) {
     input.body = body;
@@ -124,7 +130,7 @@ function svg({key, body, structure, corpulence, chest, pectorals, thoraxDetails,
   const result = renderView(input, {
     view, frame,
     eyes: value, iris:pigment, details, brows, mouth, nose, beard, beardCategory, marks, scars, makeup, eyeEnvelopes: guides, hairColor: hair, rememberedHairColor: colour,
-    naturalEyes, beforeCorpulenceCorrection, chestRevision, chestStudySkin, boneReliefs, bellyFinish, pelvicDetails, instance: 'atelier-yeux-' + (++serial)
+    skin: paintSkin, naturalEyes: eyeProfile, beforeCorpulenceCorrection, chestRevision, chestStudySkin, boneReliefs, bellyFinish, pelvicDetails, instance: 'atelier-yeux-' + (++serial)
   });
   return decorative ? result.replace('<svg ', '<svg aria-hidden="true" focusable="false" ') : result;
 }
@@ -249,6 +255,10 @@ function renderEyes() {
 
 
 function renderComparison() {
+  if (skinFrame !== undefined) {
+    cancelAnimationFrame(skinFrame);
+    skinFrame = undefined;
+  }
   const guides = q('#eye-guides').checked;
   const background = q('#background').value;
   const comparisonPanel = q('#editor-comparison');
@@ -309,7 +319,8 @@ function renderComparison() {
   const referenceSettings = compareMakeup ? current : makeup ? {value:null} : comparisonReference;
   const after = (withGuides, fixedBase = false) => `<article data-side="after"><h3>${title}</h3>${sizes({...current, makeup, fixedBase}, withGuides)}</article>`;
   if (compare) {
-    comparison.innerHTML = `<article data-side="before"><h3>${before}</h3>${sizes(referenceSettings)}</article>${after(guides)}`;
+    const beforeSettings = before === 'Historique' ? {...referenceSettings, skin:null} : referenceSettings;
+    comparison.innerHTML = `<article data-side="before"><h3>${before}</h3>${sizes(beforeSettings)}</article>${after(guides)}`;
   }
   const currentView = q('#editor-current');
   if (currentView) {
@@ -319,6 +330,7 @@ function renderComparison() {
   }
 
   const renderBody = settings => svg({...current, makeup, ...settings});
+  const renderStudyBody = settings => renderBody({...settings, skin:null, eyeProfile:naturalEyes});
   if (isAdultBody(selection.state.body)) {
     const preview = q('#structure-live');
     preview.className = 'surface tile ' + background;
@@ -336,28 +348,28 @@ function renderComparison() {
   }
   const bodyStudy = q('#planche-corps');
   if (studyOpen(bodyStudy)) {
-    renderBodyStudy(bodyStudy, {render:renderBody, chin:model(inputFor()).anchors.chin, bodies, background});
+    renderBodyStudy(bodyStudy, {render:renderStudyBody, chin:model(inputFor()).anchors.chin, bodies, background});
   }
   const structureStudy = q('#planche-ossature');
-  if (studyOpen(structureStudy)) renderStructureStudy(structureStudy, {render:renderBody, background});
+  if (studyOpen(structureStudy)) renderStructureStudy(structureStudy, {render:renderStudyBody, background});
   const corpulenceStudy = q('#planche-corpulence');
-  if (studyOpen(corpulenceStudy)) renderCorpulenceStudy(corpulenceStudy, {render:renderBody, background});
+  if (studyOpen(corpulenceStudy)) renderCorpulenceStudy(corpulenceStudy, {render:renderStudyBody, background});
   const chestStudy = q('#planche-poitrine');
-  if (studyOpen(chestStudy)) renderChestStudy(chestStudy, {render:renderBody, background});
+  if (studyOpen(chestStudy)) renderChestStudy(chestStudy, {render:renderStudyBody, background});
   const pectoralStudy=q('#planche-pectoraux');
-  if (studyOpen(pectoralStudy)) renderPectoralStudy(pectoralStudy,{render:renderBody,background});
+  if (studyOpen(pectoralStudy)) renderPectoralStudy(pectoralStudy,{render:renderStudyBody,background});
   const thoraxDetailsStudy=q('#planche-details-thorax');
-  if (studyOpen(thoraxDetailsStudy)) renderThoraxDetailsStudy(thoraxDetailsStudy,{render:renderBody,background});
+  if (studyOpen(thoraxDetailsStudy)) renderThoraxDetailsStudy(thoraxDetailsStudy,{render:renderStudyBody,background});
   const boneReliefStudy=q('#planche-reliefs-osseux');
-  if (studyOpen(boneReliefStudy)) renderBoneReliefStudy(boneReliefStudy,{render:renderBody,background});
+  if (studyOpen(boneReliefStudy)) renderBoneReliefStudy(boneReliefStudy,{render:renderStudyBody,background});
   const abdominalStudy=q('#planche-abdominaux');
-  if (studyOpen(abdominalStudy)) renderAbdominalStudy(abdominalStudy,{render:renderBody,background});
+  if (studyOpen(abdominalStudy)) renderAbdominalStudy(abdominalStudy,{render:renderStudyBody,background});
   const bellyDetailStudy=q('#planche-pli-nombril');
-  if (studyOpen(bellyDetailStudy)) renderBellyDetailStudy(bellyDetailStudy,{render:renderBody,background});
+  if (studyOpen(bellyDetailStudy)) renderBellyDetailStudy(bellyDetailStudy,{render:renderStudyBody,background});
   const pelvicStudy=q('#diagnostic-pelvien');
-  if (studyOpen(pelvicStudy)) renderPelvicStudy(pelvicStudy,{render:renderBody,chin:model(inputFor('shaved:U')).anchors.chin,background});
+  if (studyOpen(pelvicStudy)) renderPelvicStudy(pelvicStudy,{render:renderStudyBody,chin:model(inputFor('shaved:U')).anchors.chin,background});
   const pubicStudy=q('#planche-anatomie-pelvienne');
-  if (studyOpen(pubicStudy)) renderPelvicAnatomyStudy(pubicStudy,{render:renderBody,background});
+  if (studyOpen(pubicStudy)) renderPelvicAnatomyStudy(pubicStudy,{render:renderStudyBody,background});
 
   const {envelopes:[left,right],maxWidth,reference}=eyesFor(inputFor(),null).face;
   const x=left.x-maxWidth/2-2, width=right.x+maxWidth/2+2-x;
@@ -424,7 +436,7 @@ function renderChart() {
     ['maximum', otherLabels.maximum, extrema('max')]
   ];
   q('#shape-grid').innerHTML = cards.map(([id, label, value]) =>
-    `<button data-eye-form="${id}" type="button" aria-pressed="${id === selectedForm}">${svg({value, frame, decorative: true})}<span class="caption">${label}</span></button>`).join('');
+    `<button data-eye-form="${id}" type="button" aria-pressed="${id === selectedForm}">${svg({value, frame, decorative: true, skin:null, eyeProfile:naturalEyes})}<span class="caption">${label}</span></button>`).join('');
 }
 
 function rememberBody() {
@@ -512,6 +524,7 @@ function syncSelection(updateJSON = true) {
   syncBodyControls();
   if (commandLayout) {
     const legacyBody = !isAdultBody(selection.state.body);
+    if (globalSkin) q('#skin-panel').hidden = legacyBody;
     q('#espace-creation').toggleAttribute('data-historical-body', legacyBody);
     q('#historical-body-notice').hidden = !legacyBody;
     if (legacyBody) q('#historical-body').value = selection.state.body;
@@ -612,7 +625,7 @@ function chooseColour(id) {
 }
 
 function surface(view, settings, background = q('#background').value) {
-  return `<div class="surface ${view} ${background}">${svg({view, value: null, ...settings})}</div>`;
+  return `<div class="surface ${view} ${background}">${svg({view, value: null, skin:null, eyeProfile:naturalEyes, ...settings})}</div>`;
 }
 
 function renderPaletteStudies() {
@@ -871,6 +884,7 @@ q('#reload').addEventListener('click', () => {
 function editorArchiveSettings() {
   return {
       eyes, form: selectedForm, draw, colour, flat: q('#flat-mode').checked,
+      ...(globalSkin ? {skin} : {}),
       ...irisEditor.archiveSettings(), ...detailsEditor.archiveSettings(), ...browsEditor.archiveSettings(),
       ...mouthEditor.archiveSettings(), ...noseEditor.archiveSettings(), ...beardEditor.archiveSettings(),
       ...marksEditor.archiveSettings(), ...scarsEditor.archiveSettings(), ...makeupEditor.archiveSettings()
@@ -889,7 +903,7 @@ function renderLatentValues() {
 
 q('#appearance-export').addEventListener('click', () => {
   try {
-    const archive = workshopDocument(selection, editorArchiveSettings(), bodyPreferences, naturalEyes, historicalSource);
+    const archive = workshopDocument(selection, editorArchiveSettings(), bodyPreferences, characterNaturalEyes, historicalSource);
     q('#appearance-json').value = JSON.stringify(archive, null, 2);
     q('#appearance-error').textContent = '';
     q('#appearance-message').textContent = 'Archive atelier exportée. Copiez le JSON pour une restauration après réouverture.';
@@ -900,7 +914,8 @@ q('#appearance-export').addEventListener('click', () => {
 });
 q('#appearance-import').addEventListener('click', () => {
   try {
-    const restored = parseWorkshop(q('#appearance-json').value);
+    const restored = parseWorkshop(q('#appearance-json').value, {migrateSkin:globalSkin});
+    if (!globalSkin && restored.skin) throw new Error('Cette archive requiert l’atelier avec pigmentation.');
     clearProposal();
     irisEditor.restore(restored);
     detailsEditor.restore(restored);
@@ -912,6 +927,11 @@ q('#appearance-import').addEventListener('click', () => {
     scarsEditor.restore(restored);
     makeupEditor.restore(restored);
     ({selection, eyes, form: selectedForm, draw, colour} = restored);
+    if (globalSkin) {
+      skin = restored.skin;
+      characterNaturalEyes = restored.renderProfile ? hasNaturalEyes(restored.renderProfile) : naturalEyes;
+      skinEditor.refresh();
+    }
     historicalSource = restored.historicalSource;
     bodyPreferences.clear();
     for (const [body, settings] of Object.entries(restored.inactiveBodies)) bodyPreferences.set(body, settings);
@@ -925,15 +945,17 @@ q('#appearance-import').addEventListener('click', () => {
     q('#appearance-error').textContent = '';
     const importedVersion = restored.importedChestVersion;
     q('#appearance-message').textContent = importedVersion
-      ? `Apparence v${importedVersion} ouverte avec le rendu R02. Les réglages et les données d’origine sont conservés dans l’export v16.`
+      ? `Apparence v${importedVersion} ouverte avec le rendu R02. Les réglages et les données d’origine sont conservés dans l’export v${globalSkin ? 23 : 16}.`
       : restored.importedNavel && restored.importedThorax ? 'Apparence v20 restaurée avec le nombril et les mamelons standards. Les anciennes valeurs sont conservées dans la source historique.'
       : restored.importedNavel ? 'Apparence v20 restaurée avec le nombril standard. Les anciennes valeurs sont conservées dans la source historique.'
       : restored.importedThorax ? 'Apparence restaurée avec les mamelons standards et les cinq réglages aréolaires d’origine. Les anciennes valeurs sont conservées dans la source historique.'
       : 'Apparence complète restaurée.';
-    if (restored.legacy) q('#appearance-message').textContent += ' L’archive historique contient uniquement les réglages de la base active.';
+    if (restored.legacy) q('#appearance-message').textContent += ' Le document d’apparence contient uniquement les réglages de la base active.';
     if (restored.ambiguousRender) q('#appearance-message').textContent += ' Le tracé d’origine v22 est indéterminable. La pousse est relue en pointillé R02.';
-    const renderProfile = naturalEyes ? r02RenderVersion : workshopRenderVersion;
-    if (restored.renderProfile && restored.renderProfile !== renderProfile) {
+    const renderProfile = workshopProfile(naturalEyes, false);
+    if (globalSkin && restored.renderProfile !== workshopProfile(characterNaturalEyes, true)) {
+      q('#appearance-message').textContent += ' Pigmentation historique restaurée à 04 / 50.';
+    } else if (!globalSkin && restored.renderProfile && restored.renderProfile !== renderProfile) {
       q('#appearance-message').textContent += ' Les réglages sont affichés selon le profil graphique de cet atelier.';
     }
     refreshCharacter();
@@ -949,7 +971,7 @@ const editorSpaces = spacesTemplate && mountEditorSpaces(spacesTemplate, space =
   if ([...q('#espace-laboratoire').querySelectorAll('#editor-comparison, #planches-corps details')].some(studyOpen)) renderComparison();
   renderChart();
   renderPaletteStudies();
-});
+}, {globalSkin});
 if (commandLayout) {
   mountCommandLayout({proceduralFace});
   options('#historical-body', Object.entries(bodies).map(([key, body]) => [key, body.name]));
@@ -963,6 +985,12 @@ if (commandLayout) {
 }
 q('#editor-comparison')?.addEventListener('toggle', event => { if (studyOpen(event.target)) renderComparison(); });
 q('#planche-panel')?.addEventListener('toggle', event => { if (studyOpen(event.target)) renderChart(); });
+const skinEditor = globalSkin && mountSkinEditor(q('#skin-panel'), () => skin, next => {
+  skin = next;
+  skinEditor.refresh();
+  if (skinFrame !== undefined) cancelAnimationFrame(skinFrame);
+  skinFrame = requestAnimationFrame(renderComparison);
+});
 
 const irisEditor=mountIrisEditor({input:inputFor,eyes:()=>eyes,render:renderComparison});
 const detailsEditor=mountDetailsEditor({input:inputFor,eyes:()=>eyes,render:()=>{
@@ -1014,8 +1042,9 @@ if (proceduralFace) {
   noseEditor.restore(initial);
   mouthEditor.restore(initial);
 }
+if (globalSkin) skinEditor.refresh();
 refreshCharacter();
-mountResidentPreview(q('#resident-preview'));
+mountResidentPreview(q('#resident-preview'), {migrateSkin:globalSkin});
 q('#workshop-archive-link')?.addEventListener('click', () => { q('#appearance-panel').open = true; });
 q('#atelier').dataset.startup = 'ready';
 q('#atelier-startup').hidden = true;

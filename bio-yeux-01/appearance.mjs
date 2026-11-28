@@ -22,6 +22,8 @@ import {normalizeMarks, solveMarks} from './marks.mjs';
 import {normalizeScars, solveScars} from './scars.mjs';
 import {normalizeMakeup} from './makeup.mjs';
 import {solveMakeup} from './makeup-render.mjs';
+import {skinHistoricalEyesVersion, skinRenderVersion} from './render-profile.mjs';
+import {historicalSkin, validateSkin} from './skin-settings.mjs';
 
 export const appearanceSchema = 'microcosme.appearance';
 export const appearanceVersion = 1;
@@ -61,7 +63,35 @@ export const abdominalAppearanceVersion = 19;
 export const navelAppearanceVersion = 20;
 export const areolaAppearanceVersion = 21;
 export const pelvicAppearanceVersion = 22;
+export const skinAppearanceVersion = 23;
+const skinBlockVersion = 1;
 const renderers = {1:renderVersion, 2:irisRenderVersion, 3:detailsRenderVersion, 4:browRenderVersion, 5:mouthRenderVersion, 6:noseRenderVersion, 7:beardRenderVersion, 8:marksRenderVersion, 9:scarRenderVersion, 10:makeupRenderVersion, 11:bodyRenderVersion, 12:structureRenderVersion, 13:corpulenceRenderVersion, 14:'bio-corps-04-a-svg@1', 15:'bio-corps-04-a-r01-svg@1', 16:chestRenderVersion, 17:pectoralRenderVersion, 18:'bio-corps-04-c-svg@1', 19:'bio-corps-05-b-svg@1', 20:'bio-corps-05-c-svg@1', 21:'bio-corps-05-c-r02-svg@1', 22:'bio-corps-06-svg@1'};
+
+const bodyVersions = [
+  ['pubicHairLength', pelvicAppearanceVersion], ['thoraxDetails', areolaAppearanceVersion],
+  ['abdominals', abdominalAppearanceVersion], ['pectorals', pectoralAppearanceVersion], ['chest', chestAppearanceVersion],
+  ['corpulence', corpulenceAppearanceVersion], ['structure', structureAppearanceVersion]
+];
+const faceVersions = [
+  ['makeup', makeupAppearanceVersion], ['scars', scarAppearanceVersion], ['marks', marksAppearanceVersion],
+  ['facialHair', beardAppearanceVersion], ['nose', noseAppearanceVersion], ['mouth', mouthAppearanceVersion],
+  ['brows', browAppearanceVersion], ['details', detailsAppearanceVersion], ['iris', irisAppearanceVersion]
+];
+
+function legacyPayloadVersion(document) {
+  const character = document.character ?? {};
+  if (isAdultBody(character.body)) {
+    return bodyVersions.find(([key]) => Object.hasOwn(character, key))?.[1] ?? bodyAppearanceVersion;
+  }
+  return faceVersions.find(([key]) => Object.hasOwn(document, key))?.[1] ?? appearanceVersion;
+}
+
+function skinRenderer(profile) {
+  if (![skinRenderVersion, skinHistoricalEyesVersion].includes(profile)) {
+    throw new Error('Version de rendu de pigmentation non prise en charge.');
+  }
+  return profile;
+}
 
 export function characterInput(selection, key = selection.key) {
   const {style, arrangement} = choice(key);
@@ -75,7 +105,7 @@ function validDraw(draw) {
   return draw && typeof draw.seed === 'string' && [currentDraw, legacyDraw].includes(draw.version);
 }
 
-export function appearanceDocument(selection, {eyes, form, draw, colour, flat, iris, irisLatent, irisDraw,
+export function appearanceDocument(selection, {eyes, form, draw, colour, flat, skin, renderProfile = skinRenderVersion, iris, irisLatent, irisDraw,
   details, detailsLatent, detailsDraw, brows, browsLatent, browsDraw, mouth, mouthLatent, mouthDraw, nose, noseLatent, noseDraw, beard, beardLatent, beardDraw, beardCategory, marks, marksLatent, scars, scarsLatent, makeup, makeupLatent}) {
   const entry = choice(selection.key);
   const input = characterInput(selection);
@@ -171,13 +201,7 @@ export function appearanceDocument(selection, {eyes, form, draw, colour, flat, i
   const thoraxDetails = adult ? input.thoraxDetails : undefined;
   const abdominals = adult ? input.abdominals : undefined;
   const pubicHairLength = adult ? input.pubicHairLength : undefined;
-  const version = pubicHairLength !== undefined ? pelvicAppearanceVersion : thoraxDetails ? areolaAppearanceVersion : abdominals ? abdominalAppearanceVersion : pectorals ? pectoralAppearanceVersion : chest ? chestAppearanceVersion : corpulence !== undefined ? corpulenceAppearanceVersion : structure ? structureAppearanceVersion : adult ? bodyAppearanceVersion : cosmeticAppearance ? makeupAppearanceVersion : healedScars ? scarAppearanceVersion : cutaneousMarks ? marksAppearanceVersion : facialHair ? beardAppearanceVersion : noseAppearance ? noseAppearanceVersion : mouthAppearance ? mouthAppearanceVersion : browAppearance ? browAppearanceVersion :
-    eyeDetails ? detailsAppearanceVersion :
-    ink ? irisAppearanceVersion : appearanceVersion;
-  return {
-    schema: appearanceSchema,
-    version,
-    renderer: renderers[version],
+  const payload = {
     character: {
       style: entry.style, arrangement: entry.arrangement, body: adult ? input.body : applied.body,
       ...(structure ? {structure: {...structure}} : {}),
@@ -209,6 +233,12 @@ export function appearanceDocument(selection, {eyes, form, draw, colour, flat, i
     ...(cosmeticAppearance ? {makeup:cosmeticAppearance} : {}),
     historicalSelection: structuredClone(selection.raw)
   };
+  if (skin !== undefined) {
+    return {schema: appearanceSchema, version: skinAppearanceVersion, renderer: skinRenderer(renderProfile), ...payload,
+      skin: {version: skinBlockVersion, ...validateSkin(skin)}};
+  }
+  const version = legacyPayloadVersion(payload);
+  return {schema: appearanceSchema, version, renderer: renderers[version], ...payload};
 }
 
 export function identical(a, b) {
@@ -218,9 +248,24 @@ export function identical(a, b) {
   return keys.length === Object.keys(b).length && keys.every(key => Object.hasOwn(b, key) && identical(a[key], b[key]));
 }
 
-export function parseAppearance(text) {
+export function parseAppearance(text, {migrateSkin = false} = {}) {
   const data = JSON.parse(text);
   if (data?.schema !== appearanceSchema) throw new Error('Document d’apparence requis. Utilisez la sélection historique pour un ancien JSON.');
+  if (data.version === skinAppearanceVersion) {
+    const {skin: block, renderer, ...payload} = data;
+    if (block?.version !== skinBlockVersion) throw new Error('Bloc de pigmentation v1 requis dans l’apparence v23.');
+    const {version: _, ...values} = block;
+    const skin = validateSkin(values);
+    const renderProfile = skinRenderer(renderer);
+    const version = legacyPayloadVersion(payload);
+    return {...parseLegacyAppearance({...payload, version, renderer: renderers[version]}), skin, renderProfile};
+  }
+  if (Object.hasOwn(data, 'skin')) throw new Error('Le bloc de pigmentation requiert une apparence v23.');
+  const restored = parseLegacyAppearance(data);
+  return migrateSkin ? {...restored, skin: {...historicalSkin}} : restored;
+}
+
+function parseLegacyAppearance(data) {
   if (!Number.isInteger(data.version) || !Object.hasOwn(renderers,data.version) ||
       (data.version === irisAppearanceVersion && !data.iris) || (data.version === detailsAppearanceVersion && !data.details) ||
       (data.version === browAppearanceVersion && !data.brows) || (data.version === mouthAppearanceVersion && !data.mouth) ||

@@ -6,7 +6,7 @@ const bodyStudies = [
 const faceStudies = ['planche', 'planche-contours', 'planche-cicatrices', 'planche-rousseur', 'planche-maquillage'];
 const createPanels = ['atelier', 'personnage', 'iris', 'details', 'brows', 'nose', 'mouth', 'beard', 'marks', 'scars', 'makeup'];
 
-export function mountEditorSpaces(template, onEnter) {
+export function mountEditorSpaces(template, onEnter, {globalSkin = false} = {}) {
   const q = id => document.getElementById(id);
   const footer = document.querySelector('main > footer');
   const legacyNav = document.querySelector('header > nav');
@@ -26,6 +26,12 @@ export function mountEditorSpaces(template, onEnter) {
   const creationNav = creation.querySelector('nav');
   link(creationNav, 'atelier', 'Vues et réglages des yeux');
   link(creationNav, 'personnage');
+  if (globalSkin) {
+    const panel = document.createElement('section');
+    panel.id = 'skin-panel';
+    q('personnage').after(panel);
+    link(creationNav, panel.id, 'Pigmentation de la peau');
+  }
   link(creationNav, 'atelier-thorax');
   link(creationNav, 'atelier-bassin');
   for (const id of createPanels.slice(2)) link(creationNav, id);

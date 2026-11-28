@@ -10,12 +10,12 @@ const lot02Report = 'https://github.com/Thsethse/Microcosme/blob/codex/bio-epure
 export function buildCommandPreview(output, {
   mission = 'BIO-EPURE-03-L02-R01',
   proceduralFace = false,
+  globalSkin = false,
   report = lot02Report,
   reportLabel = 'Rapport du lot 02 et recette iPad'
 } = {}) {
-  const template = proceduralFace
-    ? spaces.replace('data-command-layout>', 'data-command-layout data-procedural-face>')
-    : spaces;
+  const flags = (proceduralFace ? ' data-procedural-face' : '') + (globalSkin ? ' data-global-skin' : '');
+  const template = spaces.replace('data-command-layout>', `data-command-layout${flags}>`);
   buildAdultPreview(output, {
     mission,
     adaptHTML: html => html

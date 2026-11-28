@@ -48,6 +48,16 @@ async function restore(page, archive) {
   assert.equal(await q(page, 'appearance-error').textContent(), '');
 }
 
+async function archiveAs(archive, withSkin, eyesProfile) {
+  const {parseWorkshop, workshopDocument} = await import('../workshop-archive.mjs');
+  const {hasNaturalEyes} = await import('../render-profile.mjs');
+  const restored = parseWorkshop(JSON.stringify(archive), {migrateSkin:withSkin});
+  if (!withSkin) delete restored.skin;
+  const naturalEyes = eyesProfile ?? (!restored.renderProfile || hasNaturalEyes(restored.renderProfile));
+  return workshopDocument(restored.selection, restored, new Map(Object.entries(restored.inactiveBodies)),
+    naturalEyes, restored.historicalSource);
+}
+
 async function range(page, id, value) {
   const node = q(page, id);
   assert.equal(await node.isVisible(), true, id);
@@ -133,7 +143,7 @@ async function anatomy(page, old, url, oldURL, browser, proceduralFace) {
   await space(page, 'creation');
   const width100 = await svg(page);
   await space(old, 'creation');
-  await restore(old, archive);
+  await restore(old, archive.version === 2 ? await archiveAs(archive, false) : archive);
   await space(old, 'creation');
   if (!proceduralFace) await range(old, 'structure-base', 100);
   assert.deepEqual(await svg(old), width100);
@@ -223,7 +233,7 @@ async function proceduralFaceChecks(page, old, browser, url, referenceURL) {
   await space(page, 'creation');
   const currentSVG = await svg(page);
   assert.notDeepEqual(currentSVG, oldSVG);
-  await restore(old, initial);
+  await restore(old, initial.version === 2 ? await archiveAs(initial, false) : initial);
   await space(old, 'creation');
   assert.deepEqual(await svg(old), currentSVG, 'mêmes demandes dans les deux distributions');
   await space(page, 'technique');
@@ -231,7 +241,7 @@ async function proceduralFaceChecks(page, old, browser, url, referenceURL) {
   await tap(page, 'resident-open');
   assert.deepEqual(await workshop(page), initial, 'la sélection d’un témoin ne touche pas à l’atelier');
   await restore(page, historical);
-  assert.deepEqual(await workshop(page), historical);
+  assert.deepEqual(await workshop(page), initial.version === 2 ? await archiveAs(historical, true) : historical);
   await space(page, 'creation');
   assert.deepEqual(await svg(page), oldSVG, 'une restauration historique reconstruit le dessin initial du lot 02');
 
@@ -260,7 +270,7 @@ async function proceduralFaceChecks(page, old, browser, url, referenceURL) {
   const changed = await workshop(page);
   assert.equal(changed.active.brows.requested.height, 94.875);
   assert.deepEqual(changed.inactiveBodies, excess.inactiveBodies);
-  await restore(old, changed);
+  await restore(old, changed.version === 2 ? await archiveAs(changed, false) : changed);
   await space(old, 'creation');
   await space(page, 'creation');
   assert.deepEqual(await svg(page), await svg(old));
@@ -488,21 +498,28 @@ async function drawsAndStudies(page) {
   return {studies: labs.length, svg: labs.reduce((sum, count) => sum + count, 0), draws: draws.length};
 }
 
-async function legacyArchives(page, reference) {
+async function legacyArchives(page, reference, withSkin) {
   const {historicalDocuments} = await import('./legacy-appearance-fixtures.mjs');
   const {parseWorkshop, workshopDocument} = await import('../workshop-archive.mjs');
   const fixtures = historicalDocuments();
   assert.deepEqual(fixtures.map(fixture => fixture.version), Array.from({length: 22}, (_, i) => i + 1));
   for (const document of fixtures) {
-    const state = parseWorkshop(JSON.stringify(document));
+    const state = parseWorkshop(JSON.stringify(document), {migrateSkin:withSkin});
     const expected = workshopDocument(state.selection, state, new Map(), true, state.historicalSource);
     await restore(page, document);
     assert.deepEqual(await workshop(page), expected, 'apparence v' + document.version);
     if (reference) {
       await restore(reference, document);
-      await space(reference, 'creation');
-      await space(page, 'creation');
-      assert.deepEqual(await svg(page), await svg(reference), 'rendu de l’apparence v' + document.version);
+      const adult = ['adult-h', 'adult-f'].includes(document.character.body);
+      const selector = adult ? '#editor-current [data-side=after] svg' : '#comparison [data-side=after] svg';
+      for (const target of [page, reference]) {
+        await space(target, adult ? 'creation' : 'laboratoire');
+        if (!adult) await open(target, 'editor-comparison');
+        await target.locator(selector).first().waitFor({state:'attached'});
+      }
+      const images = await svg(page, selector);
+      assert.equal(images.length, 3, 'trois représentations v' + document.version);
+      assert.deepEqual(images, await svg(reference, selector), 'rendu de l’apparence v' + document.version);
     }
   }
   return fixtures.length;
@@ -563,6 +580,178 @@ async function activationAndArchives(page, browser, url) {
   assert.match(await q(page, 'selection-message').textContent(), /relue/);
 }
 
+async function pigmentationChecks(browser, url) {
+  const {historical, references, skinColour} = await import('../skin-colour.mjs');
+  const {historicalSkin} = await import('../skin-settings.mjs');
+  const {residentWitnesses} = await import('../resident-witnesses.mjs');
+  const {skinHistoricalEyesVersion} = await import('../render-profile.mjs');
+  const context = await browser.newContext(devices['iPad Mini']);
+  const cold = await browser.newContext(devices['iPad Mini']);
+  const currentSkin = page => q(page, 'skin-colour').locator('code').textContent();
+  const choose = (page, id) => page.locator(`[data-skin-reference="${id}"]`).tap();
+  const waitForInk = (page, hex) => page.waitForFunction(hex =>
+    [...document.querySelectorAll('#editor-current svg')].every(svg => svg.querySelector(`[fill="${hex}"]`)) &&
+    document.querySelectorAll('#editor-current svg').length === 3, hex);
+  const withoutPaint = images => images.map(svg => svg.replace(/\b(fill|stroke|stop-color)="(?:#[a-f\d]+|rgb\([^)]+\))"/gi, '$1="colour"'));
+  try {
+    const page = await context.newPage(), copy = await cold.newPage();
+    const errors = [];
+    for (const target of [page, copy]) target.on('pageerror', error => errors.push(error.message));
+    await ready(page, url);
+    await visible(page, 'skin-panel');
+    assert.equal(await currentSkin(page), historical.hex);
+    const swatches = q(page,'skin-panel').locator('[data-skin-reference]');
+    assert.deepEqual(await swatches.evaluateAll(items => items.map(item =>
+      [item.dataset.skinReference, item.querySelector('span:last-child').textContent, item.title])),
+      references.map(({id,name,hex}) => [id,name,hex]));
+    const originalSVG = await svg(page);
+    await choose(page, '12');
+    await waitForInk(page, '#38241e');
+    const dark = await svg(page);
+    assert.notDeepEqual(dark, originalSVG);
+    assert.deepEqual(withoutPaint(dark), withoutPaint(originalSVG));
+    await select(page, 'background', 'dark');
+    assert.deepEqual(await svg(page), dark, 'trait indépendant du fond');
+    await q(page, 'skin-tonality').press('End');
+    await range(page, 'skin-pigmentation', 37.645);
+    assert.equal(await q(page, 'skin-pigmentation-value').textContent(), '37,6 %');
+    assert.equal(await q(page, 'skin-tonality').inputValue(), '100');
+    await q(page, 'skin-pigmentation').press('ArrowRight');
+    assert.equal(await q(page, 'skin-pigmentation').inputValue(), '37.7');
+    await tap(page, 'skin-reset-tone');
+    assert.equal(await q(page, 'skin-pigmentation').inputValue(), '37.7');
+    assert.equal(await q(page, 'skin-tonality').inputValue(), '50');
+    await q(page, 'skin-tonality').press('Home');
+    await choose(page, '09');
+    assert.equal(await currentSkin(page), '#805039');
+    assert.equal(await q(page, 'skin-tonality').inputValue(), '50');
+    const nine = await workshop(page);
+    assert.deepEqual(nine.active.skin, {version:1,pigmentation:800/11,tonality:50});
+    await space(page, 'creation');
+    await range(page, 'corpulence', 38.125);
+    await select(page, 'body', 'adult-f');
+    await range(page, 'corpulence', 64.125);
+    await select(page, 'eye-preset', 'almond');
+    await open(page, 'morph-panel');
+    await range(page, 'morph-skull_width', 113);
+    await q(page, 'makeup-enabled').check();
+    const twoBodies = await workshop(page);
+    assert.deepEqual(twoBodies.active.skin, nine.active.skin);
+    assert.deepEqual(twoBodies.inactiveBodies['adult-h'], {corpulence:38.125});
+    await open(page, 'json-panel');
+    await tap(page, 'export');
+    await tap(page, 'reload');
+    assert.match(await q(page, 'selection-message').textContent(), /relue/);
+    assert.deepEqual((await workshop(page)).active.skin, nine.active.skin);
+    await tap(page, 'makeup-export');
+    await tap(page, 'makeup-import');
+    assert.deepEqual((await workshop(page)).active.skin, nine.active.skin);
+    await space(page, 'laboratoire');
+    await open(page, 'editor-draws');
+    await select(page, 'draw-module', 'brows');
+    await tap(page, 'brows-random');
+    assert.deepEqual((await workshop(page)).active.skin, nine.active.skin);
+
+    await restore(page, twoBodies);
+    await space(page, 'laboratoire');
+    await open(page, 'planche-poitrine');
+    const study = q(page, 'chest-study-skin');
+    assert.deepEqual(await study.locator('option').evaluateAll(items => items.map(item => item.value)),
+      ['#dbbf88','#f4cfb6','#a57155','#573222']);
+    await study.selectOption('#a57155');
+    const referencesSVG = await svg(page, '#planche-poitrine svg');
+    assert(referencesSVG.length > 0);
+    await space(page, 'creation');
+    await choose(page, '04');
+    await space(page, 'laboratoire');
+    assert.deepEqual(await svg(page, '#planche-poitrine svg'), referencesSVG);
+    await q(page, 'planche-poitrine').locator(':scope > summary').tap();
+
+    const precise = structuredClone(twoBodies);
+    precise.active.skin = {version:1,pigmentation:900/11,tonality:25.125};
+    await ready(copy, url);
+    assert.equal(await currentSkin(copy), historical.hex);
+    await restore(copy, precise);
+    assert.deepEqual(await workshop(copy), precise);
+    await space(copy, 'creation');
+    const expected = skinColour(precise.active.skin.pigmentation, precise.active.skin.tonality).hex;
+    await waitForInk(copy, expected);
+    const savedSVG = await svg(copy);
+    await space(copy, 'technique');
+    const broken = structuredClone(precise);
+    broken.active.skin.tonality = '25';
+    await q(copy,'appearance-json').fill(JSON.stringify(broken));
+    await tap(copy, 'appearance-import');
+    assert.match(await q(copy,'appearance-error').textContent(), /tonalité/i);
+    await space(copy, 'creation');
+    assert.match(await q(copy,'editor-alerts').textContent(), /tonalité/i);
+    assert.deepEqual(await svg(copy), savedSVG);
+    assert.deepEqual(await workshop(copy), precise);
+    await space(copy, 'creation');
+    await select(copy, 'body', 'adult-h');
+    assert.equal(await q(copy, 'corpulence').inputValue(), '38.125');
+    await select(copy, 'body', 'adult-f');
+    assert.equal(await q(copy, 'corpulence').inputValue(), '64.125');
+    assert.deepEqual((await workshop(copy)).active.skin, precise.active.skin);
+
+    const old = await archiveAs(twoBodies, false, false);
+    await restore(copy, old);
+    const migrated = await workshop(copy);
+    assert.equal(migrated.renderProfile, skinHistoricalEyesVersion);
+    assert.deepEqual(migrated.active.skin, {version:1,...historicalSkin});
+    await space(copy, 'creation');
+    assert.equal(await q(copy, 'editor-current').locator('[data-eye-anatomy]').count(), 0);
+    await restore(copy, precise.active);
+    assert.deepEqual((await workshop(copy)).active, precise.active);
+    assert.deepEqual((await workshop(copy)).inactiveBodies, {});
+
+    const resident = residentWitnesses()[0];
+    await q(copy,'resident-archive').fill(JSON.stringify(resident));
+    await tap(copy,'resident-import');
+    await tap(copy,'resident-export');
+    const neutral = JSON.parse(await q(copy,'resident-archive').inputValue());
+    assert.deepEqual(neutral,{...resident,version:2,biology:{...resident.biology,skin:historicalSkin}});
+    const witnessImages = await svg(copy,'.resident-views svg');
+    const changedResident = {...neutral,biology:{...neutral.biology,skin:{pigmentation:100,tonality:0}}};
+    await q(copy,'resident-archive').fill(JSON.stringify(changedResident));
+    await tap(copy,'resident-import');
+    await tap(copy,'resident-export');
+    const residentJSON = await q(copy,'resident-archive').inputValue();
+    assert.deepEqual(JSON.parse(residentJSON),changedResident);
+    const residentImages = await svg(copy,'.resident-views svg');
+    assert.notDeepEqual(residentImages,witnessImages);
+    assert.deepEqual(withoutPaint(residentImages),withoutPaint(witnessImages));
+    await ready(page,url);
+    await space(page,'technique');
+    await q(page,'resident-archive').fill(residentJSON);
+    await tap(page,'resident-import');
+    assert.deepEqual(await svg(page,'.resident-views svg'),residentImages);
+    await q(page,'resident-archive').fill(JSON.stringify({...changedResident,biology:{...changedResident.biology,skin:null}}));
+    await tap(page,'resident-import');
+    assert.match(await q(page,'resident-preview').locator('[role="alert"]').textContent(), /pigmentation/i);
+    assert.deepEqual(await svg(page,'.resident-views svg'),residentImages);
+
+    for (const width of [390,768,1024]) {
+      const viewport = {width,height:1024};
+      const layout = await browser.newContext({...devices['iPad Mini'], viewport, screen:viewport});
+      try {
+        const target = await layout.newPage();
+        await ready(target,url);
+        await q(target,'skin-panel').scrollIntoViewIfNeeded();
+        assert(await target.evaluate(() => document.documentElement.scrollWidth === window.innerWidth));
+        const heights = await q(target,'skin-panel').locator('button,input[type=range]').evaluateAll(items =>
+          items.map(item => item.getBoundingClientRect().height));
+        assert(heights.every(height => height >= 44));
+      } finally { await layout.close(); }
+    }
+    assert.deepEqual(errors, []);
+    return {skinReferences:12, colouredColdRestores:2, historicalEyeProfile:true, layoutWidths:[390,768,1024]};
+  } finally {
+    await cold.close();
+    await context.close();
+  }
+}
+
 async function run(engine, url, referenceURL) {
   const browser = await engine.launch();
   try {
@@ -574,14 +763,16 @@ async function run(engine, url, referenceURL) {
     await observeStudies(page);
     await ready(page, url);
     assert.deepEqual(await page.evaluate(() => window.studyWrites), []);
-    const procedural = manifest.mission === 'BIO-EPURE-03-L03-R02';
+    const withSkin = manifest.mission === 'BIO-EPURE-03-L04-R02';
+    const skinResults = withSkin ? await pigmentationChecks(browser, url) : {};
+    const procedural = withSkin || manifest.mission === 'BIO-EPURE-03-L03-R02';
     const faces = procedural ? await proceduralFaceChecks(page, old, browser, url, referenceURL) : {};
     await anatomy(page, old, url, referenceURL, browser, procedural);
     await space(page, 'creation');
     await eyeAndVisibility(page);
     await faceAndPalette(page);
     const coverage = await drawsAndStudies(page);
-    const archiveVersions = await legacyArchives(page, procedural ? old : null);
+    const archiveVersions = await legacyArchives(page, procedural ? old : null, withSkin);
     await space(page, 'technique');
     for (const id of ['resident-preview', 'json-panel', 'makeup-exchange']) await visible(page, id);
     await activationAndArchives(page, browser, url);
@@ -592,7 +783,8 @@ async function run(engine, url, referenceURL) {
     await space(page, 'creation');
     assert.match(await q(page, 'editor-alerts').textContent(), /non chargée/);
     assert.deepEqual(errors, []);
-    return {engine:engine.name(), version:browser.version(), source:manifest.sourceCommit, archiveVersions, residentColdRestores: 2, ...coverage, ...faces};
+    return {engine:engine.name(), version:browser.version(), source:manifest.sourceCommit, archiveVersions, residentColdRestores: 2,
+      ...coverage, ...faces, ...skinResults};
   } finally { await browser.close(); }
 }
 
