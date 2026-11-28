@@ -1,5 +1,5 @@
 import {identical} from './appearance.mjs';
-import {parseResident, renderResident, serializeResident} from './resident.mjs';
+import {migrateResidentSkin, parseResident, renderResident, serializeResident} from './resident.mjs';
 import {residentWitnesses} from './resident-witnesses.mjs';
 
 const representations = [
@@ -8,9 +8,10 @@ const representations = [
   ['thumbnail', 'mini', 'Miniature']
 ];
 
-export function mountResidentPreview(panel) {
+export function mountResidentPreview(panel, {migrateSkin = false} = {}) {
   if (!panel) return;
-  const witnesses = residentWitnesses();
+  const original = residentWitnesses();
+  const witnesses = migrateSkin ? original.map(migrateResidentSkin) : original;
   const select = panel.querySelector('select');
   const archive = panel.querySelector('textarea');
   const status = panel.querySelector('[role=status]');
@@ -43,7 +44,7 @@ export function mountResidentPreview(panel) {
   });
   panel.querySelector('#resident-import').addEventListener('click', () => {
     try {
-      const restored = parseResident(archive.value);
+      const restored = parseResident(archive.value, {migrateSkin});
       const witness = witnesses.find(candidate => candidate.identity.id === restored.identity.id);
       show(restored);
       status.textContent = witness

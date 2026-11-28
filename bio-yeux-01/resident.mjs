@@ -13,11 +13,13 @@ import {normalizeBeard} from './beard.mjs';
 import {normalizeMarks} from './marks.mjs';
 import {normalizeScars} from './scars.mjs';
 import {normalizeMakeup} from './makeup.mjs';
-import {renderView, r02RenderVersion} from './render-profile.mjs';
+import {renderView, r02RenderVersion, skinRenderVersion} from './render-profile.mjs';
+import {historicalSkin, isHistoricalSkin, validateSkin} from './skin-settings.mjs';
 
 export const residentSchema = 'microcosme.adult-resident';
 export const residentVersion = 1;
-export {r02RenderVersion} from './render-profile.mjs';
+export const skinResidentVersion = 2;
+export {r02RenderVersion, skinRenderVersion} from './render-profile.mjs';
 
 const views = {portrait: 'head', pawn: 'tile', thumbnail: 'mini'};
 const facialTraits = {
@@ -47,14 +49,19 @@ function validSetting(value, normalize, field) {
 function residentProjection(data) {
   const sections = ['schema','version','identity','biology','physical','acquired','voluntary','history','generation'];
   record(data, sections, sections, 'Habitant');
-  if (data.schema !== residentSchema || data.version !== residentVersion) {
+  if (data.schema !== residentSchema || ![residentVersion, skinResidentVersion].includes(data.version)) {
     throw new Error('Format de sauvegarde habitant non pris en charge.');
   }
   const {identity, biology, physical, acquired, voluntary, history, generation} = data;
   record(identity, ['id'], ['id'], 'Identité');
   if (!nonempty(identity.id)) throw new Error('Identité persistante requise.');
-  record(biology, ['body','structure','morphology','naturalHairColor','face','marks'],
+  const withSkin = data.version === skinResidentVersion;
+  if (!withSkin && Object.hasOwn(biology ?? {}, 'skin')) {
+    throw new Error('La pigmentation requiert une fiche habitant v2.');
+  }
+  record(biology, ['body','structure','morphology','naturalHairColor','face','marks', ...(withSkin ? ['skin'] : [])],
     ['body','morphology','naturalHairColor','face'], 'Biologie');
+  const skin = withSkin ? validateSkin(biology.skin) : undefined;
   if (!isAdultBody(biology.body)) throw new Error('Base adulte H/F requise.');
   if (swatch(biology.naturalHairColor).category !== 'natural') throw new Error('Teinte naturelle requise.');
   record(biology.face, Object.keys(facialTraits), [], 'Visage');
@@ -108,7 +115,7 @@ function residentProjection(data) {
   return {
     input: characterInput(selection),
     options: {
-      ...biology.face, marks, scars: acquired.scars, makeup,
+      ...biology.face, skin, marks, scars: acquired.scars, makeup,
       beard: shaved ? null : beard,
       hairColor: dye ?? biology.naturalHairColor, rememberedHairColor: dye ?? biology.naturalHairColor
     }
@@ -122,19 +129,31 @@ export function serializeResident(resident) {
   return text;
 }
 
-export function parseResident(text) {
+export function migrateResidentSkin(resident) {
+  residentProjection(resident);
+  if (resident.version === skinResidentVersion) return resident;
+  return {...resident, version: skinResidentVersion,
+    biology: {...resident.biology, skin: {...historicalSkin}}};
+}
+
+export function parseResident(text, {migrateSkin = false} = {}) {
   const resident = JSON.parse(text);
+  if (migrateSkin) return migrateResidentSkin(resident);
   residentProjection(resident);
   return resident;
 }
 
-export function renderResident(resident, {representation = 'portrait', instance, renderVersion = r02RenderVersion} = {}) {
-  if (renderVersion !== r02RenderVersion) throw new Error('Version de rendu habitant non prise en charge.');
+export function renderResident(resident, {representation = 'portrait', instance,
+  renderVersion = resident?.version === skinResidentVersion ? skinRenderVersion : r02RenderVersion} = {}) {
+  if (![r02RenderVersion, skinRenderVersion].includes(renderVersion)) throw new Error('Version de rendu habitant non prise en charge.');
   if (!Object.hasOwn(views, representation)) throw new Error('Représentation inconnue.');
   if (instance !== undefined && (typeof instance !== 'string' || !/^[A-Za-z0-9_-]+$/.test(instance))) {
     throw new Error('Identifiant d’instance SVG invalide.');
   }
   const {input, options} = residentProjection(resident);
+  if (renderVersion === r02RenderVersion && options.skin && !isHistoricalSkin(options.skin)) {
+    throw new Error('La pigmentation de cet habitant requiert le profil graphique du lot 04.');
+  }
   return renderView(input, {
     ...options, view: views[representation], naturalEyes: true, boneReliefs: true, bellyFinish: true,
     pelvicDetails: true, instance: instance === undefined ? `resident-${++serial}` : `resident-explicit-${instance}`

@@ -15,6 +15,9 @@ import {marksMarkup, solveMarks} from './marks.mjs';
 import {scarsMarkup, solveScars} from './scars.mjs';
 import {hasMakeup, normalizeMakeup} from './makeup.mjs';
 import {makeupMarkup} from './makeup-render.mjs';
+import {skinColour} from './skin-colour.mjs';
+import {skinPaint} from './skin-paint.mjs';
+import {isHistoricalSkin} from './skin-settings.mjs';
 
 function clipId(path, instance, index) {
   // Equal default IDs are safe for equal outlines. An explicit instance also
@@ -84,10 +87,12 @@ function guides({envelopes, nose, maxWidth, maxHeight}) {
 export function character(input = {}, options = {}) {
   const inheritedSvg = inherited(input, options);
   const adultFace = isAdultBody(input.body) ? model(input) : null;
-  // Paint inputs for the isolated adult pigment study. Solvers still consume
-  // the historical drawing and its original geometry.
-  const study = adultFace ? options.skinStudy : null;
-  const bodyPalette = study?.palette ?? palette;
+  // Keep the historical path at the canonical neutral. Geometry always
+  // reads the inherited, unpainted references used by the solvers.
+  const colour = options.skin;
+  const paint = adultFace && colour && !isHistoricalSkin(colour)
+    ? skinPaint(skinColour(colour.pigmentation, colour.tonality).hex) : null;
+  const bodyPalette = paint?.palette ?? palette;
   const pelvicDetails = hasAdultPelvis(input.body,input.age) && (options.pelvicDetails ?? (input.pubicHairLength !== undefined));
   const pubicHairPigment = pelvicDetails && input.pubicHairLength > 0
     ? facialPigment(adultFace,{colourMode:'linked'},{...options,source:inheritedSvg}).fill : undefined;
@@ -112,10 +117,10 @@ export function character(input = {}, options = {}) {
   const hasCosmetics = hasMakeup(makeup);
   const skin = bodyPalette.skin;
   const natural = options.naturalEyes ? {skin:options.contourSkin??skin, smallScale:options.smallScale===true} : null;
-  if (!study && !natural && !selected && !options.eyeEnvelopes && !hasIris && !hasDetails && !hasBrows && !hasMouth && !hasNose && !hasBeard && !hasMarks && !hasScars && !hasCosmetics) return svg;
+  if (!paint && !natural && !selected && !options.eyeEnvelopes && !hasIris && !hasDetails && !hasBrows && !hasMouth && !hasNose && !hasBeard && !hasMarks && !hasScars && !hasCosmetics) return svg;
   const geometry = eyesFor(input, selected);
   let result = svg;
-  if (study || natural || selected || hasIris || hasDetails || hasBrows || hasMouth || hasNose || hasBeard || hasMarks || hasScars || hasCosmetics) {
+  if (paint || natural || selected || hasIris || hasDetails || hasBrows || hasMouth || hasNose || hasBeard || hasMarks || hasScars || hasCosmetics) {
     const face = adultFace ?? model(input);
     const originalFace = headMarkup(face.base).replace(/<path d="[^"]*"/, `<path d="${face.outline}"`);
     if (!svg.includes(originalFace)) throw new Error('Visage historique introuvable');
@@ -126,23 +131,23 @@ export function character(input = {}, options = {}) {
     const brows = hasBrows ? solveBrows(face,geometry,options.brows,{...options,source:svg}) : null;
     let updatedFace = brows ? replaceBrows(originalFace,face,browMarkup(brows)) : originalFace;
     const nose = hasNose ? solveNose(face,geometry,options.nose,{mouth:options.mouth,eyeDetails:details,markup:originalFace}) : null;
-    if (nose) updatedFace = updatedFace.replace(inheritedNose(face,originalFace).tag,noseMarkup(nose,skin,study?.noseColours));
+    if (nose) updatedFace = updatedFace.replace(inheritedNose(face,originalFace).tag,noseMarkup(nose,skin,paint?.noseColours));
     const mouth = hasMouth ? solveMouth(face,geometry,options.mouth,
       {markup:originalFace,noseBounds:nose?.geometry.anatomy,preserveMouth:!!nose}) : null;
     if (mouth) updatedFace = updatedFace.replace(inheritedMouth(face,originalFace).tag,mouthMarkup(mouth,skin));
-    if (study) updatedFace = study.facePaint(updatedFace);
+    if (paint) updatedFace = paint.facePaint(updatedFace);
     if (natural || selected || hasIris || hasDetails) {
       updatedFace = replaceOpenings(updatedFace,geometry,options.instance,drawIris,details,natural,skin);
     }
     if (hasMarks) updatedFace += marksMarkup(solveMarks(face,geometry,options.marks,
       {markup:originalFace,noseResult:nose,mouthResult:mouth}),
-      {skin:options.markStudySkin===undefined && study ? skin : options.markStudySkin,
+      {skin:options.markStudySkin===undefined && paint ? skin : options.markStudySkin,
         scale:options.smallScale?'mini':options.headOnly?'head':'body'});
     if (hasScars) {
       const anatomy={markup:originalFace,noseResult:nose,mouthResult:mouth};
       updatedFace += scarsMarkup(solveScars(face,geometry,options.scars,anatomy),{
         face,opening:geometry,...anatomy,instance:options.instance,
-        skin:options.scarStudySkin===undefined && study ? skin : options.scarStudySkin,
+        skin:options.scarStudySkin===undefined && paint ? skin : options.scarStudySkin,
         scale:options.smallScale?'mini':options.headOnly?'head':'body'
       });
     }
