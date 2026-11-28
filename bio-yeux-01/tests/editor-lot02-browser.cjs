@@ -752,6 +752,75 @@ async function pigmentationChecks(browser, url) {
   }
 }
 
+async function convergenceChecks(page, browser, url) {
+  const {atelierInputs, bodySettings, combinedResident} = await import('./convergence-fixtures.mjs');
+  const {workshopDocument} = await import('../workshop-archive.mjs');
+  const {selection, settings} = atelierInputs(combinedResident('adult-h', .37125));
+  const prefs = new Map([['adult-f', bodySettings('adult-f', .875)]]);
+  const archive = workshopDocument(selection, settings, prefs, true);
+  await restore(page, archive);
+  await space(page, 'creation');
+  const original = await svg(page);
+  assert.equal(original.length, 3);
+  assert.match(original[0], /data-bio-marks/);
+  assert.match(original[0], /data-bio-scars/);
+  assert.match(original[0], /data-bio-makeup/);
+  assert.match(original[0], /data-bio-facial-hair/);
+
+  await select(page, 'background', 'dark');
+  assert(await q(page, 'editor-current').evaluate(element => element.classList.contains('dark')));
+  assert.deepEqual(await svg(page), original);
+  await select(page, 'background', 'light');
+  assert.deepEqual(await svg(page), original);
+  assert.deepEqual(await workshop(page), archive);
+  await space(page, 'creation');
+
+  async function place(layer, coordinates) {
+    const button = q(page, layer + '-place');
+    const panel = await button.evaluate(node => node.closest('details')?.id);
+    if (panel) await open(page, panel);
+    await button.tap();
+    const portrait = page.locator('#' + layer + '-zoom svg');
+    await portrait.scrollIntoViewIfNeeded();
+    const position = await portrait.evaluate((image, [x,y]) => {
+      const target = new DOMPoint(x,y).matrixTransform(image.getScreenCTM());
+      const bounds = image.getBoundingClientRect();
+      return {x:target.x-bounds.left, y:target.y-bounds.top};
+    }, coordinates);
+    await portrait.tap({position});
+  }
+
+  await select(page, 'marks-list', 'm2');
+  await place('marks', [70,54]);
+  await place('scars', [89,84]);
+  await select(page, 'makeup-family', 'paint');
+  await place('makeup', [86,76]);
+  const placed = await workshop(page);
+  assert.equal(placed.active.marks.requested[1].id, 'm2');
+  assert.notEqual(placed.active.marks.requested[1].y, archive.active.marks.requested[1].y);
+  assert.equal(placed.active.scars.requested[0].id, 's1');
+  assert.notEqual(placed.active.scars.requested[0].x, archive.active.scars.requested[0].x);
+  assert.notDeepEqual(placed.active.makeup.requested.paint.elements, archive.active.makeup.requested.paint.elements);
+  const {marks,scars,makeup,...unaffected} = placed.active;
+  const {marks:oldMarks,scars:oldScars,makeup:oldMakeup,...prior} = archive.active;
+  assert.deepEqual(unaffected, prior);
+  assert.deepEqual(placed.inactiveBodies, archive.inactiveBodies);
+
+  const cold = await browser.newContext(devices['iPad Mini']);
+  try {
+    await space(page, 'creation');
+    const moved = await svg(page);
+    assert.notDeepEqual(moved, original);
+    const copy = await cold.newPage();
+    await ready(copy, url);
+    await restore(copy, placed);
+    await space(copy, 'creation');
+    assert.deepEqual(await svg(copy), moved);
+    assert.deepEqual(await workshop(copy), placed);
+  } finally { await cold.close(); }
+  return {combinedBackgrounds:2, touchPlacements:3, combinedColdViews:3};
+}
+
 async function run(engine, url, referenceURL) {
   const browser = await engine.launch();
   try {
@@ -763,7 +832,11 @@ async function run(engine, url, referenceURL) {
     await observeStudies(page);
     await ready(page, url);
     assert.deepEqual(await page.evaluate(() => window.studyWrites), []);
-    const withSkin = manifest.mission === 'BIO-EPURE-03-L04-R02';
+    const convergence = manifest.mission === 'BIO-EPURE-03-L05-R01';
+    const withSkin = convergence || manifest.mission === 'BIO-EPURE-03-L04-R02';
+    const combined = convergence ? await convergenceChecks(page, browser, url) : {};
+    if (process.env.CONVERGENCE_ONLY) return {engine:engine.name(), ...combined};
+    if (convergence) await ready(page, url);
     const skinResults = withSkin ? await pigmentationChecks(browser, url) : {};
     const procedural = withSkin || manifest.mission === 'BIO-EPURE-03-L03-R02';
     const faces = procedural ? await proceduralFaceChecks(page, old, browser, url, referenceURL) : {};
@@ -784,7 +857,7 @@ async function run(engine, url, referenceURL) {
     assert.match(await q(page, 'editor-alerts').textContent(), /non chargée/);
     assert.deepEqual(errors, []);
     return {engine:engine.name(), version:browser.version(), source:manifest.sourceCommit, archiveVersions, residentColdRestores: 2,
-      ...coverage, ...faces, ...skinResults};
+      ...coverage, ...faces, ...skinResults, ...combined};
   } finally { await browser.close(); }
 }
 
