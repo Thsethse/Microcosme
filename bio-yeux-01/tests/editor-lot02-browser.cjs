@@ -510,9 +510,16 @@ async function legacyArchives(page, reference, withSkin) {
     assert.deepEqual(await workshop(page), expected, 'apparence v' + document.version);
     if (reference) {
       await restore(reference, document);
-      await space(reference, 'creation');
-      await space(page, 'creation');
-      assert.deepEqual(await svg(page), await svg(reference), 'rendu de l’apparence v' + document.version);
+      const adult = ['adult-h', 'adult-f'].includes(document.character.body);
+      const selector = adult ? '#editor-current [data-side=after] svg' : '#comparison [data-side=after] svg';
+      for (const target of [page, reference]) {
+        await space(target, adult ? 'creation' : 'laboratoire');
+        if (!adult) await open(target, 'editor-comparison');
+        await target.locator(selector).first().waitFor({state:'attached'});
+      }
+      const images = await svg(page, selector);
+      assert.equal(images.length, 3, 'trois représentations v' + document.version);
+      assert.deepEqual(images, await svg(reference, selector), 'rendu de l’apparence v' + document.version);
     }
   }
   return fixtures.length;
