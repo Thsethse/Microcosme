@@ -54,7 +54,7 @@ Les API de lecture permettent de vérifier ou de réexporter au format ancien en
 
 | Vérification | Résultat |
 | --- | --- |
-| Suites Node | Baseline du dépôt de **238 tests**, dont R01. **7 tests de migration R02** couvrent v1–22, les deux profils d’atelier, les données précises et invalides, les témoins et les trois représentations. |
+| Suites Node | **245 réussis, 0 échec** sur la suite complète. Les 238 tests de référence incluent R01. Les 7 tests de migration R02 couvrent v1–22, les deux profils d’atelier, les données précises et invalides, les témoins et les trois représentations. |
 | Règles graphiques communes | **60 égalités strictes** pour 04 / 50 avec le compositeur. Les mesures JSON des **101 101 couples** se reproduisent à l’identique depuis le module partagé. |
 | Comparaison avec le lot 03 publié | Chromium **151.0.7922.34** et WebKit **26.5** comparent chacun à l’identique les six SVG du démarrage H/F, aux trois échelles, à 04 / 50. |
 | Comparaison des archives historiques | **66 SVG identiques par moteur**, soit trois vues pour chacune des 22 apparences. Les gabarits non adultes sont comparés dans le Laboratoire, où leur vue historique est disponible. |
