@@ -1,0 +1,20 @@
+{
+  "mission": "BIO-EPURE-03-L05-R01",
+  "sourceCommit": "5057e244da869865adc7c74cffaa2450a5119eab",
+  "artisticReference": "c18aa4d54873f19186d6c1af7e17aa22e566dda1",
+  "startup": "atelier-17a8b64656ce40a4.js",
+  "files": [
+    {
+      "path": "atelier-17a8b64656ce40a4.js",
+      "sha256": "17a8b64656ce40a4dfef1542a89ef007424003ecd9c7f815f989b9678e9302a0"
+    },
+    {
+      "path": "style.css",
+      "sha256": "f01caa37375225a4bbac42153f0cb58ff72a7d22330e5dc73187985fafd17054"
+    },
+    {
+      "path": "index.html",
+      "sha256": "6ff2ba429b78d219a154b093dde59ae00252766104fab555e129fb2ab94bc7f0"
+    }
+  ]
+}
