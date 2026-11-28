@@ -7,6 +7,7 @@ on:
       - 'preview/bio-epure-03-l01-r01/**'
       - 'preview/bio-epure-03-l02-r01/**'
       - 'preview/bio-epure-03-l03-r02/**'
+      - 'preview/bio-epure-03-l04-r01/**'
       - 'docs/ai/bio-epure-03/l02/**'
       - '.github/workflows/bio-yeux-01.yml'
 permissions:
@@ -32,7 +33,12 @@ jobs:
       - run: npm test
       - run: node --test bio-col-01/tests/*.test.mjs bio-yeux-01/tests/*.test.mjs
       - run: node --test preview/bio-epure-03-l03-r01/study.test.mjs
+      - run: node --test preview/bio-epure-03-l04-r01/study.test.mjs
       - run: npx playwright install chromium webkit
+      - name: Recette des quatre planches de pigmentation
+        run: |
+          node preview/bio-epure-03-l04-r01/build.mjs "$ARTIFACT_DIR/pigmentation"
+          PREVIEW_SOURCE="$(git rev-parse HEAD)" PREVIEW_DIR="$ARTIFACT_DIR/pigmentation" node preview/bio-epure-03-l04-r01/browser.test.cjs
       - name: Recette du socle adulte
         run: |
           node preview/bio-socle-02-r01/build.mjs "$ARTIFACT_DIR/bio-socle-pages"

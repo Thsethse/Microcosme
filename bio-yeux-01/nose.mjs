@@ -271,9 +271,9 @@ function outline(profile,x) {
   return 'M'+format(curves[0][0])+curves.map(curve=>' C'+curve.slice(1).map(format).join(' ')).join('')+'Z';
 }
 
-export function noseMarkup(result,skin=palette.skin) {
+export function noseMarkup(result,skin=palette.skin,paint=noseColours) {
   const {applied,geometry:g,frame:{x}}=result;
-  const pigments=noseColours(skin,applied.fills,applied.lines);
+  const pigments=paint(skin,applied.fills,applied.lines);
   const path=(region,d,fill)=>`<path data-nose-region="${region}" d="${d}" fill="${fill}"/>`;
   const ellipse=(region,cx,cy,rx,ry,fill,tilt=0)=>
     `<ellipse data-nose-region="${region}" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}"${tilt?` transform="rotate(${tilt} ${cx} ${cy})"`:''}/>`;
