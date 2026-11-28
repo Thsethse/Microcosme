@@ -3,7 +3,8 @@ import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import {adultSettings, restoreAdultSettings} from '../adult-settings.mjs';
 import {characterInput} from '../appearance.mjs';
-import {historicalBrowHeight} from '../brow-height-control.mjs';
+import {browHeightRange, historicalBrowHeight} from '../brow-height-control.mjs';
+import {browsFor} from '../brows.mjs';
 import {acceptsEyes, faceEnvelope} from '../eyes.mjs';
 import {renderView} from '../render-profile.mjs';
 import {parseResident, renderResident, serializeResident} from '../resident.mjs';
@@ -65,7 +66,10 @@ for (const body of bases) for (const ratio of levels) {
       }
     }
     if (ratio === .5) {
-      const anchor = historicalBrowHeight(50, {low:0,anchor:6,high:31});
+      const input = characterInput(selection);
+      const effectiveHeight = height => browsFor(input, settings.eyes, {...settings.brows,height},
+        {hairColor:settings.colour, rememberedHairColor:settings.colour}).effective.height;
+      const anchor = historicalBrowHeight(50, browHeightRange(effectiveHeight));
       assert.equal(anchor, 6);
       assert.deepEqual(same, images(selection, {...settings,brows:{...settings.brows,height:anchor},skin:historicalSkin}));
       assert.deepEqual(same, images(selection, {...settings,skin:undefined}));

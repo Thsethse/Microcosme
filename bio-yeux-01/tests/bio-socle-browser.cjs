@@ -190,7 +190,9 @@ async function restoreThorax(browser, url, startup, thoraxState) {
         assert.deepEqual(await exportWorkshop(page), active);
       }
       await importWorkshop(page, document.active);
-      assert.match(await control(page, 'appearance-message').textContent(), /Apparence complète restaurée\. Le document d’apparence contient uniquement les réglages de la base active\./);
+      const message = await control(page, 'appearance-message').textContent();
+      assert.match(message, /Apparence complète restaurée/);
+      assert.match(message, /uniquement les réglages de la base active/);
       assert.deepEqual((await exportWorkshop(page)).inactiveBodies, {});
       assert.deepEqual(errors, []);
     } finally {

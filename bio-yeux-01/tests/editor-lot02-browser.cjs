@@ -835,7 +835,6 @@ async function run(engine, url, referenceURL) {
     const convergence = manifest.mission === 'BIO-EPURE-03-L05-R01';
     const withSkin = convergence || manifest.mission === 'BIO-EPURE-03-L04-R02';
     const combined = convergence ? await convergenceChecks(page, browser, url) : {};
-    if (process.env.CONVERGENCE_ONLY) return {engine:engine.name(), ...combined};
     if (convergence) await ready(page, url);
     const skinResults = withSkin ? await pigmentationChecks(browser, url) : {};
     const procedural = withSkin || manifest.mission === 'BIO-EPURE-03-L03-R02';
