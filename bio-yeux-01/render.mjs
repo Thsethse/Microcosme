@@ -84,6 +84,10 @@ function guides({envelopes, nose, maxWidth, maxHeight}) {
   return `<g data-eye-envelopes="" aria-hidden="true" fill="none" stroke="#146b9c" stroke-width=".48" pointer-events="none">${lines}<path d="M${nose.left},${nose.top + 2}v-2H${nose.right}v2" stroke-dasharray=".8 .6"/></g>`;
 }
 
+export function faceReferenceMarkup(face) {
+  return headMarkup(face.base).replace(/<path d="[^"]*"/, `<path d="${face.outline}"`);
+}
+
 export function character(input = {}, options = {}) {
   const inheritedSvg = inherited(input, options);
   const adultFace = isAdultBody(input.body) ? model(input) : null;
@@ -122,7 +126,7 @@ export function character(input = {}, options = {}) {
   let result = svg;
   if (paint || natural || selected || hasIris || hasDetails || hasBrows || hasMouth || hasNose || hasBeard || hasMarks || hasScars || hasCosmetics) {
     const face = adultFace ?? model(input);
-    const originalFace = headMarkup(face.base).replace(/<path d="[^"]*"/, `<path d="${face.outline}"`);
+    const originalFace = faceReferenceMarkup(face);
     if (!svg.includes(originalFace)) throw new Error('Visage historique introuvable');
     const iris = hasIris ? solveIris(geometry, options.iris) : null;
     const centers = iris ? pigmentCenters(geometry) : [];
