@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microcosme · Génération adulte</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="generateur-e3899702019ee481.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="brand">Microcosme</p>
+      <h1>Génération adulte</h1>
+      <form id="generate-form">
+        <label for="seed">Graine de la planche</label>
+        <div class="actions">
+          <input id="seed" maxlength="128" value="BS03/R01/iPad" required autocomplete="off" spellcheck="false">
+          <button type="submit" class="primary">Générer 12 adultes</button>
+          <button type="button" id="random">Nouvelle graine</button>
+        </div>
+      </form>
+      <p id="notice" role="status"></p>
+      <p id="error" role="alert" hidden></p>
+    </header>
+
+    <section class="board" id="board" aria-labelledby="board-title" hidden>
+      <h2 id="board-title">Planche</h2>
+      <div id="cards" class="cards"></div>
+    </section>
+
+    <section class="individual" id="individual" aria-labelledby="individual-title" hidden>
+      <h2 id="individual-title" tabindex="-1">Fiche individuelle</h2>
+      <div class="views">
+        <figure><div id="portrait" class="view portrait"></div><figcaption>Portrait</figcaption></figure>
+        <figure><div id="pawn" class="view pawn"></div><figcaption>Pion</figcaption></figure>
+        <figure><div id="thumbnail" class="view thumbnail"></div><figcaption>Miniature</figcaption></figure>
+      </div>
+      <dl id="attributes"></dl>
+      <button type="button" id="export">Exporter la fiche JSON</button>
+    </section>
+
+    <details class="restore">
+      <summary>Restaurer une fiche individuelle</summary>
+      <form id="restore-form">
+        <label for="archive">Fiche JSON</label>
+        <textarea id="archive" rows="6" spellcheck="false" autocomplete="off"></textarea>
+        <div class="actions">
+          <button type="submit">Restaurer le JSON</button>
+          <label class="file-label" for="archive-file">Ouvrir un fichier</label>
+          <input type="file" id="archive-file" accept=".json,application/json">
+        </div>
+      </form>
+    </details>
+
+    <footer>
+      <p id="versions"></p>
+      <a href="version.json">Manifeste de la preview</a>
+    </footer>
+  </main>
+</body>
+</html>

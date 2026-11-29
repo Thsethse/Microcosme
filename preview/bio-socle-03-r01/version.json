@@ -1,0 +1,24 @@
+{
+  "mission": "BIO-SOCLE-03-DEV-01-R01",
+  "sourceCommit": "93147ae90fe34702b206196b69f8150b350fc378",
+  "baseline": "e4d0657647c2b3654ff26467d9fd581db3704f55",
+  "generatorVersion": "bio-socle-03.gen@1",
+  "profileVersion": "bio-socle-03.adulte@1.0.0",
+  "dataVersion": 2,
+  "renderVersion": "bio-epure-03-l04-svg@1",
+  "startup": "generateur-e3899702019ee481.js",
+  "files": [
+    {
+      "path": "generateur-e3899702019ee481.js",
+      "sha256": "e3899702019ee481b4409cbfce602b375c0f91b8e1d382411ebef6da281bcff7"
+    },
+    {
+      "path": "style.css",
+      "sha256": "50d96e76a096948df5b75659296e84189f9dbde6ce3a153adb725d926495b5a5"
+    },
+    {
+      "path": "index.html",
+      "sha256": "6676120f3591c7dd39495d5191a4bc63c3612e30f016114f044436c6f033affe"
+    }
+  ]
+}
