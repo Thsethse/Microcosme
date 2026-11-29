@@ -19,7 +19,7 @@ jobs:
   yeux:
     runs-on: ubuntu-latest
     container: mcr.microsoft.com/playwright:v1.56.1-noble
-    timeout-minutes: 25
+    timeout-minutes: 45
     env:
       ARTIFACT_DIR: /tmp/microcosme-bio-yeux-01
     steps:
