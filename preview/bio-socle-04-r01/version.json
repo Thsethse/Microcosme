@@ -1,0 +1,25 @@
+{
+  "mission": "BIO-SOCLE-04-R01",
+  "sourceCommit": "9e8b0ba45913f2c99a0c5a3676c3b01ddc939891",
+  "baseline": "f4556db7537ba665f0c2f64acc21bd26ce58da79",
+  "generatorVersion": "bio-socle-03.gen@1",
+  "profileVersion": "bio-socle-03.adulte@1.0.0",
+  "dataVersion": 2,
+  "populationVersion": 1,
+  "renderVersion": "bio-epure-03-l04-svg@1",
+  "startup": "clairiere-70d1c31e23ab7ed5.js",
+  "files": [
+    {
+      "path": "clairiere-70d1c31e23ab7ed5.js",
+      "sha256": "70d1c31e23ab7ed511827c892f505aa2ff55483169025b12875bbd5b091a4a7e"
+    },
+    {
+      "path": "style.css",
+      "sha256": "3a1b7f17b7b6d7d37b06884f57bd84130623ea4d4d1738b5cfb1de4c5fbedcf8"
+    },
+    {
+      "path": "index.html",
+      "sha256": "f7c13d5e28c8212209ebb9f23609ddf62f511889c46fe0fbd30abaf44260f83f"
+    }
+  ]
+}
