@@ -29,7 +29,23 @@ Le développement part de `f4556db7537ba665f0c2f64acc21bd26ce58da79`, tête de l
 | V11 · Erreurs | Import de JSON malformé, doublon et version incompatible. Tests de forme des enveloppes et positions. Quota simulé pendant T1, retour après correction et annulation du remplacement. |
 | V12 · Cache | 12 pions et zéro portrait ou miniature au départ, navigation sans nouveau rendu, réouverture avec cache chaud, application sans recomposition, pion voisin conservé, limites et évictions contrôlées à 30. |
 
-Les tests se trouvent dans [population.test.mjs](../../../preview/bio-socle-04-r01/population.test.mjs) et [browser.test.cjs](../../../preview/bio-socle-04-r01/browser.test.cjs). Le workflow `yeux` reprend la chaîne historique et publie `socle04-resultats.json` avec les résultats navigateur. Le contrôle `tests` couvre le jeu. [GitHub Actions](https://github.com/Thsethse/Microcosme/actions) · [Workflow atelier](../../../.github/workflows/bio-yeux-01.yml) · [Workflow jeu](../../../.github/workflows/tests.yml)
+Les vérifications V01–V12 ont réussi sur les bancs automatisés locaux, avec cinq cas Node et un parcours complet par moteur. Les tests se trouvent dans [population.test.mjs](../../../preview/bio-socle-04-r01/population.test.mjs) et [browser.test.cjs](../../../preview/bio-socle-04-r01/browser.test.cjs). Le workflow `yeux` reprend la chaîne historique et publie `socle04-resultats.json` avec les résultats navigateur. Le contrôle `tests` couvre le jeu. [Résultats GitHub Actions de la PR #91](https://github.com/Thsethse/Microcosme/pull/91/checks) · [Workflow atelier](../../../.github/workflows/bio-yeux-01.yml) · [Workflow jeu](../../../.github/workflows/tests.yml)
+
+## Relevé automatisé local
+
+Linux x64, Node 24.22.3, Chromium 151.0.7922.34 et WebKit 26.5, contexte tactile 1 024 × 768 px CSS. Les durées du tableau sont des médianes en millisecondes. Les affichages sont mesurés depuis le début de la composition des pions. Chaque génération et chaque affichage ont un seul relevé par moteur et effectif. Les ouvertures de fiche ont deux relevés à froid et un à chaud à 12, puis 20 à froid et un à chaud à 30.
+
+| Mesure | Chromium | WebKit |
+| --- | ---: | ---: |
+| Génération des 12 · froid | 106,8 | 250 |
+| Premier affichage des 12 · froid | 288,9 | 1 273 |
+| Fiche à 12 · froid / chaud | 51,8 / 32,4 | 265 / 138 |
+| Application individuelle à 12 · aperçu réutilisé, trois mesures | 27,8 | 145 |
+| Génération des 18 ajouts | 97,8 | 146 |
+| Affichage de l’agrandissement | 566,1 | 1 004 |
+| Fiche à 30 · froid / chaud | 72,7 / 72,6 | 268 / 227 |
+
+Après les consultations à 30, 48 dessins occupaient environ 2,95 Mo de SVG UTF-8 avec 39 évictions dans chaque moteur. Chromium rapportait un tas JavaScript approximatif de 14,3 Mo. WebKit ne fournissait pas de mesure mémoire. Les intervalles de navigation automatisés reflètent la cadence des événements injectés et ne permettent pas de conclure sur la fluidité à la main. Le rejeu statistique BIO-SOCLE-03 a traité 10 000 fiches sans erreur. Le rapport détaillé de chaque moteur est produit par le workflow atelier.
 
 ## Recette physique Safari iPad
 

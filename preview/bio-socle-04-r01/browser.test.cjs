@@ -26,12 +26,16 @@ async function touchNavigation(page, browserContext, engine) {
     const zoomed = await transform();
     assert.notEqual(zoomed, initial);
     await send('touchStart', [{x, y, id: 3}]);
-    await send('touchMove', [{x: x + 50, y: y + 20, id: 3}]);
+    const frame = () => page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
+    for (const delta of [10, 25, 50]) {
+      await send('touchMove', [{x: x + delta, y: y + delta / 3, id: 3}]);
+      await frame();
+    }
     await send('touchEnd', []);
     assert.notEqual(await transform(), zoomed);
     await cdp.detach();
   } else {
-    const states = await viewport.evaluate((element, {x, y}) => {
+    const states = await viewport.evaluate(async (element, {x, y}) => {
       const run = (type, id, clientX, clientY) => element.dispatchEvent(new PointerEvent(type, {
         pointerId: id, clientX, clientY, pointerType: 'touch', button: 0, bubbles: true
       }));
@@ -44,8 +48,11 @@ async function touchNavigation(page, browserContext, engine) {
       run('pointerup', 2, x + 90, y);
       const zoomed = transform();
       run('pointerdown', 3, x, y);
-      run('pointermove', 3, x + 50, y + 20);
-      run('pointerup', 3, x + 50, y + 20);
+      for (const delta of [10, 25, 50]) {
+        run('pointermove', 3, x + delta, y + delta / 3);
+        await new Promise(resolve => requestAnimationFrame(resolve));
+      }
+      run('pointerup', 3, x + 50, y + 50 / 3);
       return {zoomed, panned: transform()};
     }, {x, y});
     assert.notEqual(states.zoomed, initial);
@@ -194,6 +201,7 @@ async function run(browserType, url) {
     assert(+bounds[1] <= +bounds[2] && +bounds[3] <= +bounds[4]);
     assert(+bounds[5] > 0 && +bounds[7] > 0);
     assert.match(health, /30 adultes froid/);
+    assert.match(health, /Navigation, intervalle entre images échantillonnées · n=/);
 
     const downloadEvent = page.waitForEvent('download');
     await click('#export');

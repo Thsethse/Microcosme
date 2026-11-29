@@ -104,6 +104,7 @@ export function validateJournal(resident, journal) {
   if (end !== 0 || !identical([journal[0]], initialJournal(current))) {
     throw new Error('Création et provenance initiale incohérentes.');
   }
+  if (current.acquired.scars?.length) throw new Error('Cicatrice sans origine dans le journal.');
   if (journal.length > 1) serializeResident({...current, history: []});
 }
 

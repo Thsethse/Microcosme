@@ -154,7 +154,7 @@ form .actions { margin-top: 10px; }
 .view { height: clamp(84px, 17vw, 165px); background: #f2f2e6; border-radius: 8px; }
 .views figcaption { text-align: center; font-size: .76rem; margin-top: 3px; color: var(--muted); }
 .tabs { display: flex; gap: 4px; padding: 0 9px 8px; border-bottom: 1px solid var(--line); }
-.tabs button { flex: 1; padding-inline: 4px; min-width: 0; }
+.tabs button { flex: 1; padding-inline: 4px; min-width: 0; font-size: .84rem; }
 #individual-content > section { padding: 6px 13px 14px; }
 dl { margin: 0 0 8px; }
 dl div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 6px 0; border-bottom: 1px solid #e3e6da; }

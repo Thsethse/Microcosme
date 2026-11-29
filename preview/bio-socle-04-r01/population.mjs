@@ -90,11 +90,11 @@ export function parsePopulation(text) {
   return population;
 }
 
-export function restorePopulation(storage) {
-  const text = storage.getItem(storageKey);
-  return text === null ? null : parsePopulation(text);
-}
-
-export function savePopulation(storage, population) {
-  storage.setItem(storageKey, JSON.stringify(population));
+export function savePopulation(storage, population, expected) {
+  const text = JSON.stringify(population);
+  if (storage.getItem(storageKey) !== expected) {
+    throw new Error('La sauvegarde a changé dans un autre onglet. Rechargez avant de continuer.');
+  }
+  storage.setItem(storageKey, text);
+  return text;
 }

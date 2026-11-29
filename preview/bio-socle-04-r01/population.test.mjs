@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {deriveAdultSeeds, generateAdult} from '../../bio-yeux-01/adult-generator.mjs';
 import {renderResident, serializeResident} from '../../bio-yeux-01/resident.mjs';
-import {createPopulation, expandPopulation, parsePopulation, restorePopulation, savePopulation, storageKey} from './population.mjs';
+import {createPopulation, expandPopulation, parsePopulation, savePopulation, storageKey} from './population.mjs';
 import {hairstyles, playerSource, prepareIntervention} from './interventions.mjs';
 
 const seed = 'BS04/R01/recette';
@@ -112,12 +112,13 @@ test('V10 · lecture et sauvegarde intégrales, même avec provenance de génér
   entry.journal[0].changes[1].after.generatorVersion = 'profil.indisponible@1';
   const local = new Map([['jeu-existant', 'intact']]);
   const storage = {setItem: (key, value) => local.set(key, value), getItem: key => local.get(key) ?? null};
-  assert.equal(restorePopulation(storage), null);
-  savePopulation(storage, a);
-  assert.deepEqual(restorePopulation(storage), a);
-  assert.deepEqual(parsePopulation(local.get(storageKey)), a);
+  const text = savePopulation(storage, a, null);
+  const restored = parsePopulation(local.get(storageKey));
+  assert.deepEqual(restored, a);
   assert.equal(local.get('jeu-existant'), 'intact');
-  assert.equal(serializeResident(restorePopulation(storage).residents[7].resident), serializeResident(entry.resident));
+  assert.equal(serializeResident(restored.residents[7].resident), serializeResident(entry.resident));
+  assert.throws(() => savePopulation(storage, generated, null), /autre onglet/);
+  assert.equal(local.get(storageKey), text);
 });
 
 test('V11 · archives invalides, doublons, formats étrangers et panne de lecture diagnostiqués', () => {
@@ -138,5 +139,9 @@ test('V11 · archives invalides, doublons, formats étrangers et panne de lectur
     assert.throws(() => parse(population), error);
   }
   assert.throws(() => parsePopulation('{'), SyntaxError);
-  assert.throws(() => restorePopulation({getItem() { throw new Error('Stockage interdit'); }}), /Stockage interdit/);
+  const untracked = copy(generated);
+  const original = untracked.residents[0].resident;
+  original.acquired.scars = prepareIntervention(original, 'T3', [72, 68]).resident.acquired.scars;
+  assert.throws(() => parse(untracked), /Cicatrice sans origine/);
+  assert.throws(() => savePopulation({getItem() { throw new Error('Stockage interdit'); }}, generated, null), /Stockage interdit/);
 });

@@ -2,7 +2,7 @@ import {swatch} from '../../bio-col-01/palette.mjs';
 import {choice} from '../../bio-yeux-01/catalogue.mjs';
 import {irisPalette} from '../../bio-yeux-01/iris.mjs';
 import {references, skinColour} from '../../bio-yeux-01/skin-colour.mjs';
-import {createPopulation, expandPopulation, parsePopulation, storageKey} from './population.mjs';
+import {createPopulation, expandPopulation, parsePopulation, savePopulation, storageKey} from './population.mjs';
 import {hairstyles, prepareIntervention, transformations} from './interventions.mjs';
 import {createDrawingCache} from './drawings.mjs';
 import {mountCamera} from './camera.mjs';
@@ -44,12 +44,7 @@ function announce(message, error = false, target = 'status') {
 
 function writeArchive(candidate) {
   try {
-    if (localStorage.getItem(storageKey) !== knownArchive) {
-      throw new Error('La sauvegarde a changé dans un autre onglet. Rechargez avant de continuer.');
-    }
-    const text = JSON.stringify(candidate);
-    localStorage.setItem(storageKey, text);
-    knownArchive = text;
+    knownArchive = savePopulation(localStorage, candidate, knownArchive);
     editRevision++;
     recovery = false;
   } catch (error) {
@@ -122,6 +117,8 @@ function describeResident(resident) {
     ['Iris', iris ? [irisName(iris.primary), iris.heterochromia !== 'none' && irisName(iris.secondary)].filter(Boolean).join(' / ') : 'Aspect hérité'],
     ['Coiffure', cut.label + ' · ' + cut.name],
     ['Corpulence', physical.corpulence === undefined ? 'Référence' : numbers.format(physical.corpulence) + ' / 100'],
+    ['Volume abdominal', physical.abdominals ? numbers.format(physical.abdominals.volume) + ' / 100' : 'Référence'],
+    ...(physical.pectorals ? [['Volume pectoral', numbers.format(physical.pectorals.volume) + ' / 100']] : []),
     ['Marques', String(marks.length)],
     ['Cicatrices', String(acquired.scars?.length ?? 0)]
   ];
