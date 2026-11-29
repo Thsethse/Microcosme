@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ed">
+  <title>Clairière expérimentale · Microcosme</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <p>Microcosme</p>
+      <h1>Clairière expérimentale</h1>
+    </div>
+    <div class="file-actions">
+      <button id="new" type="button">Nouvelle population</button>
+      <button id="import" type="button">Importer</button>
+      <input id="file" type="file" accept=".json,application/json" hidden>
+      <button id="export" type="button" disabled>Exporter</button>
+    </div>
+  </header>
+  <main>
+    <div class="layout">
+      <section class="scene-panel" aria-label="Clairière">
+        <div class="scene-toolbar">
+          <div><strong id="count">0 adulte</strong><span id="seed-tag"></span></div>
+          <button id="expand" type="button" hidden>Agrandir à 30</button>
+        </div>
+        <div class="stage">
+          <div id="viewport" aria-label="Scène tactile">
+            <div id="terrain"></div>
+          </div>
+          <form id="create" class="create-panel">
+            <h2 id="create-title">Créer une population</h2>
+            <label for="seed">Graine de départ</label>
+            <input id="seed" name="seed" maxlength="128" required autocomplete="off" value="BS04/R01/clairiere">
+            <p id="replace-note" hidden>La population sauvegardée sera remplacée.</p>
+            <div class="actions">
+              <button class="primary" type="submit">Créer 12 adultes</button>
+              <button id="close-create" type="button" hidden>Annuler</button>
+            </div>
+          </form>
+          <div class="map-actions" id="camera-actions" hidden>
+            <button id="out" type="button" aria-label="Dézoomer">−</button>
+            <button id="in" type="button" aria-label="Zoomer">+</button>
+            <button id="global" type="button">Vue globale</button>
+          </div>
+        </div>
+        <p id="status" role="status" aria-live="polite"></p>
+      </section>
+      <aside class="individual" aria-label="Fiche individuelle">
+        <header class="individual-header">
+          <p>Fiche individuelle</p>
+          <h2 id="individual-title">Choisir un adulte</h2>
+          <p id="individual-hint">Touchez un pion dans la clairière.</p>
+        </header>
+        <div id="individual-content" hidden>
+          <div class="views">
+            <figure class="portrait"><div id="portrait" class="view"></div><figcaption>Portrait</figcaption></figure>
+            <figure><div id="pawn" class="view"></div><figcaption>Pion</figcaption></figure>
+            <figure><div id="thumbnail" class="view"></div><figcaption>Miniature</figcaption></figure>
+          </div>
+          <div class="tabs" aria-label="Rubriques de la fiche">
+            <button type="button" data-section="know" aria-pressed="true">Connaître</button>
+            <button type="button" data-section="transform" aria-pressed="false">Transformer</button>
+            <button type="button" data-section="history" aria-pressed="false">Historique</button>
+          </div>
+          <section id="know">
+            <dl id="attributes"></dl>
+            <details><summary>Données détaillées</summary><pre id="resident-json"></pre></details>
+          </section>
+          <section id="transform" hidden>
+            <form id="transformation">
+              <label for="intervention">Transformation</label>
+              <select id="intervention">
+                <option value="T1">T1 · Musculature</option>
+                <option value="T2">T2 · Coiffure</option>
+                <option value="T3">T3 · Cicatrice</option>
+              </select>
+              <div id="muscle-input">
+                <label for="volume">Volume musculaire <output id="volume-value" for="volume"></output></label>
+                <input id="volume" type="range" min="0" max="100" step="0.1">
+              </div>
+              <div id="hair-input" hidden>
+                <label for="hairstyle">Coupe du catalogue</label>
+                <select id="hairstyle"></select>
+              </div>
+              <p id="scar-note" hidden>Une cicatrice sur la joue, inscrite comme intervention expérimentale du joueur.</p>
+              <div class="actions">
+                <button id="preview" type="submit">Prévisualiser</button>
+                <button id="apply" class="primary" type="button" hidden>Appliquer</button>
+                <button id="cancel" type="button" hidden>Annuler</button>
+              </div>
+              <p id="intervention-status" role="status"></p>
+            </form>
+          </section>
+          <section id="history" hidden><ol id="history-list"></ol></section>
+        </div>
+      </aside>
+    </div>
+    <details class="diagnostics" id="diagnostics">
+      <summary>Diagnostic de performances</summary>
+      <div class="actions">
+        <button id="refresh" type="button">Actualiser</button>
+        <button id="copy" type="button">Copier le rapport</button>
+        <button id="cold" type="button">Vider le cache de dessins</button>
+        <button id="reset-measures" type="button">Effacer les mesures</button>
+      </div>
+      <textarea id="report" aria-label="Rapport de diagnostic" readonly rows="11"></textarea>
+    </details>
+  </main>
+</body>
+</html>

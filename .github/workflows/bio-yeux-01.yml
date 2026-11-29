@@ -5,6 +5,7 @@ on:
       - 'bio-yeux-01/**'
       - 'preview/bio-socle-02-r01/**'
       - 'preview/bio-socle-03-r01/**'
+      - 'preview/bio-socle-04-r01/**'
       - 'preview/bio-epure-03-l01-r01/**'
       - 'preview/bio-epure-03-l02-r01/**'
       - 'preview/bio-epure-03-l03-r02/**'
@@ -39,6 +40,11 @@ jobs:
       - run: node --test preview/bio-epure-03-l03-r01/study.test.mjs
       - run: node --test preview/bio-epure-03-l04-r01/study.test.mjs
       - run: npx playwright install chromium webkit
+      - name: Recette de la population expérimentale R01
+        run: |
+          node --test preview/bio-socle-04-r01/population.test.mjs
+          node preview/bio-socle-04-r01/build.mjs "$ARTIFACT_DIR/socle04-preview"
+          PREVIEW_DIR="$ARTIFACT_DIR/socle04-preview" RESULT_FILE="$ARTIFACT_DIR/socle04-resultats.json" node preview/bio-socle-04-r01/browser.test.cjs
       - name: Recette de génération adulte et planche iPad
         run: |
           mkdir -p "$ARTIFACT_DIR/socle03"
