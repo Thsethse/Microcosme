@@ -9,6 +9,8 @@ on:
       - 'preview/bio-epure-03-l03-r02/**'
       - 'preview/bio-epure-03-l04-r01/**'
       - 'preview/bio-epure-03-l04-r02/**'
+      - 'preview/bio-epure-03-l05-r01/**'
+      - 'docs/ai/bio-epure-03/l05/**'
       - 'docs/ai/bio-epure-03/l02/**'
       - '.github/workflows/bio-yeux-01.yml'
 permissions:
@@ -17,7 +19,7 @@ jobs:
   yeux:
     runs-on: ubuntu-latest
     container: mcr.microsoft.com/playwright:v1.56.1-noble
-    timeout-minutes: 25
+    timeout-minutes: 45
     env:
       ARTIFACT_DIR: /tmp/microcosme-bio-yeux-01
     steps:
@@ -71,6 +73,10 @@ jobs:
         run: |
           node preview/bio-epure-03-l04-r02/build.mjs "$ARTIFACT_DIR/l04-r02"
           PREVIEW_MISSION=BIO-EPURE-03-L04-R02 PREVIEW_SOURCE="$(git rev-parse HEAD)" PREVIEW_DIR="$ARTIFACT_DIR/l04-r02" REFERENCE_DIR="$ARTIFACT_DIR/l02" node bio-yeux-01/tests/editor-lot02-browser.cjs
+      - name: Recette de convergence de l’atelier adulte
+        run: |
+          node preview/bio-epure-03-l05-r01/build.mjs "$ARTIFACT_DIR/l05-r01"
+          PREVIEW_MISSION=BIO-EPURE-03-L05-R01 PREVIEW_SOURCE="$(git rev-parse HEAD)" PREVIEW_DIR="$ARTIFACT_DIR/l05-r01" REFERENCE_DIR="$ARTIFACT_DIR/l02" node bio-yeux-01/tests/editor-lot02-browser.cjs
       - name: Rejouer l’interface BIO-YEUX-01 publiée avant A/B/C
         run: |
           legacy_preview=$(mktemp -d)
