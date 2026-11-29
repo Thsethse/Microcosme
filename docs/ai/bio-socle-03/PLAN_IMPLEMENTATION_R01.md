@@ -1,5 +1,8 @@
 # BIO-SOCLE-03 · Plan d’implémentation R01
 
+
+**Validation du porteur — 29 novembre 2026 :** PREP-01 P01–P10 validés intégralement, avec `iris.pupilShape` fixé à `circle` (100 %) pour le profil initial. Les cinq autres formes restent compatibles avec le lecteur et le rendu, sans apparition spontanée. Les propositions numériques et techniques ci-dessous sont approuvées sous cette réserve ; aucun résultat de génération n’est encore attesté. Le développement nécessite une autorisation explicite.
+
 Document préparatoire. Base de référence `docs/bio-socle-03` à `12b508bfc57b02bba683d473b9c9f4c48b7518f4`. Git confirme que son parent est le socle clôturé `61983c829563d4d63ad92162f9e1a0deceb39a45` et que l’écart porte uniquement sur le contrat maître. L’implémentation éventuelle dépend de l’approbation de l’annexe, de la provenance et du protocole, puis d’une autorisation explicite. [Contrat G01–G05](CONTRAT_MAITRE.md) · [Clôture BIO-EPURE-03](../bio-epure-03/CLOTURE.md) · [Contrat fondateur](../bio-socle-01/CONTRAT.md)
 
 ## Architecture minimale
@@ -42,7 +45,7 @@ Document préparatoire. Base de référence `docs/bio-socle-03` à `12b508bfc57b
 | --- | --- | --- |
 | Seuils, lois centrées, liens de dépendance | Adopter la table de l’annexe et la faible dépendance par rang, avec tirages propres en dehors des liens énumérés. | Éviter accumulation d’extrêmes, épuisement de budget et dépendances indirectes mal attribuées. Mesurer brut et effectif. |
 | Variation H/F et capacités F | Moduler la dispersion d’ossature et la fréquence de pousse pelvienne sans partition de coiffure. Garder la barbe absente à la création F, compatible avec la suspension d’atelier. | Le résident accepte et peut dessiner un bloc barbe F fourni. Le test doit distinguer politique de profil et compatibilité du lecteur. |
-| Palette, iris, rousseur, coiffures | Garder les poids G03, la modulation douce à support complet et l’uniformité des 119 entrées. Soumettre les cinq formes non circulaires rares et les trois probabilités d’options capillaires à validation explicite. | L’iris naturel est codé par palette. La différence de lecture concernant la forme de pupille doit être arbitrée avant développement. |
+| Palette, iris, rousseur, coiffures | Garder les poids G03, la modulation douce à support complet et l’uniformité des 119 entrées. Fixer les pupilles à circle (100 %) ; probabilités d’options capillaires approuvées. | L’iris naturel est codé par palette. Les autres formes restent compatibles avec le lecteur et le rendu. |
 | Paramètres facultatifs du profil | Adopter les probabilités proposées pour thorax, détails, pousse et marques additionnelles. Conserver la fente de sourcil en transformation. | Documenter les sous-types réservés au lecteur ou aux transformations plutôt que présenter un sous-ensemble comme une impossibilité anatomique. |
 | Approche de compatibilité | Registre immuable et provenance composée dans v2. Identité fournie. Cas impossibles repris dans la famille seulement, avec budget borné et diagnostics. | Distinguer saisie invalide, enveloppe irréalisable et demande masquée. Des essais dorés épinglent chaque combinaison version/profil. |
 | Recette et optimisation | Trois jeux de tailles distinctes, seuils prédéclarés et planche de 12. Mesurer Safari sans seuil de performance imposé. | Une bonne conformité statistique n’atteste pas l’esthétique. Les ajustements de profil nécessitent des résultats réels et une validation. |
