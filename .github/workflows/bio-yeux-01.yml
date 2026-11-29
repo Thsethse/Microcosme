@@ -4,6 +4,7 @@ on:
     paths:
       - 'bio-yeux-01/**'
       - 'preview/bio-socle-02-r01/**'
+      - 'preview/bio-socle-03-r01/**'
       - 'preview/bio-epure-03-l01-r01/**'
       - 'preview/bio-epure-03-l02-r01/**'
       - 'preview/bio-epure-03-l03-r02/**'
@@ -38,6 +39,12 @@ jobs:
       - run: node --test preview/bio-epure-03-l03-r01/study.test.mjs
       - run: node --test preview/bio-epure-03-l04-r01/study.test.mjs
       - run: npx playwright install chromium webkit
+      - name: Recette de génération adulte et planche iPad
+        run: |
+          mkdir -p "$ARTIFACT_DIR/socle03"
+          node bio-yeux-01/tests/adult-generation-statistics.mjs "$ARTIFACT_DIR/socle03/statistiques.json"
+          node preview/bio-socle-03-r01/build.mjs "$ARTIFACT_DIR/socle03-preview"
+          PREVIEW_DIR="$ARTIFACT_DIR/socle03-preview" PREVIEW_SOURCE="$(git rev-parse HEAD)" node preview/bio-socle-03-r01/browser.test.cjs
       - name: Recette des quatre planches de pigmentation
         run: |
           node preview/bio-epure-03-l04-r01/build.mjs "$ARTIFACT_DIR/pigmentation"
