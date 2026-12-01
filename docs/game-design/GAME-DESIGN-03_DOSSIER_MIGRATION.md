@@ -16,3 +16,6 @@ Inventaire des preuves, matrice capacités/niveaux/écarts, dépendances et risq
 Aucun développement, correction, reprise biologie ou générateur monde, définition des conditions d'incarnation ou de défaite, mission Codex ou modification GitHub sans autorisation spécifique. Codex : aucune mission lancée ; niveau élevé envisageable pour audit transversal complexe, à confirmer après cadrage et proportionner aux crédits.
 ## Message de démarrage
 MICROCOSME — GAME-DESIGN-03. Consulte les quatre documents GD02/GD03 dans docs/game-design sur GitHub et la synthèse GD01. Prépare l'audit fonctionnel de l'existant selon E0–E5, avec preuves, sans développement. Commence par identifier la révision et proposer le périmètre d'audit. Préserve les lacunes documentaires signalées et les statuts ouverts.
+
+## Réserve actualisée GD-02-SECURISATION-01
+Les 24 arbitrages GD02.10 ont été restitués depuis un récapitulatif détaillé, pas depuis le texte original complet. Les matrices et correspondances exactes R/Q ne sont pas certifiées. Voir [rapport de conformité](GD-02-SECURISATION-01_RAPPORT_CONFORMITE.md). Ne pas prononcer la clôture exhaustive ni fusionner la PR sur cette base.
