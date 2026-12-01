@@ -1,5 +1,5 @@
 # GAME-DESIGN-04 — Document directeur évolutif
-Statut : étapes 01–05 intégralement validées (66 arbitrages acquis). GD-04.06 autorisé en conception uniquement.
+Statut : étapes 01–06 intégralement validées (81 arbitrages acquis). GD-04.07 autorisé en conception uniquement.
 ## Protocole documentaire permanent
 À chaque retour d'arbitrage, enregistrer les décisions, remarques originales, propositions ouvertes et révisions dans le document individuel, puis actualiser ce document directeur avant de passer à l'étape suivante. Conserver les sources détaillées et leur historique Git ; ne jamais remplacer une décision validée par une synthèse ambiguë. Distinguer proposition, validation, engagement différé et fonctionnalité attestée. En cas de divergence, vérifier la source et le retour original du porteur. À la clôture, contrôler la conformité et les références. Ce document est un point d'entrée de reprise, non un substitut aux sources. 
 ## Cadre
@@ -12,8 +12,8 @@ PR #93 fusionnée ; dossier de migration GAME-DESIGN-04_DOSSIER_MIGRATION.md et 
 | GD-04.03 | Validé 13/13 | [Document](GD-04.03-R01_PREMIERES_MINUTES.md) |
 | GD-04.04 | Validé 13/13 | [Document](GD-04.04-R01_PREMIERES_HISTOIRES.md) |
 | GD-04.05 Première relation divine | Validé 18/18 | [Document](GD-04.05-R01_RELATION_DIVINE.md) |
-| GD-04.06 Progression | À concevoir | — |
-| GD-04.07 Périmètre jouable | À venir | — |
+| GD-04.06 Progression | Validé 15/15 | [Document](GD-04.06-R01_PROGRESSION.md) |
+| GD-04.07 Périmètre jouable | À concevoir | — |
 | GD-04.08 Critères de réussite | À venir | — |
 ## Engagements différés obligatoires
 - GD-04.02 A02-R02 : générateur de monde obligatoire, monde préparé provisoire, compatibilité future préservée, inscription GD05.
@@ -206,3 +206,34 @@ Garanties antérieures et engagements différés préservés. Aucun développeme
 - A18 Économie divine ouverte : ne pas exclure les ressources, coûts, jauges et récompenses numériques. Étudier leur intérêt ludique dans GD-04.06 sans arrêter prématurément leur modèle.
 ## Précisions de conception R02
 Conviction : ce que l'habitant tient pour vrai et sa certitude ; représentation : nature, pouvoirs et intentions supposés du dieu ; relation : sentiments et attentes envers lui. L'attribution est un mécanisme d'évolution, pas nécessairement une variable séparée. Maîtrise directe : effet autorisé garanti ; stratégique : conditions favorables ; influence : individus autonomes ; émergence : évolutions spontanées. Prévisions fondées sur les mécanismes réels, distinction entre effet certain et conséquences incertaines. Boucle objectif, compréhension, stratégie, engagement, résultat, récompense, apprentissage. Bénéfices matériels, relationnels, stratégiques, divins et émotionnels possibles ; risques de coûts, occasions manquées et effets environnementaux ou différés. Journal causal sans attribution artificielle. Familles initiales monde, individu, connaissance, lignée, extensibles. Progression historique (acquis potentiellement irréversibles) et vivante (conditions évolutives) proposées comme pistes pour GD04.06, non jalons validés. Économie divine ouverte : foi, énergie, temps ou autres ressources à étudier. Exemples, chiffres, maquettes, pouvoirs précis et conditions de victoire illustratifs, non spécifications. Les dix validations R01 restent inchangées ; les cinq formulations R02 remplacent les anciennes et A16–18 sont ajoutés. Aucun développement ni Codex.
+
+---
+
+Source : [GD-04.06-R01_PROGRESSION.md](GD-04.06-R01_PROGRESSION.md), commit e87e0ad8efb14b194cde3d8cb236cd1face2d97e
+
+# GD-04.06-R01 — La progression de l'expérience
+Statut : 15/15 validés sans remarque. GD-04.07 autorisé en conception uniquement.
+## Arbitrages validés
+- A01 Quatre progressions : retenir la progression du peuple, la progression divine, la progression personnelle du joueur et la progression vers l'incarnation.
+- A02 Boucle de progression : relier observation, objectif, action, résultat, bénéfice et élargissement des possibilités, en complément de B00.
+- A03 Feuille de route : prévoir une progression vers l'incarnation consultable, compréhensible et stratégiquement planifiable.
+- A04 Fondations historiques : prévoir des réalisations durables pouvant constituer des acquis irréversibles de la progression.
+- A05 Conditions vivantes : distinguer les acquis historiques des conditions actuelles du peuple, susceptibles d'évoluer favorablement ou défavorablement.
+- A06 Progression non linéaire : permettre plusieurs stratégies pour progresser, sans imposer une succession unique de missions.
+- A07 Liberté du style divin : permettre au joueur de développer et de faire évoluer sa propre manière d'être un dieu, sans classes obligatoires.
+- A08 Modèle économique E03 : retenir comme orientation une distinction entre la foi des habitants, la puissance divine et la capacité d'action disponible, sans fixer leurs formules ni leurs modalités exactes.
+- A09 Arbitrages économiques : prévoir de véritables choix d'utilisation des capacités divines, avec coûts, priorités et occasions concurrentes.
+- A10 Enrichissement des pouvoirs : retenir la diversité, l'intensité, la précision et l'efficacité comme axes possibles de progression des pouvoirs.
+- A11 Récompenses : distinguer les bénéfices immédiats des récompenses durables de progression et rendre les deux compréhensibles.
+- A12 Cohérence des récompenses : éviter que la répétition mécanique ou la fabrication artificielle de problèmes permette une progression sans évolution significative.
+- A13 Objectifs personnels : préserver la possibilité pour le joueur de poursuivre des ambitions libres, indépendamment de la feuille de route officielle.
+- A14 Première progression jouable : permettre au joueur d'expérimenter au moins une boucle stratégique complète et une récompense durable dans la première expérience.
+- A15 Projection vers la victoire : rendre perceptible le chemin vers l'incarnation dès la première expérience, sans exiger que celle-ci soit effectivement accessible.
+## Références de conception
+PR01 peuple (connaissances, relations, société), PR02 divine (capacités), PR03 joueur (expertise), PR04 incarnation (objectifs). Progressions non nécessairement synchrones. Boucle : observer, identifier un objectif, agir ou non conformément à B00, découvrir les résultats, obtenir des bénéfices, élargir les possibilités. Feuille de route : objectifs fondateurs, conditions vivantes, objectifs personnels libres ; les deux premiers participent à la victoire. Exemples non prescriptifs de styles : protecteur, instructeur, créateur, dieu des épreuves ; ni classes ni spécialisations obligatoires.
+## Économie
+E01 pouvoirs illimités, E02 foi consommable, E03 foi et capacité distinctes. E03 retenu comme orientation : foi relationnelle pouvant contribuer à la puissance, capacité d'action distincte limitée permettant des arbitrages ; aucune formule, régénération, plafond ou unité validés. Exemple fictif : réserve 100, source 40, protection 25, enrichissement territorial 60. Ces valeurs et pouvoirs ne sont pas des spécifications. Axes possibles : diversité, intensité, précision, efficacité. Récompenses immédiates (besoin satisfait, transformation, relation) et durables (fondation, pouvoir, capacité, connaissance stratégique). Éviter l'exploitation répétitive sans évolution significative ; ne pas interdire les épreuves ayant un sens ludique.
+## Première expérience
+Créer six fondateurs, découvrir leurs histoires, se fixer un objectif, utiliser ses capacités, observer le résultat, constater un bénéfice et une progression durable, souhaiter poursuivre. Au moins une boucle stratégique complète et une récompense durable ; nature exacte à arbitrer en GD04.07. Incarnation perceptible mais non nécessairement accessible. Exemples de jalons (première reconnaissance, prière, pratique collective, lieu consacré) illustratifs, non conditions de victoire validées.
+## Réserves
+Aucun équilibrage ni faisabilité technique attestés. B00, garanties G01–06, engagements différés GD04.02 et réserves GD02 préservés. Biologie approfondie et générateur de monde suspendus. Aucun développement ni Codex.
