@@ -1,5 +1,5 @@
 # GAME-DESIGN-04 — Document directeur évolutif
-Statut : étapes 01–07 intégralement validées (97 arbitrages acquis). GD-04.08 autorisé en conception uniquement.
+Statut : étapes 01–08 intégralement validées (112 arbitrages acquis). Clôture documentaire à vérifier ; GD05 à préparer sans développement.
 ## Protocole documentaire permanent
 À chaque retour d'arbitrage, enregistrer les décisions, remarques originales, propositions ouvertes et révisions dans le document individuel, puis actualiser ce document directeur avant de passer à l'étape suivante. Conserver les sources détaillées et leur historique Git ; ne jamais remplacer une décision validée par une synthèse ambiguë. Distinguer proposition, validation, engagement différé et fonctionnalité attestée. En cas de divergence, vérifier la source et le retour original du porteur. À la clôture, contrôler la conformité et les références. Ce document est un point d'entrée de reprise, non un substitut aux sources. 
 ## Cadre
@@ -14,7 +14,7 @@ PR #93 fusionnée ; dossier de migration GAME-DESIGN-04_DOSSIER_MIGRATION.md et 
 | GD-04.05 Première relation divine | Validé 18/18 | [Document](GD-04.05-R01_RELATION_DIVINE.md) |
 | GD-04.06 Progression | Validé 15/15 | [Document](GD-04.06-R01_PROGRESSION.md) |
 | GD-04.07 Périmètre jouable | Validé 16/16 | [Document](GD-04.07-R01_PERIMETRE_JOUABLE.md) |
-| GD-04.08 Critères de réussite | À concevoir | — |
+| GD-04.08 Critères de réussite | Validé 15/15 | [Document](GD-04.08-R01_CRITERES_REUSSITE.md) |
 ## Engagements différés obligatoires
 - GD-04.02 A02-R02 : générateur de monde obligatoire, monde préparé provisoire, compatibilité future préservée, inscription GD05.
 - GD-04.02 A04-R02 : conserver la matière originelle dans l'identité persistante ; effets réels futurs obligatoires, nature et transmission à arbitrer ; inscription GD05.
@@ -282,3 +282,59 @@ Options R01 fondation historique, R02 amélioration de capacité divine, R03 nou
 Générateur de monde obligatoire à terme ; biologie approfondie au-delà des besoins indispensables ; reproduction et généalogie ; enfance et vieillissement complet ; effets approfondis des matières originelles (origine persistante) ; civilisations complexes ; religions organisées ; dons héréditaires ; arbre complet de pouvoirs ; simulation planétaire approfondie ; incarnation effective. Également exploration planétaire étendue, écosystèmes approfondis, climat complexe, diversité exhaustive des biotopes. Préserver les acquis et la compatibilité future.
 ## Comparaison des périmètres
 A simulation observable : insuffisant pour tester relation divine et stratégie. B première expérience divine : retenu. C première civilisation avec générations et cultes : reporté. FJ01–08 ne sont pas des lots techniques. Garanties G01–06, engagements différés GD04.02 et réserves GD02 préservés. Aucun développement ni Codex.
+
+---
+
+Source : [GD-04.08-R01_CRITERES_REUSSITE.md](GD-04.08-R01_CRITERES_REUSSITE.md), commit b7899facf67775b788eeac9c7d96dbc4a74bbce4
+
+# GD-04.08-R01 — Critères de réussite
+Statut : 15/15 validés sans remarque. Conception GD04 intégralement validée.
+## Arbitrages
+- A01 Trois niveaux de réussite : distinguer réussite technique, fonctionnelle et ludique. Aucune ne peut se substituer aux autres.
+- A02 Dix critères ludiques : retenir les critères CR01 à CR10 comme référentiel d'évaluation de la première expérience.
+- A03 Échelle d'évaluation : retenir une échelle qualitative de 0 à 3, fondée sur des observations et des preuves.
+- A04 Seuil ludique : viser au minimum le niveau 2 pour chacun des dix critères, sans compensation par une moyenne générale.
+- A05 Recette fonctionnelle : vérifier individuellement les huit ensembles FJ01–FJ08 et leurs interactions.
+- A06 Scénarios de recette : retenir les sept situations REC01–REC07 comme références de vérification, sans en faire des scénarios imposés dans le jeu.
+- A07 Diversité stratégique : vérifier que plusieurs approches permettent de progresser vers la première réalisation.
+- A08 Authenticité causale : vérifier que les histoires, comportements, croyances et conséquences proviennent des mécanismes réels de simulation.
+- A09 Garanties techniques : préserver les acquis, la stabilité, les identités, les sauvegardes, la traçabilité et la qualité d'utilisation sur iPad.
+- A10 Validation physique : maintenir une recette du porteur sur Safari iPad, distincte des tests automatisés et simulés.
+- A11 Recette extérieure : prévoir une première expérimentation auprès de personnes étrangères à la conception du jeu.
+- A12 Évaluation qualitative : privilégier les questions ouvertes, l'observation des comportements du joueur et la confrontation des retours aux faits.
+- A13 Amélioration ciblée : en cas d'insuffisance ludique, identifier les causes avant d'élargir le périmètre fonctionnel.
+- A14 Conditions de réussite : conditionner la validation de la première expérience à la satisfaction des exigences techniques, fonctionnelles et ludiques définies.
+- A15 Transition vers GAME-DESIGN-05 : utiliser les critères de réussite comme références obligatoires de la future feuille de route, sans autoriser de développement à ce stade.
+## Critères ludiques et preuves
+| ID | Critère | Indicateur |
+|---|---|---|
+| CR01 | Sentiment de création | Reconnaît ses fondateurs, se souvient de ses choix, considère le peuple comme sien. |
+| CR02 | Illusion de la vie | Observe sans intervenir des initiatives autonomes cohérentes et intéressantes. |
+| CR03 | Compréhension | Explique pourquoi un habitant agit et comment il a décidé. |
+| CR04 | Individualité | Reconnaît les habitants par comportements, préférences ou relations, pas seulement apparence. |
+| CR05 | Attachement | Suit spontanément un habitant, s'inquiète ou souhaite une évolution favorable. |
+| CR06 | Émergence narrative | Raconte une histoire reliant événements et conséquences. |
+| CR07 | Maîtrise divine | Fixe un objectif, choisit une intervention adaptée, constate un effet correspondant au moins partiellement à son intention. |
+| CR08 | Réciprocité divine | Observe prière, interprétation ou évolution de croyance authentiquement liée aux expériences. |
+| CR09 | Progression stratégique | Arbitre entre possibilités, obtient un bénéfice et constate une progression durable. |
+| CR10 | Envie de poursuivre | Après la première réalisation, conserve des questions, projets ou ambitions propres. |
+Échelle : 0 absent ; 1 fragile (difficile ou assistance importante) ; 2 convaincant (naturel, remplit son rôle) ; 3 marquant (véritable plaisir). Non évalué distinct de 0. Minimum 2 pour chaque critère, aucune compensation par moyenne.
+## Recette fonctionnelle
+FJ01 territoire habitable et influence réelle ; FJ02 six fondateurs créés/personnalisés/introduits ; FJ03 six moteurs et autonomie cohérente ; FJ04 expériences modifiant relations et décisions ; FJ05 explications causalement exactes ; FJ06 croyances, prières, interprétations évolutives ; FJ07 pouvoirs, coûts, effets, récupération ; FJ08 réalisation, récompense, sauvegarde et reprise. Vérifier interactions.
+## Scénarios
+- REC01 Une naissance : créer six fondateurs, choisir lieu, éveil autonome.
+- REC02 Monde sans intervention : initiatives, apprentissages et interactions sans assistance divine.
+- REC03 Histoire émergente : évolution individuelle/relationnelle et causes historiques.
+- REC04 Intervention intentionnelle : objectif, pouvoir, effet direct et conséquences indirectes.
+- REC05 Relation divine : prière motivée, réponse ou abstention, évolution relationnelle.
+- REC06 Première réalisation : reconnaissance divine par stratégie compréhensible, récompense durable ; plusieurs approches.
+- REC07 Monde retrouvé : sauvegarder, fermer, reprendre, retrouver habitants, histoire et acquis.
+Protocoles de test, non scripts de jeu. Exemple Alix aide John : vérifier perception, connaissance, motivation et décision réelles, pas événement préprogrammé.
+## Qualité technique
+Références locales GD04.08/QT01–06 (ne remplacent pas les questions QT de GD03) : non-régression ; identité/apparence persistantes ; sauvegardes ; stabilité simulation ; fluidité et utilisabilité Safari iPad ; traçabilité. Seuils chiffrés et architecture à définir. Distinguer tests automatisés/simulés et iPad physique.
+## Recette humaine
+Recette technique, porteur sur iPad, extérieure sans connaissance préalable des documents. Groupe indicatif 3–5 personnes, non représentatif statistiquement. Questions ouvertes : qu'as-tu eu l'impression de faire ? Un habitant mémorable ? Une histoire ? Comportements incompris ? Objectif souhaité ? Importance des décisions ? Frustration/ennui ? Que ferais-tu ensuite ? Confronter déclarations aux comportements.
+## Diagnostic avant extension
+Ennui : rythme, événements, actions ; absence d'attachement : individualité, continuité, relations ; incompréhension : lisibilité et causalité ; impuissance : maîtrise, prévisibilité, choix ; absence de direction : objectifs, accompagnement, feuille de route ; absence d'envie de poursuivre : récompenses, perspectives, histoires.
+## Conditions cumulatives
+Huit ensembles opérationnels et interconnectés ; garanties techniques et non-régression ; sept scénarios validés ; dix critères au seuil ; recette physique iPad ; première recette extérieure réalisée ; engagements différés et acquis préservés. Aucune recette réelle attestée à ce stade. Aucun développement ni Codex.
