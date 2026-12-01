@@ -15,3 +15,5 @@ Générateur de monde obligatoire (GD04.02 A02-R02) : monde préparé provisoire
 Besoins/actions/connaissances minimaux ; représentation et intégration du monde ; identité/apparence/états ; sauvegardes ; performance iPad ; pouvoirs exacts et faisabilité ; économie E03 (coûts, récupération, puissance/foi/capacité) ; reconnaissance divine (critères et stratégies), récompense et feuille de route. Ne pas fixer arbitrairement les seuils. Ne pas confondre FJ avec lots techniques.
 ## Protocole documentaire
 Document directeur GD05 dès le début, sources individuelles, enregistrement des arbitrages et remarques à chaque validation, vérification de concordance avant étape suivante. Conserver historique, propositions et réserves. Rapport final de conformité. Aucun développement ni Codex.
+## Protocole permanent du projet
+Appliquer le [protocole documentaire permanent](PROTOCOLE_DOCUMENTAIRE_PERMANENT.md) à chaque futur chantier, conformément à la demande du porteur. Il pérennise la méthode GD04 et ne remplace aucun arbitrage validé.
