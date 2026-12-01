@@ -93,3 +93,24 @@ Moteurs universels M1 Réguler, M2 Percevoir, M3 Comprendre, M4 Décider, M5 Agi
 - Q29 Feuille de route : dépendances et charge — GD05
 ## Vigilance
 Alerter sur dispersion, surcomplexification, incertitude technique, itérations excessives, contradiction ludique, confusion de statut et perte d'objectif. Ne résoudre que les inconnues nécessaires à l'étape. Aucun seuil démographique ou coût technique validé ici.
+
+## GD-02-SECURISATION-01 — cartographie récupérée
+- F01 Existence du vivant : S01 Genèse, S02 Biologie, S03 Psychologie, S04 Sociabilité. Ne pas reprendre automatiquement la biologie.
+- F02 Autonomie et histoire : S05 Autonomie, S06 Mémoire et histoire. Mémoire vécue distincte de l'histoire consultable, sans imposer deux stockages.
+- F03 Développement civilisationnel : S07 Connaissances, S08 Transmission, S09 Inventions. Faisabilité des inventions originales fonctionnelles ouverte.
+- F04 Monde et planète : S10 Monde, S11 Planète, S18 Co-création. Générateur suspendu.
+- F05 Expérience joueur divin : S12 Omniscience, S13 Intervention divine, S14 Puissance, S17 Révélations.
+- F06 Relation divine et accomplissement : S15 Foi, S16 Religion, S22 Progression divine, S23 Incarnation, S24 Héritage interparties exploratoire.
+- F07 Pilotage : S19 Temps, S20 Attention, S21 Automatisation optionnelle.
+- Matrice qualitative PL1–PL4 : contributions directes/indirectes, ni priorité ni effort. Cellules originales non récupérées.
+- Matrice B00–B08/domaines non exhaustive. Cellules originales non récupérées.
+- Exemple Alix/John : une boucle mobilise plusieurs domaines sans exiger leur approfondissement complet.
+- N0 absent, N1 élémentaire (première situation significative), N2 fonctionnel (plusieurs situations cohérentes), N3 approfondi (diversité). Pas de pourcentages.
+- Constitutifs S01–06, S10–15, S19, S22–23 ; structurants S07–09, S16–17, S20 ; extensions S18 et S21 ; exploratoire S24. Ni ordre de production ni remise en cause de la vision finale.
+- Chaîne candidate : habitant singulier → situation autonome → compréhension → décision divine → intervention → réaction autonome → évolution persistante. Hypothèse GD04, pas périmètre arrêté.
+- P1 initiative, P2 situation issue des mécanismes, P3 transformation réelle, P4 réciprocité, P5 passé influençant futur : exemples de vérification.
+- Distinguer expérimental, réutilisable, intégré, éprouvé ludiquement ; préserver les validations dans leur périmètre.
+- Grille audit : référence, existant, preuve, profondeur, intégration, dépendances, écart, contribution ludique, incertitude.
+- Privilégier tranches verticales ; approfondissement horizontal possible si justifié.
+- Qualifier besoin, expérience, nécessité actuelle, profondeur suffisante et preuve de contribution.
+Attention : les identifiants R01–R20 et Q01–Q29 de la restitution R01 ci-dessus ne sont pas certifiés conformes aux entrées originales GD02.11 ; ne pas les utiliser comme références normatives avant comparaison. Les matrices originales GD02.03 et GD02.10 restent manquantes.
