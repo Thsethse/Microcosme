@@ -1,0 +1,11 @@
+# GAME-DESIGN-04 — Synthèse de clôture
+Conception validée 8/8 étapes, 112/112 arbitrages (10+12+13+13+18+15+16+15). Clôture documentaire préparée sur branche docs/game-design-04, non fusionnée. Référence normative : [document directeur](GAME-DESIGN-04_DOCUMENT_DIRECTEUR.md) et huit sources individuelles.
+## Expérience cible
+Nom de travail La première souche. « Donnez-leur la vie. Découvrez leur histoire. Trouvez votre place parmi eux. » Monde préparé, choix du lieu, six fondateurs personnalisables ou générés, noms et matière originelle persistante, premier souffle, vie autonome, histoires et relation divine émergentes. Observation/compréhension/approfondissement causal, suivi, journal et temps maîtrisable. Le joueur maîtrise ses actions autorisées, influence les habitants sans imposer leurs destins, anticipe et comprend les conséquences.
+## Progression
+Quatre progressions : peuple, dieu, expertise du joueur, incarnation. E03 : foi, puissance et capacité distinctes ; réserve unique récupérable, coûts et arbitrages. Trois pouvoirs cibles sous réserve de faisabilité : eau, abondance alimentaire locale, signe divin. Première réalisation reconnaissance divine, plusieurs stratégies ; fondation historique et amélioration durable de capacité. Feuille de route et conditions vivantes distinctes ; sauvegarde, reprise et poursuite après réalisation. Seuils, coûts, récupération, effets et critères précis non fixés.
+## Référentiel
+FJ01 monde, FJ02 création, FJ03 autonomie M1–M6, FJ04 histoires, FJ05 omniscience, FJ06 relation divine, FJ07 pouvoirs/économie, FJ08 progression/continuité. Ce ne sont pas des lots techniques.
+Recette : trois niveaux technique, fonctionnel, ludique ; CR01–10 chacun >=2 sur 3, REC01–07, huit ensembles interconnectés, non-régression, iPad physique et recette extérieure. Aucun résultat de recette future attesté.
+## Préservation
+P1–P5, F00, PL1–PL4, B00, G01–06 et réserves GD02 conservés. Générateur de monde obligatoire à terme ; effets réels futurs de matière originelle obligatoires, origine persistante. Biologie approfondie et générateur suspendus ; autres reports GD04.07 maintenus. Aucun développement ni Codex. Voir [migration](GAME-DESIGN-05_DOSSIER_MIGRATION.md) et [rapport](GAME-DESIGN-04_RAPPORT_CONFORMITE.md).
