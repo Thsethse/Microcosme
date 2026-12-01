@@ -1,0 +1,165 @@
+# GAME-DESIGN-04 — Document directeur évolutif
+Statut : étapes 01–04 intégralement validées (48 arbitrages : 10+12+13+13). Prochaine étape GD-04.05, conception uniquement.
+## Protocole documentaire permanent
+À chaque retour d'arbitrage, enregistrer les décisions, remarques originales, propositions ouvertes et révisions dans le document individuel, puis actualiser ce document directeur avant de passer à l'étape suivante. Conserver les sources détaillées et leur historique Git ; ne jamais remplacer une décision validée par une synthèse ambiguë. Distinguer proposition, validation, engagement différé et fonctionnalité attestée. En cas de divergence, vérifier la source et le retour original du porteur. À la clôture, contrôler la conformité et les références. Ce document est un point d'entrée de reprise, non un substitut aux sources. 
+## Cadre
+PR #93 fusionnée ; dossier de migration GAME-DESIGN-04_DOSSIER_MIGRATION.md et synthèse stratégique GD03 font autorité pour les contraintes héritées. Préserver P1–P5, F00, PL1–PL4, B00, garanties G01–06 et réserves documentaires GD02. Aucun développement ni mission Codex autorisés. 
+## Suivi
+| Étape | Statut | Source |
+|---|---|---|
+| GD-04.01 | Validé 10/10 | [Document](GD-04.01-R01_PROMESSE_LUDIQUE.md) |
+| GD-04.02 | Validé 12/12 | [Document](GD-04.02-R01_COMMENCEMENT.md) |
+| GD-04.03 | Validé 13/13 | [Document](GD-04.03-R01_PREMIERES_MINUTES.md) |
+| GD-04.04 | Validé 13/13 | [Document](GD-04.04-R01_PREMIERES_HISTOIRES.md) |
+| GD-04.05 Première relation divine | À concevoir | — |
+| GD-04.06 Progression | À venir | — |
+| GD-04.07 Périmètre jouable | À venir | — |
+| GD-04.08 Critères de réussite | À venir | — |
+## Engagements différés obligatoires
+- GD-04.02 A02-R02 : générateur de monde obligatoire, monde préparé provisoire, compatibilité future préservée, inscription GD05.
+- GD-04.02 A04-R02 : conserver la matière originelle dans l'identité persistante ; effets réels futurs obligatoires, nature et transmission à arbitrer ; inscription GD05.
+- Biologie approfondie et générateur de monde restent suspendus en réalisation.
+## Corpus consolidé
+Les sections suivantes reproduisent les documents individuels tels que lus lors de cette consolidation, y compris les historiques explicitement signalés. Les sources liées restent les références détaillées.
+
+---
+
+Source : [GD-04.01-R01_PROMESSE_LUDIQUE.md](GD-04.01-R01_PROMESSE_LUDIQUE.md) ; blob bd6ab85f0a4cf0a9d182d5d12de34f38e1a422b6
+
+# GD-04.01-R01 — Promesse ludique
+Statut : validation intégrale du porteur, 10/10. A09 validé ultérieurement selon option B. GD-04.02 autorisé en conception uniquement.
+Sources : GAME-DESIGN-04_DOSSIER_MIGRATION.md, GAME-DESIGN-03_SYNTHESE_STRATEGIQUE.md, référentiel GD02 caf837ffe5ab1c0e775eab10f8022130d0fcaf95. PR #93 fusionnée aa59f3d426631a268b251f097e9f171722c243a1.
+## Arbitrages validés
+- A01 Fidélité identitaire : la première expérience constitue une expression miniature du jeu final, sans chercher à en reproduire toute l'étendue.
+- A02 Six ressentis : création, curiosité, attachement, compréhension, influence et projection.
+- A03 Attachement individuel : l'intérêt porté au devenir des habitants est un moteur central de l'engagement.
+- A04 Émergence réelle : les histoires résultent de mécanismes effectifs et de décisions autonomes, non de scénarios imposés.
+- A05 Boucle émotionnelle : conserver B00 et retenir sa lecture émotionnelle comme outil de conception. Observer (curiosité), comprendre (satisfaction), décider (intention), agir ou non (influence), attendre (anticipation), découvrir (surprise), puis observer. L'attachement au peuple et à son histoire donne du sens à la répétition.
+- A06 Quatre piliers : préserver PL1–4 sans exiger une profondeur équivalente dès la première expérience. PL1 vie autonome intelligible ; PL2 intérêt pour le devenir individuel ; PL3 conséquences des interventions ; PL4 raison de réfléchir avant d'intervenir. F00 demeure indispensable.
+- A07 Réciprocité divine : faire entrevoir une relation entre le dieu et ses habitants, sans foi transactionnelle. Le dieu influence les circonstances ; les habitants vivent, décident, expérimentent et interprètent.
+- A08 Projection : donner envie de découvrir l'avenir du peuple et du dieu, sans rendre nécessaire l'incarnation effective.
+- A10 Promesse ludique : retenir la formulation suivante comme référence de GD04, non comme texte marketing définitif.
+## Promesse validée
+**Donnez-leur la vie. Découvrez leur histoire. Trouvez votre place parmi eux.**
+
+Donnez naissance à vos premiers habitants et observez-les prendre possession de leur monde.
+
+Découvrez leurs singularités, leurs choix et les relations qu'ils construisent librement.
+
+Accompagnez ceux auxquels vous vous attachez, influencez les circonstances de leur existence et découvrez comment vos interventions peuvent transformer leur histoire.
+
+Assistez aux prémices d'une relation entre un peuple et son dieu.
+## Arbitrage A09 — Validé (option B)
+Reporter plutôt qu'écarter : concentrer la production sur les besoins de la première expérience jouable, tout en préservant les acquis et les ambitions futures. Autoriser les fondations indirectement nécessaires à cette expérience. Cette décision remplace la proposition initiale laissée en attente lors de la validation des neuf autres arbitrages. Les garanties G01–06 restent inchangées. Aucun développement autorisé.
+## Illustration non prescriptive
+Alix et John : le joueur découvre une proximité née d'expériences positives, puis choisit ou non de favoriser des retrouvailles en modifiant les circonstances, sans imposer leurs sentiments. Il découvre les conséquences et une éventuelle interprétation divine. Exemple fictif, ni scénario à programmer ni preuve d'implémentation.
+## Limites
+Matrices originales GD02.03 et GD02.10 non certifiées ; correspondances R/Q réservées. Aucun choix technique, nombre définitif d'habitants, catalogue de pouvoirs ou durée de jeu arrêté. Préserver les acquis et les principes antérieurs. Biologie approfondie et générateur de monde suspendus. Aucun développement ni mission Codex ; niveau Codex : aucun.
+
+
+---
+
+Source : [GD-04.02-R01_COMMENCEMENT.md](GD-04.02-R01_COMMENCEMENT.md) ; blob 33c9b864ae04f3ef1db6821d4dcbc7d098db39e2
+
+# GD-04.02-R01 — Commencement de la partie
+Statut : 12/12 validés. A02, A04 et A07 validés en R02 sans remarque. GD-04.03 autorisé en conception uniquement. Référence : GD-04.01-R01, commit 9e48801bb8d88d5a8541dc8cc338b5d11f92e416.
+## Arbitrages validés
+- A01 Monde préexistant : le monde existe avant la naissance du premier peuple.
+- A03 Lieu de naissance : le joueur choisit un lieu dont les caractéristiques peuvent influencer la vie future.
+- A05 Première souche : retenir six habitants pour la première expérience jouable, sans fixer définitivement cette quantité pour le jeu final.
+- A06 Modes de création : autoriser la création manuelle, procédurale et mixte.
+- A08 Identité nominale : permettre au joueur de choisir ou de générer les noms des habitants.
+- A09 Autonomie intérieure : ne pas imposer les personnalités complètes, les relations, les sentiments ou les destins individuels.
+- A10 Premier souffle : matérialiser le passage de la création à la vie autonome par un acte fondateur explicite.
+- A11 Mémoire originelle : prévoir une trace de l'éveil chez les premiers habitants, sans garantir une foi permanente. Approfondissement en GD-04.05.
+- A12 Liberté de rythme : permettre une création approfondie ou rapide, sans imposer une durée de personnalisation.
+## Historique des arbitrages ouverts en R01 — résolus en R02
+- A02 Monde préparé : réutiliser un monde préparé pour la première expérience, sans exiger le générateur de monde. En attente. Le porteur accepte le principe sous réserve de ne pas oublier que le monde devra être généré ultérieurement.
+- A04 Matière originelle : conserver le geste de création à partir de matières, avec une portée initialement symbolique. Reporter les effets biologiques et mythologiques approfondis. En attente. Le porteur exige un impact ultérieur de la matière lorsque les habitants seront fixés ; nature exacte et échéance à clarifier, ne pas inventer.
+- A07 Préservation artistique : réutiliser les acquis de l'atelier physique sans perdre les possibilités validées. À modifier : le porteur indique ne pas comprendre cette formulation. Clarification requise, aucune modification des garanties antérieures autorisée.
+## Retour original du porteur
+« Pour A02 je suis ok pour validé, mais je ne veux pas qu’au fur et à mesure du développement on oublie qu’on devra générer le monde. Pour A04 idem je veux que cela est un impact plus tard quand les habitants seront fixé. A07 c’est simplement que je ne comprend pas »
+## Déroulement de référence proposé (non-validation autonome des détails)
+Découvrir le monde, choisir le lieu de naissance, modeler les six fondateurs, contempler et ajuster la souche, donner vie par le premier souffle, observer les habitants autonomes. Le joueur choisit ou génère apparence et nom ; dispositions et préférences peuvent être générées puis évoluer avec l'expérience ; relations, sentiments et croyances émergent. La trace d'éveil ne garantit pas la foi. Aucun temps de personnalisation imposé.
+## Réserves
+Les illustrations et le nom premier souffle sont conceptuels. Les fonctionnalités nouvelles ne sont pas attestées opérationnelles. Garanties G01–06 et réserves documentaires GD02 maintenues. Biologie approfondie et générateur de monde restent suspendus en réalisation. Aucun développement ni mission Codex. Niveau Codex : aucun.
+
+## Arbitrages complémentaires R02 — intégralement validés
+### A02 — Générateur de monde
+Le générateur de monde est un objectif obligatoire du projet. La première expérience jouable peut utiliser un monde préparé. Les futures décisions techniques devront préserver la possibilité de remplacer ce monde par un monde généré. Le générateur devra figurer explicitement dans la feuille de route GAME-DESIGN-05. Sa réalisation reste suspendue jusqu'à autorisation.
+### A04 — Matière originelle
+La matière originelle constitue une véritable caractéristique fondatrice de l'habitant. Son origine devra être conservée dans son identité persistante. Elle pourra avoir une portée uniquement symbolique dans la première expérience jouable. Elle devra acquérir des conséquences effectives lorsque les caractéristiques des habitants auront été suffisamment définies. La nature des effets, leur intensité et leur éventuelle transmission aux descendants seront arbitrées ultérieurement. Cette évolution devra être inscrite dans la feuille de route. Les exemples de matières et d'effets ne constituent pas un catalogue validé.
+### A07 — Création physique
+Le joueur doit pouvoir bénéficier des possibilités de personnalisation physique et de génération procédurale déjà validées dans Microcosme. L'interface de création intégrée au jeu pourra être réorganisée pour améliorer l'expérience du joueur, sans supprimer les acquis artistiques et techniques. L'atelier de conception restera disponible pour poursuivre les travaux futurs. L'organisation exacte de l'interface n'est pas décidée.
+## Clôture
+Les formulations R02 remplacent les propositions ouvertes R01, conservées ci-dessus à titre historique. Les neuf autres arbitrages restent inchangés. Les engagements différés A02 et A04 devront être repris dans GD05 ; aucun développement ni mission Codex autorisé. Niveau Codex : aucun.
+
+
+---
+
+Source : [GD-04.03-R01_PREMIERES_MINUTES.md](GD-04.03-R01_PREMIERES_MINUTES.md) ; blob bc1b720c9feb0e3a07626cb8fea86e17f46e5abf
+
+# GD-04.03-R01 — Les premières minutes
+Statut : 13/13 validés par le porteur. GD-04.04 autorisé en conception uniquement. Référence GD-04.02, commit 0f66c5b281dc9f692918b21525badfbf5c8a29e5.
+## Arbitrages validés
+- A01 Éveil autonome : les habitants commencent à vivre et à prendre des initiatives sans attendre les instructions du joueur.
+- A02 État initial viable : les fondateurs disposent de conditions initiales viables et de capacités élémentaires, sans détresse artificiellement imposée ni civilisation préconstituée.
+- A03 Découverte progressive : retenir les cinq découvertes D01 à D05 comme objectifs d'expérience, sans les transformer en missions obligatoires.
+- A04 Différenciation individuelle : permettre au joueur d'observer des réactions différentes entre habitants placés dans des circonstances similaires.
+- A05 Profondeur d'information : organiser l'information selon trois niveaux conceptuels : observer, comprendre et approfondir.
+- A06 Explications authentiques : les explications des comportements doivent provenir des mécanismes réels de simulation, sans justification fictive ajoutée après coup.
+- A07 Émergence des situations : créer les conditions d'apparition naturelle des premiers événements intéressants, sans imposer leur ordre ni leur occurrence individuelle.
+- A08 Attention du joueur : prévoir l'observation libre, le suivi individuel et le signalement des événements significatifs.
+- A09 Mémoire des événements : permettre au joueur de retrouver les événements significatifs sans transformer le journal en flux exhaustif de données techniques.
+- A10 Maîtrise du temps : prévoir la pause, la vitesse normale et l'accélération, sans altérer arbitrairement les règles de simulation.
+- A11 Intervention facultative : rendre possible une première intervention divine, sans imposer son utilisation ni provoquer artificiellement une difficulté pour la justifier.
+- A12 Accompagnement discret : préférer des indications contextuelles à un tutoriel linéaire obligatoire.
+- A13 Seuil qualitatif : évaluer les premières minutes par les découvertes et l'engagement du joueur plutôt que par une durée fixe.
+## Découvertes D01–D05
+D01 Ils sont vivants : déplacements, perceptions et initiatives autonomes.
+D02 Ils sont différents : réactions individuelles distinctes dans des circonstances similaires.
+D03 Ils sont compréhensibles : accès aux raisons des comportements.
+D04 Ils construisent des relations : interactions et expériences communes.
+D05 Je peux influencer leur existence : intervention sur le monde et observation des conséquences.
+## Remarque originale du porteur
+« J’attire l’attention sur la qualité de la formulation et la compréhension. Par exemple explore est trés brute comme information. Met proposer, cherche de l’eau est immédiatement compréhensible. Si on cherche à comprendre pourquoi,on va apprendre que l’habitant a soif ou qu’un autre a soif etc.. et on approfondis d’avantage, l’habitant a observé que l’eau réduisais la soif par exemple. »
+## Exigence transversale de lisibilité — précision A05/A06
+Privilégier une formulation intelligible et porteuse de sens plutôt qu'un libellé mécanique générique. Niveau 1 : intention concrète (cherche de l'eau plutôt qu'explore, si l'intention est connue). Niveau 2 : motivation réelle (sa propre soif ou celle d'un autre, selon la simulation). Niveau 3 : origine de la décision, perceptions, connaissances acquises, souvenirs et autres facteurs réellement pertinents (a observé que l'eau étanche la soif). Ne jamais inventer une intention, une motivation, un souvenir ou une connaissance absents de la simulation. Les trois niveaux sont conceptuels, non une spécification d'interface. Exemple illustratif : Alix cherche de l'eau pour John, souhaite l'aider car il a soif, et mobilise une connaissance acquise sur l'eau ; uniquement si ces éléments sont attestés par la simulation.
+## Conditions et déroulement de référence
+Six fondateurs viables, besoins évolutifs, connaissance initiale limitée, capacités élémentaires, relations non prédéterminées, trace de l'éveil, aucune civilisation préconstituée, destins ouverts. Distinguer capacités innées et connaissances acquises. Situations possibles : besoin, découverte de ressource, rencontre, convoitise commune, éloignement, difficulté ; aucune séquence imposée. Observation libre, suivi individuel, journal sélectif et retrouvable. Pause, vitesse normale et accélération sans perte arbitraire de cohérence ou de lisibilité. Intervention libre ou abstention, puis découverte des conséquences selon B00. Indications contextuelles sans tutoriel linéaire obligatoire.
+## Seuil qualitatif
+Le joueur sait observer, comprend au moins certaines actions, commence à distinguer les individus, sait comment influencer leur existence et souhaite connaître la suite. Aucune durée fixe.
+## Réserves
+Les exemples, valeurs, maquettes et situations sont illustratifs, non des spécifications techniques ni des fonctionnalités attestées. Pouvoirs, coûts, conséquences religieuses et vitesses exactes restent à arbitrer. Garanties G01–06 et réserves GD02 préservées. Engagements différés GD04.02 A02/A04 à reprendre en GD05. Biologie approfondie et générateur de monde suspendus. Aucun développement ni mission Codex. Niveau Codex : aucun.
+
+
+---
+
+Source : [GD-04.04-R01_PREMIERES_HISTOIRES.md](GD-04.04-R01_PREMIERES_HISTOIRES.md) ; blob d833ee2e8f70d51a3d5f024575486b016e479873
+
+# GD-04.04-R01 — Les premières histoires
+Statut : 13/13 validés, sans modification de fond. Le porteur demande en outre un document directeur évolutif pour éviter les pertes d'information.
+## Arbitrages
+- A01 Continuité narrative : une histoire émerge lorsque des événements et leurs conséquences s'inscrivent dans une continuité.
+- A02 Quatre degrés narratifs : retenir l'action, l'interaction, la continuité et l'histoire comme grille de lecture de la richesse narrative.
+- A03 Six ingrédients : retenir l'individualité, les motivations, les interactions, la mémoire, les conséquences et l'évolution comme propriétés narratives, sans créer de nouveaux moteurs par principe.
+- A04 Cinq familles d'histoires : retenir les histoires individuelles, relationnelles, collectives, environnementales et divines comme références de conception.
+- A05 Mémoire influente : les expériences passées doivent pouvoir influencer les décisions présentes et futures.
+- A06 Relations asymétriques : deux habitants peuvent éprouver et interpréter différemment leur relation.
+- A07 Richesse relationnelle : ne pas réduire conceptuellement les relations à une appréciation positive ou négative unique, sans arrêter prématurément leur modèle technique.
+- A08 Lisibilité narrative : présenter les relations et les histoires dans un langage compréhensible, avec accès progressif à leurs causes réelles.
+- A09 Traçabilité historique : permettre de retrouver les événements significatifs qui expliquent une situation présente.
+- A10 Influence sans scénario imposé : permettre au joueur de favoriser certaines évolutions sans imposer systématiquement leur résultat ni prédéterminer les destins.
+- A11 Histoires ordinaires : reconnaître les habitudes, les préférences et leurs évolutions comme sources d'intérêt narratif, sans dépendre d'événements spectaculaires.
+- A12 Émergence indépendante des quêtes : les histoires des habitants doivent pouvoir apparaître indépendamment des objectifs de progression du joueur.
+- A13 Seuil narratif : la première expérience doit permettre au joueur de comprendre une évolution individuelle ou relationnelle et de former spontanément une attente concernant son avenir.
+## Grilles de référence
+Action : événement individuel compréhensible. Interaction : événement impliquant plusieurs individus. Continuité : expérience passée influençant une décision présente. Histoire : succession d'événements transformant durablement l'existence.
+H01 individuelles : habitudes, connaissances, préférences. H02 relationnelles : rapprochement, entraide, évitement. H03 collectives : difficulté commune, découverte partagée, coordination spontanée. H04 environnementales : ressources, lieux, changements du milieu. H05 divines : intervention, conséquences et éventuelle interprétation. Familles non exclusives.
+## Illustrations non prescriptives
+Alix et John : rencontre, aide, souvenir, préférence, éventuelle réciprocité, nouvelle situation, avenir ouvert. Mila fréquente un lieu puis change d'habitude : le joueur s'interroge. Les relations peuvent différer selon les individus et leur nature (affection, confiance, intérêt, familiarité illustratifs uniquement). Le joueur peut favoriser des circonstances sans imposer un résultat. Aucun catalogue de variables ni scénario obligatoire.
+## Seuil
+Reconnaître des comportements individuels, comprendre l'origine d'une relation ou préférence, observer l'influence du passé, suivre une évolution impliquant plusieurs habitants, former une attente spontanée. Les explications doivent être authentiques conformément à GD-04.03 A05/A06.
+## Réserves
+Ne pas complexifier prématurément la psychologie. Grilles conceptuelles, non architecture technique. Pouvoirs et limites à arbitrer en GD-04.05. Garanties antérieures et engagements différés maintenus. Aucun développement ni Codex.
+
