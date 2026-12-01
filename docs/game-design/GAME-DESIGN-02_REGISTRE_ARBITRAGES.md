@@ -244,5 +244,29 @@ Les douze sections R01 ont été intégralement validées. Les entrées ci-desso
 - GD-02.09-A39 : Trajectoire fictive.
 - GD-02.09-A40 : Première réciprocité à démontrer.
 - GD-02.09-A41 : Critères qualitatifs.
-## GD-02.10-R01 — lacune documentaire
-Validation intégrale attestée. 24 arbitrages signalés, détail original A01–A24 non récupéré ; ne pas attribuer de contenu individuel sans source. S01–24 et T01–05 récupérés, voir annexes. Matrices originales non attestées. Le registre ne certifie pas l'exhaustivité textuelle des autres sections non disponibles intégralement.
+## GD-02.10-R01 — restitution détaillée secondaire
+Validation intégrale attestée par le message du porteur. Les formulations suivantes proviennent du récapitulatif détaillé de la conversation, non d'une transcription originale intégrale.
+- GD-02.10-A01 : Distinguer besoin fonctionnel (ce que le jeu doit faire), système (mécanismes) et moteur universel (fonction réutilisable).
+- GD-02.10-A02 : Conserver M1 Réguler, M2 Percevoir, M3 Comprendre, M4 Décider, M5 Agir, M6 Apprendre ; audit de leur réalisation en GD03.
+- GD-02.10-A03 : Conserver S01–S24 dans sept familles documentaires, non modules ou chantiers.
+- GD-02.10-A04 : F01 Existence du vivant : S01 Genèse, S02 Biologie, S03 Psychologie, S04 Sociabilité. Ne pas reprendre automatiquement la biologie.
+- GD-02.10-A05 : F02 Autonomie et histoire : S05 Autonomie, S06 Mémoire et histoire. Mémoire vécue distincte de l'histoire consultable, sans imposer deux stockages.
+- GD-02.10-A06 : F03 Développement civilisationnel : S07 Connaissances, S08 Transmission, S09 Inventions. Faisabilité des inventions originales fonctionnelles ouverte.
+- GD-02.10-A07 : F04 Monde et planète : S10 Monde, S11 Planète, S18 Co-création. Générateur suspendu.
+- GD-02.10-A08 : F05 Expérience joueur divin : S12 Omniscience, S13 Intervention divine, S14 Puissance, S17 Révélations.
+- GD-02.10-A09 : F06 Relation divine et accomplissement : S15 Foi, S16 Religion, S22 Progression divine, S23 Incarnation, S24 Héritage interparties exploratoire.
+- GD-02.10-A10 : F07 Pilotage : S19 Temps, S20 Attention, S21 Automatisation optionnelle.
+- GD-02.10-A11 : T01 Représentation, T02 Navigation, T03 Interaction, T04 Intelligibilité, T05 Persistance : capacités transversales.
+- GD-02.10-A12 : Feedback causal : événement, pourquoi, rôle du joueur, conséquences ; fondé sur la simulation effective.
+- GD-02.10-A13 : Privilégier interdépendance plutôt qu'accumulation ; ne pas achever tous les domaines avant intervention divine.
+- GD-02.10-A14 : Matrice qualitative PL1–PL4 : contributions directes/indirectes, ni priorité ni effort. Cellules originales non récupérées.
+- GD-02.10-A15 : Matrice B00–B08/domaines non exhaustive. Cellules originales non récupérées.
+- GD-02.10-A16 : Exemple Alix/John : une boucle mobilise plusieurs domaines sans exiger leur approfondissement complet.
+- GD-02.10-A17 : N0 absent, N1 élémentaire (première situation significative), N2 fonctionnel (plusieurs situations cohérentes), N3 approfondi (diversité). Pas de pourcentages.
+- GD-02.10-A18 : Constitutifs S01–06, S10–15, S19, S22–23 ; structurants S07–09, S16–17, S20 ; extensions S18 et S21 ; exploratoire S24. Ni ordre de production ni remise en cause de la vision finale.
+- GD-02.10-A19 : Chaîne candidate : habitant singulier → situation autonome → compréhension → décision divine → intervention → réaction autonome → évolution persistante. Hypothèse GD04, pas périmètre arrêté.
+- GD-02.10-A20 : P1 initiative, P2 situation issue des mécanismes, P3 transformation réelle, P4 réciprocité, P5 passé influençant futur : exemples de vérification.
+- GD-02.10-A21 : Distinguer expérimental, réutilisable, intégré, éprouvé ludiquement ; préserver les validations dans leur périmètre.
+- GD-02.10-A22 : Grille audit : référence, existant, preuve, profondeur, intégration, dépendances, écart, contribution ludique, incertitude.
+- GD-02.10-A23 : Privilégier tranches verticales ; approfondissement horizontal possible si justifié.
+- GD-02.10-A24 : Qualifier besoin, expérience, nécessité actuelle, profondeur suffisante et preuve de contribution.
