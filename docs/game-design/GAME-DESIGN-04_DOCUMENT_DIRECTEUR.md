@@ -1,5 +1,5 @@
 # GAME-DESIGN-04 — Document directeur évolutif
-Statut : étapes 01–08 intégralement validées (112 arbitrages acquis). Clôture documentaire à vérifier ; GD05 à préparer sans développement.
+Statut : étapes 01–08 intégralement validées (112 arbitrages acquis). Clôture conceptuelle acquise ; documents de clôture préparés, branche non fusionnée. GD05 à préparer sans développement.
 ## Protocole documentaire permanent
 À chaque retour d'arbitrage, enregistrer les décisions, remarques originales, propositions ouvertes et révisions dans le document individuel, puis actualiser ce document directeur avant de passer à l'étape suivante. Conserver les sources détaillées et leur historique Git ; ne jamais remplacer une décision validée par une synthèse ambiguë. Distinguer proposition, validation, engagement différé et fonctionnalité attestée. En cas de divergence, vérifier la source et le retour original du porteur. À la clôture, contrôler la conformité et les références. Ce document est un point d'entrée de reprise, non un substitut aux sources. 
 ## Cadre
@@ -338,3 +338,8 @@ Recette technique, porteur sur iPad, extérieure sans connaissance préalable de
 Ennui : rythme, événements, actions ; absence d'attachement : individualité, continuité, relations ; incompréhension : lisibilité et causalité ; impuissance : maîtrise, prévisibilité, choix ; absence de direction : objectifs, accompagnement, feuille de route ; absence d'envie de poursuivre : récompenses, perspectives, histoires.
 ## Conditions cumulatives
 Huit ensembles opérationnels et interconnectés ; garanties techniques et non-régression ; sept scénarios validés ; dix critères au seuil ; recette physique iPad ; première recette extérieure réalisée ; engagements différés et acquis préservés. Aucune recette réelle attestée à ce stade. Aucun développement ni Codex.
+
+## Documents de clôture
+- [GAME-DESIGN-04_SYNTHESE_CLOTURE.md](GAME-DESIGN-04_SYNTHESE_CLOTURE.md)
+- [GAME-DESIGN-04_RAPPORT_CONFORMITE.md](GAME-DESIGN-04_RAPPORT_CONFORMITE.md)
+- [GAME-DESIGN-05_DOSSIER_MIGRATION.md](GAME-DESIGN-05_DOSSIER_MIGRATION.md)
