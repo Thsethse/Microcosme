@@ -343,3 +343,6 @@ Huit ensembles opérationnels et interconnectés ; garanties techniques et non-r
 - [GAME-DESIGN-04_SYNTHESE_CLOTURE.md](GAME-DESIGN-04_SYNTHESE_CLOTURE.md)
 - [GAME-DESIGN-04_RAPPORT_CONFORMITE.md](GAME-DESIGN-04_RAPPORT_CONFORMITE.md)
 - [GAME-DESIGN-05_DOSSIER_MIGRATION.md](GAME-DESIGN-05_DOSSIER_MIGRATION.md)
+
+## Protocole permanent du projet
+Appliquer le [protocole documentaire permanent](PROTOCOLE_DOCUMENTAIRE_PERMANENT.md) à chaque futur chantier, conformément à la demande du porteur. Il pérennise la méthode GD04 et ne remplace aucun arbitrage validé.
