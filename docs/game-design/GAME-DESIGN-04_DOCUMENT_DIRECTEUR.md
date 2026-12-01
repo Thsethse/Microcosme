@@ -1,5 +1,5 @@
 # GAME-DESIGN-04 — Document directeur évolutif
-Statut : étapes 01–06 intégralement validées (81 arbitrages acquis). GD-04.07 autorisé en conception uniquement.
+Statut : étapes 01–07 intégralement validées (97 arbitrages acquis). GD-04.08 autorisé en conception uniquement.
 ## Protocole documentaire permanent
 À chaque retour d'arbitrage, enregistrer les décisions, remarques originales, propositions ouvertes et révisions dans le document individuel, puis actualiser ce document directeur avant de passer à l'étape suivante. Conserver les sources détaillées et leur historique Git ; ne jamais remplacer une décision validée par une synthèse ambiguë. Distinguer proposition, validation, engagement différé et fonctionnalité attestée. En cas de divergence, vérifier la source et le retour original du porteur. À la clôture, contrôler la conformité et les références. Ce document est un point d'entrée de reprise, non un substitut aux sources. 
 ## Cadre
@@ -13,8 +13,8 @@ PR #93 fusionnée ; dossier de migration GAME-DESIGN-04_DOSSIER_MIGRATION.md et 
 | GD-04.04 | Validé 13/13 | [Document](GD-04.04-R01_PREMIERES_HISTOIRES.md) |
 | GD-04.05 Première relation divine | Validé 18/18 | [Document](GD-04.05-R01_RELATION_DIVINE.md) |
 | GD-04.06 Progression | Validé 15/15 | [Document](GD-04.06-R01_PROGRESSION.md) |
-| GD-04.07 Périmètre jouable | À concevoir | — |
-| GD-04.08 Critères de réussite | À venir | — |
+| GD-04.07 Périmètre jouable | Validé 16/16 | [Document](GD-04.07-R01_PERIMETRE_JOUABLE.md) |
+| GD-04.08 Critères de réussite | À concevoir | — |
 ## Engagements différés obligatoires
 - GD-04.02 A02-R02 : générateur de monde obligatoire, monde préparé provisoire, compatibilité future préservée, inscription GD05.
 - GD-04.02 A04-R02 : conserver la matière originelle dans l'identité persistante ; effets réels futurs obligatoires, nature et transmission à arbitrer ; inscription GD05.
@@ -237,3 +237,48 @@ E01 pouvoirs illimités, E02 foi consommable, E03 foi et capacité distinctes. E
 Créer six fondateurs, découvrir leurs histoires, se fixer un objectif, utiliser ses capacités, observer le résultat, constater un bénéfice et une progression durable, souhaiter poursuivre. Au moins une boucle stratégique complète et une récompense durable ; nature exacte à arbitrer en GD04.07. Incarnation perceptible mais non nécessairement accessible. Exemples de jalons (première reconnaissance, prière, pratique collective, lieu consacré) illustratifs, non conditions de victoire validées.
 ## Réserves
 Aucun équilibrage ni faisabilité technique attestés. B00, garanties G01–06, engagements différés GD04.02 et réserves GD02 préservés. Biologie approfondie et générateur de monde suspendus. Aucun développement ni Codex.
+
+---
+
+Source : [GD-04.07-R01_PERIMETRE_JOUABLE.md](GD-04.07-R01_PERIMETRE_JOUABLE.md), commit 2203e83d87f6c2743be922c4a38f2e22699f6900
+
+# GD-04.07-R01 — Le premier périmètre jouable
+Statut : 16/16 validés sans remarque. GD-04.08 autorisé en conception uniquement.
+## Arbitrages validés
+- A01 Périmètre B : retenir une première expérience divine complète à petite échelle, plutôt qu'une simple simulation observable ou une civilisation approfondie.
+- A02 Monde habitable : prévoir un territoire préparé, plusieurs lieux distincts, des ressources et un choix de lieu de naissance, en préservant la future génération du monde.
+- A03 Première souche : intégrer la création des six fondateurs, les modes de personnalisation validés, les noms, la matière originelle et le premier souffle.
+- A04 Vie autonome minimale : retenir un noyau fonctionnel des six moteurs universels permettant une vie autonome intelligible, sans exiger la biologie exhaustive.
+- A05 Histoires émergentes : permettre des interactions, expériences communes, préférences et évolutions relationnelles authentiques.
+- A06 Omniscience jouable : intégrer les niveaux d'information, le suivi individuel, le journal, l'historique et la maîtrise du temps nécessaires à la compréhension.
+- A07 Relation divine minimale : permettre des croyances évolutives, des interprétations, des prières motivées et des conséquences relationnelles compréhensibles.
+- A08 Trois pouvoirs initiaux : retenir comme périmètre cible l'apparition d'eau, l'abondance alimentaire locale et le signe divin, sous réserve de faisabilité et de définition détaillée.
+- A09 Économie minimale : prévoir une réserve unique de capacité divine, distincte de la foi et de la puissance, avec des coûts compréhensibles et des choix concurrents.
+- A10 Récupération de capacité : prévoir un mécanisme de récupération évitant le blocage définitif du joueur après ses premières interventions.
+- A11 Première récompense durable : retenir une fondation historique accompagnée d'une amélioration durable de la capacité divine comme récompense cible.
+- A12 Première réalisation : retenir la reconnaissance divine comme premier objectif officiel proposé, accessible par plusieurs stratégies. Ses critères exacts restent à définir.
+- A13 Feuille de route initiale : rendre consultables la première réalisation, les acquis et les perspectives de progression vers l'incarnation.
+- A14 Continuité de la partie : permettre la sauvegarde, la reprise et la poursuite du monde après la première réalisation, avec préservation des états significatifs.
+- A15 Périmètre différé : reporter les fonctionnalités non indispensables identifiées dans la section 9 de la proposition, sans abandonner les engagements ni supprimer les acquis.
+- A16 Transition vers la production : utiliser les huit ensembles FJ01–FJ08 comme références fonctionnelles pour GAME-DESIGN-05, sans les considérer comme des lots techniques déjà définis.
+## Parcours cible
+Nom de travail provisoire : La première souche. Découvrir un territoire inhabité, choisir le lieu de naissance, modeler six fondateurs (matière, apparence, nom), premier souffle, découverte de leurs besoins et apprentissages, histoires émergentes, décisions divines, première réalisation durable. Parcours d'expérience, non séquence de missions imposée. La vie continue après la réalisation.
+## Référentiel fonctionnel
+| Ensemble | Périmètre |
+|---|---|
+| FJ01 Monde habitable | Territoire préparé, lieux distincts, ressources exploitables, caractéristiques environnementales influentes, choix du lieu de naissance. |
+| FJ02 Première souche | Six fondateurs, création manuelle/procédurale/mixte, noms, matière persistante, premier souffle, réutilisation des acquis de l'atelier. |
+| FJ03 Vie autonome | M1 régulation des besoins, M2 perception, M3 compréhension des effets des ressources, M4 choix d'intentions, M5 déplacement/exploration/utilisation/interactions, M6 apprentissage et réutilisation des expériences. Besoins et actions exacts à définir. |
+| FJ04 Relations et histoires | Rencontres, échanges, entraide, préférences, expériences communes et évolution réelle des relations. |
+| FJ05 Omniscience | Observer/comprendre/approfondir, explications authentiques, observation libre, suivi individuel, journal et historique, maîtrise du temps. |
+| FJ06 Relation divine | Représentation élémentaire du dieu, interprétations, prières motivées, évolution relationnelle et causes lisibles. |
+| FJ07 Pouvoirs et économie | Trois pouvoirs cibles, réserve unique, coûts, choix concurrents, récupération, anticipation et retour causal. |
+| FJ08 Progression et continuité | Récompense durable, feuille de route, sauvegarde/reprise des identités, apparences, connaissances, relations, croyances et transformations significatives effectivement présentes. |
+## Pouvoirs et économie
+POU-V1-01 faire apparaître de l'eau : créer une ressource répondant à un besoin. POU-V1-02 favoriser l'abondance : augmenter localement une ressource alimentaire existante. POU-V1-03 produire un signe divin : manifestation perceptible destinée à attirer l'attention ou favoriser la reconnaissance, sans imposer la croyance. Effets précis, limites, coûts, activation, faisabilité et équilibrage ouverts. E03 conservé ; réserve unique récupérable, distincte de la foi et de la puissance. Illustration non normative : réserve 100, coûts 40/35/20.
+## Réalisation et récompenses
+Options R01 fondation historique, R02 amélioration de capacité divine, R03 nouveau pouvoir. R01+R02 retenues comme cible ; R03 reportée. Première réalisation : reconnaissance divine, une partie du peuple reconnaît l'existence du dieu et établit une première relation significative. Plusieurs stratégies possibles, seuils et critères exacts ouverts, pas de nombre arbitraire de croyants. Feuille de route consultable, incarnation perceptible mais non effective.
+## Périmètre différé (section 9)
+Générateur de monde obligatoire à terme ; biologie approfondie au-delà des besoins indispensables ; reproduction et généalogie ; enfance et vieillissement complet ; effets approfondis des matières originelles (origine persistante) ; civilisations complexes ; religions organisées ; dons héréditaires ; arbre complet de pouvoirs ; simulation planétaire approfondie ; incarnation effective. Également exploration planétaire étendue, écosystèmes approfondis, climat complexe, diversité exhaustive des biotopes. Préserver les acquis et la compatibilité future.
+## Comparaison des périmètres
+A simulation observable : insuffisant pour tester relation divine et stratégie. B première expérience divine : retenu. C première civilisation avec générations et cultes : reporté. FJ01–08 ne sont pas des lots techniques. Garanties G01–06, engagements différés GD04.02 et réserves GD02 préservés. Aucun développement ni Codex.
