@@ -1,5 +1,5 @@
 # GAME-DESIGN-04 — Document directeur évolutif
-Statut : étapes 01–04 intégralement validées (48 arbitrages : 10+12+13+13). Prochaine étape GD-04.05, conception uniquement.
+Statut : étapes 01–04 intégralement validées ; GD-04.05 partiellement validé (58 arbitrages acquis, 5 ouverts). GD-04.06 bloqué.
 ## Protocole documentaire permanent
 À chaque retour d'arbitrage, enregistrer les décisions, remarques originales, propositions ouvertes et révisions dans le document individuel, puis actualiser ce document directeur avant de passer à l'étape suivante. Conserver les sources détaillées et leur historique Git ; ne jamais remplacer une décision validée par une synthèse ambiguë. Distinguer proposition, validation, engagement différé et fonctionnalité attestée. En cas de divergence, vérifier la source et le retour original du porteur. À la clôture, contrôler la conformité et les références. Ce document est un point d'entrée de reprise, non un substitut aux sources. 
 ## Cadre
@@ -11,7 +11,7 @@ PR #93 fusionnée ; dossier de migration GAME-DESIGN-04_DOSSIER_MIGRATION.md et 
 | GD-04.02 | Validé 12/12 | [Document](GD-04.02-R01_COMMENCEMENT.md) |
 | GD-04.03 | Validé 13/13 | [Document](GD-04.03-R01_PREMIERES_MINUTES.md) |
 | GD-04.04 | Validé 13/13 | [Document](GD-04.04-R01_PREMIERES_HISTOIRES.md) |
-| GD-04.05 Première relation divine | À concevoir | — |
+| GD-04.05 Première relation divine | 10/15 validés | [Document](GD-04.05-R01_RELATION_DIVINE.md) |
 | GD-04.06 Progression | À venir | — |
 | GD-04.07 Périmètre jouable | À venir | — |
 | GD-04.08 Critères de réussite | À venir | — |
@@ -163,3 +163,35 @@ Reconnaître des comportements individuels, comprendre l'origine d'une relation 
 ## Réserves
 Ne pas complexifier prématurément la psychologie. Grilles conceptuelles, non architecture technique. Pouvoirs et limites à arbitrer en GD-04.05. Garanties antérieures et engagements différés maintenus. Aucun développement ni Codex.
 
+
+---
+
+Source : [GD-04.05-R01_RELATION_DIVINE.md](GD-04.05-R01_RELATION_DIVINE.md), commit a67fd29a2c71e9efe73bee84704487c119737324
+
+# GD-04.05-R01 — Première relation divine
+Statut : 10/15 validés ; A03 A05 A09 A10 A12 à modifier. GD-04.06 bloqué.
+## Arbitrages validés
+- A01 Réciprocité divine : la relation fonctionne dans les deux sens, interventions du dieu et initiatives, croyances et interprétations des habitants.
+- A02 Trace originelle : l'éveil constitue une première expérience potentiellement associée au divin, sans déterminer définitivement la foi des fondateurs.
+- A04 Interprétation subjective : les habitants interprètent les événements selon leurs perceptions, connaissances, souvenirs et expériences.
+- A06 Prière autonome : la prière résulte d'une situation vécue et de la représentation du divin propre à l'habitant.
+- A07 Diversité des prières : préserver les demandes matérielles, préoccupations personnelles, interrogations et expressions de gratitude comme possibilités futures.
+- A08 Liberté de réponse : le joueur peut répondre, intervenir indirectement, attendre ou ne pas intervenir, sans obligation de satisfaire une prière.
+- A11 Transmission des croyances : permettre à terme la transmission des croyances entre habitants et entre générations, sans garantir l'adhésion du destinataire.
+- A13 Première intervention : privilégier une intervention environnementale observable pour la première expérience, sans arrêter le catalogue de pouvoirs.
+- A14 Lisibilité religieuse : permettre de comprendre les croyances, leurs causes et leur évolution, en distinguant les faits des interprétations.
+- A15 Seuil relationnel : la première expérience doit permettre l'émergence d'une boucle relationnelle divine complète, sans rendre nécessaire l'incarnation effective.
+## Propositions R01 à modifier (non validées)
+- A03 Nature de la croyance : distinguer conceptuellement existence, attribution, confiance, représentation et relation, sans imposer cinq variables techniques.
+- A05 Croyance et réalité : un habitant peut ne pas reconnaître une intervention divine réelle ou attribuer au dieu un événement naturel.
+- A09 Conséquences non transactionnelles : les interventions et le silence influencent potentiellement les croyances par l'expérience et l'interprétation, sans récompense ou sanction religieuse automatique.
+- A10 Foi et progression : préserver le rôle de la foi dans la progression divine et l'incarnation, sans la réduire à une monnaie obtenue en satisfaisant des demandes.
+- A12 Familles de pouvoirs : retenir les interventions sur le monde, l'individu, la connaissance et les lignées comme familles conceptuelles à préserver.
+## Retour original du porteur
+« A03 je ne suis pas sûr de bien cerner la nature des croyances. A05, je suis ok dans le principe, mais je ne veux pas que le joueur IA la sensation que rien n’est maîtrisable. D’ailleurs cet arbitrage pose cette question, qu’est ce que le joueur peut maîtriser dans se jeu? Même si rien n’est arbitraire, puisqu’en cherchant le joueur va comprendre ce qu’il se passe, j’ai peur qu’en plus de le dés posséder des jetons, je le dépossède également de ses actions. C’est juste une remarque. A09, idem, je suis d’accord avec l’arbitrage, mais comment le joueur peut avoir conscience de ses actions, si rien n’est prévisible. A10 rejoins cette remarque.  Moment le joueur planifié sa condition de victoire, si ses actions n’ont pas de boucle de risque récompenses? Pourquoi un jouer répond aux prières, s’il n’espère rien en retour? A12, je suis ok dans le principe, mais il faudra que les familles de pouvoirs puissent s’enrichir en fonction des besoins ludiques. »
+## Contexte de conception R01
+Boucle relationnelle : situation vécue, initiative éventuelle de l'habitant, décision divine, expérience nouvelle, interprétation, évolution de la relation. Exemple illustratif : apparition d'eau, témoin direct, découverte indirecte, récit transmis. Prière authentiquement motivée, réponse directe ou indirecte, attente ou abstention. Distinguer faits et interprétations ; consultation de l'état, des causes et de l'historique. Une première prière simple et une intervention observable peuvent suffire ; diversité des cultes, autels, mythologies, dons individuels et de lignée, incarnation et transmission intergénérationnelle restent des ambitions. Aucun exemple n'est un scénario imposé ni une spécification technique.
+## Questions ouvertes
+Clarifier la nature des croyances, la maîtrise effective du joueur, la prévisibilité avant action, le retour causal après action, les risques et récompenses, la planification de la victoire et l'extensibilité des pouvoirs. Ne pas confondre autonomie et absence de maîtrise. Ces questions ne sont pas encore arbitrées. Ne pas rouvrir les dix validations.
+## Contraintes
+Garanties antérieures et engagements différés préservés. Aucun développement ni Codex.
