@@ -23,3 +23,6 @@ Manifestation → perception → interprétation → foi/pratiques → puissance
 Statuts : validé, exploratoire, ouvert, suspendu, à démontrer. Autorisation de développement distincte. Vision finale distincte de première expérience jouable. Qualifier chaque chantier par expérience, pilier/boucle, capacité manquante, périmètre minimal, preuve attendue.
 Porteur : direction créative et arbitrage final. ChatGPT : conception, coordination, alertes. Codex : audit, réalisation, tests sur mission autorisée ; préciser niveau de raisonnement, exclusions, livrables et critères. Préserver crédits et validations distinctes.
 GD03 audit de l'existant → GD04 première expérience jouable → GD05 feuille de route → production autorisée séparément. Biologie et générateur monde suspendus. Aucun développement autorisé par ce document.
+
+## Rectification documentaire GD-02-SECURISATION-01
+La cartographie normative de lecture est celle des familles F01–F07 récupérées dans le registre GD02.10, et non le regroupement de présentation GD02.12. Le temps est transversal au savoir, à la puissance et à l'attention. Les niveaux N0–N3 de profondeur sont distincts des niveaux E0–E5 de preuve et intégration. Les matrices originales restent à récupérer ; voir rapport de conformité.
