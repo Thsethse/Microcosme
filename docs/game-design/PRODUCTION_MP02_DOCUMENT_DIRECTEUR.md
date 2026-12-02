@@ -6,6 +6,7 @@ Sources : [migration MP02](PRODUCTION_MP02_DOSSIER_MIGRATION.md), [rapport MP01]
 |---|---|
 | [MP02.00-R01](PRODUCTION_MP02.00-R01_METHODE.md) | 5/5 validés A : étapes spécialisées, contrats minimaux, réemploi, preuve ciblée autorisée séparément, arrêt à suffisance ; aucune remarque |
 | [MP02.01-R01](PRODUCTION_MP02.01-R01_IDENTITE.md) | 5/5 validés A : ID commun, confirmation, données spécialisées, fidélité atelier, projections communes ; aucune remarque |
-| MP02.02–07 | À instruire |
+| [MP02.02-R01](PRODUCTION_MP02.02-R01_MONDE.md) | Proposition ouverte, 6 arbitrages |
+| MP02.03–07 | À instruire |
 ## Invariants
 D01–05 intangibles ; 112 GD04 et 85 GD05, G01–06, ED01–16, REG01 et autres références de migration maintenus. Sources détaillées et R02 font autorité. Pas de certification exhaustive ni de preuve intégrée présumée. Biologie approfondie et générateur monde suspendus. Codex recommandé élevé pour future mission autorisée, actuel aucun.
