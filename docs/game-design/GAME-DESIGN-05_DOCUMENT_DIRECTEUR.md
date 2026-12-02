@@ -201,7 +201,7 @@ PR92 ouverte fusionnable, tête 76052e994249a6fb77fdd0094a1535e7b42c5870, aucun 
 ---
 
 # GD-05.05-R01 — Organisation des missions de production
-Statut : proposition non validée. GD05.04 validé 14/14 (« Ok je valide »), 63 arbitrages cumulés. Sources : GD05.01–04, GD04.02–08, GD03.04/05, protocole permanent. Aucun développement ni mission Codex lancée.
+Statut : 12/12 validés par le porteur. GD05.04 validé 14/14 (« Ok je valide »), 63 arbitrages cumulés. Sources : GD05.01–04, GD04.02–08, GD03.04/05, protocole permanent. Aucun développement ni mission Codex lancée.
 ## Organisation
 Catalogue prévisionnel de 14 missions, deux par jalon/tranche. Identifiants MP01–14, pas des PR ni autorisations. Chaque mission dépend de la précédente par défaut ; regroupement ou subdivision motivés possibles après arbitrage, sans multiplier les audits. Effort Codex indicatif : moyen pour travaux circonscrits, élevé pour convergence et causalité complexes ; faible pour correction locale documentée seulement ; extra élevé exceptionnel sur justification. Aucun budget ni durée garantis.
 | ID | Tranche | Objectif et livrable | Prérequis / preuve de sortie | Effort proposé |
@@ -239,3 +239,6 @@ A11 Préserver tests, limiter audits redondants, correction ciblée avant extens
 A12 Maintenir exclusions et engagements différés ; aucune mission lancée ; GD05.06 après validation.
 ## Vigilance
 PR92 tête 76052e994249a6fb77fdd0094a1535e7b42c5870 fusionnable, aucun run associé, non fusionnée. GD05 parallèle autorisé.
+
+## Validation du porteur
+A01 à A12 validés individuellement. Remarques : Aucune. GD05.06 autorisé en conception uniquement. Aucun développement ni Codex.
