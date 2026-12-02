@@ -1,0 +1,6 @@
+# MP01 — Synthèse de clôture préparatoire
+2 décembre 2026. Validation conceptuelle 5/5, sans remarque. Clôture technique Git en attente de CI de tête finale et autorisation de fusion PR #96.
+
+Le diagnostic répond à QT01–06 et C01–05 ; compare village v0.9 et I1/V1 selon fondations, garanties, coûts relatifs, risques, réversibilité et tranches. D01–05 validées dans [R02](PRODUCTION_MP01-R01_VALIDATION_R02.md) et [directeur](PRODUCTION_MP01_DOCUMENT_DIRECTEUR.md). Village candidat, repli I1/V1 conditionnel ; Forêt des Sources préparée, identité continue et canon adulte v2, restauration cohérente et rejeu diagnostic, preuve à six sur iPad habituel. Aucune intégration attestée. Les 35 tests Node et parcours Chromium/WebKit Linux annoncés pour #337 ne sont pas une recette physique ni ludique. CI #337 success vérifiée sur 0441aa5 ; #334–336 de reprise documentées au rapport. Annotation Node 20 actions v4 : maintenance non bloquante, aucune modification autorisée.
+
+Conserver corpus GD04/GD05, garanties G01–06, risques, engagements ED01–16, réserves REG01 et archives. Biologie approfondie et générateur suspendus ; ED01/02 obligatoires futurs. Aucun code, test, workflow, déploiement, fusion ni MP02. [Conformité](PRODUCTION_MP01_RAPPORT_CONFORMITE.md) · [Migration](PRODUCTION_MP02_DOSSIER_MIGRATION.md).
