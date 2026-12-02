@@ -10,8 +10,8 @@ Sources : [migration MP02](PRODUCTION_MP02_DOSSIER_MIGRATION.md), [rapport MP01]
 | [MP02.03-R01](PRODUCTION_MP02.03-R01_TEMPS_ACTIONS.md) | 6/6 validés A : temps commun, frontières décision/effets, mutation commune, arbitrage reproductible, intentions durables, hasard restaurable ; aucune remarque |
 | [MP02.04-R01](PRODUCTION_MP02.04-R01_EVENEMENTS_CAUSALITE.md) | 6/6 validés A : faits, causalité attestée, conservation sélective, connaissances séparées, conséquences divines émergentes, explications fidèles ; aucune remarque |
 | [MP02.05-R01](PRODUCTION_MP02.05-R01_PERSISTANCE.md) | 6/6 validés A : instantané cohérent, frontières de sauvegarde, protection dernière copie, reprise en pause, patrimoine, autorité d’écriture unique ; aucune remarque |
-| [MP02.06-R01](PRODUCTION_MP02.06-R01_QUALITE.md) | 6/6 validés A : preuves proportionnées, parcours commun, mesures, recette physique, conditions de passage, mutualisation ; remarque sur émergence conservée, clarification à confirmer |
-| MP02.07 | Consolidation R01 livrée pour validation ; E01 à confirmer |
+| [MP02.06-R01](PRODUCTION_MP02.06-R01_QUALITE.md) | 6/6 validés A : preuves proportionnées, parcours commun, mesures, recette physique, conditions de passage, mutualisation ; remarque sur émergence conservée, clarification validée |
+| MP02.07 | Consolidation R01 validée ; E01 et V01–V05 acquis ; audit documentaire restant |
 ## Invariants
 D01–05 intangibles ; 112 GD04 et 85 GD05, G01–06, ED01–16, REG01 et autres références de migration maintenus. Sources détaillées et R02 font autorité. Pas de certification exhaustive ni de preuve intégrée présumée. Biologie approfondie et générateur monde suspendus. Codex recommandé élevé pour future mission autorisée, actuel aucun.
 
@@ -22,3 +22,13 @@ D01–05 intangibles ; 112 GD04 et 85 GD05, G01–06, ED01–16, REG01 et autres
 - [PRODUCTION_MP02_RAPPORT_CONFORMITE.md](PRODUCTION_MP02_RAPPORT_CONFORMITE.md)
 - [PRODUCTION_MP03_DOSSIER_MIGRATION.md](PRODUCTION_MP03_DOSSIER_MIGRATION.md)
 40 arbitrages acquis ; clôture définitive non autorisée ; aucune fusion.
+
+## Retour original MP02.07-R01
+> E01 — Validé
+> V01 — Validé
+> V02 — Validé
+> V03 — Validé
+> V04 — Validé
+> V05 — Validé
+> Remarques : Aucune
+> Formalise mes validations dans GitHub. Effectue la vérification exhaustive de conformité documentaire, complète les lacunes identifiées, vérifie les références et prépare la clôture documentaire de MP02. Si toutes les conditions sont réunies, ouvre une PR documentaire pour validation et contrôle GitHub Actions. Aucune fusion, aucun développement ni mission Codex sans autorisation distincte.
