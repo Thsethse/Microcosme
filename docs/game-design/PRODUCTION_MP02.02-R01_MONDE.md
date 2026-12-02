@@ -28,3 +28,6 @@ P01 deux lieux de naissance utilisables, six fondateurs identifiés, positions c
 > Formalise mes arbitrages dans GitHub conformément au protocole documentaire permanent, actualise le document directeur MP02 et vérifie leur concordance. Si tous les arbitrages sont validés, passe à MP02.03 — Temps et actions. Aucun développement, aucune fusion ni mission Codex.
 
 Six options A acquises ; P01–P06 restent à produire.
+
+## Index des capacités logiques (repères documentaires)
+CM01 terrain/lieux ; CM02 positions ; CM03 lecture état réel ; CM04 observation filtrée ; CM05 projection joueur ; CM06 passage/accès ; CM07 mutation et résultat ; CM08 capture/restauration. Index de synthèse, sans nouvelle API ni nouvel arbitrage.
