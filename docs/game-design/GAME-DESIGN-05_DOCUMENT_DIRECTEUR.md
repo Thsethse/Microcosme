@@ -242,3 +242,175 @@ PR92 tête 76052e994249a6fb77fdd0094a1535e7b42c5870 fusionnable, aucun run assoc
 
 ## Validation du porteur
 A01 à A12 validés individuellement. Remarques : Aucune. GD05.06 autorisé en conception uniquement. Aucun développement ni Codex.
+
+---
+
+# GD-05.06-R01 — Consolidation de la feuille de route
+Statut : proposition non validée. GD05.05 validé 12/12 sans remarque ; 75 arbitrages cumulés. Sources GD04.01–08 (112 arbitrages), GD03.04/05, GD05.00–05. Aucun développement ni Codex.
+## Feuille de route de référence
+T00 MP01–02 diagnostic et contrats ; T01 MP03–04 genèse ; T02 MP05–06 autonomie ; T03 MP07–08 histoires ; T04 MP09–10 intervention ; T05 MP11–12 réciprocité ; T06 MP13–14 progression et recette. Ordre cumulatif validé, pas parcours imposé. Contrats MP et niveaux Codex dans GD05.05. Pas de calendrier ni budget inventé.
+## Matrice de traçabilité GD04
+112 identifiants uniques vérifiés dans les huit sources ; destinations proposées ci-dessous. Couverture documentaire de planification, pas certification de faisabilité ni preuve de réalisation. Les textes sources et R02 font autorité. Les destinations multiples et registre indiquent contribution ou préservation, pas validation anticipée.
+| Arbitrage | Source | Destination |
+|---|---|---|
+| GD04.01.A01 | [Source](GD-04.01-R01_PROMESSE_LUDIQUE.md) | T06 |
+| GD04.01.A02 | [Source](GD-04.01-R01_PROMESSE_LUDIQUE.md) | T01–06 |
+| GD04.01.A03 | [Source](GD-04.01-R01_PROMESSE_LUDIQUE.md) | T03 |
+| GD04.01.A04 | [Source](GD-04.01-R01_PROMESSE_LUDIQUE.md) | T02–05 |
+| GD04.01.A05 | [Source](GD-04.01-R01_PROMESSE_LUDIQUE.md) | T02–06 |
+| GD04.01.A06 | [Source](GD-04.01-R01_PROMESSE_LUDIQUE.md) | T01–06 |
+| GD04.01.A07 | [Source](GD-04.01-R01_PROMESSE_LUDIQUE.md) | T05 |
+| GD04.01.A08 | [Source](GD-04.01-R01_PROMESSE_LUDIQUE.md) | T06 |
+| GD04.01.A09 | [Source](GD-04.01-R01_PROMESSE_LUDIQUE.md) | T00–06 / registre |
+| GD04.01.A10 | [Source](GD-04.01-R01_PROMESSE_LUDIQUE.md) | T01–06 |
+| GD04.02.A01 | [Source](GD-04.02-R01_COMMENCEMENT.md) | T01 |
+| GD04.02.A02 | [Source](GD-04.02-R01_COMMENCEMENT.md) | T00–01 / ED01 |
+| GD04.02.A03 | [Source](GD-04.02-R01_COMMENCEMENT.md) | T01 |
+| GD04.02.A04 | [Source](GD-04.02-R01_COMMENCEMENT.md) | T01 / ED02 |
+| GD04.02.A05 | [Source](GD-04.02-R01_COMMENCEMENT.md) | T01 |
+| GD04.02.A06 | [Source](GD-04.02-R01_COMMENCEMENT.md) | T01 |
+| GD04.02.A07 | [Source](GD-04.02-R01_COMMENCEMENT.md) | T01 / G02 |
+| GD04.02.A08 | [Source](GD-04.02-R01_COMMENCEMENT.md) | T01 |
+| GD04.02.A09 | [Source](GD-04.02-R01_COMMENCEMENT.md) | T01–03 |
+| GD04.02.A10 | [Source](GD-04.02-R01_COMMENCEMENT.md) | T01 |
+| GD04.02.A11 | [Source](GD-04.02-R01_COMMENCEMENT.md) | T01/05 |
+| GD04.02.A12 | [Source](GD-04.02-R01_COMMENCEMENT.md) | T01 |
+| GD04.03.A01 | [Source](GD-04.03-R01_PREMIERES_MINUTES.md) | T01–02 |
+| GD04.03.A02 | [Source](GD-04.03-R01_PREMIERES_MINUTES.md) | T01–02 |
+| GD04.03.A03 | [Source](GD-04.03-R01_PREMIERES_MINUTES.md) | T02–04 |
+| GD04.03.A04 | [Source](GD-04.03-R01_PREMIERES_MINUTES.md) | T02–03 |
+| GD04.03.A05 | [Source](GD-04.03-R01_PREMIERES_MINUTES.md) | T02–03 |
+| GD04.03.A06 | [Source](GD-04.03-R01_PREMIERES_MINUTES.md) | T02–06 |
+| GD04.03.A07 | [Source](GD-04.03-R01_PREMIERES_MINUTES.md) | T02–03 |
+| GD04.03.A08 | [Source](GD-04.03-R01_PREMIERES_MINUTES.md) | T02–03 |
+| GD04.03.A09 | [Source](GD-04.03-R01_PREMIERES_MINUTES.md) | T03 |
+| GD04.03.A10 | [Source](GD-04.03-R01_PREMIERES_MINUTES.md) | T02 |
+| GD04.03.A11 | [Source](GD-04.03-R01_PREMIERES_MINUTES.md) | T04 |
+| GD04.03.A12 | [Source](GD-04.03-R01_PREMIERES_MINUTES.md) | T01–06 |
+| GD04.03.A13 | [Source](GD-04.03-R01_PREMIERES_MINUTES.md) | T02–04 |
+| GD04.04.A01 | [Source](GD-04.04-R01_PREMIERES_HISTOIRES.md) | T03 |
+| GD04.04.A02 | [Source](GD-04.04-R01_PREMIERES_HISTOIRES.md) | T03 |
+| GD04.04.A03 | [Source](GD-04.04-R01_PREMIERES_HISTOIRES.md) | T03 |
+| GD04.04.A04 | [Source](GD-04.04-R01_PREMIERES_HISTOIRES.md) | T03/05 |
+| GD04.04.A05 | [Source](GD-04.04-R01_PREMIERES_HISTOIRES.md) | T02–03 |
+| GD04.04.A06 | [Source](GD-04.04-R01_PREMIERES_HISTOIRES.md) | T03 |
+| GD04.04.A07 | [Source](GD-04.04-R01_PREMIERES_HISTOIRES.md) | T03 |
+| GD04.04.A08 | [Source](GD-04.04-R01_PREMIERES_HISTOIRES.md) | T03 |
+| GD04.04.A09 | [Source](GD-04.04-R01_PREMIERES_HISTOIRES.md) | T03 |
+| GD04.04.A10 | [Source](GD-04.04-R01_PREMIERES_HISTOIRES.md) | T04–05 |
+| GD04.04.A11 | [Source](GD-04.04-R01_PREMIERES_HISTOIRES.md) | T03 |
+| GD04.04.A12 | [Source](GD-04.04-R01_PREMIERES_HISTOIRES.md) | T03 |
+| GD04.04.A13 | [Source](GD-04.04-R01_PREMIERES_HISTOIRES.md) | T03 |
+| GD04.05.A01 | [Source](GD-04.05-R01_RELATION_DIVINE.md) | T05 |
+| GD04.05.A02 | [Source](GD-04.05-R01_RELATION_DIVINE.md) | T01/05 |
+| GD04.05.A03 | [Source](GD-04.05-R01_RELATION_DIVINE.md) | T05 |
+| GD04.05.A04 | [Source](GD-04.05-R01_RELATION_DIVINE.md) | T05 |
+| GD04.05.A05 | [Source](GD-04.05-R01_RELATION_DIVINE.md) | T04–05 |
+| GD04.05.A06 | [Source](GD-04.05-R01_RELATION_DIVINE.md) | T05 |
+| GD04.05.A07 | [Source](GD-04.05-R01_RELATION_DIVINE.md) | T05 / ED14 |
+| GD04.05.A08 | [Source](GD-04.05-R01_RELATION_DIVINE.md) | T05 |
+| GD04.05.A09 | [Source](GD-04.05-R01_RELATION_DIVINE.md) | T04–06 |
+| GD04.05.A10 | [Source](GD-04.05-R01_RELATION_DIVINE.md) | T05–06 |
+| GD04.05.A11 | [Source](GD-04.05-R01_RELATION_DIVINE.md) | ED13 |
+| GD04.05.A12 | [Source](GD-04.05-R01_RELATION_DIVINE.md) | T04–05 / ED15 |
+| GD04.05.A13 | [Source](GD-04.05-R01_RELATION_DIVINE.md) | T04 |
+| GD04.05.A14 | [Source](GD-04.05-R01_RELATION_DIVINE.md) | T05 |
+| GD04.05.A15 | [Source](GD-04.05-R01_RELATION_DIVINE.md) | T05 |
+| GD04.05.A16 | [Source](GD-04.05-R01_RELATION_DIVINE.md) | T04–06 |
+| GD04.05.A17 | [Source](GD-04.05-R01_RELATION_DIVINE.md) | T04–06 |
+| GD04.05.A18 | [Source](GD-04.05-R01_RELATION_DIVINE.md) | T04–06 |
+| GD04.06.A01 | [Source](GD-04.06-R01_PROGRESSION.md) | T02–06 |
+| GD04.06.A02 | [Source](GD-04.06-R01_PROGRESSION.md) | T04–06 |
+| GD04.06.A03 | [Source](GD-04.06-R01_PROGRESSION.md) | T06 |
+| GD04.06.A04 | [Source](GD-04.06-R01_PROGRESSION.md) | T06 |
+| GD04.06.A05 | [Source](GD-04.06-R01_PROGRESSION.md) | T06 |
+| GD04.06.A06 | [Source](GD-04.06-R01_PROGRESSION.md) | T06 |
+| GD04.06.A07 | [Source](GD-04.06-R01_PROGRESSION.md) | T04–06 |
+| GD04.06.A08 | [Source](GD-04.06-R01_PROGRESSION.md) | T04–06 |
+| GD04.06.A09 | [Source](GD-04.06-R01_PROGRESSION.md) | T04–05 |
+| GD04.06.A10 | [Source](GD-04.06-R01_PROGRESSION.md) | T06 / ED15 |
+| GD04.06.A11 | [Source](GD-04.06-R01_PROGRESSION.md) | T06 |
+| GD04.06.A12 | [Source](GD-04.06-R01_PROGRESSION.md) | T06 |
+| GD04.06.A13 | [Source](GD-04.06-R01_PROGRESSION.md) | T06 |
+| GD04.06.A14 | [Source](GD-04.06-R01_PROGRESSION.md) | T06 |
+| GD04.06.A15 | [Source](GD-04.06-R01_PROGRESSION.md) | T06 / ED11 |
+| GD04.07.A01 | [Source](GD-04.07-R01_PERIMETRE_JOUABLE.md) | T06 |
+| GD04.07.A02 | [Source](GD-04.07-R01_PERIMETRE_JOUABLE.md) | T01–02 / ED01 |
+| GD04.07.A03 | [Source](GD-04.07-R01_PERIMETRE_JOUABLE.md) | T01 |
+| GD04.07.A04 | [Source](GD-04.07-R01_PERIMETRE_JOUABLE.md) | T02 |
+| GD04.07.A05 | [Source](GD-04.07-R01_PERIMETRE_JOUABLE.md) | T03 |
+| GD04.07.A06 | [Source](GD-04.07-R01_PERIMETRE_JOUABLE.md) | T02–03 |
+| GD04.07.A07 | [Source](GD-04.07-R01_PERIMETRE_JOUABLE.md) | T05 |
+| GD04.07.A08 | [Source](GD-04.07-R01_PERIMETRE_JOUABLE.md) | T04–05 |
+| GD04.07.A09 | [Source](GD-04.07-R01_PERIMETRE_JOUABLE.md) | T04–05 |
+| GD04.07.A10 | [Source](GD-04.07-R01_PERIMETRE_JOUABLE.md) | T04–05 |
+| GD04.07.A11 | [Source](GD-04.07-R01_PERIMETRE_JOUABLE.md) | T06 |
+| GD04.07.A12 | [Source](GD-04.07-R01_PERIMETRE_JOUABLE.md) | T06 |
+| GD04.07.A13 | [Source](GD-04.07-R01_PERIMETRE_JOUABLE.md) | T06 |
+| GD04.07.A14 | [Source](GD-04.07-R01_PERIMETRE_JOUABLE.md) | T01–06 |
+| GD04.07.A15 | [Source](GD-04.07-R01_PERIMETRE_JOUABLE.md) | registre ED |
+| GD04.07.A16 | [Source](GD-04.07-R01_PERIMETRE_JOUABLE.md) | GD05.01–05 |
+| GD04.08.A01 | [Source](GD-04.08-R01_CRITERES_REUSSITE.md) | T01–06 |
+| GD04.08.A02 | [Source](GD-04.08-R01_CRITERES_REUSSITE.md) | T06 |
+| GD04.08.A03 | [Source](GD-04.08-R01_CRITERES_REUSSITE.md) | T06 |
+| GD04.08.A04 | [Source](GD-04.08-R01_CRITERES_REUSSITE.md) | T06 |
+| GD04.08.A05 | [Source](GD-04.08-R01_CRITERES_REUSSITE.md) | T06 |
+| GD04.08.A06 | [Source](GD-04.08-R01_CRITERES_REUSSITE.md) | T06 |
+| GD04.08.A07 | [Source](GD-04.08-R01_CRITERES_REUSSITE.md) | T06 |
+| GD04.08.A08 | [Source](GD-04.08-R01_CRITERES_REUSSITE.md) | T02–06 |
+| GD04.08.A09 | [Source](GD-04.08-R01_CRITERES_REUSSITE.md) | T00–06 |
+| GD04.08.A10 | [Source](GD-04.08-R01_CRITERES_REUSSITE.md) | T01–06 |
+| GD04.08.A11 | [Source](GD-04.08-R01_CRITERES_REUSSITE.md) | T06 |
+| GD04.08.A12 | [Source](GD-04.08-R01_CRITERES_REUSSITE.md) | T06 |
+| GD04.08.A13 | [Source](GD-04.08-R01_CRITERES_REUSSITE.md) | T01–06 |
+| GD04.08.A14 | [Source](GD-04.08-R01_CRITERES_REUSSITE.md) | T06 |
+| GD04.08.A15 | [Source](GD-04.08-R01_CRITERES_REUSSITE.md) | GD05.06 |
+## Couverture de recette
+| Tranche | FJ principaux | REC | CR ciblés |
+|---|---|---|---|
+| T01 | 01–03 | 01, 07 partiel | 01 |
+| T02 | 01,03,05 | 02 | 02–04 |
+| T03 | 04,05 | 03 | 03–06 |
+| T04 | 05,07 | 04 | 07 |
+| T05 | 06,07 | 05 | 07–08 |
+| T06 | 01–08 | 01–07 | 01–10 |
+FD06/07 et G01–06 transversales : identité, possibilités physiques, autonomie, intégrité/restauration, preuves/archives/tests, réversibilité/références. CR chacun >=2/3, aucune compensation ; non évalué distinct de 0 ; recette technique, fonctionnelle et ludique, iPad physique et extérieure (3–5 indicatif), interactions FJ, diversité stratégique et causalité. Aucun résultat attesté.
+## Risques et décisions ouvertes
+GD03-R01–10 conservés : prototypes séparés (MP01–03), approfondissement prématuré (PS et contrats), opacité (MP06/08/11), combinatoire (périmètre), iPad (chaque tranche), incompatibilité données (MP01–03), perte vision (CR), perte arbitrages (protocole), crédits (effort ciblé), fonctionnement confondu avec plaisir (recettes). QT01–06 diagnostic MP01, contrats MP02, preuves au raccordement ; pas de résolution prétendue. Besoins/privation/mortalité avant MP05 ; dimensions individuelles et relationnelles avant MP07 ; pouvoirs et faisabilité avant MP09/12 ; coûts/récupération avant MP10/12 ; critères reconnaissance avant MP13. Valeurs et seuils techniques ouverts.
+## Conditions de lancement
+GD05.07 : synthèse, conformité des sources et décisions, registre, dossier migration MP01, diff documentaire et CI de tête finale, autorisation distincte de fusion GD05. PR92 non fusionnée : tête 76052e994249a6fb77fdd0094a1535e7b42c5870 fusionnable, aucun run associé ; autorisation conditionnelle maintenue. Avant production, régulariser CI ou obtenir décision explicite sur une procédure alternative, sans présenter absence de CI comme réussite. Vérifier continuité main/GD05 et référence GD02 acceptée ; aucune fusion implicite. MP01 diagnostic sans code, effort élevé prévisionnel, lancement distinct après clôture ; MP02 et développement non autorisés.
+## Arbitrages proposés
+A01 Retenir T00–06 et MP01–14 comme feuille de route de référence, adaptable sur justification.
+A02 Retenir matrice de traçabilité 112 arbitrages GD04, sources prioritaires, couverture documentaire distincte de preuve.
+A03 Retenir couverture FJ/REC/CR et garanties G01–06, critères finaux inchangés.
+A04 Adopter registre ED01–16 évolutif ; déclencheurs de réexamen sans autorisation implicite.
+A05 Confirmer générateur obligatoire futur et effets réels matière obligatoires ; préserver dès T00/T01.
+A06 Maintenir risques GD03-R01–10 et questions QT01–06, décisions détaillées avant missions concernées.
+A07 Maintenir absence de calendrier/budget arbitraire ; effort Codex réévalué avant chaque mission.
+A08 Conditionner lancement à clôture documentaire, continuité Git et traitement explicite CI PR92, aucune fusion anticipée.
+A09 Première mission MP01 diagnostic sans code, autorisation distincte, niveau élevé prévisionnel.
+A10 Après validation passer à GD05.07, sans développement ni Codex.
+
+---
+
+# GAME-DESIGN-05 — Registre des engagements différés
+Statut : proposition de consolidation, non validation nouvelle des engagements antérieurs. Aucun développement. Les échéances sont des déclencheurs de réexamen, pas des dates ni des autorisations.
+| ID | Engagement / source | Préservation immédiate | Réexamen proposé |
+|---|---|---|---|
+| ED01 | Générateur de monde obligatoire, GD04.02 A02 R02 | T00 contrat monde compatible, T01 monde préparé provisoire | Après T06 ou nécessité démontrée et autorisation |
+| ED02 | Effets réels matière originelle obligatoires, GD04.02 A04 R02 | T01 origine persistante, pas de formule inventée | Lorsque caractéristiques habitants suffisamment définies ; nature/intensité/transmission à arbitrer |
+| ED03 | Biologie approfondie suspendue, GD03.04/GD04.07 | PS02 minimum seulement | Après T06 ou besoin bloquant justifié |
+| ED04 | Reproduction et généalogie | Identités stables et continuité | Après T06, chantier autorisé |
+| ED05 | Enfance et vieillissement | Préserver patrimoine adulte et extensibilité | Après T06 |
+| ED06 | Civilisations complexes | Autonomie et interactions | Après T06 |
+| ED07 | Religions organisées, autels, mythologies | Relation divine non transactionnelle | Après T06 |
+| ED08 | Dons héréditaires | Famille lignée préservée conceptuellement | Après T06 |
+| ED09 | Arbre complet de pouvoirs | E03, trois pouvoirs cibles | Après T06 |
+| ED10 | Simulation planétaire, exploration étendue, écosystèmes, climat, biotopes exhaustifs | Monde de référence extensible | Après T06 |
+| ED11 | Incarnation effective | T06 feuille de route et fondations historiques | Après T06, conditions de victoire à définir |
+| ED12 | Nouveau pouvoir comme récompense R03, GD04.07 | Récompense initiale R01+R02 | Après T06 |
+| ED13 | Transmission croyances entre habitants et générations, GD04.05 A11 | T05 dimensionnement interindividuel selon besoin ; pas d'adhésion garantie | T05 pour minimum ; générations après T06 |
+| ED14 | Diversité prières, GD04.05 A07 | Prière motivée, préserver demandes matérielles/personnelles, interrogations, gratitude | T05 minimum ; enrichissement ultérieur |
+| ED15 | Familles extensibles monde/individu/connaissance/lignée et axes diversité/intensité/précision/efficacité, GD04.05 A12, GD04.06 A10 | T04–06 ne pas fermer extension | Selon besoins après T06 |
+| ED16 | Atelier de conception et acquis artistiques, GD04.02 A07, G02/G05 | Conserver atelier et archives, interface jeu réorganisable | T00–01 puis futurs travaux autorisés |
+Sources : GD04.02 R02, GD04.05, GD04.06, GD04.07 section 9, GD03.05, GD05.03–05. Les réserves historiques GD02 ne sont pas des fonctionnalités différées : elles restent limites de preuve acceptées. Registre évolutif, non exhaustivité historique prétendue. Aucun engagement ne vaut autorisation de développement.
