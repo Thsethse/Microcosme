@@ -1,5 +1,5 @@
 # PRODUCTION — Clôture GD05 et contrat MP01-R01
-Date : 2 décembre 2026. Statut : clôture documentaire GD05 fusionnée ; contrat MP01 proposé, non autorisé à l'exécution. Aucun développement ni Codex lancé.
+Date : 2 décembre 2026. Statut : clôture documentaire GD05 fusionnée ; contrat MP01 intégralement validé, non autorisé à l'exécution. Aucun développement ni Codex lancé.
 
 ## 1. Addendum de clôture et migration définitive
 Le porteur déclare : « Je valide la clôture de GAME-DESIGN-05 et j'autorise la fusion de la PR #95 après les dernières vérifications de continuité documentaire et technique. Formalise la clôture définitive sur GitHub, puis prépare le contrat détaillé de MP01 — Diagnostic technique de convergence. Aucun développement ni lancement de mission Codex sans autorisation explicite. »
@@ -33,4 +33,8 @@ G01 identité persistante ; G02 possibilités physiques validées ; G03 autonomi
 5. Contrôler diff exclusivement Markdown, liens et références, concordance avec directeur et sources ; réutiliser tests existants, CI de PR requise. Pas de relance systématique de toutes les suites hors CI ; justifier toute vérification ciblée nécessaire, ne pas supprimer de tests. Pas de preview ni recette physique nouvelle pour un diagnostic sans code ; définir les futures preuves iPad et recettes intégrées, sans les déclarer réussies.
 6. Recette porteur : chaque QT traitée ou incertitude explicitement bloquante, chaque C documentée, recommandation compréhensible avec alternatives, garanties et exclusions respectées, aucune affirmation sans preuve. Soumettre les décisions techniques ; MP02 uniquement après validation et autorisation distinctes.
 
-Niveau Codex recommandé : élevé (comparaison interarchitectures, identités et persistance, causalité et performances), une mission ciblée ; pas d'effort extra élevé par défaut. Niveau actuel : aucun. Contrat proposé, aucun lancement.
+Niveau Codex recommandé : élevé (comparaison interarchitectures, identités et persistance, causalité et performances), une mission ciblée ; pas d'effort extra élevé par défaut. Niveau actuel : aucun. Contrat validé, aucun lancement.
+
+## 3. Validation du porteur — 2 décembre 2026
+« Je valide intégralement le contrat MP01-R01 — Diagnostic technique de convergence. Vérifie les derniers contrôles GitHub Actions et formalise ma validation dans GitHub. Prépare ensuite la mission Codex de niveau élevé, prête à être copiée, en respectant strictement le contrat validé. Aucun lancement automatique, aucune modification du code et aucune anticipation de MP02. »
+Validation intégrale du périmètre, méthode, garanties, livrables et recette. Niveau élevé retenu pour la mission future. Autorisation de préparation uniquement ; exécution non autorisée. Nouveau contrôle des runs push pour 8dde74cf20ac758ba36f38e9845679f248bf3c74 et 4ceb50afd05f3b7d9c52f7ab6c540c3cc2867581 : aucun run retourné par le connecteur. CI post-fusion non attestée ; condition de lancement maintenue. Aucun code ni Codex lancé.
