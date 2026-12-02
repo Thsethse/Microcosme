@@ -8,3 +8,10 @@ Statut : pérennisation de la méthode demandée par le porteur après GAME-DESI
 6. À la clôture, produire synthèse, rapport de conformité (comparaison aux sources originales, lacunes explicites) et dossier de migration. Distinguer conformité structurelle et fidélité exhaustive ; ne jamais certifier sans preuve.
 7. À la reprise, consulter les sources GitHub et les réserves héritées avant toute nouvelle proposition. Maintenir les engagements différés et garanties de préservation.
 GitHub constitue la mémoire documentaire de référence ; les conversations restent les espaces de réflexion. Les autorisations de développement, Codex et fusion restent distinctes. Aucun développement autorisé par ce protocole.
+
+## Publication des previews de recette physique
+Règle validée par le porteur dans MP03-PUBLICATION-01 : toute livraison nécessitant une recette physique sur iPad doit fournir une preview GitHub Pages indépendante de la fusion de la PR technique, accompagnée d'un manifeste de provenance.
+- Préparer un paquet de publication isolé issu du commit exact livré, avec toutes ses dépendances et ressources ; préserver le comportement fonctionnel et les previews historiques. Le manifeste identifie le commit source, les fichiers et leurs empreintes vérifiables.
+- Publier par commit distinct limité au paquet de preview sur main, conformément aux précédents BIO-SOCLE-03 et BIO-SOCLE-04, sans modifier la source GitHub Pages ni fusionner la PR technique. Autorisation de publication distincte requise.
+- Vérifier la fidélité du paquet, la résolution des dépendances, GitHub Actions, le déploiement et l'accessibilité réelle avant de présenter la preview comme prête. La recette Safari iPad physique et l'autorisation de fusion restent distinctes. Si la fidélité ne peut être établie, arrêter avant publication et signaler le blocage.
+- Aucun développement fonctionnel ni lancement Codex n'est autorisé par cette règle.
