@@ -1,5 +1,6 @@
 name: Non-régression
 on:
+  workflow_dispatch:
   pull_request:
   push:
     branches: [main]
