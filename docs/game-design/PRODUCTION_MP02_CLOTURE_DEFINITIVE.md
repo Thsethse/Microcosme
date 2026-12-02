@@ -1,0 +1,3 @@
+# MP02 — Clôture documentaire après fusion
+PR #97 fusionnée, commit 532d9fd6bf143f2338a5d6bcd26aa4084b914171 ; CI PR #342 success. 40 arbitrages et E01/V01–V05 validés ; réserves résiduelles explicitement acceptées. Aucun nouvel audit, aucun code ni Codex. Contrôle post-fusion à confirmer avant lancement MP03.
+Sources : [clôture préparatoire](PRODUCTION_MP02_CLOTURE_PREPARATOIRE.md), [directeur](PRODUCTION_MP02_DOCUMENT_DIRECTEUR.md), [conformité](PRODUCTION_MP02_RAPPORT_CONFORMITE.md), [migration MP03](PRODUCTION_MP03_DOSSIER_MIGRATION.md). MP03 : préparation uniquement, Codex recommandé élevé, autorisation distincte requise. Biologie approfondie et générateur monde suspendus.
