@@ -33,7 +33,7 @@ module.exports = async function verifyMP03(browser, origin) {
   const errors = [];
   const page = await context.newPage();
   page.on("pageerror", (e) => errors.push(e.message));
-  const url = origin + "/Microcosme/preview/mp03-r01/?mesures";
+  const url = origin + "/Microcosme/preview/mp03-dev/?mesures";
   try {
     await page.goto(url);
     await visible(page);

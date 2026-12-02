@@ -3,7 +3,7 @@ const { chromium, webkit } = require("playwright");
 const os = require("node:os");
 
 const origin = process.argv[2] ?? "http://127.0.0.1:3000";
-const url = origin + "/preview/mp03-r01/?mesures";
+const url = origin + "/preview/mp03-dev/?mesures";
 const viewport = { width: 1180, height: 820 };
 const options = { viewport, deviceScaleFactor: 2, hasTouch: true, reducedMotion: "no-preference" };
 const categories = ["manuel", "manuel", "procédural", "procédural", "mixte", "mixte"];

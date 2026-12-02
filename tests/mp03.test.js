@@ -2,8 +2,8 @@ const assert = require("node:assert/strict");
 const test = require("node:test");
 const village = require("../cognition.js");
 
-const game = import("../preview/mp03-r01/game.mjs");
-const territory = import("../preview/mp03-r01/territory.mjs");
+const game = import("../preview/mp03-dev/game.mjs");
+const territory = import("../preview/mp03-dev/territory.mjs");
 const canon = import("../bio-yeux-01/resident.mjs");
 
 function allocator() {
