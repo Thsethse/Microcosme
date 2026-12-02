@@ -1,5 +1,5 @@
 # MP02.04-R01 — Contrat minimal des événements et de la causalité
-Statut : proposition ouverte. Sources : [MP01 QT03/QT05/C03/C05](PRODUCTION_MP01-R01_RAPPORT.md), [FD04/FD05](GD-05.02-R01_FONDATIONS.md), [D04](PRODUCTION_MP01-R01_VALIDATION_R02.md), [migration](PRODUCTION_MP02_DOSSIER_MIGRATION.md), [temps](PRODUCTION_MP02.03-R01_TEMPS_ACTIONS.md). Aucun nouvel audit.
+Statut : 6/6 validés, option A, sans réserve. Sources : [MP01 QT03/QT05/C03/C05](PRODUCTION_MP01-R01_RAPPORT.md), [FD04/FD05](GD-05.02-R01_FONDATIONS.md), [D04](PRODUCTION_MP01-R01_VALIDATION_R02.md), [migration](PRODUCTION_MP02_DOSSIER_MIGRATION.md), [temps](PRODUCTION_MP02.03-R01_TEMPS_ACTIONS.md). Aucun nouvel audit.
 ## Acquis et limites
 Village : raisons, chroniques, souvenirs et expériences influençant décisions ; provenance commune incomplète. I1/V1 : facteurs et tirages, tentative, résultat, apprentissage référencés ; limites historiques 512 événements V1/256 matériels, détails purgés signalés, cause matérielle chaînée seulement si retournée et disponible. Ces plafonds ne sont pas des seuils du jeu. Rejeu ciblé distinct de l'histoire durable. Trois niveaux d'omniscience hérités, aucune redéfinition.
 ## Arbitrages
@@ -15,3 +15,16 @@ Village : raisons, chroniques, souvenirs et expériences influençant décisions
 Émettre une fois un événement correspondant à transition validée ou tentative/résultat distinct ; référencer temps, acteurs et cibles, faits et liens attestés ; conserver jalons et acquis utiles, gérer expiration explicite ; projeter selon droits de connaissance ; inspection sans mutation ; restaurer références avec état cohérent. Pas de catalogue exhaustif, seuils, algorithme de narration, format stockage, règles de foi ou nouveaux pouvoirs imposés. MP02.05 traite persistance ; MP02.06 coût et recette.
 ## Preuves futures
 P01 dernière ressource : deux tentatives, un effet, refus distinct, liens authentiques ; P02 mutation joueur puis découverte locale et apprentissage modifiant choix, pas de causalité inventée ; P03 deux habitants interprètent différemment ou ne perçoivent pas, aucune foi automatique ; P04 purge détail transitoire sans perdre jalon/acquis ni réattribuer référence, inconnu explicite ; P05 inspection selon omniscience héritée, aucune mutation/RNG/fuite agent ; P06 reprise et rejeu ciblé des causes disponibles, non-régression et coût iPad physique distinct Linux. Aucun test exécuté. Codex futur élevé, actuel aucun.
+
+## Retour original du porteur
+> Retour MP02.04-R01 :
+> A01 — Validé — option A
+> A02 — Validé — option A
+> A03 — Validé — option A
+> A04 — Validé — option A
+> A05 — Validé — option A
+> A06 — Validé — option A
+> Remarques : Aucune
+> Formalise mes arbitrages dans GitHub conformément au protocole documentaire permanent, actualise le document directeur MP02 et vérifie leur concordance. Si tous les arbitrages sont validés, passe à MP02.05 — Persistance. Aucun développement, aucune fusion ni mission Codex.
+
+Six options A acquises ; P01–P06 restent à produire.
