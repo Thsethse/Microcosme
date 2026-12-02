@@ -9,7 +9,7 @@ Toutes preuves futures, aucune exécutée. Les P des documents individuels reste
 | Q05 persistance | .01:P02,P04,P05 ; .02:P05 ; .03:P06 ; .04:P04,P06 ; .05:P01–P06 | Aller-retour, erreurs, interruption, quota, versions, références, onglets, archives, export/import, RNG |
 | Q06 performance | .01:P06 ; .02:P06 ; .03:P07 ; .04:P06 ; .05:P07 | QT06 §8 intégral : coûts isolés puis combinés, froid/chaud, normal/accéléré, gestes, cycle de vie, distributions et ressources |
 | Q07 qualité | .01:P06 ; .02:P06 ; .03:P07 ; .04:P06 ; .05:P07 | Non-régression, CI finale, iPad physique, critères ludiques selon tranche |
-## Émergence (clarification E01 proposée)
+## Émergence (clarification E01 validée)
 T : fixtures contrôlées pour invariants, jamais preuve d'émergence. R : état initial, graine, version et interventions externes fixés, agents libres ; rejeu ciblé. V : varier graines et conditions, comparer adaptation, diversité, effets inattendus, inspecter causes ; ne pas imposer trajectoire, relation ou histoire. Un résultat absent n'est pas automatiquement un échec si non exigé par invariant ; rapporter limites, ne pas sélectionner uniquement les réussites. Aucun nombre de graines ni seuil nouveau fixé.
 ## Recette
 Consigner exigence, scénario, révision, environnement, résultat, lien, limite ; réussi/échec/non attesté/non applicable justifié. QT06 §8 du rapport MP01 fait autorité pour toutes conditions et mesures. Linux automatisé distinct Safari physique ; matériel exact à confirmer. Regrouper exécutions, pas exigences ; preuves réparties selon MP03–06 et suite de la feuille de route, aucune anticipation. Bloquer si invariant ou preuve obligatoire manque ; réserve mineure explicitement acceptée. CI verte ne vaut pas autorisation de fusion.
