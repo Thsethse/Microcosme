@@ -21,3 +21,7 @@ Conversation courante accessible : validations GD02.10, GD02.11, proposition et 
 Restitution A01–A24 GD02.10, familles F01–F07, classifications, niveaux de profondeur, grille audit et réserves ajoutées aux quatre documents. Les matrices ne sont pas reconstituées artificiellement. Les identifiants R/Q de R01 sont signalés non certifiés.
 ## Lacunes résiduelles
 Textes intégraux GD02.01–11, matrices GD02.03 et GD02.10, correspondances exactes des registres GD02.11, modifications et validations individuelles à vérifier contre les originaux. GD02.12 visible mais non transcrit exhaustivement. La validation conceptuelle 12/12 demeure acquise. Clôture documentaire non prononcée. Aucun développement ni fusion.
+
+## Régularisation REG-01 — 2 décembre 2026
+Le porteur déclare : « J'accepte les limites de restitution historique de GD02. Prépare sa clôture documentaire et vérifie les conditions de fusion de la PR #92. »
+La réserve d'exhaustivité est acceptée explicitement ; elle demeure une limite de preuve, non une validation de matrices reconstruites. Les douze étapes conceptuelles restent validées. La clôture documentaire est préparée sur cette base, sans certification exhaustive ni autorisation de fusion. Les matrices GD02.03 et GD02.10 et correspondances R/Q GD02.11 restent non certifiées. Ne pas rouvrir les décisions attestées. Aucun développement ni Codex.
