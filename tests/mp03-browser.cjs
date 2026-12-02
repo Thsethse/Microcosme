@@ -25,6 +25,23 @@ const waitForStatus = (page, pattern) => page.waitForFunction(
 const visible = (page) => page.locator("#game").waitFor();
 const clock = ({ day, hour }) => (day - 1) * 24 + hour;
 
+const camera = (page) => page.evaluate(() => MicrocosmeMesures.camera());
+async function pinch(page, end) {
+  await page.locator("#map").evaluate((el, end) => {
+    const { x, y, width } = el.getBoundingClientRect();
+    const send = (type, pointerId, clientX) => el.dispatchEvent(new PointerEvent(type, {
+      pointerId, pointerType: "touch", clientX: x + clientX * width,
+      clientY: y + 100, button: 0, bubbles: true,
+    }));
+    send("pointerdown", 11, .31);
+    send("pointerdown", 12, .36);
+    send("pointermove", 12, end);
+    send("pointerup", 12, end);
+    send("pointermove", 11, .311);
+    send("pointerup", 11, .311);
+  }, end);
+}
+
 module.exports = async function verifyMP03(browser, origin) {
   const context = await browser.newContext({
     viewport: { width: 1180, height: 820 }, hasTouch: true, deviceScaleFactor: 2,
@@ -35,6 +52,12 @@ module.exports = async function verifyMP03(browser, origin) {
   page.on("pageerror", (e) => errors.push(e.message));
   const url = origin + "/Microcosme/preview/mp03-dev/?mesures";
   try {
+    // A real R01 save on the same origin remains readable by R02.
+    const historical = await context.newPage();
+    await historical.goto(origin + "/Microcosme/preview/mp03-r01/?mesures");
+    await visible(historical);
+    const r01 = await openSnapshot(historical);
+    await historical.close();
     await page.goto(url);
     await visible(page);
     const protectedKeys = ["microcosme-v03", "microcosme-v02", "microcosme-material-lab-v1",
@@ -42,6 +65,7 @@ module.exports = async function verifyMP03(browser, origin) {
     await page.evaluate((keys) => keys.forEach((key, index) => localStorage.setItem(key, "historique-" + index)), protectedKeys);
     const initial = await openSnapshot(page);
     assert.equal(initial.people.length, 6);
+    assert.deepEqual(initial, r01);
     assert.match(await page.locator("#clock").textContent(), /Pause/);
 
     for (const p of initial.people) {
@@ -71,17 +95,7 @@ module.exports = async function verifyMP03(browser, origin) {
     await page.mouse.up();
     assert.notEqual((await page.evaluate(() => MicrocosmeMesures.camera())).x, beforePan.x);
     const beforeZoom = await page.evaluate(() => MicrocosmeMesures.camera().zoom);
-    await page.locator("#map").evaluate((el) => {
-      const { x, y } = el.getBoundingClientRect();
-      const send = (type, pointerId, clientX) => el.dispatchEvent(new PointerEvent(type, {
-        pointerId, pointerType: "touch", clientX: x + clientX, clientY: y + 100, button: 0, bubbles: true,
-      }));
-      send("pointerdown", 11, 100);
-      send("pointerdown", 12, 210);
-      send("pointermove", 12, 300);
-      send("pointerup", 12, 300);
-      send("pointerup", 11, 100);
-    });
+    await pinch(page, .90);
     assert.ok((await page.evaluate(() => MicrocosmeMesures.camera().zoom)) > beforeZoom);
 
     await page.locator("#edge").click();
@@ -90,6 +104,21 @@ module.exports = async function verifyMP03(browser, origin) {
     assert.ok(initial.people.some((p) => p.resident.identity.id === selected));
     await page.locator("#follow").click();
     assert.equal(await page.locator("#follow").getAttribute("aria-pressed"), "true");
+    for (let i = 0; i < 10; i++) await page.locator("#zoom-in").click();
+    const closeUp = await camera(page);
+    const birthPosition = initial.people.find((p) => p.resident.identity.id === selected).position;
+    assert.equal(closeUp.zoom, 6);
+    assert.ok(closeUp.y < birthPosition.y + .5 - 51 / 32);
+    assert.ok(closeUp.y + closeUp.height > birthPosition.y + .5 + 5 / 32);
+    assert.equal(await page.locator("#follow").getAttribute("aria-pressed"), "true");
+    for (let i = 0; i < 10; i++) await page.locator("#zoom-out").click();
+    assert.ok((await camera(page)).zoom < 1);
+    assert.equal(await page.locator("#follow").getAttribute("aria-pressed"), "true");
+    await pinch(page, .98);
+    assert.equal((await camera(page)).zoom, 6);
+    assert.equal(await page.locator("#follow").getAttribute("aria-pressed"), "true");
+    await page.locator("#zoom-out").click();
+    const chosenZoom = (await camera(page)).zoom;
     await page.locator("#play").click();
     await page.waitForFunction((initialHour) =>
       JSON.parse(MicrocosmeMesures.snapshot()).hour !== initialHour, initial.hour);
@@ -105,6 +134,21 @@ module.exports = async function verifyMP03(browser, origin) {
     await sleep(350);
     assert.equal(clock(await openSnapshot(page)), clock(stopped));
     assert.match(await page.locator("#clock").textContent(), /Pause/);
+
+    assert.equal((await camera(page)).zoom, chosenZoom);
+    assert.equal(await page.locator("#follow").getAttribute("aria-pressed"), "true");
+    await page.locator("#follow").click();
+    assert.equal(await page.locator("#follow").getAttribute("aria-pressed"), "false");
+    await page.locator("#follow").click();
+    await page.locator("#home").click();
+    assert.equal(await page.locator("#follow").getAttribute("aria-pressed"), "false");
+    await page.locator("#follow").click();
+    const dragBox = await page.locator("#map").boundingBox();
+    await page.mouse.move(dragBox.x + dragBox.width * .4, dragBox.y + dragBox.height * .4);
+    await page.mouse.down();
+    await page.mouse.move(dragBox.x + dragBox.width * .55, dragBox.y + dragBox.height * .4, { steps: 4 });
+    await page.mouse.up();
+    assert.equal(await page.locator("#follow").getAttribute("aria-pressed"), "false");
 
     await page.locator("#witness").click();
     const fieldPixels = async () => {
@@ -200,7 +244,7 @@ module.exports = async function verifyMP03(browser, origin) {
     assert.deepEqual(await openSnapshot(page), JSON.parse(backup));
     assert.equal((await stored(page)).raw, "?");
     assert.deepEqual(errors, []);
-    console.log(`${browser.browserType().name()} MP03 V01–V06/V08 · projection, terrain, tactile injecté, reprise et protections OK`);
+    console.log(`${browser.browserType().name()} MP03 R02 · zoom et suivi, compatibilité R01, terrain, reprise et protections OK`);
   } finally {
     await context.close();
   }

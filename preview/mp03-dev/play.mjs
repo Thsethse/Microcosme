@@ -153,7 +153,9 @@ async function start() {
     refresh();
   }
   function run() {
-    timer = setInterval(tick, 600 / speed);
+    const interval = 600 / speed;
+    map.setStepDuration(interval);
+    timer = setInterval(tick, interval);
     refresh();
   }
   play.addEventListener("click", () => {
