@@ -34,3 +34,8 @@ Statut : A01–A12 intégralement validés par le porteur. Demande complémentai
 « Je,valide les arbitrages. Pourquoi gd04 n’est pas clos? Traite maintenant les points de vigilance avant de continuer »
 ## Réserves
 GD04 conceptuellement clos ; PR #94 ouverte, fusion non autorisée, CI à vérifier. GD02 PR #92 brouillon ; matrices originales GD02.03/10 et correspondances R/Q non certifiées. Ne pas inventer. Aucun développement ni Codex. Niveau actuel : aucun.
+
+## Régularisation du 2 décembre 2026
+REG-01 : « J'accepte les limites de restitution historique de GD02. Prépare sa clôture documentaire et vérifie les conditions de fusion de la PR #92. » Acceptation enregistrée dans les trois documents GD02 ; PR92 sortie du brouillon, mergeable=true, cinq Markdown exclusivement, tête 132e172e0b20971f628b0cc6cdf48a4787046e3d. CI de l'ancienne tête réussie, nouvelle tête non encore attestée. Fusion non autorisée. Réserves de preuve maintenues.
+REG-02 : « J'autorise la fusion de la PR #94 après réussite de tous les contrôles. » CI #46765345661 success, diff 13 Markdown, mergeable=true, fusion confirmée dc1a5ab31726ed9e37c42484a0e6d69aa253e3f1 ; documents vérifiés dans main. GD04 clos.
+GD05.01 reste suspendue jusqu'à régularisation technique GD02. Aucun développement ni Codex.
