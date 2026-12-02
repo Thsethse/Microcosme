@@ -25,3 +25,6 @@ Textes intégraux GD02.01–11, matrices GD02.03 et GD02.10, correspondances exa
 ## Régularisation REG-01 — 2 décembre 2026
 Le porteur déclare : « J'accepte les limites de restitution historique de GD02. Prépare sa clôture documentaire et vérifie les conditions de fusion de la PR #92. »
 La réserve d'exhaustivité est acceptée explicitement ; elle demeure une limite de preuve, non une validation de matrices reconstruites. Les douze étapes conceptuelles restent validées. La clôture documentaire est préparée sur cette base, sans certification exhaustive ni autorisation de fusion. Les matrices GD02.03 et GD02.10 et correspondances R/Q GD02.11 restent non certifiées. Ne pas rouvrir les décisions attestées. Aucun développement ni Codex.
+
+## REG-03 — Autorisation conditionnelle
+Le porteur autorise la fusion de la PR #92 après réussite de tous les contrôles. La révision précédente 132e172e0b20971f628b0cc6cdf48a4787046e3d ne présentait aucun run ni check ; cette mise à jour documentaire sur PR prête pour examen vise à déclencher le contrôle pull_request synchronize. Aucune modification du code.
