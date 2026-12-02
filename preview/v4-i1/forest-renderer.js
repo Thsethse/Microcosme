@@ -4,7 +4,12 @@
   const F = root.ForestModel,
     I = root.MicrocosmeIsland,
     G = root.MicrocosmeGraphics;
-  async function create(canvas) {
+  async function create(canvas, {
+    assetPath = "assets/forest/",
+    paintGround,
+    paintPerson,
+    paintObject,
+  } = {}) {
     const ctx = canvas.getContext("2d"),
       images = new Map(),
       hidden = new Set(),
@@ -28,7 +33,7 @@
             };
             image.onerror = () =>
               reject(new Error("Ressource indisponible : " + key));
-            image.src = "assets/forest/" + key + ".svg?v=v4-i1-1";
+            image.src = assetPath + key + ".svg?v=v4-i1-1";
           }),
       ),
     );
@@ -274,6 +279,7 @@
         return;
       }
       ctx.drawImage(cache, F.area.x * 32, F.area.y * 32);
+      paintGround?.(ctx, camera);
       // Surface currents are presentation-only and stop with reduced motion.
       const phase = reduced ? 0 : Math.floor(time / 300) % 4;
       ctx.fillStyle = "#a2ded0";
@@ -307,13 +313,19 @@
           p.y < camera.y + camera.height + 5
         );
       };
-      layers.ground
-        .filter(visible)
-        .forEach((e) => drawObject(e.object, "shadow"));
+      for (const e of layers.ground.filter(visible)) {
+        if (paintObject) paintObject(ctx, e.object, e.type, () => drawObject(e.object, "shadow"));
+        else drawObject(e.object, "shadow");
+      }
       lastLayers = layers.volumes.filter(visible);
       for (const e of lastLayers) {
-        if (e.type === "person") drawPerson(e.person, selected);
-        else drawObject(e.object, e.type === "object" ? "volume" : e.type);
+        if (e.type === "person") {
+          if (paintPerson) paintPerson(ctx, e.person, selected);
+          else drawPerson(e.person, selected);
+        } else if (paintObject) {
+          paintObject(ctx, e.object, e.type, () =>
+            drawObject(e.object, e.type === "object" ? "volume" : e.type));
+        } else drawObject(e.object, e.type === "object" ? "volume" : e.type);
       }
     }
     function minimap(canvas, camera, poses, kind) {

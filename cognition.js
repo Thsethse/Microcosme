@@ -1,10 +1,11 @@
 (function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory();
-  else root.MicrocosmeCognition = factory();
-})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  const legacyGrid = { ...factory(), grid: factory };
+  if (typeof module === "object" && module.exports) module.exports = legacyGrid;
+  else root.MicrocosmeCognition = legacyGrid;
+})(typeof globalThis !== "undefined" ? globalThis : this, function (width, height, options) {
   "use strict";
-  const W = 12,
-    SIZE = 108;
+  const W = width ?? 12, H = height ?? 9;
+  const { obstacles = false } = options ?? {};
   const kinds = { farm: "field", wood: "tree", rest: "home" };
   const labels = {
     farm: "Récolter de la nourriture",
@@ -20,6 +21,7 @@
     wood: "Stock communal de bois",
     explore: "Exploration",
   };
+  const SIZE = W * H;
   const cell = (v) => Number.isInteger(v) && v >= 0 && v < SIZE;
   const distance = (a, b) =>
     Math.abs((a % W) - (b % W)) +
@@ -41,7 +43,8 @@
   }
   function eligible(p, task, target) {
     if (!cell(target)) return false;
-    if (task === "explore") return target !== p.pos;
+    if (task === "explore")
+      return target !== p.pos && (!obstacles || p.memory.terrain[target]?.kind !== "blocked");
     const seen = p.memory.terrain[target];
     if (!seen || seen.kind !== kinds[task]) return false;
     const result = p.memory.experiences[task + ":" + target];
@@ -55,16 +58,16 @@
     if (task === "explore") {
       positions = Array.from({ length: SIZE }, (_, i) => i).filter(
         (i) =>
-          i !== p.pos &&
+          eligible(p, task, i) &&
           (!p.memory.terrain[i] || p.memory.terrain[i].kind === null),
       );
       if (!positions.length)
         positions = Array.from({ length: SIZE }, (_, i) => i).filter(
-          (i) => i !== p.pos && !p.memory.visited.includes(i),
+          (i) => eligible(p, task, i) && !p.memory.visited.includes(i),
         );
       if (!positions.length)
         positions = Array.from({ length: SIZE }, (_, i) => i).filter(
-          (i) => i !== p.pos,
+          (i) => eligible(p, task, i),
         );
     } else
       positions = Object.keys(p.memory.terrain)
@@ -157,6 +160,8 @@
         reason:
           "Fatigue : aucune maison connue utilisable, se repose sur place",
       };
+    if (!candidate)
+      return { task: "rest", target: null, need, reason: "Aucun passage connu utilisable" };
     const reason =
       task === "explore"
         ? need === "farm"
