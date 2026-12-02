@@ -1,5 +1,5 @@
 # MP02.02-R01 — Contrat minimal du monde
-Statut : proposition ouverte. Sources : [QT04/C04](PRODUCTION_MP01-R01_RAPPORT.md), [D02 option A](PRODUCTION_MP01-R01_VALIDATION_R02.md), [FD02](GD-05.02-R01_FONDATIONS.md), [PS06](GD-05.03-R01_PROFONDEUR.md), [identité](PRODUCTION_MP02.01-R01_IDENTITE.md), [ED01/10](GAME-DESIGN-05_REGISTRE_ENGAGEMENTS.md). Aucun nouvel audit.
+Statut : 6/6 validés, option A, sans réserve. Sources : [QT04/C04](PRODUCTION_MP01-R01_RAPPORT.md), [D02 option A](PRODUCTION_MP01-R01_VALIDATION_R02.md), [FD02](GD-05.02-R01_FONDATIONS.md), [PS06](GD-05.03-R01_PROFONDEUR.md), [identité](PRODUCTION_MP02.01-R01_IDENTITE.md), [ED01/10](GAME-DESIGN-05_REGISTRE_ENGAGEMENTS.md). Aucun nouvel audit.
 ## Acquis
 Village grille 12×9, indices, Manhattan, ressources et mutations sauvegardées ; V3 positions space/x/y, terrain déterministe, atlas 41, passabilité et BFS, caméra/interpolation ; V4 fenêtre 48×30 depuis (24,12), décor distinct des objets atlas, Canvas couches, état recréé au chargement. Atlas non stock consommable. D02 territoire préparé Forêt des Sources, non réouvert.
 ## Arbitrages
@@ -15,3 +15,16 @@ Village grille 12×9, indices, Manhattan, ressources et mutations sauvegardées 
 Fournir terrain/lieux/positions et état initial ; lire état réel pour exécution, observation filtrée pour agents, projection pour joueur ; vérifier passage et accès ; appliquer mutation autorisée avec résultat ; capturer/restaurer état et références. Aucun nom API ni stockage imposé. Ressource épuisée indisponible ; décor seul non exploitable. Pas de règle de renouvellement, quantité, portée, surface finale, collision interagents ou ordre d'actions fixés. D01 repli conditionnel seulement.
 ## Preuves futures
 P01 deux lieux de naissance utilisables, six fondateurs identifiés, positions cohérentes entre vues ; P02 ressource réelle accessible, prélèvement/épuisement cohérents, décor non exploitable ; P03 obstacle et chemin bloqué, replanification sans fuite de connaissance ; P04 mutation visible et persistante, agent apprend uniquement via information accessible, invalidation ciblée ; P05 reprise terrain/ressources/positions sans recréation implicite ; P06 compatibilité du contrat avec données préparées indépendantes de leur provenance, non-régression V3/V4/village et recette iPad distincte Linux. Aucun test exécuté. Codex futur élevé, actuel aucun.
+
+## Retour original du porteur
+> Retour MP02.02-R01 :
+> A01 — Validé — option A
+> A02 — Validé — option A
+> A03 — Validé — option A
+> A04 — Validé — option A
+> A05 — Validé — option A
+> A06 — Validé — option A
+> Remarques : Aucune
+> Formalise mes arbitrages dans GitHub conformément au protocole documentaire permanent, actualise le document directeur MP02 et vérifie leur concordance. Si tous les arbitrages sont validés, passe à MP02.03 — Temps et actions. Aucun développement, aucune fusion ni mission Codex.
+
+Six options A acquises ; P01–P06 restent à produire.
