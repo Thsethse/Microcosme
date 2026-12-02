@@ -246,7 +246,7 @@ A01 à A12 validés individuellement. Remarques : Aucune. GD05.06 autorisé en c
 ---
 
 # GD-05.06-R01 — Consolidation de la feuille de route
-Statut : proposition non validée. GD05.05 validé 12/12 sans remarque ; 75 arbitrages cumulés. Sources GD04.01–08 (112 arbitrages), GD03.04/05, GD05.00–05. Aucun développement ni Codex.
+Statut : 10/10 validés par le porteur. GD05.05 validé 12/12 sans remarque ; 75 arbitrages cumulés. Sources GD04.01–08 (112 arbitrages), GD03.04/05, GD05.00–05. Aucun développement ni Codex.
 ## Feuille de route de référence
 T00 MP01–02 diagnostic et contrats ; T01 MP03–04 genèse ; T02 MP05–06 autonomie ; T03 MP07–08 histoires ; T04 MP09–10 intervention ; T05 MP11–12 réciprocité ; T06 MP13–14 progression et recette. Ordre cumulatif validé, pas parcours imposé. Contrats MP et niveaux Codex dans GD05.05. Pas de calendrier ni budget inventé.
 ## Matrice de traçabilité GD04
@@ -397,7 +397,7 @@ GD05.06 A01–A10 validés individuellement, remarques : Aucune. Registre ED01�
 ---
 
 # GAME-DESIGN-05 — Registre des engagements différés
-Statut : proposition de consolidation, non validation nouvelle des engagements antérieurs. Aucun développement. Les échéances sont des déclencheurs de réexamen, pas des dates ni des autorisations.
+Statut : registre adopté par le porteur en GD05.06, sans réouverture des engagements antérieurs. Aucun développement. Les échéances sont des déclencheurs de réexamen, pas des dates ni des autorisations.
 | ID | Engagement / source | Préservation immédiate | Réexamen proposé |
 |---|---|---|---|
 | ED01 | Générateur de monde obligatoire, GD04.02 A02 R02 | T00 contrat monde compatible, T01 monde préparé provisoire | Après T06 ou nécessité démontrée et autorisation |
@@ -420,3 +420,6 @@ Sources : GD04.02 R02, GD04.05, GD04.06, GD04.07 section 9, GD03.05, GD05.03–0
 
 ## Validation du porteur
 GD05.06 A01–A10 validés individuellement, remarques : Aucune. Registre ED01–16 adopté. GD05.07 autorisé ; aucune fusion supplémentaire, développement ou mission Codex.
+
+## GD05.07 — Clôture préparée
+85 arbitrages validés ; GD05.06 et registre adoptés. [Synthèse](GAME-DESIGN-05_SYNTHESE_CLOTURE.md), [rapport](GAME-DESIGN-05_RAPPORT_CONFORMITE.md), [migration MP01](PRODUCTION_MP01_DOSSIER_MIGRATION.md). Clôture Git et production conditionnelles ; PR92 sans CI, aucune fusion supplémentaire ni Codex.
