@@ -17,3 +17,7 @@ Les documents individuels condensent les échanges ; exemples et maquettes péda
 
 ## Sécurisation R02
 197 décisions recensées individuellement depuis les corpus directeurs (112 GD04, 85 GD05), voir [matrice](PRODUCTION_MP02_TRACABILITE_GD04_GD05.md). Les sept contrats individuels relus, 40 votes A et remarque E01 conservés. E01 et V01–V05 validés ; retour original dans directeur. Les 23 cibles Markdown relevées dans le diff existent (14 documents ajoutés relus et neuf sources externes vérifiées, directeurs GD04/05 également lus). Les destinations de la matrice sont des repères de préservation, pas des preuves ni une nouvelle feuille de route. Les réserves de comparaison aux conversations originales et de restitution des identifiants pédagogiques non récupérés restent ouvertes ; la vérification sémantique exhaustive des correspondances n'est pas certifiée. Ne pas ouvrir la PR tant que ces réserves bloquantes ne sont pas levées ou explicitement acceptées. Aucun test technique nouveau.
+
+## Acceptation des réserves et préparation de clôture
+Le porteur accepte explicitement les réserves documentaires résiduelles (fidélité aux conversations originales, identifiants pédagogiques et correspondances sémantiques non certifiées exhaustivement). Elles restent consignées mais ne bloquent plus la PR. Aucun nouvel audit exhaustif ; aucune fusion, aucun développement ni mission Codex sans autorisation distincte.
+Clôture définitive conditionnée à la CI finale, à l'autorisation distincte de fusion et au contrôle post-fusion.
