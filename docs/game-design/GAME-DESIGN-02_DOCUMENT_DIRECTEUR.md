@@ -26,3 +26,7 @@ GD03 audit de l'existant → GD04 première expérience jouable → GD05 feuille
 
 ## Rectification documentaire GD-02-SECURISATION-01
 La cartographie normative de lecture est celle des familles F01–F07 récupérées dans le registre GD02.10, et non le regroupement de présentation GD02.12. Le temps est transversal au savoir, à la puissance et à l'attention. Les niveaux N0–N3 de profondeur sont distincts des niveaux E0–E5 de preuve et intégration. Les matrices originales restent à récupérer ; voir rapport de conformité.
+
+## Régularisation REG-01 — 2 décembre 2026
+Le porteur déclare : « J'accepte les limites de restitution historique de GD02. Prépare sa clôture documentaire et vérifie les conditions de fusion de la PR #92. »
+La réserve d'exhaustivité est acceptée explicitement ; elle demeure une limite de preuve, non une validation de matrices reconstruites. Les douze étapes conceptuelles restent validées. La clôture documentaire est préparée sur cette base, sans certification exhaustive ni autorisation de fusion. Les matrices GD02.03 et GD02.10 et correspondances R/Q GD02.11 restent non certifiées. Ne pas rouvrir les décisions attestées. Aucun développement ni Codex.
