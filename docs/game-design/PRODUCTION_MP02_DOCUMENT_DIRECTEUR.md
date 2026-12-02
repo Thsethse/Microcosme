@@ -1,0 +1,11 @@
+# MP02 — Document directeur évolutif
+T00 — La première souche. Base df333246f134796f1843de1272c153b871c9b051. MP01 clôturée ; CI #339/#340/#341 success. Aucun développement, fusion ni Codex autorisé.
+Sources : [migration MP02](PRODUCTION_MP02_DOSSIER_MIGRATION.md), [rapport MP01](PRODUCTION_MP01-R01_RAPPORT.md), [R02](PRODUCTION_MP01-R01_VALIDATION_R02.md), [protocole](PROTOCOLE_DOCUMENTAIRE_PERMANENT.md), [fondations](GD-05.02-R01_FONDATIONS.md), [engagements](GAME-DESIGN-05_REGISTRE_ENGAGEMENTS.md), [feuille de route](GD-05.06-R01_FEUILLE_DE_ROUTE.md).
+## Suivi
+| Étape | Statut |
+|---|---|
+| [MP02.00-R01](PRODUCTION_MP02.00-R01_METHODE.md) | 5/5 validés A : étapes spécialisées, contrats minimaux, réemploi, preuve ciblée autorisée séparément, arrêt à suffisance ; aucune remarque |
+| [MP02.01-R01](PRODUCTION_MP02.01-R01_IDENTITE.md) | Proposition ouverte |
+| MP02.02–07 | À instruire |
+## Invariants
+D01–05 intangibles ; 112 GD04 et 85 GD05, G01–06, ED01–16, REG01 et autres références de migration maintenus. Sources détaillées et R02 font autorité. Pas de certification exhaustive ni de preuve intégrée présumée. Biologie approfondie et générateur monde suspendus. Codex recommandé élevé pour future mission autorisée, actuel aucun.
