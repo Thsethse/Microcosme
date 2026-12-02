@@ -19,3 +19,7 @@ MICROCOSME — GAME-DESIGN-03. Consulte les quatre documents GD02/GD03 dans docs
 
 ## Réserve actualisée GD-02-SECURISATION-01
 Les 24 arbitrages GD02.10 ont été restitués depuis un récapitulatif détaillé, pas depuis le texte original complet. Les matrices et correspondances exactes R/Q ne sont pas certifiées. Voir [rapport de conformité](GD-02-SECURISATION-01_RAPPORT_CONFORMITE.md). Ne pas prononcer la clôture exhaustive ni fusionner la PR sur cette base.
+
+## Régularisation REG-01 — 2 décembre 2026
+Le porteur déclare : « J'accepte les limites de restitution historique de GD02. Prépare sa clôture documentaire et vérifie les conditions de fusion de la PR #92. »
+La réserve d'exhaustivité est acceptée explicitement ; elle demeure une limite de preuve, non une validation de matrices reconstruites. Les douze étapes conceptuelles restent validées. La clôture documentaire est préparée sur cette base, sans certification exhaustive ni autorisation de fusion. Les matrices GD02.03 et GD02.10 et correspondances R/Q GD02.11 restent non certifiées. Ne pas rouvrir les décisions attestées. Aucun développement ni Codex.
