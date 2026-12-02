@@ -1,5 +1,5 @@
 # MP02.06-R01 — Contrat minimal de qualité
-Statut : 6/6 validés, option A ; remarque du porteur conservée, clarification soumise à confirmation en consolidation. Sources : MP01 rapport QT06 §8, C01–C05 §9, D05, migration MP02, FD07, G01–G06, GD04.08 et contrats MP02.01–05. Aucun nouvel audit.
+Statut : 6/6 validés, option A ; remarque du porteur conservée, clarification E01 validée. Sources : MP01 rapport QT06 §8, C01–C05 §9, D05, migration MP02, FD07, G01–G06, GD04.08 et contrats MP02.01–05. Aucun nouvel audit.
 ## Arbitrages
 | ID | Option A recommandée | Alternative B | Justification |
 |---|---|---|---|
@@ -23,5 +23,5 @@ Q01 C01 identité et projections en mouvement/inspection/restauration ; Q02 C02 
 > Remarques : Quand tu dis parcours commun, on est d’accord que les habitants suivrons un scénario? Si c’est le cas on ne teste pas l’émergence?
 > Formalise mes arbitrages dans GitHub conformément au protocole documentaire permanent, actualise le document directeur MP02 et vérifie leur concordance. Si tous les arbitrages sont validés, passe à MP02.07 — Consolidation. Prépare le contrat maître, la matrice des dépendances, le protocole de preuves mutualisées, le rapport de conformité et le dossier de migration vers MP03. Aucune fusion, aucun développement ni mission Codex.
 
-## Clarification proposée (P1/P2/G03)
-Parcours commun = conditions initiales, révision, graines et interventions externes reproductibles, jamais trajectoires, décisions ou relations imposées aux agents. Distinguer fixtures techniques ciblées, expériences autonomes reproductibles et expériences autonomes variées. Vérifier adaptation, diversité et conséquences causales sans exiger une histoire prédéterminée. Les fixtures forcées ne prouvent pas l'émergence. Six options A acquises ; clarification à confirmer en MP02.07 ; Q01–Q07 non exécutées.
+## Clarification validée (P1/P2/G03)
+Parcours commun = conditions initiales, révision, graines et interventions externes reproductibles, jamais trajectoires, décisions ou relations imposées aux agents. Distinguer fixtures techniques ciblées, expériences autonomes reproductibles et expériences autonomes variées. Vérifier adaptation, diversité et conséquences causales sans exiger une histoire prédéterminée. Les fixtures forcées ne prouvent pas l'émergence. Six options A acquises ; clarification validée en MP02.07 ; Q01–Q07 non exécutées.
