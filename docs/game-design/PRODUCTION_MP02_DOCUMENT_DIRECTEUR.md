@@ -9,6 +9,7 @@ Sources : [migration MP02](PRODUCTION_MP02_DOSSIER_MIGRATION.md), [rapport MP01]
 | [MP02.02-R01](PRODUCTION_MP02.02-R01_MONDE.md) | 6/6 validés A : monde commun, coordonnées logiques, fonctions explicites, perception limitée, mutation commune, territoire interchangeable ; aucune remarque |
 | [MP02.03-R01](PRODUCTION_MP02.03-R01_TEMPS_ACTIONS.md) | 6/6 validés A : temps commun, frontières décision/effets, mutation commune, arbitrage reproductible, intentions durables, hasard restaurable ; aucune remarque |
 | [MP02.04-R01](PRODUCTION_MP02.04-R01_EVENEMENTS_CAUSALITE.md) | 6/6 validés A : faits, causalité attestée, conservation sélective, connaissances séparées, conséquences divines émergentes, explications fidèles ; aucune remarque |
-| MP02.05–07 | À instruire |
+| [MP02.05-R01](PRODUCTION_MP02.05-R01_PERSISTANCE.md) | Proposition ouverte, 6 arbitrages |
+| MP02.06–07 | À instruire |
 ## Invariants
 D01–05 intangibles ; 112 GD04 et 85 GD05, G01–06, ED01–16, REG01 et autres références de migration maintenus. Sources détaillées et R02 font autorité. Pas de certification exhaustive ni de preuve intégrée présumée. Biologie approfondie et générateur monde suspendus. Codex recommandé élevé pour future mission autorisée, actuel aucun.
