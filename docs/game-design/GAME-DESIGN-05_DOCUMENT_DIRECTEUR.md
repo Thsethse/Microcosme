@@ -81,7 +81,7 @@ A01 à A11 : validés individuellement, sans remarque. GD-05.02 autorisé en con
 ---
 
 # GD-05.02-R01 — Fondations et dépendances
-Statut : proposition non validée. GD05.01 validé 11/11 sans remarque, concordance vérifiée. Sources : GD-05.01-R01_CARTOGRAPHIE.md ; GD-03.04-R01_ECARTS_DEPENDANCES_RISQUES.md ; GD-03.05-R01_ACQUIS_REUTILISABLES.md ; GD-04.07-R01_PERIMETRE_JOUABLE.md ; GD-04.08-R01_CRITERES_REUSSITE.md. Aucun développement ni Codex.
+Statut : 12/12 validés par le porteur. GD05.01 validé 11/11 sans remarque, concordance vérifiée. Sources : GD-05.01-R01_CARTOGRAPHIE.md ; GD-03.04-R01_ECARTS_DEPENDANCES_RISQUES.md ; GD-03.05-R01_ACQUIS_REUTILISABLES.md ; GD-04.07-R01_PERIMETRE_JOUABLE.md ; GD-04.08-R01_CRITERES_REUSSITE.md. Aucun développement ni Codex.
 ## Fondations proposées
 | ID | Fondation | Contrat fonctionnel | Acquis / convergence | Preuve future |
 |---|---|---|---|---|
@@ -110,3 +110,7 @@ A11 Préserver engagements différés ; aucune reprise biologie approfondie ou g
 A12 Passer après validation à GD05.03 profondeur suffisante, sans développement ni Codex.
 ## Vigilance
 PR92 tête 76052e994249a6fb77fdd0094a1535e7b42c5870, ouverte et fusionnable, aucun run associé au contrôle. Fusion non effectuée. GD05 parallèle autorisé.
+
+## Validation du porteur
+A01 à A12 validés individuellement. Remarque originale : « N’oublie pas de consigner les arbitrages et autres infos utiles comme on l’a fais jusque là si ça a du sens de le faire ».
+Maintien du protocole permanent : matrices, justifications, exemples, dépendances, réserves et engagements utiles conservés. GD05.03 autorisé en conception uniquement.
