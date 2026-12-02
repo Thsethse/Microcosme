@@ -1,5 +1,5 @@
 # GAME-DESIGN-05 — Registre des engagements différés
-Statut : proposition de consolidation, non validation nouvelle des engagements antérieurs. Aucun développement. Les échéances sont des déclencheurs de réexamen, pas des dates ni des autorisations.
+Statut : registre adopté par le porteur en GD05.06, sans réouverture des engagements antérieurs. Aucun développement. Les échéances sont des déclencheurs de réexamen, pas des dates ni des autorisations.
 | ID | Engagement / source | Préservation immédiate | Réexamen proposé |
 |---|---|---|---|
 | ED01 | Générateur de monde obligatoire, GD04.02 A02 R02 | T00 contrat monde compatible, T01 monde préparé provisoire | Après T06 ou nécessité démontrée et autorisation |
