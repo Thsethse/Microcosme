@@ -391,6 +391,9 @@ A08 Conditionner lancement à clôture documentaire, continuité Git et traiteme
 A09 Première mission MP01 diagnostic sans code, autorisation distincte, niveau élevé prévisionnel.
 A10 Après validation passer à GD05.07, sans développement ni Codex.
 
+## Validation du porteur
+GD05.06 A01–A10 validés individuellement, remarques : Aucune. Registre ED01–16 adopté. GD05.07 autorisé ; aucune fusion supplémentaire, développement ou mission Codex.
+
 ---
 
 # GAME-DESIGN-05 — Registre des engagements différés
@@ -414,3 +417,6 @@ Statut : proposition de consolidation, non validation nouvelle des engagements a
 | ED15 | Familles extensibles monde/individu/connaissance/lignée et axes diversité/intensité/précision/efficacité, GD04.05 A12, GD04.06 A10 | T04–06 ne pas fermer extension | Selon besoins après T06 |
 | ED16 | Atelier de conception et acquis artistiques, GD04.02 A07, G02/G05 | Conserver atelier et archives, interface jeu réorganisable | T00–01 puis futurs travaux autorisés |
 Sources : GD04.02 R02, GD04.05, GD04.06, GD04.07 section 9, GD03.05, GD05.03–05. Les réserves historiques GD02 ne sont pas des fonctionnalités différées : elles restent limites de preuve acceptées. Registre évolutif, non exhaustivité historique prétendue. Aucun engagement ne vaut autorisation de développement.
+
+## Validation du porteur
+GD05.06 A01–A10 validés individuellement, remarques : Aucune. Registre ED01–16 adopté. GD05.07 autorisé ; aucune fusion supplémentaire, développement ou mission Codex.
