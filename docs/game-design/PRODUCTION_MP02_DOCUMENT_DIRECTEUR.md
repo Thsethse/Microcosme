@@ -35,3 +35,7 @@ D01–05 intangibles ; 112 GD04 et 85 GD05, G01–06, ED01–16, REG01 et autres
 
 ## Sécurisation R02
 [Traçabilité individuelle des 197 arbitrages](PRODUCTION_MP02_TRACABILITE_GD04_GD05.md) enregistrée. E01/V01–V05 acquis. Rapport R02 complété ; réserves résiduelles explicites, clôture et PR conditionnelles. Aucun développement.
+
+## Acceptation des réserves et préparation de clôture
+Le porteur accepte explicitement les réserves documentaires résiduelles (fidélité aux conversations originales, identifiants pédagogiques et correspondances sémantiques non certifiées exhaustivement). Elles restent consignées mais ne bloquent plus la PR. Aucun nouvel audit exhaustif ; aucune fusion, aucun développement ni mission Codex sans autorisation distincte.
+Clôture définitive conditionnée à la CI finale, à l'autorisation distincte de fusion et au contrôle post-fusion.
