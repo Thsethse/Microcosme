@@ -57,6 +57,12 @@ module.exports = async function verifyMP03(browser, origin) {
     await historical.goto(origin + "/Microcosme/preview/mp03-r01/?mesures");
     await visible(historical);
     const r01 = await openSnapshot(historical);
+    // Navigate away to run R01's pagehide handler and observe release before opening R02.
+    await historical.goto(origin + "/Microcosme/preview/mp03-r01/play.css");
+    await historical.waitForFunction(async () => {
+      const locks = await navigator.locks.query();
+      return !locks.held.some(({ name }) => name === "microcosme-mp03-r01-partie");
+    });
     await historical.close();
     await page.goto(url);
     await visible(page);
