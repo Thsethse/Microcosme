@@ -11,6 +11,14 @@ Sources : [migration MP02](PRODUCTION_MP02_DOSSIER_MIGRATION.md), [rapport MP01]
 | [MP02.04-R01](PRODUCTION_MP02.04-R01_EVENEMENTS_CAUSALITE.md) | 6/6 validés A : faits, causalité attestée, conservation sélective, connaissances séparées, conséquences divines émergentes, explications fidèles ; aucune remarque |
 | [MP02.05-R01](PRODUCTION_MP02.05-R01_PERSISTANCE.md) | 6/6 validés A : instantané cohérent, frontières de sauvegarde, protection dernière copie, reprise en pause, patrimoine, autorité d’écriture unique ; aucune remarque |
 | [MP02.06-R01](PRODUCTION_MP02.06-R01_QUALITE.md) | 6/6 validés A : preuves proportionnées, parcours commun, mesures, recette physique, conditions de passage, mutualisation ; remarque sur émergence conservée, clarification à confirmer |
-| MP02.07 | Consolidation en préparation |
+| MP02.07 | Consolidation R01 livrée pour validation ; E01 à confirmer |
 ## Invariants
 D01–05 intangibles ; 112 GD04 et 85 GD05, G01–06, ED01–16, REG01 et autres références de migration maintenus. Sources détaillées et R02 font autorité. Pas de certification exhaustive ni de preuve intégrée présumée. Biologie approfondie et générateur monde suspendus. Codex recommandé élevé pour future mission autorisée, actuel aucun.
+
+## Consolidation R01
+- [PRODUCTION_MP02_CONTRAT_MAITRE_R01.md](PRODUCTION_MP02_CONTRAT_MAITRE_R01.md)
+- [PRODUCTION_MP02_MATRICE_DEPENDANCES.md](PRODUCTION_MP02_MATRICE_DEPENDANCES.md)
+- [PRODUCTION_MP02_PROTOCOLE_PREUVES.md](PRODUCTION_MP02_PROTOCOLE_PREUVES.md)
+- [PRODUCTION_MP02_RAPPORT_CONFORMITE.md](PRODUCTION_MP02_RAPPORT_CONFORMITE.md)
+- [PRODUCTION_MP03_DOSSIER_MIGRATION.md](PRODUCTION_MP03_DOSSIER_MIGRATION.md)
+40 arbitrages acquis ; clôture définitive non autorisée ; aucune fusion.
