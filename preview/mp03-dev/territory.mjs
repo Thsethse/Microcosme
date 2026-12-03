@@ -79,12 +79,13 @@ export function next(from, to, known) {
 }
 
 // Traverse actual connected terrain from the original MP03 starting cells.
-export function birthCells(place, count) {
+export function birthCells(place, count, origin = null) {
   if (!places.includes(place) || !place.cells.every(passable)) return [];
   const [first] = place.cells;
   const known = Array.from({ length: size }, (_, i) => passable(i) ? undefined : { kind: "blocked" });
   if (!place.cells.slice(1).every((cell) => next(first, cell, known) !== null)) return [];
-  const cells = new Set(place.cells);
+  if (origin !== null && (!passable(origin) || (origin !== first && next(first, origin, known) === null))) return [];
+  const cells = new Set(origin === null ? place.cells : [origin]);
   const queue = [...cells];
   for (let cursor = 0; cursor < queue.length && cells.size < count; cursor++) {
     for (const cell of adjacent(queue[cursor])) {

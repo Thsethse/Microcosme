@@ -5,7 +5,10 @@ const { execFileSync } = require("node:child_process");
 const { chromium, webkit } = require("playwright");
 
 const origin = process.argv[2] ?? "http://127.0.0.1:8765";
-const url = origin + "/preview/mp04-dev/?mesures";
+const sanctuary = process.env.MP04_EDITION === "r02";
+const entry = sanctuary ? "mp04-r02-dev" : "mp04-dev";
+const saveDatabase = sanctuary ? "microcosme-mp04-r02" : "microcosme-mp04-r01";
+const url = origin + "/preview/" + entry + "/?mesures";
 const engines = [chromium, webkit].filter((type) =>
   !process.env.BROWSERS || process.env.BROWSERS.split(",").includes(type.name()));
 
@@ -57,8 +60,8 @@ async function coldReopen(browser, options, story) {
   try {
     const page = await context.newPage();
     await page.goto(origin + "/preview/mp04-dev/genesis.css");
-    await page.evaluate((story) => new Promise((resolve, reject) => {
-      const open = indexedDB.open("microcosme-mp04-r01", 1);
+    await page.evaluate(({ story, saveDatabase }) => new Promise((resolve, reject) => {
+      const open = indexedDB.open(saveDatabase, 1);
       open.onerror = () => reject(open.error);
       open.onupgradeneeded = () => {
         for (const store of ["stories", "snapshots", "selection"]) open.result.createObjectStore(store);
@@ -74,7 +77,7 @@ async function coldReopen(browser, options, story) {
         commit.objectStore("snapshots").put({ revision: 1, raw: JSON.stringify(story), backup: null }, story.id);
         commit.objectStore("selection").put(story.id, "active");
       };
-    }), story);
+    }), { story, saveDatabase });
     await page.goto(url);
     await page.waitForFunction(() => window.MicrocosmeMesures?.samples.premièreApparition);
     const reopened = await page.evaluate(() => ({
@@ -88,6 +91,33 @@ async function coldReopen(browser, options, story) {
   } finally {
     await context.close();
   }
+}
+
+async function prepareSanctuary(page, click) {
+  for (let i = 0; i < 6; i++) {
+    await page.locator(`[data-slot="${i}"]`).click();
+    await page.locator('#matter-options [data-matter="terre"]').click();
+    if (i === 0) await click("manual-f");
+    else await click("generate");
+    await page.locator("#founder-name").fill(i ? "Soline" : "Aube");
+    if (i === 1) {
+      await page.locator('[data-family="pigment"]').click();
+      await page.getByRole("slider", { name: "Pigmentation", exact: true }).evaluate((slider) => {
+        slider.value = "42";
+        slider.dispatchEvent(new Event("input", { bubbles: true }));
+        slider.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    }
+    await click("validate-founder");
+  }
+  await click("after-overview");
+  await click("save");
+  await page.getByText("Partie sauvegardée.", { exact: true }).waitFor();
+  const bytes = await page.evaluate(() => new Blob([MicrocosmeMesures.snapshot()]).size);
+  await click("ritual");
+  await page.locator("#land-panel").waitFor();
+  await page.locator('[data-place="lisiere"]').click();
+  return bytes;
 }
 
 async function measure(browser, number) {
@@ -107,26 +137,30 @@ async function measure(browser, number) {
     page.on("dialog", (dialog) => dialog.accept());
     await page.goto(url);
     await wait();
-    await page.locator("[data-place=lisiere]").click();
-    await click("to-founders");
-    await page.locator('[data-slot="0"]').click();
-    await click("manual-f");
-    await page.locator("#founder-name").fill("Aube");
-    await page.locator("#matter").selectOption("terre");
-    await page.locator('[data-slot="1"]').click();
-    await click("generate");
-    await click("generate-name");
-    await page.locator("#matter").selectOption("bois");
-    const body = await page.locator("#appearance-editor > fieldset").getByLabel("Pigmentation", { exact: true }).inputValue();
-    await page.locator("#appearance-editor > fieldset").getByLabel("Pigmentation", { exact: true }).fill(Number(body) > 50 ? "40" : "60");
-    await page.locator("#appearance-editor > fieldset").getByLabel("Pigmentation", { exact: true }).press("Tab");
-    await click("fill");
-    await click("to-summary");
-    await click("back-founders");
-    await click("to-summary");
-    await click("save");
-    await page.getByText("Partie sauvegardée.", { exact: true }).waitFor();
-    const bytesGenèse = await page.evaluate(() => new Blob([MicrocosmeMesures.snapshot()]).size);
+    let bytesGenèse;
+    if (sanctuary) bytesGenèse = await prepareSanctuary(page, click);
+    else {
+      await page.locator("[data-place=lisiere]").click();
+      await click("to-founders");
+      await page.locator('[data-slot="0"]').click();
+      await click("manual-f");
+      await page.locator("#founder-name").fill("Aube");
+      await page.locator("#matter").selectOption("terre");
+      await page.locator('[data-slot="1"]').click();
+      await click("generate");
+      await click("generate-name");
+      await page.locator("#matter").selectOption("bois");
+      const body = await page.locator("#appearance-editor > fieldset").getByLabel("Pigmentation", { exact: true }).inputValue();
+      await page.locator("#appearance-editor > fieldset").getByLabel("Pigmentation", { exact: true }).fill(Number(body) > 50 ? "40" : "60");
+      await page.locator("#appearance-editor > fieldset").getByLabel("Pigmentation", { exact: true }).press("Tab");
+      await click("fill");
+      await click("to-summary");
+      await click("back-founders");
+      await click("to-summary");
+      await click("save");
+      await page.getByText("Partie sauvegardée.", { exact: true }).waitFor();
+      bytesGenèse = await page.evaluate(() => new Blob([MicrocosmeMesures.snapshot()]).size);
+    }
     await page.evaluate(() => {
       const skip = document.querySelector("#skip-breath");
       const observer = new MutationObserver(() => {

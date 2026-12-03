@@ -1,3 +1,4 @@
+import { renderResident } from "../../bio-yeux-01/resident.mjs";
 import { palette } from "../../bio-col-01/palette.mjs";
 import { adultBodies } from "../../bio-yeux-01/adult-body.mjs";
 import { ordinaryChoices } from "../../bio-yeux-01/catalogue.mjs";
@@ -46,7 +47,7 @@ function section(parent, title, collapsible = true) {
   return content;
 }
 
-function field(parent, label, value, settings, apply) {
+function mountField(parent, label, value, settings, apply) {
   const container = element("label", label);
   const control = element(settings.options ? "select" : "input");
   control.setAttribute("aria-label", label);
@@ -60,7 +61,7 @@ function field(parent, label, value, settings, apply) {
     control.checked = value;
     get = () => control.checked;
   } else if (typeof value === "number") {
-    control.type = "number";
+    control.type = settings.slider ? "range" : "number";
     control.min = settings.min;
     control.max = settings.max;
     control.step = settings.integer || (settings.unit === "" && settings.step === 1) ? 1 : "any";
@@ -72,6 +73,20 @@ function field(parent, label, value, settings, apply) {
     control.maxLength = 128;
     control.value = value;
     get = () => control.value;
+  }
+  if (control.type === "range") {
+    const display = element("output", String(value));
+    container.append(display);
+    let frame;
+    control.addEventListener("input", () => {
+      display.textContent = control.value;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => { if (control.isConnected) apply(get(), true); });
+    });
+    control.addEventListener("change", () => {
+      cancelAnimationFrame(frame);
+      queueMicrotask(() => { display.textContent = control.value; });
+    });
   }
   control.addEventListener("change", () => {
     if (control.checkValidity() && apply(get()) !== false) {
@@ -96,7 +111,35 @@ function button(parent, label, action) {
 
 const at = (data, path) => path.reduce((value, key) => value?.[key], data);
 
-export function mountAppearanceEditor(root, read, commit, swapBody, reportError) {
+export function mountAppearanceEditor(root, read, commit, swapBody, reportError, { family, live } = {}) {
+  let previewing = false;
+  function field(parent, label, value, settings, apply) {
+    mountField(parent, label, value, { ...settings, slider: Boolean(family) }, (value, preview) => {
+      previewing = Boolean(preview);
+      try { return apply(value); }
+      finally { previewing = false; }
+    });
+  }
+  const inFamily = (name) => !family || family === name;
+  function references(parent, title, alternatives, result, apply) {
+    const box = section(parent, title);
+    box.classList.add("visual-references");
+    let rendered = false;
+    box.parentElement.addEventListener("toggle", () => {
+      if (!box.parentElement.open || rendered) return;
+      rendered = true;
+      for (const [label, value] of alternatives) {
+        try {
+          const next = structuredClone(read());
+          result(next, value);
+          const choice = button(box, label, () => apply(value));
+          const thumbnail = element("span");
+          thumbnail.innerHTML = renderResident({ ...next, identity: { id: "reference" } });
+          choice.prepend(thumbnail);
+        } catch { /* The full catalogue remains available if a reference cannot fit this face. */ }
+      }
+    });
+  }
   function change(path, value, rebuild = false, apply = (value) => value) {
     try {
       const next = structuredClone(read());
@@ -105,10 +148,11 @@ export function mountAppearanceEditor(root, read, commit, swapBody, reportError)
       const result = apply(value);
       if (result === undefined) delete container[key];
       else container[key] = result;
+      if (previewing) { live?.(next); return true; }
       next.history.push({ target: path.join("."), source: "Modelage de la première souche" });
       return commit(next, rebuild);
     } catch (error) {
-      reportError(error.message);
+      if (!previewing) reportError(error.message);
       return false;
     }
   }
@@ -139,6 +183,11 @@ export function mountAppearanceEditor(root, read, commit, swapBody, reportError)
     const path = ["biology", "face", key];
     const box = group(parent, path, title, axes, normalize({}), normalize);
     if (presets) preset(box, "Préréglage", presets, (values) => change(path, values, true, normalize));
+    if (family && (key === "eyes" || key === "nose")) {
+      const samples = Object.values(presets).map(({ label, values }) => [label, values]);
+      references(box, "Références visuelles", samples, (next, values) => { next.biology.face[key] = normalize(values); },
+        (values) => change(path, values, true, normalize));
+    }
     if (extra) extra(box, path, () => at(read(), path) ?? normalize({}));
     if (at(read(), path)) button(box, "Rétablir le tracé de référence", () => change(path, undefined, true));
   }
@@ -238,111 +287,135 @@ export function mountAppearanceEditor(root, read, commit, swapBody, reportError)
   if (!appearance) return;
   const { biology, physical, voluntary } = appearance;
   const { body, skin } = biology;
-  const quick = section(root, "Ajustements rapides", false);
-  choose(quick, "Base adulte", body, options(adultBodies, "name"), swapBody);
   const hair = () => read().voluntary.hairstyle;
   const hairKey = `${hair().style}:${hair().arrangement}`;
-  choose(quick, "Coiffure", hairKey, hairstyles.some(([key]) => key === hairKey) ? hairstyles :
-    [[hairKey, hairKey], ...hairstyles], (key) => {
+  function setHair(key) {
     const [style, arrangement] = key.split(":");
     return change(["voluntary", "hairstyle"], { ...hair(), style, arrangement });
-  });
-  scalar(quick, ["biology", "naturalHairColor"], biology.naturalHairColor,
-    { label: "Couleur naturelle des cheveux", options: naturalHair });
-  scalar(quick, ["biology", "skin", "pigmentation"], skin.pigmentation, percentage("Pigmentation"));
-  scalar(quick, ["physical", "corpulence"], physical.corpulence ?? referenceCorpulence, percentage("Corpulence"));
-
-  const details = section(root, "Personnalisation détaillée");
-  const shape = section(details, "Morphologie");
-  group(shape, ["biology", "morphology"], "Forme du visage", morphology,
-    Object.fromEntries(Object.keys(morphology).map((key) => [key, 1])));
-  group(shape, ["biology", "structure"], "Ossature", structureControls, referenceStructure);
-  if (body === "adult-f") group(shape, ["physical", "chest"], "Poitrine", chestControls, referenceChest);
-  else group(shape, ["physical", "pectorals"], "Pectoraux", pectoralControls, referencePectorals);
-  group(shape, ["physical", "thoraxDetails"], "Détails du thorax", thoraxDetailControls, referenceThoraxDetails[body]);
-  group(shape, ["physical", "abdominals"], "Abdominaux", abdominalControls, referenceAbdominals);
-  scalar(shape, ["physical", "pubicHairLength"], physical.pubicHairLength ?? referencePubicHairLength,
-    percentage("Longueur de la pilosité pubienne"));
-
-  const colours = section(details, "Peau et cheveux");
-  choose(colours, "Repère de pigmentation", "", [["", "Choisir…"], ...skinReferences.map((ref) =>
-    [String(ref.position), ref.name ?? ref.label ?? String(ref.position)])], (value) =>
-    value && change(["biology", "skin", "pigmentation"], Number(value), true));
-  scalar(colours, ["biology", "skin", "tonality"], skin.tonality, percentage("Tonalité"));
-  scalar(colours, ["voluntary", "dye"], voluntary.dye ?? "",
-    { label: "Teinture", options: [["", "Aucune"], ...dyes] }, (value) => value || undefined);
-  for (const [key, label] of Object.entries({ accessories: "Accessoires", contrast: "Contraste", monochrome: "Monochrome" })) {
-    scalar(colours, ["voluntary", "hairstyle", key], hair()[key] ?? key !== "monochrome", { label });
+  }
+  const quick = section(root, family ? {
+    body: "Base et volume", pigment: "Peau", face: "Traits", hair: "Coiffure", details: "Finitions",
+  }[family] : "Ajustements rapides", false);
+  if (inFamily("body")) {
+      choose(quick, "Base adulte", body, options(adultBodies, "name"), swapBody);
+      scalar(quick, ["physical", "corpulence"], physical.corpulence ?? referenceCorpulence, percentage("Corpulence"));
+  }
+  if (inFamily("hair")) {
+      choose(quick, "Coiffure", hairKey, hairstyles.some(([key]) => key === hairKey) ? hairstyles :
+        [[hairKey, hairKey], ...hairstyles], setHair);
+      if (family) references(quick, "Références visuelles", [0, 9, 29, 49, 74, 109].map((i) => [hairstyles[i][1], hairstyles[i][0]]),
+        (next, key) => {
+          const [style, arrangement] = key.split(":");
+          next.voluntary.hairstyle = { ...hair(), style, arrangement };
+        }, setHair);
+  }
+  if (inFamily("pigment")) {
+      scalar(quick, ["biology", "naturalHairColor"], biology.naturalHairColor,
+        { label: "Couleur naturelle des cheveux", options: naturalHair });
+      scalar(quick, ["biology", "skin", "pigmentation"], skin.pigmentation, percentage("Pigmentation"));
   }
 
-  const head = section(details, "Yeux et traits du visage");
-  face(head, "Forme des yeux", "eyes", eyeControls, normalizeEyes, eyePresets);
-  face(head, "Iris", "iris", irisControls, normalizeIris, null, (panel, path, values) => {
-    const irisColours = irisPalette.map(({ id, label }) => [id, label]);
-    for (const [key, label, choices] of [
-      ["primary", "Couleur principale", irisColours], ["secondary", "Couleur secondaire", irisColours],
-      ["pupilShape", "Forme de la pupille", options(pupilShapes)], ["heterochromia", "Hétérochromie", options(heterochromias)],
-    ]) choose(panel, label, values()[key], choices, (value) =>
-      change(path, { ...values(), [key]: value }, false, normalizeIris));
-  });
-  const eyeDetails = section(head, "Paupières, cils et contours");
-  const detailPath = ["biology", "face", "details"];
-  const eyeValues = () => read().biology.face.details ?? normalizeDetails({});
-  const eyeLabels = { upper: "Pli supérieur", lower: "Pli inférieur", lashes: "Cils", shadows: "Cernes", contours: "Contours" };
-  for (const [key, axes] of Object.entries(detailControls)) {
-    const panel = section(eyeDetails, eyeLabels[key]);
-    for (const [axis, spec] of Object.entries(axes)) {
-      field(panel, spec.label, eyeValues()[key][axis], spec, (value) =>
-        change(detailPath, { ...eyeValues(), [key]: { ...eyeValues()[key], [axis]: value } }, false, normalizeDetails));
+  const details = family ? quick : section(root, "Personnalisation détaillée");
+  if (inFamily("body")) {
+    const shape = section(details, "Morphologie");
+    group(shape, ["biology", "structure"], "Ossature", structureControls, referenceStructure);
+    if (body === "adult-f") group(shape, ["physical", "chest"], "Poitrine", chestControls, referenceChest);
+    else group(shape, ["physical", "pectorals"], "Pectoraux", pectoralControls, referencePectorals);
+    group(shape, ["physical", "thoraxDetails"], "Détails du thorax", thoraxDetailControls, referenceThoraxDetails[body]);
+    group(shape, ["physical", "abdominals"], "Abdominaux", abdominalControls, referenceAbdominals);
+    scalar(shape, ["physical", "pubicHairLength"], physical.pubicHairLength ?? referencePubicHairLength,
+      percentage("Longueur de la pilosité pubienne"));
+
+  }
+  if (inFamily("pigment")) {
+    const colours = section(details, "Peau et cheveux");
+    choose(colours, "Repère de pigmentation", "", [["", "Choisir…"], ...skinReferences.map((ref) =>
+      [String(ref.position), ref.name ?? ref.label ?? String(ref.position)])], (value) =>
+      value && change(["biology", "skin", "pigmentation"], Number(value), true));
+    scalar(colours, ["biology", "skin", "tonality"], skin.tonality, percentage("Tonalité"));
+  }
+  if (inFamily("hair")) {
+    const colours = family ? quick : details;
+    scalar(colours, ["voluntary", "dye"], voluntary.dye ?? "",
+      { label: "Teinture", options: [["", "Aucune"], ...dyes] }, (value) => value || undefined);
+    for (const [key, label] of Object.entries({ accessories: "Accessoires", contrast: "Contraste", monochrome: "Monochrome" })) {
+      scalar(colours, ["voluntary", "hairstyle", key], hair()[key] ?? key !== "monochrome", { label });
     }
   }
-  if (biology.face.details) button(eyeDetails, "Rétablir le tracé de référence", () => change(detailPath, undefined, true));
-  face(head, "Sourcils", "brows", browControls, normalizeBrows, browPresets, (panel, path, values) => {
-    for (const [key, label] of Object.entries({ absent: "Sans sourcils", monobrow: "Monosourcil", slit: "Fente" })) {
-      field(panel, label, values()[key], {}, (value) => change(path, { ...values(), [key]: value }, false, normalizeBrows));
-    }
-    choose(panel, "Mode de coloration", values().colourMode, options(browColourModes), (colourMode) =>
-      change(path, { ...values(), colourMode }, false, normalizeBrows));
-    choose(panel, "Couleur indépendante", values().colour, dyes, (colour) =>
-      change(path, { ...values(), colour }, false, normalizeBrows));
-  });
-  face(head, "Nez", "nose", noseControls, normalizeNose, nosePresets, (panel, path, values) => {
-    preset(panel, "Niveau de détail", noseDetailPresets, (detail) =>
-      change(path, { ...values(), ...detail }, true, normalizeNose));
-  });
-  face(head, "Bouche et lèvres", "mouth", mouthControls, normalizeMouth, mouthPresets);
-
-  const beardPath = ["physical", "beard"];
-  const beardValues = () => read().physical.beard ?? normalizeBeard({});
-  const beard = group(details, beardPath, "Pilosité faciale", beardControls, beardValues(), normalizeBeard);
-  preset(beard, "Préréglage", beardPresets, (values) =>
-    change(beardPath, { ...beardValues(), ...values }, true, normalizeBeard));
-  scalar(beard, ["voluntary", "shaved"], voluntary.shaved ?? false, { label: "Rasage" });
-  for (const [key, label] of Object.entries(beardZones)) {
-    field(beard, label, beardValues().zones[key], {}, (value) => change(beardPath,
-      { ...beardValues(), zones: { ...beardValues().zones, [key]: value } }, false, normalizeBeard));
-  }
-  choose(beard, "Mode de coloration", beardValues().colourMode,
-    [["hair", "Identique aux cheveux"], ["darker", "Plus foncée"], ["independent", "Indépendante"]],
-    (colourMode) => change(beardPath, { ...beardValues(), colourMode }, false, normalizeBeard));
-  choose(beard, "Couleur indépendante", beardValues().colour, dyes,
-    (colour) => change(beardPath, { ...beardValues(), colour }, false, normalizeBeard));
-
-  marks(details, false);
-  marks(details, true);
-  list(details, ["acquired", "scars"], "Cicatrices", {
-    label: (_, index) => `Cicatrice ${index + 1}`,
-    normalize: normalizeScars, addLabel: "Ajouter une cicatrice", choices: options(scarPresets),
-    create: (type, items) => ({ id: nextId("s", items), ...scarPresets[type].values }),
-    fields(row, item, update) {
-      preset(row, "Préréglage", scarPresets, (values) => update({ mode: "line", sutures: false, ...values }, true));
-      choose(row, "Type", item.mode, [["line", "Linéaire"], ["patch", "Surfacique"]], (mode) => update({ mode }));
-      for (const [key, spec] of Object.entries(scarAxes)) {
-        field(row, spec.label, item[key], { ...spec, integer: key === "traces" }, (value) => update({ [key]: value }));
+  if (inFamily("face")) {
+    const head = section(details, "Yeux et traits du visage");
+    group(head, ["biology", "morphology"], "Forme du visage", morphology,
+      Object.fromEntries(Object.keys(morphology).map((key) => [key, 1])));
+    face(head, "Forme des yeux", "eyes", eyeControls, normalizeEyes, eyePresets);
+    face(head, "Iris", "iris", irisControls, normalizeIris, null, (panel, path, values) => {
+      const irisColours = irisPalette.map(({ id, label }) => [id, label]);
+      for (const [key, label, choices] of [
+        ["primary", "Couleur principale", irisColours], ["secondary", "Couleur secondaire", irisColours],
+        ["pupilShape", "Forme de la pupille", options(pupilShapes)], ["heterochromia", "Hétérochromie", options(heterochromias)],
+      ]) choose(panel, label, values()[key], choices, (value) =>
+        change(path, { ...values(), [key]: value }, false, normalizeIris));
+    });
+    face(head, "Sourcils", "brows", browControls, normalizeBrows, browPresets, (panel, path, values) => {
+      for (const [key, label] of Object.entries({ absent: "Sans sourcils", monobrow: "Monosourcil", slit: "Fente" })) {
+        field(panel, label, values()[key], {}, (value) => change(path, { ...values(), [key]: value }, false, normalizeBrows));
       }
-      field(row, "Sutures", item.sutures, {}, (sutures) => update({ sutures }));
-      field(row, "Graine de texture", item.seed, {}, (seed) => update({ seed }));
-    },
-  });
-  cosmetics(details);
+      choose(panel, "Mode de coloration", values().colourMode, options(browColourModes), (colourMode) =>
+        change(path, { ...values(), colourMode }, false, normalizeBrows));
+      choose(panel, "Couleur indépendante", values().colour, dyes, (colour) =>
+        change(path, { ...values(), colour }, false, normalizeBrows));
+    });
+    face(head, "Nez", "nose", noseControls, normalizeNose, nosePresets, (panel, path, values) => {
+      preset(panel, "Niveau de détail", noseDetailPresets, (detail) =>
+        change(path, { ...values(), ...detail }, true, normalizeNose));
+    });
+    face(head, "Bouche et lèvres", "mouth", mouthControls, normalizeMouth, mouthPresets);
+
+  }
+  if (inFamily("details")) {
+    const eyeDetails = section(details, "Paupières, cils et contours");
+    const detailPath = ["biology", "face", "details"];
+    const eyeValues = () => read().biology.face.details ?? normalizeDetails({});
+    const eyeLabels = { upper: "Pli supérieur", lower: "Pli inférieur", lashes: "Cils", shadows: "Cernes", contours: "Contours" };
+    for (const [key, axes] of Object.entries(detailControls)) {
+      const panel = section(eyeDetails, eyeLabels[key]);
+      for (const [axis, spec] of Object.entries(axes)) {
+        field(panel, spec.label, eyeValues()[key][axis], spec, (value) =>
+          change(detailPath, { ...eyeValues(), [key]: { ...eyeValues()[key], [axis]: value } }, false, normalizeDetails));
+      }
+  }
+    if (biology.face.details) button(eyeDetails, "Rétablir le tracé de référence", () => change(detailPath, undefined, true));
+    const beardPath = ["physical", "beard"];
+    const beardValues = () => read().physical.beard ?? normalizeBeard({});
+    const beard = group(details, beardPath, "Pilosité faciale", beardControls, beardValues(), normalizeBeard);
+    preset(beard, "Préréglage", beardPresets, (values) =>
+      change(beardPath, { ...beardValues(), ...values }, true, normalizeBeard));
+    scalar(beard, ["voluntary", "shaved"], voluntary.shaved ?? false, { label: "Rasage" });
+    for (const [key, label] of Object.entries(beardZones)) {
+      field(beard, label, beardValues().zones[key], {}, (value) => change(beardPath,
+        { ...beardValues(), zones: { ...beardValues().zones, [key]: value } }, false, normalizeBeard));
+  }
+    choose(beard, "Mode de coloration", beardValues().colourMode,
+      [["hair", "Identique aux cheveux"], ["darker", "Plus foncée"], ["independent", "Indépendante"]],
+      (colourMode) => change(beardPath, { ...beardValues(), colourMode }, false, normalizeBeard));
+    choose(beard, "Couleur indépendante", beardValues().colour, dyes,
+      (colour) => change(beardPath, { ...beardValues(), colour }, false, normalizeBeard));
+
+    marks(details, false);
+    marks(details, true);
+    list(details, ["acquired", "scars"], "Cicatrices", {
+      label: (_, index) => `Cicatrice ${index + 1}`,
+      normalize: normalizeScars, addLabel: "Ajouter une cicatrice", choices: options(scarPresets),
+      create: (type, items) => ({ id: nextId("s", items), ...scarPresets[type].values }),
+      fields(row, item, update) {
+        preset(row, "Préréglage", scarPresets, (values) => update({ mode: "line", sutures: false, ...values }, true));
+        choose(row, "Type", item.mode, [["line", "Linéaire"], ["patch", "Surfacique"]], (mode) => update({ mode }));
+        for (const [key, spec] of Object.entries(scarAxes)) {
+          field(row, spec.label, item[key], { ...spec, integer: key === "traces" }, (value) => update({ [key]: value }));
+        }
+        field(row, "Sutures", item.sutures, {}, (sutures) => update({ sutures }));
+        field(row, "Graine de texture", item.seed, {}, (seed) => update({ seed }));
+      },
+    });
+    cosmetics(details);
+  }
 }
