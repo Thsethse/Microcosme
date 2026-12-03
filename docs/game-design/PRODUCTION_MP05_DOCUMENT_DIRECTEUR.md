@@ -219,3 +219,12 @@ Dernières remarques: on n’as pas déterminé le temps que prend une action po
 
 Remarques ouvertes : durée de prélèvement distincte de consommation ; proposition assistant non validée cueillette 5 min simulées, sans inventaire complexe ; propriétés de ressource pilotant effets, durées et renouvellement, saisons ultérieures. Clarifier alimentation vs énergie : P01 fruit restaure alimentation, pas énergie de repos. Aucun changement silencieux.
 MP05.07 préparation documentaire autorisée uniquement.
+
+## MP05.07 — Dossier préparé, validation requise
+97 arbitrages acquis. Compléments C01–C04 proposés, non validés. Documents :
+- [PRODUCTION_MP05_CONTRAT_MAITRE_R01.md](PRODUCTION_MP05_CONTRAT_MAITRE_R01.md)
+- [PRODUCTION_MP05_PROFIL_P01.md](PRODUCTION_MP05_PROFIL_P01.md)
+- [PRODUCTION_MP05_MATRICE_CONFORMITE_R01.md](PRODUCTION_MP05_MATRICE_CONFORMITE_R01.md)
+- [PRODUCTION_MP05_RECETTE_IPAD_R01.md](PRODUCTION_MP05_RECETTE_IPAD_R01.md)
+- [PRODUCTION_MP05_MISSION_CODEX_R01.md](PRODUCTION_MP05_MISSION_CODEX_R01.md)
+Aucune autorisation de développement, publication, fusion ou Codex.
