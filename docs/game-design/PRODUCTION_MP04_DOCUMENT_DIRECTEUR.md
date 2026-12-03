@@ -36,3 +36,6 @@ Conception terminée : 21 arbitrages + 4 validations documentaires. Production n
 
 ## MP04-PUBLICATION-01 — Réception
 [Rapport de réception R01](PRODUCTION_MP04_RECEPTION_R01.md). PR100 brouillon, CI363 réussie, paquet 315 fichiers intègre selon empreintes et manifeste. Publication conditionnelle autorisée mais suspendue : comparaison source exhaustive et transfert fidèle non établis. Réserve WebKit maintenue, recette physique non attestée. Aucun changement main ni fusion.
+
+## MP04-R02.01 — Révision de l'expérience de genèse
+[Dimension originelle](PRODUCTION_MP04-R02.01_DIMENSION.md). Preview R01 accessible selon porteur, fonctionnement général et save/load confirmés ; recette détaillée et CR01 non attestés, réserve WebKit maintenue. Révision demandée pour immersion et ergonomie, sans réouverture des moteurs. A02–A06 validés : six plateformes et centre, vue globale/rapprochement, quatre états persistants, interactions décor, dimension réutilisable conceptuellement. A01 à modifier : référence d'ambiance A02, épurée, vectorielle, cosmique synthétique ; proposition R02 à confirmer. 5/6 validés. MP04-R02.02 en attente. Aucun développement, fusion ou Codex.
