@@ -16,7 +16,7 @@ const woodPositions = new Map(resources.filter((r) => r.kind === "tree")
     return [p.x + ":" + p.y, r.id];
   }));
 
-export async function makeMap({ canvas, minimap, view, targets, state, select, drawings, paintOverlay, pickCell, showActors }) {
+export async function makeMap({ canvas, minimap, view, targets, state, select, drawings, paintOverlay, pickCell, showActors, pose = (person) => person.position, paintResources }) {
   const pawns = new Map();
   const ids = new Map();
   const motion = Motion.create();
@@ -28,7 +28,7 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
   let request;
   let nextTime = 0;
   let onFrame;
-  const poses = () => showActors?.() === false ? [] : state().people.map((p) => ({ id: p.id, pos: p.position }));
+  const poses = () => showActors?.() === false ? [] : state().people.map((p) => ({ id: p.id, pos: pose(p) }));
   function overview() {
     // Match the V4 composition at close range and use a wider extent for both birthplaces.
     return { x: 25, y: 17, width: 36, height: 27, zoom: 16 / 36 };
@@ -50,6 +50,7 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
       const p = position(cell);
       ctx.drawImage(tile, p.x * 32, p.y * 32);
     }
+    paintResources?.(ctx, state());
   }
   function paintPerson(ctx, actor, current) {
     const x = (actor.pos.x + .5) * 32;

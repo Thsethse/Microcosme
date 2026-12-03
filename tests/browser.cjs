@@ -9,6 +9,7 @@ const path = require("node:path");
   const verifyMP03 = require("./mp03-browser.cjs");
   const verifyMP04 = require("./mp04-browser.cjs");
   const verifyR02 = require("./mp04-r02-browser.cjs");
+  const verifyMP05 = require("./mp05-browser.cjs");
   const server = http.createServer((req, res) => {
     const requestPath = new URL(req.url, "http://localhost").pathname.replace(/^\/Microcosme/, "");
     const name = requestPath.endsWith("/") ? requestPath.slice(1) + "index.html" : requestPath.slice(1);
@@ -214,6 +215,7 @@ const path = require("node:path");
         await verifyMP03(browser, "http://127.0.0.1:" + server.address().port);
         await verifyMP04(browser, "http://127.0.0.1:" + server.address().port);
         await verifyR02(browser, "http://127.0.0.1:" + server.address().port);
+        await verifyMP05(browser, "http://127.0.0.1:" + server.address().port);
         console.log(
           type.name() +
             ": interface tactile sous /Microcosme/, champ disparu, inspecteur sans mutation, mémoire restaurée, hors ligne et non-régression OK",

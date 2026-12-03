@@ -5,9 +5,10 @@ const { execFileSync } = require("node:child_process");
 const { chromium, webkit } = require("playwright");
 
 const origin = process.argv[2] ?? "http://127.0.0.1:8765";
-const sanctuary = process.env.MP04_EDITION === "r02";
-const entry = sanctuary ? "mp04-r02-dev" : "mp04-dev";
-const saveDatabase = sanctuary ? "microcosme-mp04-r02" : "microcosme-mp04-r01";
+const autonomy = process.env.MP05 === "1";
+const sanctuary = autonomy || process.env.MP04_EDITION === "r02";
+const entry = autonomy ? "mp05-dev" : sanctuary ? "mp04-r02-dev" : "mp04-dev";
+const saveDatabase = autonomy ? "microcosme-mp05-r01" : sanctuary ? "microcosme-mp04-r02" : "microcosme-mp04-r01";
 const url = origin + "/preview/" + entry + "/?mesures";
 const engines = [chromium, webkit].filter((type) =>
   !process.env.BROWSERS || process.env.BROWSERS.split(",").includes(type.name()));
@@ -71,11 +72,10 @@ async function coldReopen(browser, options, story) {
         const commit = db.transaction(["stories", "snapshots", "selection"], "readwrite");
         commit.oncomplete = () => { db.close(); resolve(); };
         commit.onabort = () => reject(commit.error);
-        commit.objectStore("stories").put({
-          id: story.id, revision: 1, phase: story.phase, place: story.event.place, savedAt: 1,
-        }, story.id);
-        commit.objectStore("snapshots").put({ revision: 1, raw: JSON.stringify(story), backup: null }, story.id);
-        commit.objectStore("selection").put(story.id, "active");
+        const { id, phase, event } = story.base ?? story;
+        commit.objectStore("stories").put({ id, revision: 1, phase, place: event.place, savedAt: 1 }, id);
+        commit.objectStore("snapshots").put({ revision: 1, raw: JSON.stringify(story), backup: null }, id);
+        commit.objectStore("selection").put(id, "active");
       };
     }), { story, saveDatabase });
     await page.goto(url);
@@ -175,8 +175,10 @@ async function measure(browser, number) {
     await click("first-breath");
     await page.waitForFunction(() => window.benchBirthPaused);
     const atBirth = await snapshot();
-    assert.equal(atBirth.world.people.length, 6);
-    assert.equal(atBirth.world.hour, 8);
+    const foundingWorld = (atBirth.base ?? atBirth).world;
+    assert.equal(foundingWorld.people.length, 6);
+    assert.equal(foundingWorld.hour, 8);
+    if (autonomy) assert.equal(atBirth.autonomy.time, 480);
     const coldResources = await resources();
     const fixed = await frames(2600);
     const row = page.locator("#residents button");
@@ -187,7 +189,10 @@ async function measure(browser, number) {
     await click("follow");
     const integrated = {};
     for (const speed of [1, 4]) {
-      if (speed === 4) await click("speed");
+      if (speed === 4) {
+        await click("speed");
+        if (autonomy) await click("speed");
+      }
       const before = (await samples()).pasSimulation?.length ?? 0;
       await click("play");
       const frameData = frames(3300);
@@ -246,6 +251,7 @@ async function measure(browser, number) {
 
 (async () => {
   const result = {
+    entry, saveDatabase,
     revision: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
     host: { platform: os.platform(), release: os.release(), arch: os.arch(), cpu: os.cpus()[0].model,
       availableParallelism: os.availableParallelism(), totalMemory: os.totalmem(), node: process.version },
