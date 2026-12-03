@@ -22,3 +22,12 @@ Projet à valider ; aucune preuve R02 exécutée. C01–C09 R01 restent normatif
 | C18 | R02.04 A07–08 : sauvegardes à chaque état, interruption, retour avant naissance, R01 peuplé jamais réincarné |
 | C19 | R02.05 A01–05 : continuité visuelle, tactile 44 px, paysage/portrait, aucun survol/débordement/conflit, préservation socle |
 Q02/Q05 prioritaires ; autres Q applicables, E01 fixtures/rejeu/variations. Bloquer invariant ou preuve obligatoire manquante ; réserve mineure acceptée explicitement seulement. C09 physique reste non attesté avant porteur. Aucun audit GD04/GD05.
+
+## Validation définitive du porteur — dossier MP04-R02
+D01 — Validé
+D02 — Validé
+D03 — Validé
+D04 — Validé
+Remarques : Aucune
+Retour original : « Formalise mes validations dans GitHub. Si tous les documents sont validés, prépare le prompt Codex intégré directement utilisable, avec les références GitHub exactes et le niveau de raisonnement. Prévois une autorisation explicite de publication conditionnelle dans le prompt. Aucune fusion ni lancement Codex. »
+37/37 arbitrages et 4/4 documents validés. Les mentions antérieures de projet à valider sont historiques. Préparation du prompt autorisée ; développement et publication seulement lors de la transmission explicite du prompt par le porteur. Aucun lancement ni fusion à ce stade. Réserves techniques maintenues.
