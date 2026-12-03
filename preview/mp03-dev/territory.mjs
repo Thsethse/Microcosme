@@ -78,6 +78,25 @@ export function next(from, to, known) {
   return null;
 }
 
+// Traverse actual connected terrain from the original MP03 starting cells.
+export function birthCells(place, count) {
+  if (!places.includes(place) || !place.cells.every(passable)) return [];
+  const [first] = place.cells;
+  const known = Array.from({ length: size }, (_, i) => passable(i) ? undefined : { kind: "blocked" });
+  if (!place.cells.slice(1).every((cell) => next(first, cell, known) !== null)) return [];
+  const cells = new Set(place.cells);
+  const queue = [...cells];
+  for (let cursor = 0; cursor < queue.length && cells.size < count; cursor++) {
+    for (const cell of adjacent(queue[cursor])) {
+      if (!passable(cell) || cells.has(cell)) continue;
+      cells.add(cell);
+      queue.push(cell);
+      if (cells.size === count) break;
+    }
+  }
+  return [...cells].slice(0, count);
+}
+
 export function turnOrder({ people, hour, day }) {
   const ordered = [...people].sort((a, b) => a.id < b.id ? -1 : Number(a.id !== b.id));
   const offset = ((day - 1) * 24 + hour) % ordered.length;

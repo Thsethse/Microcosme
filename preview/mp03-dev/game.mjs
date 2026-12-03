@@ -15,7 +15,7 @@ const tasks = [...Object.keys(Cognitive.labels), "observe", "done"];
 const seed = "foret-des-sources-r01";
 const rngInitial = 0x4ca13025;
 
-function identifier() {
+export function identifier() {
   return Array.from(crypto.getRandomValues(new Uint8Array(16)),
     (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
@@ -26,18 +26,28 @@ export function establish({ seeds = deriveAdultSeeds(seed, 6), names: labels = n
     place.cells.map((cell, offset) => {
       const i = group * 3 + offset;
       return {
-        resident: makeResident({ id: allocate(), seed: seeds[i] }, i).resident,
-        name: labels[i],
-        origin: { place: place.id, matter: place.matter },
-        position: territory.position(cell),
-        energy: 75, hunger: 15, task: "observe", target: null,
-        reason: "Découvre la Forêt des Sources",
-        food: 1, personality: { kindness: 50 + i * 6, curiosity: 60 },
+        ...initialResident(makeResident({ id: allocate(), seed: seeds[i] }, i).resident,
+          labels[i], { place: place.id, matter: place.matter }, cell),
+        personality: { kindness: 50 + i * 6, curiosity: 60 },
       };
     }),
   );
+  return createTerritoryGame(people, rngState);
+}
+
+export const initialTime = Object.freeze({ day: 1, hour: 8 });
+
+export function initialResident(resident, name, origin, cell) {
+  return {
+    resident, name, origin, position: territory.position(cell),
+    energy: 75, hunger: 15, task: "observe", target: null,
+    reason: "Découvre la Forêt des Sources", food: 1,
+  };
+}
+
+export function createTerritoryGame(people, rngState) {
   return openGame({
-    schema, version: 1, territory: territory.id, day: 1, hour: 8,
+    schema, version: 1, territory: territory.id, ...initialTime,
     rngState, wood: 3, stock: territory.stockInitial(), people,
     laws: { hunger: 2, productivity: 2, social: 30 }, events: [],
     results: [], nextEvent: 1, witnessEvent: null,

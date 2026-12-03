@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Build a relocatable GitHub Pages package from one exact MP04 source commit."""
+
+import argparse
+from hashlib import sha256
+from pathlib import Path, PurePosixPath
+import json
+import posixpath
+import re
+import subprocess
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+ROOT = Path(__file__).resolve().parents[1]
+ENTRY = "preview/mp04-dev/index.html"
+ARCHIVES = ("preview/bio-socle-02-r01/", "preview/mp03-r02/")
+ASSETS = "preview/v4-i1/assets/forest/"
+REFERENCES = {
+    ".html": re.compile(r"""\b(?:src|href)=["']([^"'#]+)["']"""),
+    ".css": re.compile(r"""\burl\(\s*["']?([^)"'#]+)["']?\s*\)"""),
+    ".mjs": re.compile(r"""\b(?:from\s+|import\s*\(\s*|import\s+)["'](\.[^"']+)["']"""),
+}
+REFERENCES[".js"] = REFERENCES[".mjs"]
+START = """<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<title>La première souche · Microcosme</title>
+<meta http-equiv="refresh" content="0;url=./preview/mp04-dev/">
+<p><a href="./preview/mp04-dev/">Ouvrir La première souche</a></p>
+</html>
+""".encode()
+
+
+def git(*args):
+    return subprocess.check_output(["git", "-C", str(ROOT), *args])
+
+
+def collect(revision):
+    tracked = set(git("ls-tree", "-r", "--name-only", revision).decode().splitlines())
+    pending = [ENTRY, *(path for path in sorted(tracked) if path.startswith((*ARCHIVES, ASSETS)))]
+    files = {}
+    references = {}
+    while pending:
+        path = pending.pop()
+        if path in files:
+            continue
+        if path not in tracked:
+            raise ValueError(f"Dépendance absente du commit {revision}: {path}")
+        content = git("show", f"{revision}:{path}")
+        files[path] = content
+        pattern = REFERENCES.get(PurePosixPath(path).suffix)
+        if not pattern or path.startswith(ARCHIVES):
+            continue
+        resolved = set()
+        for reference in pattern.findall(content.decode()):
+            if reference.startswith(("/", "#", "data:", "blob:")) or "://" in reference:
+                continue
+            relative = posixpath.normpath(posixpath.join(posixpath.dirname(path), reference.split("?")[0]))
+            if reference.endswith("/"):
+                relative += "/index.html"
+            resolved.add(relative)
+        if path == "preview/mp03-dev/map.mjs":
+            resolved.update(p for p in tracked if p.startswith(ASSETS))
+        references[path] = sorted(resolved)
+        pending.extend(sorted(resolved - files.keys()))
+    return files, references
+
+
+def package(revision, output):
+    revision = git("rev-parse", "--verify", revision + "^{commit}").decode().strip()
+    files, references = collect(revision)
+    names = sorted(files)
+    files["index.html"] = START
+    digest = lambda content: sha256(content).hexdigest()
+    manifest = {
+        "mission": "MP04-R01",
+        "sourceCommit": revision,
+        "technicalBase": "3b80f9e9233028c365fbf192790efaead8247b29",
+        "documentaryCommit": "8c59a7e03aa7688ee5a2c81095d3cb34173ea150",
+        "startup": "index.html",
+        "sourceEntry": ENTRY,
+        "publishDirectory": "preview/mp04-r01/",
+        "runtimeDependencies": "JavaScript, CSS, HTML et SVG statiques du dépôt. Aucun paquet tiers à installer.",
+        "requirements": ["IndexedDB", "Web Locks", "Web Crypto", "Canvas 2D", "modules ES"],
+        "archivedEntries": [prefix + "index.html" for prefix in ARCHIVES],
+        "references": references,
+        "files": [
+            {
+                "path": path, "sourcePath": path if path in names else None,
+                "bytes": len(content), "sha256": digest(content),
+            }
+            for path, content in sorted(files.items())
+        ],
+    }
+    files["version.json"] = json.dumps(manifest, indent=2, ensure_ascii=False).encode() + b"\n"
+    output.mkdir(parents=True, exist_ok=True)
+    archive = output / "microcosme-mp04-r01.zip"
+    with ZipFile(archive, "w", compression=ZIP_DEFLATED) as zipped:
+        for path, content in sorted(files.items()):
+            entry = ZipInfo(path, (1980, 1, 1, 0, 0, 0))
+            entry.compress_type = ZIP_DEFLATED
+            entry.external_attr = 0o644 << 16
+            zipped.writestr(entry, content)
+    with ZipFile(archive) as zipped:
+        assert zipped.testzip() is None
+        assert set(zipped.namelist()) == files.keys()
+        for item in manifest["files"]:
+            assert digest(zipped.read(item["path"])) == item["sha256"]
+    (output / "version.json").write_bytes(files["version.json"])
+    (output / "SHA256SUMS").write_text(f"{digest(archive.read_bytes())}  {archive.name}\n"
+                                    f"{digest(files['version.json'])}  version.json\n")
+    print(f"{archive}: {len(files)} fichiers, commit {revision}, SHA-256 {digest(archive.read_bytes())}")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("revision")
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    package(args.revision, args.output)
