@@ -33,3 +33,6 @@ Remarques : Aucune
 Formalise mes validations dans GitHub. Si tous les documents sont validés, finalise le contrat maître et prépare le prompt Codex MP04-R01 directement utilisable, avec les références GitHub exactes et le niveau Codex. Aucun nouvel audit exhaustif, aucune fusion, aucun développement ni lancement Codex sans autorisation distincte.
 
 Conception terminée : 21 arbitrages + 4 validations documentaires. Production non autorisée ; aucune preuve exécutée.
+
+## MP04-PUBLICATION-01 — Réception
+[Rapport de réception R01](PRODUCTION_MP04_RECEPTION_R01.md). PR100 brouillon, CI363 réussie, paquet 315 fichiers intègre selon empreintes et manifeste. Publication conditionnelle autorisée mais suspendue : comparaison source exhaustive et transfert fidèle non établis. Réserve WebKit maintenue, recette physique non attestée. Aucun changement main ni fusion.
