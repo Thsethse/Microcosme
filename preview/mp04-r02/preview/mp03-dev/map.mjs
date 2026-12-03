@@ -1,0 +1,244 @@
+import { area, homes, kind, position, resources } from "./territory.mjs";
+
+const { IslandCamera: Camera, IslandMotion: Motion, ForestRenderer, MicrocosmeGraphics: Art } = globalThis;
+const overlay = document.createElement("canvas");
+overlay.width = overlay.height = 32;
+const brush = overlay.getContext("2d");
+const tiles = new Map(["field", "home"].map((terrain) => {
+  Art.tile(brush, terrain, 0);
+  const tile = overlay.cloneNode();
+  tile.getContext("2d").drawImage(overlay, 0, 0);
+  return [terrain, tile];
+}));
+const woodPositions = new Map(resources.filter((r) => r.kind === "tree")
+  .map((r) => {
+    const p = position(r.cell);
+    return [p.x + ":" + p.y, r.id];
+  }));
+
+export async function makeMap({ canvas, minimap, view, targets, state, select, drawings, paintOverlay, pickCell, showActors }) {
+  const pawns = new Map();
+  const ids = new Map();
+  const motion = Motion.create();
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  let camera, selected, following;
+  const minZoom = 12 / area.height;
+  const maxZoom = 6;
+  const boundedZoom = (zoom) => Math.max(minZoom, Math.min(maxZoom, zoom));
+  let request;
+  let nextTime = 0;
+  let onFrame;
+  const poses = () => showActors?.() === false ? [] : state().people.map((p) => ({ id: p.id, pos: p.position }));
+  function overview() {
+    // Match the V4 composition at close range and use a wider extent for both birthplaces.
+    return { x: 25, y: 17, width: 36, height: 27, zoom: 16 / 36 };
+  }
+  function center(x, y, zoom = 1.15) {
+    camera = Camera.center(area, x + .5, y + .5, boundedZoom(zoom), minZoom, maxZoom);
+    queue();
+  }
+  function residentCamera(pos, zoom) {
+    // At close range, frame the pawn's torso as well as its ground position.
+    const scale = boundedZoom(zoom);
+    const lift = Math.max(0, (scale - 3) / 3) * 23 / 32;
+    return Camera.center(area, pos.x + .5, pos.y + .5 - lift, scale, minZoom, maxZoom);
+  }
+  function paintGround(ctx) {
+    for (const cell of [...homes, ...resources.filter((r) => r.kind === "field").map((r) => r.cell)]) {
+      const tile = tiles.get(kind(state(), cell));
+      if (!tile) continue;
+      const p = position(cell);
+      ctx.drawImage(tile, p.x * 32, p.y * 32);
+    }
+  }
+  function paintPerson(ctx, actor, current) {
+    const x = (actor.pos.x + .5) * 32;
+    const y = (actor.pos.y + .5) * 32;
+    const pawn = pawns.get(actor.id);
+    ctx.fillStyle = current === actor.id ? "#fff0a8" : "#254f3bb0";
+    ctx.beginPath();
+    ctx.ellipse(x, y, 13, 4, 0, 0, 2 * Math.PI);
+    ctx.fill();
+    if (pawn) {
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(pawn, x - 19, y - 51, 38, 56);
+      ctx.imageSmoothingEnabled = false;
+    }
+  }
+  const renderer = await ForestRenderer.create(canvas, {
+    assetPath: "../v4-i1/assets/forest/",
+    paintGround,
+    paintPerson,
+    paintObject(_ctx, object, _type, paint) {
+      const { x, y } = object.worldPosition;
+      const wood = woodPositions.get(x + ":" + y);
+      if (object.source !== "world-feature" || !wood || state().stock[wood] > 0) paint();
+    },
+  });
+  async function loadActors() {
+    targets.replaceChildren();
+    pawns.clear();
+    ids.clear();
+    await Promise.all(state().people.map(async (p) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "target";
+      button.dataset.resident = p.id;
+      button.setAttribute("aria-label", "Inspecter " + p.name);
+      button.addEventListener("click", () => select(p.id, false));
+      ids.set(p.id, button);
+      targets.append(button);
+      pawns.set(p.id, await svgImage(drawings.draw(p.resident, "pawn")));
+    }));
+    sync(true);
+  }
+  function queue() {
+    if (request === undefined) request = requestAnimationFrame(draw);
+  }
+  function draw(time) {
+    request = undefined;
+    const people = poses().map((p) => ({ ...p, pos: motion.sample(p.id, time)?.pos ?? p.pos }));
+    if (following) {
+      const p = people.find((p) => p.id === following);
+      camera = residentCamera(p.pos, camera.zoom);
+    }
+    renderer.render({ camera, kind: "local", poses: people, selected, time, reduced: reduce.matches });
+    renderer.minimap(minimap, camera, people, "local");
+    for (const p of people) {
+      const button = ids.get(p.id);
+      if (!button) continue;
+      const x = (p.pos.x - camera.x + .5) / camera.width;
+      const y = (p.pos.y - camera.y + .5) / camera.height;
+      button.hidden = x < .017 || y < .02 || x > .98 || y > .99;
+      button.style.left = `${100 * x}%`;
+      button.style.top = `${100 * y}%`;
+    }
+    if (showActors?.() === false) for (const button of ids.values()) button.hidden = true;
+    paintOverlay?.(camera);
+    onFrame?.(time);
+    if (motion.active(time) || time < nextTime) queue();
+  }
+  function sync(snap = false) {
+    motion.sync(poses(), performance.now(), snap || reduce.matches);
+    queue();
+  }
+  reduce.addEventListener("change", () => sync(reduce.matches));
+  function detach() {
+    following = null;
+  }
+  function zoom(factor) {
+    const zoom = camera.zoom * factor;
+    if (following) {
+      camera = residentCamera(motion.sample(following, performance.now()).pos, zoom);
+      queue();
+    } else {
+      center(camera.x + camera.width / 2 - .5, camera.y + camera.height / 2 - .5, zoom);
+    }
+  }
+
+  const pointers = new Map();
+  let gesture;
+  let suppressClick = false;
+  function normalize(e) {
+    const rect = view.getBoundingClientRect();
+    return { x: (e.clientX - rect.left) / rect.width, y: (e.clientY - rect.top) / rect.height };
+  }
+  const midpoint = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+  const distance = (a, b) => Math.hypot(a.x - b.x, (a.y - b.y) * .75);
+  function rebase() {
+    const [a, b] = pointers.values();
+    if (!a) return;
+    const mid = b ? midpoint(a, b) : a;
+    gesture = {
+      start: camera, mid, span: b ? distance(a, b) : 0, dragging: false,
+      anchor: { x: camera.x + mid.x * camera.width, y: camera.y + mid.y * camera.height },
+    };
+  }
+  view.addEventListener("pointerdown", (e) => {
+    if (e.target.closest(".map-controls, .map-actions") || e.button !== 0 || pointers.size >= 2) return;
+    if (!pointers.size) suppressClick = false;
+    pointers.set(e.pointerId, normalize(e));
+    rebase();
+  });
+  view.addEventListener("pointermove", (e) => {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, normalize(e));
+    const [a, b] = pointers.values();
+    const mid = b ? midpoint(a, b) : a;
+    if (b ? gesture.span === 0 : !gesture.dragging && distance(mid, gesture.mid) < .01) return;
+    suppressClick = true;
+    if (e.isTrusted && !view.hasPointerCapture(e.pointerId)) view.setPointerCapture(e.pointerId);
+    if (b) {
+      const ratio = distance(a, b) / gesture.span;
+      if (following) {
+        const pos = motion.sample(following, performance.now()).pos;
+        camera = residentCamera(pos, gesture.start.zoom * ratio);
+      } else {
+        camera = Camera.pinch(area, gesture.start, gesture.anchor, mid, ratio, minZoom, maxZoom);
+      }
+    } else {
+      gesture.dragging = true;
+      detach();
+      camera = Camera.pan(area, gesture.start, mid.x - gesture.mid.x, mid.y - gesture.mid.y, minZoom, maxZoom);
+    }
+    queue();
+  });
+  function release(e) {
+    if (!pointers.delete(e.pointerId)) return;
+    rebase();
+  }
+  window.addEventListener("pointerup", release);
+  view.addEventListener("pointercancel", release);
+  view.addEventListener("click", (e) => {
+    if (suppressClick && e.target.closest(".target")) e.stopPropagation();
+    if (!suppressClick && e.target === canvas && pickCell) {
+      const { x, y } = normalize(e);
+      pickCell(Math.floor(camera.x + x * camera.width), Math.floor(camera.y + y * camera.height));
+    }
+  }, true);
+  view.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    zoom(e.deltaY < 0 ? 1.12 : 1 / 1.12);
+  }, { passive: false });
+  camera = overview();
+  await loadActors();
+  return {
+    sync, loadActors, zoom,
+    setStepDuration(duration) {
+      motion.retime(duration, performance.now());
+      queue();
+    },
+    reset() { following = null; camera = overview(); queue(); },
+    center(x, y) { detach(); center(x, y); },
+    select(id, bringIntoView) {
+      selected = id;
+      if (following && following !== id) detach();
+      if (bringIntoView && !following) {
+        const { x, y } = state().people.find((p) => p.id === id).position;
+        center(x, y);
+      }
+      queue();
+    },
+    follow(id) { following = id; queue(); },
+    get following() { return following; },
+    get camera() { return { ...camera }; },
+    stats: renderer.stats,
+    sampleFrames(duration, callback) {
+      onFrame = callback;
+      nextTime = performance.now() + duration;
+      queue();
+      return () => { onFrame = undefined; nextTime = 0; };
+    },
+  };
+}
+
+export function svgImage(svg) {
+  const source = new Blob([new XMLSerializer().serializeToString(svg)], { type: "image/svg+xml" });
+  const url = URL.createObjectURL(source);
+  const image = new Image();
+  return new Promise((resolve, reject) => {
+    image.onload = () => { URL.revokeObjectURL(url); resolve(image); };
+    image.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Dessin de l’habitant indisponible.")); };
+    image.src = url;
+  });
+}
