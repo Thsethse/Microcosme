@@ -101,3 +101,39 @@ Peut être pourrais on penser à une fiche personnelle des habitants qui permett
 
 Proposition du porteur conservée, non arbitrée : fiche personnelle visuelle, lien yeux/vue/portée perceptive et indicateurs qualitatifs. Recommandation assistant à valider ultérieurement : MP05 préserver possibilité de modulation, MP06 fiche et données réellement simulées, chantier biologique ultérieur variations physiologiques et hérédité éventuelle ; ne pas déduire capacité de l'apparence. Aucun élargissement MP05 autorisé.
 MP05.04 autorisé en conception uniquement. Aucun développement, fusion ou Codex.
+
+## MP05.04 — Validé
+[Document individuel](PRODUCTION_MP05.04-R01_DECISION_ACTION.md) — 16/16, aucune remarque.
+A01 — Distinguer motivation, objectif, intention, action et résultat ; objectif peut survivre à échec intention ; réutiliser structures existantes.
+
+A02 — Motivations hydratation, alimentation, repos, préservation face à état critique/danger identifié, exploration libre et déplacement ; inactivité possible ; préserver existant hors périmètre, social MP07, construction et prière ultérieures.
+
+A03 — Comparer intentions selon urgence, connaissances, effort estimé, faisabilité, état physique ; pas de hiérarchie rigide permanente ; priorité effective aux besoins vitaux critiques, recherche possible même sans ressource accessible connue.
+
+A04 — Décider uniquement depuis besoins, capacités, perceptions, souvenirs, effets appris et estimations légitimes ; pas de disponibilité distante non observée, ressource inconnue ni intentions secrètes ; navigation technique vers destination légitime sans révélation cachée.
+
+A05 — Catalogue fonctionnel minimal composable : déplacement, exploration, observation, boire, manger, repos, attente, interruption, interaction ; réutiliser primitives existantes, pas neuf primitives imposées ; social/économie avancés reportés.
+
+A06 — Composer actions successives au service d'une intention, vérifier conditions réelles aux étapes pertinentes ; adapter séquence si impossible ; évaluer résultat.
+
+A07 — Maintenir intentions pertinentes et réalisables, éviter oscillations pour variations mineures sans obstination ; respecter MP02.
+
+A08 — Interruption/réorientation justifiée par besoin critique, épuisement, obstacle, information importante, objectif atteint, incapacité ou décès ; conserver effets réalisés, annuler engagements futurs et libérer réservations.
+
+A09 — États intention choisie, en cours, réussie, interrompue, échouée ; cause attestée de l'issue, évaluation et nouvelle décision si nécessaire ; échec normal possible.
+
+A10 — Recherche locale, mémorielle et exploration de l'inconnu selon pertinence sans ordre rigide ni accès caché aux ressources inconnues.
+
+A11 — Tenir compte des échecs récents, éviter répétition immédiate indéfinie ; adapter itinéraire, destination, zone ou utilité ; exclusions révisables si conditions évoluent.
+
+A12 — Durées et conditions d'effets selon horloge commune ; effets progressifs ou à étape réelle selon action ; repos au temps effectif, consommation par portions réelles possible ; aucun effet anticipé ou dupliqué.
+
+A13 — Six fondateurs autonomes simultanément ; mutations techniques ordonnées si nécessaire ; conflits reproductibles sans duplication ni avantage systématique lié à identifiant/ordre de liste.
+
+A14 — Diversité émergente par position, biologie, perceptions, connaissances, expériences et échecs ; aléatoire maîtrisé reproductible pour choix comparables, pas substitut à compréhension ; physiologie approfondie ultérieure, dispositions MP07.
+
+A15 — Conserver motivations, informations et causes significatives effectivement utilisées pour décisions, interruptions et résultats ; aucune rationalisation inventée ni journalisation exhaustive ; interface MP06.
+
+A16 — Restaurer objectif, intention, destination connue, progression significative, effets déjà appliqués sans rejeu, réservations cohérentes, causes et état aléatoire nécessaire ; réévaluation normale après restauration MP02 sans effet supplémentaire au chargement.
+
+MP05.05 autorisé en conception uniquement. Paramètres décisionnels ouverts. Aucun développement, fusion ou Codex.
