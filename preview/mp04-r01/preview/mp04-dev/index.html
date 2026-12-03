@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e6eadc">
+  <title>La première souche · Microcosme</title>
+  <link rel="stylesheet" href="../v4-i1/forest.css">
+  <link rel="stylesheet" href="../mp03-dev/play.css">
+  <link rel="stylesheet" href="./genesis.css">
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">Microcosme</p>
+        <h1>La première souche</h1>
+      </div>
+      <p class="clock" id="clock">Chargement…</p>
+    </header>
+    <div class="game" id="game" hidden>
+      <section class="world" aria-label="Forêt des Sources">
+        <div class="map" id="map">
+          <canvas id="forest" width="960" height="720" aria-label="Carte du territoire"></canvas>
+          <div class="targets" id="targets"></div>
+          <div class="breath-light" id="breath-light" hidden></div>
+          <div class="map-controls" aria-label="Zoom et cadrage">
+            <button type="button" id="zoom-out" aria-label="Éloigner">−</button>
+            <button type="button" id="zoom-in" aria-label="Rapprocher">+</button>
+            <button type="button" id="home">Vue d’ensemble</button>
+          </div>
+          <div class="map-actions">
+            <button type="button" id="edge">Lisière</button>
+            <button type="button" id="ford">Gué</button>
+            <canvas id="minimap" width="192" height="120" aria-hidden="true"></canvas>
+          </div>
+        </div>
+        <div class="controls" id="world-controls" hidden>
+          <button type="button" id="play">Reprendre</button>
+          <button type="button" id="speed" aria-pressed="false">Vitesse ×1</button>
+          <button type="button" id="witness">Voir le champ</button>
+          <button type="button" id="remove-field">Retirer le champ</button>
+          <p id="field" aria-live="polite"></p>
+        </div>
+      </section>
+      <section class="inspection" id="genesis" aria-labelledby="genesis-heading">
+        <h2 id="genesis-heading" tabindex="-1">Choisir un lieu</h2>
+        <section id="choose-place">
+          <div class="controls">
+            <button type="button" data-place="lisiere" aria-pressed="false">Lisière forestière</button>
+            <button type="button" data-place="gue" aria-pressed="false">Rive du gué</button>
+          </div>
+          <div id="place-facts"></div>
+          <button type="button" id="to-founders" class="primary" disabled>Préparer les fondateurs</button>
+        </section>
+        <section id="founders" hidden>
+          <div class="controls genesis-nav">
+            <button type="button" id="to-place">Retour au lieu</button>
+            <button type="button" id="to-summary">Récapitulatif</button>
+          </div>
+          <p id="progress"></p>
+          <div class="founder-slots" id="slots"></div>
+          <button type="button" id="fill">Compléter les emplacements vides</button>
+          <section id="founder" hidden aria-labelledby="founder-title">
+            <h3 id="founder-title" tabindex="-1"></h3>
+            <div class="portrait" id="draft-portrait"></div>
+            <div class="controls">
+              <button type="button" id="draft-view" hidden>Voir le corps</button>
+              <button type="button" id="manual-f">Modeler sur base F</button>
+              <button type="button" id="manual-h">Modeler sur base H</button>
+              <button type="button" id="generate">Générer l’apparence</button>
+            </div>
+            <fieldset>
+              <legend>Nom et matière</legend>
+              <div class="editor-fields">
+                <label>Nom <input type="text" id="founder-name" maxlength="2048"></label>
+                <label>Matière originelle
+                  <select id="matter"><option value="">Choisir…</option></select>
+                </label>
+              </div>
+              <button type="button" id="generate-name">Générer un nom</button>
+            </fieldset>
+            <div id="appearance-editor"></div>
+          </section>
+        </section>
+        <section id="summary" hidden>
+          <p id="summary-note"></p>
+          <div class="summary-grid" id="summary-grid"></div>
+          <div class="controls">
+            <button type="button" id="back-founders">Retour aux fondateurs</button>
+            <button type="button" id="first-breath" class="primary">Donner le premier souffle</button>
+          </div>
+        </section>
+        <p id="genesis-message" role="status"></p>
+      </section>
+      <aside class="inspection" id="observation" aria-label="Habitants et inspection" hidden>
+        <h2>Habitants</h2>
+        <div class="residents" id="residents"></div>
+        <p id="founding-event"></p>
+        <button type="button" id="skip-breath" hidden>Passer la manifestation</button>
+        <div id="profile" hidden>
+          <div class="portrait" id="portrait"></div>
+          <div class="details">
+            <div class="person-heading">
+              <h3 id="name"></h3>
+              <button type="button" id="follow" aria-pressed="false">Suivre</button>
+            </div>
+            <dl>
+              <div><dt>Lieu d’origine</dt><dd id="origin"></dd></div>
+              <div><dt>Matière originelle</dt><dd id="resident-matter"></dd></div>
+              <div><dt>Trace d’éveil</dt><dd id="trace"></dd></div>
+              <div><dt>Identité</dt><dd id="resident-identity"></dd></div>
+              <div><dt>Position</dt><dd id="position"></dd></div>
+              <div><dt>Énergie</dt><dd id="energy"></dd></div>
+              <div><dt>Faim</dt><dd id="hunger"></dd></div>
+              <div><dt>Réserve personnelle</dt><dd id="food"></dd></div>
+              <div><dt>Activité</dt><dd id="activity"></dd></div>
+            </dl>
+            <p class="reason" id="reason"></p>
+          </div>
+        </div>
+      </aside>
+      <section class="storage" aria-label="Sauvegarde">
+        <div class="controls">
+          <button type="button" id="save">Sauvegarder</button>
+          <button type="button" id="new-story">Nouvelle partie</button>
+          <label class="saved-stories">Parties sauvegardées
+            <select id="stories"><option value="">Choisir…</option></select>
+          </label>
+          <button type="button" id="export">Exporter une copie</button>
+          <label class="file-label">Importer une copie<input type="file" id="import" accept=".json,application/json"></label>
+        </div>
+        <p role="status" id="status"></p>
+        <nav class="archive-links" aria-label="Atelier et archives">
+          <a href="../bio-socle-02-r01/" target="_blank" rel="noopener">Atelier historique</a>
+          <a href="../mp03-r02/" target="_blank" rel="noopener">Population expérimentale MP03</a>
+        </nav>
+      </section>
+    </div>
+    <p role="alert" id="error" hidden></p>
+  </main>
+  <script src="../../graphics.js"></script>
+  <script src="../v4-i1/island-world.js"></script>
+  <script src="../v4-i1/island-camera.js"></script>
+  <script src="../v4-i1/island-motion.js"></script>
+  <script src="../v4-i1/forest-model.js"></script>
+  <script src="../v4-i1/forest-renderer.js"></script>
+  <script type="module" src="./play.mjs"></script>
+</body>
+</html>

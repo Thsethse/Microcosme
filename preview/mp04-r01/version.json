@@ -1,0 +1,2587 @@
+{
+  "mission": "MP04-R01",
+  "sourceCommit": "c0aa75b6c7b8223a2e4e8f170218314813f0971f",
+  "technicalBase": "3b80f9e9233028c365fbf192790efaead8247b29",
+  "documentaryCommit": "8c59a7e03aa7688ee5a2c81095d3cb34173ea150",
+  "startup": "index.html",
+  "sourceEntry": "preview/mp04-dev/index.html",
+  "publishDirectory": "preview/mp04-r01/",
+  "runtimeDependencies": "JavaScript, CSS, HTML et SVG statiques du dépôt. Aucun paquet tiers à installer.",
+  "requirements": [
+    "IndexedDB",
+    "Web Locks",
+    "Web Crypto",
+    "Canvas 2D",
+    "modules ES"
+  ],
+  "archivedEntries": [
+    "preview/bio-socle-02-r01/index.html",
+    "preview/mp03-r02/index.html"
+  ],
+  "references": {
+    "preview/mp04-dev/index.html": [
+      "graphics.js",
+      "preview/bio-socle-02-r01/index.html",
+      "preview/mp03-dev/play.css",
+      "preview/mp03-r02/index.html",
+      "preview/mp04-dev/genesis.css",
+      "preview/mp04-dev/play.mjs",
+      "preview/v4-i1/forest-model.js",
+      "preview/v4-i1/forest-renderer.js",
+      "preview/v4-i1/forest.css",
+      "preview/v4-i1/island-camera.js",
+      "preview/v4-i1/island-motion.js",
+      "preview/v4-i1/island-world.js"
+    ],
+    "preview/v4-i1/island-world.js": [],
+    "preview/v4-i1/island-motion.js": [],
+    "preview/v4-i1/island-camera.js": [],
+    "preview/v4-i1/forest.css": [],
+    "preview/v4-i1/forest-renderer.js": [],
+    "preview/v4-i1/forest-model.js": [],
+    "preview/mp04-dev/play.mjs": [
+      "preview/bio-socle-04-r01/drawings.mjs",
+      "preview/mp03-dev/inspection.mjs",
+      "preview/mp03-dev/map.mjs",
+      "preview/mp03-dev/territory.mjs",
+      "preview/mp04-dev/founders.mjs",
+      "preview/mp04-dev/genesis.mjs",
+      "preview/mp04-dev/saves.mjs"
+    ],
+    "preview/mp04-dev/saves.mjs": [
+      "bio-yeux-01/appearance.mjs",
+      "preview/mp04-dev/genesis.mjs"
+    ],
+    "preview/mp04-dev/genesis.mjs": [
+      "bio-yeux-01/adult-generator.mjs",
+      "bio-yeux-01/resident-witnesses.mjs",
+      "bio-yeux-01/resident.mjs",
+      "preview/mp03-dev/game.mjs",
+      "preview/mp03-dev/territory.mjs"
+    ],
+    "preview/mp03-dev/territory.mjs": [
+      "preview/v4-i1/forest-model.js",
+      "preview/v4-i1/island-world.js"
+    ],
+    "preview/mp03-dev/game.mjs": [
+      "bio-yeux-01/adult-generator.mjs",
+      "bio-yeux-01/resident.mjs",
+      "cognition.js",
+      "engine.js",
+      "preview/mp03-dev/adults.mjs",
+      "preview/mp03-dev/territory.mjs",
+      "preview/v1/material-world.js"
+    ],
+    "preview/v1/material-world.js": [],
+    "preview/mp03-dev/adults.mjs": [
+      "bio-yeux-01/adult-generator.mjs",
+      "bio-yeux-01/resident-witnesses.mjs",
+      "bio-yeux-01/resident.mjs"
+    ],
+    "bio-yeux-01/resident.mjs": [
+      "bio-col-01/palette.mjs",
+      "bio-yeux-01/adult-body.mjs",
+      "bio-yeux-01/adult-settings.mjs",
+      "bio-yeux-01/appearance.mjs",
+      "bio-yeux-01/beard.mjs",
+      "bio-yeux-01/brows.mjs",
+      "bio-yeux-01/details.mjs",
+      "bio-yeux-01/eyes.mjs",
+      "bio-yeux-01/iris.mjs",
+      "bio-yeux-01/makeup.mjs",
+      "bio-yeux-01/marks.mjs",
+      "bio-yeux-01/mouth.mjs",
+      "bio-yeux-01/nose.mjs",
+      "bio-yeux-01/render-profile.mjs",
+      "bio-yeux-01/scars.mjs",
+      "bio-yeux-01/skin-settings.mjs",
+      "preview/bio-vis-p5-i6/model.mjs"
+    ],
+    "preview/bio-vis-p5-i6/model.mjs": [
+      "preview/bio-vis-p5-i6/catalogue.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/model.mjs",
+      "preview/bio-vis-p5-i6/i5/model.mjs"
+    ],
+    "preview/bio-vis-p5-i6/i5/model.mjs": [
+      "preview/bio-vis-p5-i6/i5/catalogue.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/model.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/model.mjs"
+    ],
+    "preview/bio-vis-p5-i6/i5/i4/model.mjs": [
+      "preview/bio-vis-p5-i6/i5/i4/catalogue.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/model.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/model.mjs"
+    ],
+    "preview/bio-vis-p5-i6/i5/i4/i3/model.mjs": [
+      "preview/bio-vis-p5-i6/i5/i4/i3/catalogue.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/model.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/model.mjs"
+    ],
+    "preview/bio-vis-p5-i6/i5/i4/i3/i2/model.mjs": [
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/catalogue.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/model.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/model.mjs"
+    ],
+    "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/model.mjs": [
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/model.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/catalogue.mjs"
+    ],
+    "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/catalogue.mjs": [
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/catalogue.mjs"
+    ],
+    "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/catalogue.mjs": [],
+    "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/model.mjs": [
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/catalogue.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/model.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/model.mjs"
+    ],
+    "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/model.mjs": [],
+    "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/model.mjs": [
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/model.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/hair-model.mjs"
+    ],
+    "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/hair-model.mjs": [
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/model.mjs"
+    ],
+    "preview/bio-vis-p5-i6/i5/i4/i3/i2/catalogue.mjs": [
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/catalogue.mjs"
+    ],
+    "preview/bio-vis-p5-i6/i5/i4/i3/catalogue.mjs": [
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/catalogue.mjs"
+    ],
+    "preview/bio-vis-p5-i6/i5/i4/catalogue.mjs": [
+      "preview/bio-vis-p5-i6/i5/i4/i3/catalogue.mjs"
+    ],
+    "preview/bio-vis-p5-i6/i5/catalogue.mjs": [
+      "preview/bio-vis-p5-i6/i5/i4/catalogue.mjs"
+    ],
+    "preview/bio-vis-p5-i6/catalogue.mjs": [
+      "preview/bio-vis-p5-i6/i5/catalogue.mjs"
+    ],
+    "bio-yeux-01/skin-settings.mjs": [
+      "bio-yeux-01/skin-colour.mjs"
+    ],
+    "bio-yeux-01/skin-colour.mjs": [
+      "bio-col-01/palette.mjs"
+    ],
+    "bio-col-01/palette.mjs": [],
+    "bio-yeux-01/scars.mjs": [
+      "bio-col-01/palette.mjs",
+      "bio-yeux-01/draw.mjs",
+      "bio-yeux-01/eyes.mjs",
+      "bio-yeux-01/marks.mjs",
+      "bio-yeux-01/mouth.mjs",
+      "bio-yeux-01/nose.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/model.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/render.mjs",
+      "preview/bio-vis-p5-i6/model.mjs"
+    ],
+    "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/render.mjs": [
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/model.mjs"
+    ],
+    "bio-yeux-01/nose.mjs": [
+      "bio-col-01/palette.mjs",
+      "bio-yeux-01/bezier.mjs",
+      "bio-yeux-01/details.mjs",
+      "bio-yeux-01/draw.mjs",
+      "bio-yeux-01/eyes.mjs",
+      "bio-yeux-01/iris.mjs",
+      "bio-yeux-01/mouth.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/model.mjs",
+      "preview/bio-vis-p5-i6/model.mjs"
+    ],
+    "bio-yeux-01/mouth.mjs": [
+      "bio-col-01/palette.mjs",
+      "bio-yeux-01/bezier.mjs",
+      "bio-yeux-01/draw.mjs",
+      "bio-yeux-01/eyes.mjs",
+      "bio-yeux-01/iris.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/model.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/render.mjs",
+      "preview/bio-vis-p5-i6/model.mjs"
+    ],
+    "bio-yeux-01/iris.mjs": [
+      "bio-col-01/palette.mjs",
+      "bio-yeux-01/bezier.mjs",
+      "bio-yeux-01/draw.mjs",
+      "bio-yeux-01/eyes.mjs"
+    ],
+    "bio-yeux-01/eyes.mjs": [
+      "bio-yeux-01/bezier.mjs",
+      "preview/bio-vis-p5-i6/model.mjs"
+    ],
+    "bio-yeux-01/bezier.mjs": [],
+    "bio-yeux-01/draw.mjs": [
+      "bio-yeux-01/eyes.mjs"
+    ],
+    "bio-yeux-01/details.mjs": [
+      "bio-col-01/palette.mjs",
+      "bio-yeux-01/bezier.mjs",
+      "bio-yeux-01/draw.mjs",
+      "bio-yeux-01/eyes.mjs"
+    ],
+    "bio-yeux-01/marks.mjs": [
+      "bio-col-01/palette.mjs",
+      "bio-yeux-01/draw.mjs",
+      "bio-yeux-01/eyes.mjs",
+      "bio-yeux-01/mouth.mjs",
+      "bio-yeux-01/nose.mjs",
+      "bio-yeux-01/surface.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/model.mjs",
+      "preview/bio-vis-p5-i6/model.mjs"
+    ],
+    "bio-yeux-01/surface.mjs": [
+      "bio-yeux-01/bezier.mjs"
+    ],
+    "bio-yeux-01/render-profile.mjs": [
+      "bio-yeux-01/render.mjs"
+    ],
+    "bio-yeux-01/render.mjs": [
+      "bio-col-01/render.mjs",
+      "bio-yeux-01/adult-body.mjs",
+      "bio-yeux-01/beard.mjs",
+      "bio-yeux-01/brows.mjs",
+      "bio-yeux-01/details.mjs",
+      "bio-yeux-01/eyes.mjs",
+      "bio-yeux-01/iris.mjs",
+      "bio-yeux-01/makeup-render.mjs",
+      "bio-yeux-01/makeup.mjs",
+      "bio-yeux-01/marks.mjs",
+      "bio-yeux-01/mouth.mjs",
+      "bio-yeux-01/nose.mjs",
+      "bio-yeux-01/pelvic-details.mjs",
+      "bio-yeux-01/scars.mjs",
+      "bio-yeux-01/skin-colour.mjs",
+      "bio-yeux-01/skin-paint.mjs",
+      "bio-yeux-01/skin-settings.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/model.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/render.mjs",
+      "preview/bio-vis-p5-i6/model.mjs"
+    ],
+    "bio-yeux-01/skin-paint.mjs": [
+      "bio-col-01/palette.mjs",
+      "bio-yeux-01/nose.mjs",
+      "bio-yeux-01/skin-colour.mjs"
+    ],
+    "bio-yeux-01/pelvic-details.mjs": [
+      "bio-col-01/palette.mjs",
+      "bio-yeux-01/belly-details.mjs",
+      "bio-yeux-01/pubic-stipple.mjs"
+    ],
+    "bio-yeux-01/pubic-stipple.mjs": [
+      "bio-col-01/palette.mjs",
+      "bio-yeux-01/belly-details.mjs"
+    ],
+    "bio-yeux-01/belly-details.mjs": [
+      "bio-col-01/palette.mjs",
+      "bio-yeux-01/body-corpulence.mjs"
+    ],
+    "bio-yeux-01/body-corpulence.mjs": [],
+    "bio-yeux-01/makeup.mjs": [
+      "bio-yeux-01/draw.mjs"
+    ],
+    "bio-yeux-01/makeup-render.mjs": [
+      "bio-yeux-01/bezier.mjs",
+      "bio-yeux-01/details.mjs",
+      "bio-yeux-01/eyes.mjs",
+      "bio-yeux-01/makeup.mjs",
+      "bio-yeux-01/marks.mjs",
+      "bio-yeux-01/mouth.mjs",
+      "bio-yeux-01/nose.mjs",
+      "bio-yeux-01/scars.mjs",
+      "preview/bio-vis-p5-i6/model.mjs"
+    ],
+    "bio-yeux-01/brows.mjs": [
+      "bio-col-01/palette.mjs",
+      "bio-col-01/render.mjs",
+      "bio-yeux-01/bezier.mjs",
+      "bio-yeux-01/draw.mjs",
+      "bio-yeux-01/eyes.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/model.mjs",
+      "preview/bio-vis-p5-i6/model.mjs"
+    ],
+    "bio-col-01/render.mjs": [
+      "bio-col-01/paint.mjs",
+      "bio-col-01/palette.mjs",
+      "preview/bio-vis-dedup-lot-3/render.mjs"
+    ],
+    "preview/bio-vis-dedup-lot-3/render.mjs": [
+      "preview/bio-vis-dedup-lot-2/render.mjs",
+      "preview/bio-vis-dedup-lot-3/hair.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/render.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/render.mjs",
+      "preview/bio-vis-p5-i6/model.mjs"
+    ],
+    "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/render.mjs": [
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/coverage.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/model.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/render.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/source-render.mjs"
+    ],
+    "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/source-render.mjs": [
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/model.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/render.mjs"
+    ],
+    "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/coverage.mjs": [],
+    "preview/bio-vis-dedup-lot-3/hair.mjs": [
+      "preview/bio-vis-dedup-lot-2/render.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/coverage.mjs"
+    ],
+    "preview/bio-vis-dedup-lot-2/render.mjs": [
+      "preview/bio-vis-dedup-lot-1/render.mjs"
+    ],
+    "preview/bio-vis-dedup-lot-1/render.mjs": [
+      "preview/bio-vis-dedup-lot-1/hair.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/render.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/render.mjs",
+      "preview/bio-vis-p5-i6/model.mjs",
+      "preview/bio-vis-p5-i6/render.mjs"
+    ],
+    "preview/bio-vis-p5-i6/render.mjs": [
+      "preview/bio-vis-p5-i6/hair.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/render.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/render.mjs",
+      "preview/bio-vis-p5-i6/i5/render.mjs",
+      "preview/bio-vis-p5-i6/model.mjs"
+    ],
+    "preview/bio-vis-p5-i6/i5/render.mjs": [
+      "preview/bio-vis-p5-i6/i5/hair.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/render.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/render.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/render.mjs",
+      "preview/bio-vis-p5-i6/i5/model.mjs"
+    ],
+    "preview/bio-vis-p5-i6/i5/i4/render.mjs": [
+      "preview/bio-vis-p5-i6/i5/i4/hair.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/render.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/render.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/render.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/model.mjs"
+    ],
+    "preview/bio-vis-p5-i6/i5/i4/i3/render.mjs": [
+      "preview/bio-vis-p5-i6/i5/i4/i3/hair.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/render.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/render.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/render.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/model.mjs"
+    ],
+    "preview/bio-vis-p5-i6/i5/i4/i3/i2/render.mjs": [
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/hair.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/render.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/render.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/render.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/model.mjs"
+    ],
+    "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/render.mjs": [
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/render.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/render.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/render.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/hair.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/model.mjs"
+    ],
+    "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/hair.mjs": [
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/coverage.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/model.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/render.mjs"
+    ],
+    "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/render.mjs": [
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/model.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/p4-render.mjs"
+    ],
+    "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/p4-render.mjs": [
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/model.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/coverage.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/model.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/render.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/render.mjs"
+    ],
+    "preview/bio-vis-p5-i6/i5/i4/i3/i2/hair.mjs": [
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/catalogue.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/coverage.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/model.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/hair.mjs"
+    ],
+    "preview/bio-vis-p5-i6/i5/i4/i3/hair.mjs": [
+      "preview/bio-vis-p5-i6/i5/i4/i3/catalogue.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/hair.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/coverage.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/model.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/hair.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/strand.mjs"
+    ],
+    "preview/bio-vis-p5-i6/i5/i4/i3/strand.mjs": [],
+    "preview/bio-vis-p5-i6/i5/i4/hair.mjs": [
+      "preview/bio-vis-p5-i6/i5/i4/catalogue.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/hair.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/coverage.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/model.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/strand.mjs"
+    ],
+    "preview/bio-vis-p5-i6/i5/hair.mjs": [
+      "preview/bio-vis-p5-i6/i5/catalogue.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/hair.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/coverage.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/model.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/render.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/strand.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/model.mjs"
+    ],
+    "preview/bio-vis-p5-i6/hair.mjs": [
+      "preview/bio-vis-p5-i6/catalogue.mjs",
+      "preview/bio-vis-p5-i6/i5/hair.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/coverage.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/model.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/strand.mjs",
+      "preview/bio-vis-p5-i6/i5/model.mjs"
+    ],
+    "preview/bio-vis-dedup-lot-1/hair.mjs": [
+      "preview/bio-vis-p5-i6/hair.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/coverage.mjs"
+    ],
+    "bio-col-01/paint.mjs": [
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/render.mjs"
+    ],
+    "bio-yeux-01/beard.mjs": [
+      "bio-col-01/palette.mjs",
+      "bio-col-01/render.mjs",
+      "bio-yeux-01/bezier.mjs",
+      "bio-yeux-01/brows.mjs",
+      "bio-yeux-01/details.mjs",
+      "bio-yeux-01/draw.mjs",
+      "bio-yeux-01/eyes.mjs",
+      "bio-yeux-01/mouth.mjs",
+      "bio-yeux-01/nose.mjs",
+      "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/model.mjs",
+      "preview/bio-vis-p5-i6/model.mjs"
+    ],
+    "bio-yeux-01/adult-body.mjs": [
+      "bio-yeux-01/abdominals.mjs",
+      "bio-yeux-01/belly-details-before.mjs",
+      "bio-yeux-01/belly-details.mjs",
+      "bio-yeux-01/body-bone-reliefs.mjs",
+      "bio-yeux-01/body-corpulence.mjs",
+      "bio-yeux-01/body-structure.mjs",
+      "bio-yeux-01/chest-before.mjs",
+      "bio-yeux-01/chest-r01.mjs",
+      "bio-yeux-01/chest.mjs",
+      "bio-yeux-01/pectorals.mjs",
+      "bio-yeux-01/pelvic-details.mjs",
+      "bio-yeux-01/thorax-details.mjs"
+    ],
+    "bio-yeux-01/thorax-details.mjs": [
+      "bio-col-01/palette.mjs",
+      "bio-yeux-01/bezier.mjs",
+      "bio-yeux-01/chest.mjs",
+      "bio-yeux-01/pectorals.mjs"
+    ],
+    "bio-yeux-01/pectorals.mjs": [
+      "bio-col-01/palette.mjs"
+    ],
+    "bio-yeux-01/chest.mjs": [
+      "bio-col-01/palette.mjs"
+    ],
+    "bio-yeux-01/chest-r01.mjs": [
+      "bio-col-01/palette.mjs",
+      "bio-yeux-01/chest.mjs"
+    ],
+    "bio-yeux-01/chest-before.mjs": [
+      "bio-col-01/palette.mjs"
+    ],
+    "bio-yeux-01/body-structure.mjs": [],
+    "bio-yeux-01/body-bone-reliefs.mjs": [
+      "bio-col-01/palette.mjs",
+      "bio-yeux-01/body-corpulence.mjs"
+    ],
+    "bio-yeux-01/belly-details-before.mjs": [
+      "bio-col-01/palette.mjs",
+      "bio-yeux-01/body-corpulence.mjs"
+    ],
+    "bio-yeux-01/abdominals.mjs": [
+      "bio-col-01/palette.mjs",
+      "bio-yeux-01/body-corpulence.mjs"
+    ],
+    "bio-yeux-01/appearance.mjs": [
+      "bio-col-01/palette.mjs",
+      "bio-yeux-01/abdominals.mjs",
+      "bio-yeux-01/adult-body.mjs",
+      "bio-yeux-01/beard.mjs",
+      "bio-yeux-01/belly-details-before.mjs",
+      "bio-yeux-01/body-corpulence.mjs",
+      "bio-yeux-01/body-structure.mjs",
+      "bio-yeux-01/brows.mjs",
+      "bio-yeux-01/catalogue.mjs",
+      "bio-yeux-01/chest.mjs",
+      "bio-yeux-01/details.mjs",
+      "bio-yeux-01/draw.mjs",
+      "bio-yeux-01/eyes.mjs",
+      "bio-yeux-01/iris.mjs",
+      "bio-yeux-01/makeup-render.mjs",
+      "bio-yeux-01/makeup.mjs",
+      "bio-yeux-01/marks.mjs",
+      "bio-yeux-01/mouth.mjs",
+      "bio-yeux-01/nose.mjs",
+      "bio-yeux-01/pectorals.mjs",
+      "bio-yeux-01/pelvic-details.mjs",
+      "bio-yeux-01/render-profile.mjs",
+      "bio-yeux-01/scars.mjs",
+      "bio-yeux-01/skin-settings.mjs",
+      "bio-yeux-01/thorax-details.mjs",
+      "preview/bio-vis-p5-i6/model.mjs"
+    ],
+    "bio-yeux-01/catalogue.mjs": [
+      "bio-col-01/catalogue.mjs",
+      "bio-col-01/selection.mjs",
+      "bio-yeux-01/abdominals.mjs",
+      "bio-yeux-01/adult-body.mjs",
+      "bio-yeux-01/body-corpulence.mjs",
+      "bio-yeux-01/body-structure.mjs",
+      "bio-yeux-01/chest.mjs",
+      "bio-yeux-01/pectorals.mjs",
+      "bio-yeux-01/pelvic-details.mjs",
+      "bio-yeux-01/thorax-details.mjs"
+    ],
+    "bio-col-01/selection.mjs": [
+      "preview/bio-vis-dedup-lot-3/selection.mjs"
+    ],
+    "preview/bio-vis-dedup-lot-3/selection.mjs": [
+      "preview/bio-vis-dedup-lot-2/selection.mjs"
+    ],
+    "preview/bio-vis-dedup-lot-2/selection.mjs": [
+      "preview/bio-vis-dedup-lot-2/catalogue.mjs",
+      "preview/bio-vis-p5-i6/model.mjs"
+    ],
+    "preview/bio-vis-dedup-lot-2/catalogue.mjs": [
+      "preview/bio-vis-p5-i6/model.mjs"
+    ],
+    "bio-col-01/catalogue.mjs": [
+      "preview/bio-vis-dedup-lot-3/catalogue.mjs"
+    ],
+    "preview/bio-vis-dedup-lot-3/catalogue.mjs": [
+      "preview/bio-vis-dedup-lot-2/catalogue.mjs"
+    ],
+    "bio-yeux-01/adult-settings.mjs": [
+      "bio-yeux-01/catalogue.mjs"
+    ],
+    "bio-yeux-01/resident-witnesses.mjs": [
+      "bio-yeux-01/abdominals.mjs",
+      "bio-yeux-01/beard.mjs",
+      "bio-yeux-01/body-structure.mjs",
+      "bio-yeux-01/chest.mjs",
+      "bio-yeux-01/eyes.mjs",
+      "bio-yeux-01/iris.mjs",
+      "bio-yeux-01/makeup.mjs",
+      "bio-yeux-01/pectorals.mjs",
+      "bio-yeux-01/resident.mjs",
+      "bio-yeux-01/scars.mjs",
+      "bio-yeux-01/thorax-details.mjs"
+    ],
+    "bio-yeux-01/adult-generator.mjs": [
+      "bio-yeux-01/abdominals.mjs",
+      "bio-yeux-01/adult-generation-profile.mjs",
+      "bio-yeux-01/adult-settings.mjs",
+      "bio-yeux-01/appearance.mjs",
+      "bio-yeux-01/beard.mjs",
+      "bio-yeux-01/body-structure.mjs",
+      "bio-yeux-01/brow-height-control.mjs",
+      "bio-yeux-01/brows.mjs",
+      "bio-yeux-01/chest.mjs",
+      "bio-yeux-01/details.mjs",
+      "bio-yeux-01/draw.mjs",
+      "bio-yeux-01/eyes.mjs",
+      "bio-yeux-01/iris.mjs",
+      "bio-yeux-01/marks.mjs",
+      "bio-yeux-01/mouth.mjs",
+      "bio-yeux-01/nose.mjs",
+      "bio-yeux-01/pectorals.mjs",
+      "bio-yeux-01/procedural-face.mjs",
+      "bio-yeux-01/render.mjs",
+      "bio-yeux-01/resident.mjs",
+      "bio-yeux-01/skin-colour.mjs",
+      "bio-yeux-01/thorax-details.mjs",
+      "preview/bio-vis-p5-i6/model.mjs"
+    ],
+    "bio-yeux-01/procedural-face.mjs": [
+      "bio-yeux-01/brow-height-control.mjs",
+      "bio-yeux-01/brows.mjs",
+      "bio-yeux-01/eyes.mjs",
+      "bio-yeux-01/mouth.mjs",
+      "bio-yeux-01/nose.mjs"
+    ],
+    "bio-yeux-01/brow-height-control.mjs": [],
+    "bio-yeux-01/adult-generation-profile.mjs": [
+      "bio-col-01/palette.mjs",
+      "bio-yeux-01/catalogue.mjs",
+      "bio-yeux-01/iris.mjs"
+    ],
+    "engine.js": [],
+    "cognition.js": [],
+    "preview/mp04-dev/founders.mjs": [
+      "bio-yeux-01/resident.mjs",
+      "preview/mp03-dev/territory.mjs",
+      "preview/mp04-dev/editor.mjs",
+      "preview/mp04-dev/genesis.mjs"
+    ],
+    "preview/mp04-dev/editor.mjs": [
+      "bio-col-01/palette.mjs",
+      "bio-yeux-01/abdominals.mjs",
+      "bio-yeux-01/adult-body.mjs",
+      "bio-yeux-01/beard.mjs",
+      "bio-yeux-01/body-corpulence.mjs",
+      "bio-yeux-01/body-structure.mjs",
+      "bio-yeux-01/brows.mjs",
+      "bio-yeux-01/catalogue.mjs",
+      "bio-yeux-01/chest.mjs",
+      "bio-yeux-01/details.mjs",
+      "bio-yeux-01/eyes.mjs",
+      "bio-yeux-01/iris.mjs",
+      "bio-yeux-01/makeup.mjs",
+      "bio-yeux-01/marks.mjs",
+      "bio-yeux-01/mouth.mjs",
+      "bio-yeux-01/nose.mjs",
+      "bio-yeux-01/pectorals.mjs",
+      "bio-yeux-01/pelvic-details.mjs",
+      "bio-yeux-01/scars.mjs",
+      "bio-yeux-01/skin-colour.mjs",
+      "bio-yeux-01/thorax-details.mjs",
+      "preview/bio-vis-p5-i6/model.mjs"
+    ],
+    "preview/mp03-dev/map.mjs": [
+      "preview/mp03-dev/territory.mjs",
+      "preview/v4-i1/assets/forest/LICENSE.txt",
+      "preview/v4-i1/assets/forest/bush.svg",
+      "preview/v4-i1/assets/forest/cave.svg",
+      "preview/v4-i1/assets/forest/flowers.svg",
+      "preview/v4-i1/assets/forest/forest-0.svg",
+      "preview/v4-i1/assets/forest/forest-1.svg",
+      "preview/v4-i1/assets/forest/forest-2.svg",
+      "preview/v4-i1/assets/forest/forest-3.svg",
+      "preview/v4-i1/assets/forest/grass-0.svg",
+      "preview/v4-i1/assets/forest/grass-1.svg",
+      "preview/v4-i1/assets/forest/grass-2.svg",
+      "preview/v4-i1/assets/forest/grass-3.svg",
+      "preview/v4-i1/assets/forest/log.svg",
+      "preview/v4-i1/assets/forest/manifest.json",
+      "preview/v4-i1/assets/forest/oak-0-crown.svg",
+      "preview/v4-i1/assets/forest/oak-0-trunk.svg",
+      "preview/v4-i1/assets/forest/oak-1-crown.svg",
+      "preview/v4-i1/assets/forest/oak-1-trunk.svg",
+      "preview/v4-i1/assets/forest/oak-2-crown.svg",
+      "preview/v4-i1/assets/forest/oak-2-trunk.svg",
+      "preview/v4-i1/assets/forest/pine-crown.svg",
+      "preview/v4-i1/assets/forest/pine-trunk.svg",
+      "preview/v4-i1/assets/forest/reeds.svg",
+      "preview/v4-i1/assets/forest/rock.svg",
+      "preview/v4-i1/assets/forest/snow-0.svg",
+      "preview/v4-i1/assets/forest/snow-1.svg",
+      "preview/v4-i1/assets/forest/snow-2.svg",
+      "preview/v4-i1/assets/forest/snow-3.svg",
+      "preview/v4-i1/assets/forest/soil-0.svg",
+      "preview/v4-i1/assets/forest/soil-1.svg",
+      "preview/v4-i1/assets/forest/soil-2.svg",
+      "preview/v4-i1/assets/forest/soil-3.svg",
+      "preview/v4-i1/assets/forest/stone-0.svg",
+      "preview/v4-i1/assets/forest/stone-1.svg",
+      "preview/v4-i1/assets/forest/stone-2.svg",
+      "preview/v4-i1/assets/forest/stone-3.svg",
+      "preview/v4-i1/assets/forest/water-0.svg",
+      "preview/v4-i1/assets/forest/water-1.svg",
+      "preview/v4-i1/assets/forest/water-2.svg",
+      "preview/v4-i1/assets/forest/water-3.svg"
+    ],
+    "preview/mp03-dev/inspection.mjs": [
+      "preview/mp03-dev/territory.mjs"
+    ],
+    "preview/bio-socle-04-r01/drawings.mjs": [
+      "bio-yeux-01/resident.mjs"
+    ],
+    "preview/mp04-dev/genesis.css": [],
+    "preview/mp03-dev/play.css": [],
+    "graphics.js": []
+  },
+  "files": [
+    {
+      "path": "bio-col-01/catalogue.mjs",
+      "sourcePath": "bio-col-01/catalogue.mjs",
+      "bytes": 62,
+      "sha256": "90e426ad5766f5445467d039526f4a164e3c26c077dad83f7225946626fe85ac"
+    },
+    {
+      "path": "bio-col-01/paint.mjs",
+      "sourcePath": "bio-col-01/paint.mjs",
+      "bytes": 1599,
+      "sha256": "1f49a7a87e23d62c1d9ab8ab02dea3c9848a1476666184e8469ba98e24dfe9fd"
+    },
+    {
+      "path": "bio-col-01/palette.mjs",
+      "sourcePath": "bio-col-01/palette.mjs",
+      "bytes": 3733,
+      "sha256": "4ae517cc292a0ce4a7e20b7668b29b07494d0620d9383be1e6e5c5716ca7297f"
+    },
+    {
+      "path": "bio-col-01/render.mjs",
+      "sourcePath": "bio-col-01/render.mjs",
+      "bytes": 561,
+      "sha256": "0560a9163819f6921fb3a5e0d8aeef292088ea4e51d295d94007dbbb484b90ea"
+    },
+    {
+      "path": "bio-col-01/selection.mjs",
+      "sourcePath": "bio-col-01/selection.mjs",
+      "bytes": 62,
+      "sha256": "362280fab1497d1cb94dc69ec7c541c22f6eb5429b1a30eec86a8c7ad4864d08"
+    },
+    {
+      "path": "bio-yeux-01/abdominals.mjs",
+      "sourcePath": "bio-yeux-01/abdominals.mjs",
+      "bytes": 4691,
+      "sha256": "396fedf12c2848472ccf3718cd071ba3e929a91abb813e988ac9fe0cb9041052"
+    },
+    {
+      "path": "bio-yeux-01/adult-body.mjs",
+      "sourcePath": "bio-yeux-01/adult-body.mjs",
+      "bytes": 10498,
+      "sha256": "9933357a543f0c4f0f8bc5feb9f64770aac48ee6816f7401e39977de7d7e5be4"
+    },
+    {
+      "path": "bio-yeux-01/adult-generation-profile.mjs",
+      "sourcePath": "bio-yeux-01/adult-generation-profile.mjs",
+      "bytes": 8391,
+      "sha256": "0c4b41b2d160b2a2a7c2b6f8b57adb85c774db19cc705c5cb16011873eb724ba"
+    },
+    {
+      "path": "bio-yeux-01/adult-generator.mjs",
+      "sourcePath": "bio-yeux-01/adult-generator.mjs",
+      "bytes": 21989,
+      "sha256": "8473cb1a2f732e541ee8183a0d97a13e192f267a3101f01d197c4ddd7a7d74c0"
+    },
+    {
+      "path": "bio-yeux-01/adult-settings.mjs",
+      "sourcePath": "bio-yeux-01/adult-settings.mjs",
+      "bytes": 469,
+      "sha256": "2d78ba5a90a986ca41231750ae78d9cf67be681b7418f7e3d40119b84bab8e95"
+    },
+    {
+      "path": "bio-yeux-01/appearance.mjs",
+      "sourcePath": "bio-yeux-01/appearance.mjs",
+      "bytes": 25351,
+      "sha256": "416c990ced615cf93d5a08321b0eed58bfceacffd50239adf195a5b6cc12e2bc"
+    },
+    {
+      "path": "bio-yeux-01/beard.mjs",
+      "sourcePath": "bio-yeux-01/beard.mjs",
+      "bytes": 15885,
+      "sha256": "c5f1b567b9bb9fe31ea890de1e0c6fce4e03969431938ae9cecfbc62a130af09"
+    },
+    {
+      "path": "bio-yeux-01/belly-details-before.mjs",
+      "sourcePath": "bio-yeux-01/belly-details-before.mjs",
+      "bytes": 3933,
+      "sha256": "ebe7a137208970f1fe040064dae236c22b2adb0b732154a3a13fd81e3c53a880"
+    },
+    {
+      "path": "bio-yeux-01/belly-details.mjs",
+      "sourcePath": "bio-yeux-01/belly-details.mjs",
+      "bytes": 4169,
+      "sha256": "f0a2caa490c1f47c2b7887159fedc5c9b6d92e44ab33fc6a4c11b13af4408e4c"
+    },
+    {
+      "path": "bio-yeux-01/bezier.mjs",
+      "sourcePath": "bio-yeux-01/bezier.mjs",
+      "bytes": 2752,
+      "sha256": "cecffd896dd7acb24b7305b60392b0fefb4ca00a9234460fe735b58dec829a53"
+    },
+    {
+      "path": "bio-yeux-01/body-bone-reliefs.mjs",
+      "sourcePath": "bio-yeux-01/body-bone-reliefs.mjs",
+      "bytes": 3919,
+      "sha256": "e94eed26d24072fb8ceadff199b954967f2769797b1a790e4066e424780fc15e"
+    },
+    {
+      "path": "bio-yeux-01/body-corpulence.mjs",
+      "sourcePath": "bio-yeux-01/body-corpulence.mjs",
+      "bytes": 2249,
+      "sha256": "1d5925d2b848a66d4f39b574bfb8674b23b360bc36e65243015fe87020bd2a87"
+    },
+    {
+      "path": "bio-yeux-01/body-structure.mjs",
+      "sourcePath": "bio-yeux-01/body-structure.mjs",
+      "bytes": 1164,
+      "sha256": "8c6fd8c13c7cb6dee584f6df562f2f720f5c0514c3ca412c4bc990c23239b46a"
+    },
+    {
+      "path": "bio-yeux-01/brow-height-control.mjs",
+      "sourcePath": "bio-yeux-01/brow-height-control.mjs",
+      "bytes": 1020,
+      "sha256": "9f9c5af3f8eece118d1042a82af32c5ae1d9e24a16ba766933a43c62e66f102c"
+    },
+    {
+      "path": "bio-yeux-01/brows.mjs",
+      "sourcePath": "bio-yeux-01/brows.mjs",
+      "bytes": 12660,
+      "sha256": "8d911d2b5b12ad4907b0b1dc7675f188fd1aac51dd6c19424ebb704bd99f00f8"
+    },
+    {
+      "path": "bio-yeux-01/catalogue.mjs",
+      "sourcePath": "bio-yeux-01/catalogue.mjs",
+      "bytes": 2720,
+      "sha256": "9aaff86c25212932ea6d4310b5aa82d5440b492544477b676530e897d261ac30"
+    },
+    {
+      "path": "bio-yeux-01/chest-before.mjs",
+      "sourcePath": "bio-yeux-01/chest-before.mjs",
+      "bytes": 3883,
+      "sha256": "f93e462aaae7314f570d15cfcb60e064a61736a1bb695c8d3db1b4821fe0c499"
+    },
+    {
+      "path": "bio-yeux-01/chest-r01.mjs",
+      "sourcePath": "bio-yeux-01/chest-r01.mjs",
+      "bytes": 3659,
+      "sha256": "4c4280a893dbb3c1fa12c1841151eede53370702494bd0b3643dd3ce3393e97a"
+    },
+    {
+      "path": "bio-yeux-01/chest.mjs",
+      "sourcePath": "bio-yeux-01/chest.mjs",
+      "bytes": 5460,
+      "sha256": "af8a3e1f6ea3a029c26d3ec1b5df815b22d8c7759c59c57e9d023f907efede50"
+    },
+    {
+      "path": "bio-yeux-01/details.mjs",
+      "sourcePath": "bio-yeux-01/details.mjs",
+      "bytes": 20904,
+      "sha256": "7bd768cef033b8921675bc2dddf8b2b815b5d5c9f2b7e9f9a103b1f5acddd115"
+    },
+    {
+      "path": "bio-yeux-01/draw.mjs",
+      "sourcePath": "bio-yeux-01/draw.mjs",
+      "bytes": 2181,
+      "sha256": "ffc915ca0d62cfbe8a9ce2c67eaa7bf3b184af6d33df7a79860a0bc2f001ecfa"
+    },
+    {
+      "path": "bio-yeux-01/eyes.mjs",
+      "sourcePath": "bio-yeux-01/eyes.mjs",
+      "bytes": 8960,
+      "sha256": "44162f66f9a25e19b5b082240451c05bd4aa9336408a33fa5c969c7532bc0ceb"
+    },
+    {
+      "path": "bio-yeux-01/iris.mjs",
+      "sourcePath": "bio-yeux-01/iris.mjs",
+      "bytes": 11525,
+      "sha256": "48b0ddd442f477848785016396fa8cc4300a3ca785c6977c8a90d785183c396a"
+    },
+    {
+      "path": "bio-yeux-01/makeup-render.mjs",
+      "sourcePath": "bio-yeux-01/makeup-render.mjs",
+      "bytes": 18521,
+      "sha256": "aba341bf6b439f6f620e3f775fa6baffc5b95294730667196262cf8891c078ea"
+    },
+    {
+      "path": "bio-yeux-01/makeup.mjs",
+      "sourcePath": "bio-yeux-01/makeup.mjs",
+      "bytes": 8224,
+      "sha256": "38a8de09f5c3b87e3a9a470e0a9dd26b4ed246a41242251ae5c79c8add7a1e6d"
+    },
+    {
+      "path": "bio-yeux-01/marks.mjs",
+      "sourcePath": "bio-yeux-01/marks.mjs",
+      "bytes": 17337,
+      "sha256": "2bdbad2947995e7d52709bf1f87f810b93b66720e52b0cffd05e9a490575ec99"
+    },
+    {
+      "path": "bio-yeux-01/mouth.mjs",
+      "sourcePath": "bio-yeux-01/mouth.mjs",
+      "bytes": 16015,
+      "sha256": "a5be3f4bea867344bb332763a152eb2c97b5ede9f47d481d5f22d0b36344800d"
+    },
+    {
+      "path": "bio-yeux-01/nose.mjs",
+      "sourcePath": "bio-yeux-01/nose.mjs",
+      "bytes": 14966,
+      "sha256": "dd17e3f9ea59181a9e7daea70e33ca118573031e93b71369ba3f49b99fad1389"
+    },
+    {
+      "path": "bio-yeux-01/pectorals.mjs",
+      "sourcePath": "bio-yeux-01/pectorals.mjs",
+      "bytes": 4187,
+      "sha256": "63c393fdb8c09265e8ba998b57b625c48c6d7ddc073651950f538c1928902126"
+    },
+    {
+      "path": "bio-yeux-01/pelvic-details.mjs",
+      "sourcePath": "bio-yeux-01/pelvic-details.mjs",
+      "bytes": 6538,
+      "sha256": "0d21a872757b479b4af606a4e1ad9a99ee8200b503e1aae3ccacd45c1304c22d"
+    },
+    {
+      "path": "bio-yeux-01/procedural-face.mjs",
+      "sourcePath": "bio-yeux-01/procedural-face.mjs",
+      "bytes": 601,
+      "sha256": "fd2b9cb3d95ff31fe75e1956a0ab90bd703849156b854c5a91aa0a94a02d7e29"
+    },
+    {
+      "path": "bio-yeux-01/pubic-stipple.mjs",
+      "sourcePath": "bio-yeux-01/pubic-stipple.mjs",
+      "bytes": 3510,
+      "sha256": "3e98732d3118d0fa0186da58d1c0a240ee9890bf70b7fa28ea8e0fb6bafa32b1"
+    },
+    {
+      "path": "bio-yeux-01/render-profile.mjs",
+      "sourcePath": "bio-yeux-01/render-profile.mjs",
+      "bytes": 977,
+      "sha256": "0888d525c05d24a114a2333b054ae9b804c05825048c25347e90d4fb7f4bfccf"
+    },
+    {
+      "path": "bio-yeux-01/render.mjs",
+      "sourcePath": "bio-yeux-01/render.mjs",
+      "bytes": 10963,
+      "sha256": "4a67dae63f1abcb5dedca272ee5e3f18876ab41dc56e92528c2e7dadf88cac12"
+    },
+    {
+      "path": "bio-yeux-01/resident-witnesses.mjs",
+      "sourcePath": "bio-yeux-01/resident-witnesses.mjs",
+      "bytes": 2198,
+      "sha256": "4894796723cd5195a12ffd6a53a35932ba500e7a03f00c83e35f31141fb0989c"
+    },
+    {
+      "path": "bio-yeux-01/resident.mjs",
+      "sourcePath": "bio-yeux-01/resident.mjs",
+      "bytes": 8342,
+      "sha256": "1a23c50cd62738853fdd1a1b7b58345edd684ed1c5c81bbb0be54bee32f00a08"
+    },
+    {
+      "path": "bio-yeux-01/scars.mjs",
+      "sourcePath": "bio-yeux-01/scars.mjs",
+      "bytes": 17235,
+      "sha256": "a42977458d765daa1f144d8454898353806a4ea93db9e27984bb49273feebb12"
+    },
+    {
+      "path": "bio-yeux-01/skin-colour.mjs",
+      "sourcePath": "bio-yeux-01/skin-colour.mjs",
+      "bytes": 2725,
+      "sha256": "bd3ae68b4a974f6e58ca7fc1c7ee155c4c5d37a0780be40c5bee68fd86c8e740"
+    },
+    {
+      "path": "bio-yeux-01/skin-paint.mjs",
+      "sourcePath": "bio-yeux-01/skin-paint.mjs",
+      "bytes": 1828,
+      "sha256": "9448f5f01fab7af0acaba68a42683004fb40b70686a039c342d4e26e3faad71f"
+    },
+    {
+      "path": "bio-yeux-01/skin-settings.mjs",
+      "sourcePath": "bio-yeux-01/skin-settings.mjs",
+      "bytes": 924,
+      "sha256": "1e6ed817cba4a25e831f5afb0a5a641205c5675364f930ac13c085d1d65a4521"
+    },
+    {
+      "path": "bio-yeux-01/surface.mjs",
+      "sourcePath": "bio-yeux-01/surface.mjs",
+      "bytes": 2078,
+      "sha256": "8ac62652cb54c4040362b8592fd15485cd7374b48c40b41929c17c29fa8aa261"
+    },
+    {
+      "path": "bio-yeux-01/thorax-details.mjs",
+      "sourcePath": "bio-yeux-01/thorax-details.mjs",
+      "bytes": 5260,
+      "sha256": "088d4e8f94a721a7814cd905637116297eebe64a4177a378ad41a4b7b0bbb33d"
+    },
+    {
+      "path": "cognition.js",
+      "sourcePath": "cognition.js",
+      "bytes": 6760,
+      "sha256": "90cd17711ccfa2840b74f777c6f55e117e476ce913f3925b18a2c4b46a215924"
+    },
+    {
+      "path": "engine.js",
+      "sourcePath": "engine.js",
+      "bytes": 15124,
+      "sha256": "cbe370ca44c643f90e2d50d558944cf3aad8c9e803107cee4d10e3f4bc5cf130"
+    },
+    {
+      "path": "graphics.js",
+      "sourcePath": "graphics.js",
+      "bytes": 5250,
+      "sha256": "f37908f29549910f7122144c1933c0039d53003df79398032d696d90fdf9d5a5"
+    },
+    {
+      "path": "index.html",
+      "sourcePath": null,
+      "bytes": 245,
+      "sha256": "decebd5e98219d981f0c722e3b8b62fb91919a719567457039441a3643367c90"
+    },
+    {
+      "path": "preview/bio-socle-02-r01/atelier-3a8c725f830abf21.js",
+      "sourcePath": "preview/bio-socle-02-r01/atelier-3a8c725f830abf21.js",
+      "bytes": 652426,
+      "sha256": "3a8c725f830abf21af56fe0e001bed23dbae8514b6f5139956eb29fcd1e86d23"
+    },
+    {
+      "path": "preview/bio-socle-02-r01/atelier-6d1c9e65da52b558.js",
+      "sourcePath": "preview/bio-socle-02-r01/atelier-6d1c9e65da52b558.js",
+      "bytes": 653122,
+      "sha256": "6d1c9e65da52b558c9d33edc94c14556b4722cb945eb8b94a1090b8cae758a41"
+    },
+    {
+      "path": "preview/bio-socle-02-r01/index.html",
+      "sourcePath": "preview/bio-socle-02-r01/index.html",
+      "bytes": 45112,
+      "sha256": "b508cf5e73793ba537cda01a155121ad88344b74c6c75baa14cf98ba07fd7396"
+    },
+    {
+      "path": "preview/bio-socle-02-r01/style.css",
+      "sourcePath": "preview/bio-socle-02-r01/style.css",
+      "bytes": 18478,
+      "sha256": "13073d923f855e632b9dfb4ac5acbd200ca5310dbbc93530cd8b24972f9c25c3"
+    },
+    {
+      "path": "preview/bio-socle-02-r01/version.json",
+      "sourcePath": "preview/bio-socle-02-r01/version.json",
+      "bytes": 614,
+      "sha256": "9c815c42d3fa57e9d8233d08dc46eab67ea19ebccc6ca99e9d698913cc57ddf3"
+    },
+    {
+      "path": "preview/bio-socle-04-r01/drawings.mjs",
+      "sourcePath": "preview/bio-socle-04-r01/drawings.mjs",
+      "bytes": 3723,
+      "sha256": "e4381bf79612742fdbb6745ae63b6670a4515d35b642d12420fc8620b162b195"
+    },
+    {
+      "path": "preview/bio-vis-dedup-lot-1/hair.mjs",
+      "sourcePath": "preview/bio-vis-dedup-lot-1/hair.mjs",
+      "bytes": 6572,
+      "sha256": "9fe36455251d4ccc2395a4640422e083354436de225a5ba6e97147555a0456ef"
+    },
+    {
+      "path": "preview/bio-vis-dedup-lot-1/render.mjs",
+      "sourcePath": "preview/bio-vis-dedup-lot-1/render.mjs",
+      "bytes": 1510,
+      "sha256": "f6149f59d72bb37550b7c885693720ae8709b2b5bb0a6fab55812ca4985aa813"
+    },
+    {
+      "path": "preview/bio-vis-dedup-lot-2/catalogue.mjs",
+      "sourcePath": "preview/bio-vis-dedup-lot-2/catalogue.mjs",
+      "bytes": 2858,
+      "sha256": "20337597f536056c3d2989b69d204d7c9ee4c002061427ce2d874eb4c205b6a7"
+    },
+    {
+      "path": "preview/bio-vis-dedup-lot-2/render.mjs",
+      "sourcePath": "preview/bio-vis-dedup-lot-2/render.mjs",
+      "bytes": 155,
+      "sha256": "01aabbf7d4c4cd8543e09f6fc77a3b875feb16c86dd3a31b53b795c7a7bb6c9a"
+    },
+    {
+      "path": "preview/bio-vis-dedup-lot-2/selection.mjs",
+      "sourcePath": "preview/bio-vis-dedup-lot-2/selection.mjs",
+      "bytes": 932,
+      "sha256": "a07ad2e1556ffa80c732294268490242ec2286fd9db88bcdc6aa2679a095cd92"
+    },
+    {
+      "path": "preview/bio-vis-dedup-lot-3/catalogue.mjs",
+      "sourcePath": "preview/bio-vis-dedup-lot-3/catalogue.mjs",
+      "bytes": 1460,
+      "sha256": "37c77ee528f7154523c17b92c2277f65e05efd9ce4d78bfa520b5a43902271f7"
+    },
+    {
+      "path": "preview/bio-vis-dedup-lot-3/hair.mjs",
+      "sourcePath": "preview/bio-vis-dedup-lot-3/hair.mjs",
+      "bytes": 9824,
+      "sha256": "9f5a34b50fa9ef04afd3f9d2b60e9cc5e3f949ced4e3bfb074f1e36974c185b5"
+    },
+    {
+      "path": "preview/bio-vis-dedup-lot-3/render.mjs",
+      "sourcePath": "preview/bio-vis-dedup-lot-3/render.mjs",
+      "bytes": 1487,
+      "sha256": "8538c16b1a8eb50d0a87c88e866108f907956d0140c0f9f021a90d0dcccb9965"
+    },
+    {
+      "path": "preview/bio-vis-dedup-lot-3/selection.mjs",
+      "sourcePath": "preview/bio-vis-dedup-lot-3/selection.mjs",
+      "bytes": 54,
+      "sha256": "f51350147d50db6257b209a0b74fbcd4d8c10f8b6e2ae9af72e0de85772521fd"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/catalogue.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/catalogue.mjs",
+      "bytes": 2187,
+      "sha256": "0db04aa604b5e18390387bee6f67c4f57bff90779b3bbf38bdd36182c81ca2db"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/hair.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/hair.mjs",
+      "bytes": 9585,
+      "sha256": "b960e2ae38853d91a850da54e19dc325a7938f4f9d2364eb4d32bb2fa637f1e2"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/i5/catalogue.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/i5/catalogue.mjs",
+      "bytes": 2133,
+      "sha256": "c06ab1b3392805fce00a1f00803979b1ff814990c7144caaddef9fc522206181"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/i5/hair.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/i5/hair.mjs",
+      "bytes": 11761,
+      "sha256": "f0fab0f738da631186722e5fa5e11beb299cba86f92fd6e80065f9ad5ab6a319"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/i5/i4/catalogue.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/i5/i4/catalogue.mjs",
+      "bytes": 1894,
+      "sha256": "15635feb8fbe399aac5427d4b0837b076f1fc381284626f2767209b7628fc2bb"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/i5/i4/hair.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/i5/i4/hair.mjs",
+      "bytes": 12576,
+      "sha256": "a61483e84d8d91d0caadf250e82eb4cfcd7992030b4f8fe412ac929e94a9f35d"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/i5/i4/i3/catalogue.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/i5/i4/i3/catalogue.mjs",
+      "bytes": 1744,
+      "sha256": "b1b6287860d54caa817aca5625245f14c6250c6d478ea1d6fabb185151aafa37"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/i5/i4/i3/hair.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/i5/i4/i3/hair.mjs",
+      "bytes": 12028,
+      "sha256": "9f1595e62b93ef7ab30e92c46fb130467718ecc66c10e25a6f9bd29eef335223"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/i5/i4/i3/i2/catalogue.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/i5/i4/i3/i2/catalogue.mjs",
+      "bytes": 2029,
+      "sha256": "d02425d2a3af7a2d70fafa3faa2d7a3e66e47ea37380a5ab64354c87960f10e5"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/i5/i4/i3/i2/hair.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/i5/i4/i3/i2/hair.mjs",
+      "bytes": 11550,
+      "sha256": "f9b4d5d8ba96de393f1ee5aef9c0b633b4aac39221b46d9c4ececdfd47e130c8"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/catalogue.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/catalogue.mjs",
+      "bytes": 3260,
+      "sha256": "03ebf00049af10635d35e9d7dc62850f162e2fa9b9870abae70b880327792094"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/model.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/model.mjs",
+      "bytes": 914,
+      "sha256": "45d0840d3d154dc32c26bc49135f99b2b55b02f7ccb01f8c9326bd0c88e6a41d"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/p4-render.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/p4-render.mjs",
+      "bytes": 9230,
+      "sha256": "1eaf2efc90c9a8cb19c2b7ddb3bb7bc40ee78364f1cfdd601e944617a8b14769"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/coverage.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/coverage.mjs",
+      "bytes": 3688,
+      "sha256": "00ea593da6503cf3a6159db48d0964be667f7cee7f720976fd7944a357423fee"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/model.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/model.mjs",
+      "bytes": 4393,
+      "sha256": "51701f79042daa4f14ad49140191063dea30c80a6e816e7caab97910a7c1f0ca"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/model.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/model.mjs",
+      "bytes": 3058,
+      "sha256": "baa2c3e9b433d569b9689a64bc3cff2cfe81b4a5a272a13f65b98be11f3671be"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/render.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/render.mjs",
+      "bytes": 8851,
+      "sha256": "9b817cfb4877cb90fd62c85063a48caaf80b5d62b45f6f8cf40df64071bf7781"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/hair-model.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/hair-model.mjs",
+      "bytes": 2040,
+      "sha256": "045f830010e2c68ded6e1472333bcb5405c5320adc4ea4ee621c638fcb245fb9"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/render.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/render.mjs",
+      "bytes": 1228,
+      "sha256": "11c0fe70f89f970a45384435e6563ec5b8407ad61d90a4e762e9a24067348c11"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/source-render.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/source-render.mjs",
+      "bytes": 6778,
+      "sha256": "b686021278b6a0b0261790b1afcaccfd323e5fdbad80dacf049361cedddab47b"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/render.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/render.mjs",
+      "bytes": 817,
+      "sha256": "9e7208dacc5b17a94d83559f460c20d1cb3c42331e6268f536f507e85e3cd490"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/catalogue.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/catalogue.mjs",
+      "bytes": 1722,
+      "sha256": "4a0a50e9dbf258aa67fc832129c104a7b07305bd3d9192eb0b83485d6ea37667"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/hair.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/hair.mjs",
+      "bytes": 10015,
+      "sha256": "c848f6544570d2b04852819cfe620c3b29f30b12194087283d43b254d9a556f9"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/model.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/model.mjs",
+      "bytes": 1075,
+      "sha256": "b5c9a699928441be9842241296fe0ba2be7d9f2d253b7a99288de91a8b98c31d"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/render.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/render.mjs",
+      "bytes": 1838,
+      "sha256": "fb13ff08c9fcd6ad549ce62ae50725111de6c2dbef26721f518eb3162f2105ad"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/i5/i4/i3/i2/model.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/i5/i4/i3/i2/model.mjs",
+      "bytes": 1153,
+      "sha256": "accfec4e292f36503650ee4a13267b3099b2c5404450259762d1087ce8c37ae6"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/i5/i4/i3/i2/render.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/i5/i4/i3/i2/render.mjs",
+      "bytes": 1645,
+      "sha256": "bd27d8b6fab933979552b67660f707d97a34a5d79edc8a3c09041fb3bba3a4b6"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/i5/i4/i3/model.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/i5/i4/i3/model.mjs",
+      "bytes": 1166,
+      "sha256": "1689e4489ab8a2560c57979b1874a4563589e137b0ea13bd23b2a31c1fe8f6b5"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/i5/i4/i3/render.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/i5/i4/i3/render.mjs",
+      "bytes": 1834,
+      "sha256": "eb2a566aa3e2b1085da6927287983dc3846f2d3355429f409671e26c174ae13d"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/i5/i4/i3/strand.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/i5/i4/i3/strand.mjs",
+      "bytes": 1016,
+      "sha256": "a12551087c4b14e0d59ad6f2af30bc23e6189156519bba57d9432e45e7841341"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/i5/i4/model.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/i5/i4/model.mjs",
+      "bytes": 1211,
+      "sha256": "010c0a3e51c73caef9a2ef81a78ffdfe18b6fd84aba2b88674aa45cbbefdd471"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/i5/i4/render.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/i5/i4/render.mjs",
+      "bytes": 1848,
+      "sha256": "faaf809eb737c38c1e9df9da082e8a3a2a0b2bf0b640fff9236675c285ffbdee"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/i5/model.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/i5/model.mjs",
+      "bytes": 1278,
+      "sha256": "4443b9156335b3049256904ef877e96c0849f634f1e9c147036d47302f74ed53"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/i5/render.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/i5/render.mjs",
+      "bytes": 2053,
+      "sha256": "509e7065e37f349ef49b039a4f83e696d47b9b6f33f4019c13942fe81ae740d5"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/model.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/model.mjs",
+      "bytes": 1291,
+      "sha256": "3d9b7a8c4016809576013f3349c121a9f5c4b7f47e530585dfc3ae16c93cbae5"
+    },
+    {
+      "path": "preview/bio-vis-p5-i6/render.mjs",
+      "sourcePath": "preview/bio-vis-p5-i6/render.mjs",
+      "bytes": 2120,
+      "sha256": "ff6acb5d9ad82a8081a14980a8c7ac7227c37d7d64d7a21dbe43df92cf40bf40"
+    },
+    {
+      "path": "preview/mp03-dev/adults.mjs",
+      "sourcePath": "preview/mp03-dev/adults.mjs",
+      "bytes": 959,
+      "sha256": "66acf2002abb6b38cce175673ab1fb60d4bf4c17d74f2d76c67b954bd61d6a2a"
+    },
+    {
+      "path": "preview/mp03-dev/game.mjs",
+      "sourcePath": "preview/mp03-dev/game.mjs",
+      "bytes": 10106,
+      "sha256": "e045d198eeee921dd528807432a29b6962f8afb3a976a57802bd4567ab0eec28"
+    },
+    {
+      "path": "preview/mp03-dev/inspection.mjs",
+      "sourcePath": "preview/mp03-dev/inspection.mjs",
+      "bytes": 660,
+      "sha256": "5f930584e0314bee1d13c916192b2e92f2328fdebff78c853b591e5a41dc92d2"
+    },
+    {
+      "path": "preview/mp03-dev/map.mjs",
+      "sourcePath": "preview/mp03-dev/map.mjs",
+      "bytes": 8923,
+      "sha256": "17c01af0cb8125d46f4bb40dfcd33110705472cc6b61424bd0666e5524219ac0"
+    },
+    {
+      "path": "preview/mp03-dev/play.css",
+      "sourcePath": "preview/mp03-dev/play.css",
+      "bytes": 4037,
+      "sha256": "f87f8fa2c5cfd8056771ca938b605210e7099104f0d0d6d5b1ed1c3b2d27e4ed"
+    },
+    {
+      "path": "preview/mp03-dev/territory.mjs",
+      "sourcePath": "preview/mp03-dev/territory.mjs",
+      "bytes": 4750,
+      "sha256": "68cb7b5c24a77d1c8a5bd0f0c8d3d35cbd87793bb83405a30109f2a3b5d4b0e6"
+    },
+    {
+      "path": "preview/mp03-r02/adults.mjs",
+      "sourcePath": "preview/mp03-r02/adults.mjs",
+      "bytes": 986,
+      "sha256": "621b6850b43b4065104665a840f99f74ff0e785f33dd386530d807d0b645c02a"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-col-01/catalogue.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-col-01/catalogue.mjs",
+      "bytes": 62,
+      "sha256": "90e426ad5766f5445467d039526f4a164e3c26c077dad83f7225946626fe85ac"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-col-01/paint.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-col-01/paint.mjs",
+      "bytes": 1599,
+      "sha256": "1f49a7a87e23d62c1d9ab8ab02dea3c9848a1476666184e8469ba98e24dfe9fd"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-col-01/palette.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-col-01/palette.mjs",
+      "bytes": 3733,
+      "sha256": "4ae517cc292a0ce4a7e20b7668b29b07494d0620d9383be1e6e5c5716ca7297f"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-col-01/render.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-col-01/render.mjs",
+      "bytes": 561,
+      "sha256": "0560a9163819f6921fb3a5e0d8aeef292088ea4e51d295d94007dbbb484b90ea"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-col-01/selection.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-col-01/selection.mjs",
+      "bytes": 62,
+      "sha256": "362280fab1497d1cb94dc69ec7c541c22f6eb5429b1a30eec86a8c7ad4864d08"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/abdominals.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/abdominals.mjs",
+      "bytes": 4691,
+      "sha256": "396fedf12c2848472ccf3718cd071ba3e929a91abb813e988ac9fe0cb9041052"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/adult-body.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/adult-body.mjs",
+      "bytes": 10498,
+      "sha256": "9933357a543f0c4f0f8bc5feb9f64770aac48ee6816f7401e39977de7d7e5be4"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/adult-generation-profile.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/adult-generation-profile.mjs",
+      "bytes": 8391,
+      "sha256": "0c4b41b2d160b2a2a7c2b6f8b57adb85c774db19cc705c5cb16011873eb724ba"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/adult-generator.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/adult-generator.mjs",
+      "bytes": 21989,
+      "sha256": "8473cb1a2f732e541ee8183a0d97a13e192f267a3101f01d197c4ddd7a7d74c0"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/adult-settings.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/adult-settings.mjs",
+      "bytes": 469,
+      "sha256": "2d78ba5a90a986ca41231750ae78d9cf67be681b7418f7e3d40119b84bab8e95"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/appearance.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/appearance.mjs",
+      "bytes": 25351,
+      "sha256": "416c990ced615cf93d5a08321b0eed58bfceacffd50239adf195a5b6cc12e2bc"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/beard.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/beard.mjs",
+      "bytes": 15885,
+      "sha256": "c5f1b567b9bb9fe31ea890de1e0c6fce4e03969431938ae9cecfbc62a130af09"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/belly-details-before.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/belly-details-before.mjs",
+      "bytes": 3933,
+      "sha256": "ebe7a137208970f1fe040064dae236c22b2adb0b732154a3a13fd81e3c53a880"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/belly-details.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/belly-details.mjs",
+      "bytes": 4169,
+      "sha256": "f0a2caa490c1f47c2b7887159fedc5c9b6d92e44ab33fc6a4c11b13af4408e4c"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/bezier.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/bezier.mjs",
+      "bytes": 2752,
+      "sha256": "cecffd896dd7acb24b7305b60392b0fefb4ca00a9234460fe735b58dec829a53"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/body-bone-reliefs.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/body-bone-reliefs.mjs",
+      "bytes": 3919,
+      "sha256": "e94eed26d24072fb8ceadff199b954967f2769797b1a790e4066e424780fc15e"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/body-corpulence.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/body-corpulence.mjs",
+      "bytes": 2249,
+      "sha256": "1d5925d2b848a66d4f39b574bfb8674b23b360bc36e65243015fe87020bd2a87"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/body-structure.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/body-structure.mjs",
+      "bytes": 1164,
+      "sha256": "8c6fd8c13c7cb6dee584f6df562f2f720f5c0514c3ca412c4bc990c23239b46a"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/brow-height-control.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/brow-height-control.mjs",
+      "bytes": 1020,
+      "sha256": "9f9c5af3f8eece118d1042a82af32c5ae1d9e24a16ba766933a43c62e66f102c"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/brows.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/brows.mjs",
+      "bytes": 12660,
+      "sha256": "8d911d2b5b12ad4907b0b1dc7675f188fd1aac51dd6c19424ebb704bd99f00f8"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/catalogue.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/catalogue.mjs",
+      "bytes": 2720,
+      "sha256": "9aaff86c25212932ea6d4310b5aa82d5440b492544477b676530e897d261ac30"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/chest-before.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/chest-before.mjs",
+      "bytes": 3883,
+      "sha256": "f93e462aaae7314f570d15cfcb60e064a61736a1bb695c8d3db1b4821fe0c499"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/chest-r01.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/chest-r01.mjs",
+      "bytes": 3659,
+      "sha256": "4c4280a893dbb3c1fa12c1841151eede53370702494bd0b3643dd3ce3393e97a"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/chest.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/chest.mjs",
+      "bytes": 5460,
+      "sha256": "af8a3e1f6ea3a029c26d3ec1b5df815b22d8c7759c59c57e9d023f907efede50"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/details.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/details.mjs",
+      "bytes": 20904,
+      "sha256": "7bd768cef033b8921675bc2dddf8b2b815b5d5c9f2b7e9f9a103b1f5acddd115"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/draw.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/draw.mjs",
+      "bytes": 2181,
+      "sha256": "ffc915ca0d62cfbe8a9ce2c67eaa7bf3b184af6d33df7a79860a0bc2f001ecfa"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/eyes.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/eyes.mjs",
+      "bytes": 8960,
+      "sha256": "44162f66f9a25e19b5b082240451c05bd4aa9336408a33fa5c969c7532bc0ceb"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/iris.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/iris.mjs",
+      "bytes": 11525,
+      "sha256": "48b0ddd442f477848785016396fa8cc4300a3ca785c6977c8a90d785183c396a"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/makeup-render.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/makeup-render.mjs",
+      "bytes": 18521,
+      "sha256": "aba341bf6b439f6f620e3f775fa6baffc5b95294730667196262cf8891c078ea"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/makeup.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/makeup.mjs",
+      "bytes": 8224,
+      "sha256": "38a8de09f5c3b87e3a9a470e0a9dd26b4ed246a41242251ae5c79c8add7a1e6d"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/marks.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/marks.mjs",
+      "bytes": 17337,
+      "sha256": "2bdbad2947995e7d52709bf1f87f810b93b66720e52b0cffd05e9a490575ec99"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/mouth.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/mouth.mjs",
+      "bytes": 16015,
+      "sha256": "a5be3f4bea867344bb332763a152eb2c97b5ede9f47d481d5f22d0b36344800d"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/nose.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/nose.mjs",
+      "bytes": 14966,
+      "sha256": "dd17e3f9ea59181a9e7daea70e33ca118573031e93b71369ba3f49b99fad1389"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/pectorals.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/pectorals.mjs",
+      "bytes": 4187,
+      "sha256": "63c393fdb8c09265e8ba998b57b625c48c6d7ddc073651950f538c1928902126"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/pelvic-details.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/pelvic-details.mjs",
+      "bytes": 6538,
+      "sha256": "0d21a872757b479b4af606a4e1ad9a99ee8200b503e1aae3ccacd45c1304c22d"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/procedural-face.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/procedural-face.mjs",
+      "bytes": 601,
+      "sha256": "fd2b9cb3d95ff31fe75e1956a0ab90bd703849156b854c5a91aa0a94a02d7e29"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/pubic-stipple.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/pubic-stipple.mjs",
+      "bytes": 3510,
+      "sha256": "3e98732d3118d0fa0186da58d1c0a240ee9890bf70b7fa28ea8e0fb6bafa32b1"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/render-profile.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/render-profile.mjs",
+      "bytes": 977,
+      "sha256": "0888d525c05d24a114a2333b054ae9b804c05825048c25347e90d4fb7f4bfccf"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/render.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/render.mjs",
+      "bytes": 10963,
+      "sha256": "4a67dae63f1abcb5dedca272ee5e3f18876ab41dc56e92528c2e7dadf88cac12"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/resident-witnesses.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/resident-witnesses.mjs",
+      "bytes": 2198,
+      "sha256": "4894796723cd5195a12ffd6a53a35932ba500e7a03f00c83e35f31141fb0989c"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/resident.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/resident.mjs",
+      "bytes": 8342,
+      "sha256": "1a23c50cd62738853fdd1a1b7b58345edd684ed1c5c81bbb0be54bee32f00a08"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/scars.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/scars.mjs",
+      "bytes": 17235,
+      "sha256": "a42977458d765daa1f144d8454898353806a4ea93db9e27984bb49273feebb12"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/skin-colour.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/skin-colour.mjs",
+      "bytes": 2725,
+      "sha256": "bd3ae68b4a974f6e58ca7fc1c7ee155c4c5d37a0780be40c5bee68fd86c8e740"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/skin-paint.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/skin-paint.mjs",
+      "bytes": 1828,
+      "sha256": "9448f5f01fab7af0acaba68a42683004fb40b70686a039c342d4e26e3faad71f"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/skin-settings.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/skin-settings.mjs",
+      "bytes": 924,
+      "sha256": "1e6ed817cba4a25e831f5afb0a5a641205c5675364f930ac13c085d1d65a4521"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/surface.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/surface.mjs",
+      "bytes": 2078,
+      "sha256": "8ac62652cb54c4040362b8592fd15485cd7374b48c40b41929c17c29fa8aa261"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/bio-yeux-01/thorax-details.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/bio-yeux-01/thorax-details.mjs",
+      "bytes": 5260,
+      "sha256": "088d4e8f94a721a7814cd905637116297eebe64a4177a378ad41a4b7b0bbb33d"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/cognition.js",
+      "sourcePath": "preview/mp03-r02/dependencies/cognition.js",
+      "bytes": 6760,
+      "sha256": "90cd17711ccfa2840b74f777c6f55e117e476ce913f3925b18a2c4b46a215924"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/engine.js",
+      "sourcePath": "preview/mp03-r02/dependencies/engine.js",
+      "bytes": 15124,
+      "sha256": "cbe370ca44c643f90e2d50d558944cf3aad8c9e803107cee4d10e3f4bc5cf130"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/graphics.js",
+      "sourcePath": "preview/mp03-r02/dependencies/graphics.js",
+      "bytes": 5250,
+      "sha256": "f37908f29549910f7122144c1933c0039d53003df79398032d696d90fdf9d5a5"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-socle-04-r01/drawings.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-socle-04-r01/drawings.mjs",
+      "bytes": 3723,
+      "sha256": "e4381bf79612742fdbb6745ae63b6670a4515d35b642d12420fc8620b162b195"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-dedup-lot-1/hair.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-dedup-lot-1/hair.mjs",
+      "bytes": 6572,
+      "sha256": "9fe36455251d4ccc2395a4640422e083354436de225a5ba6e97147555a0456ef"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-dedup-lot-1/render.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-dedup-lot-1/render.mjs",
+      "bytes": 1510,
+      "sha256": "f6149f59d72bb37550b7c885693720ae8709b2b5bb0a6fab55812ca4985aa813"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-dedup-lot-2/catalogue.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-dedup-lot-2/catalogue.mjs",
+      "bytes": 2858,
+      "sha256": "20337597f536056c3d2989b69d204d7c9ee4c002061427ce2d874eb4c205b6a7"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-dedup-lot-2/render.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-dedup-lot-2/render.mjs",
+      "bytes": 155,
+      "sha256": "01aabbf7d4c4cd8543e09f6fc77a3b875feb16c86dd3a31b53b795c7a7bb6c9a"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-dedup-lot-2/selection.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-dedup-lot-2/selection.mjs",
+      "bytes": 932,
+      "sha256": "a07ad2e1556ffa80c732294268490242ec2286fd9db88bcdc6aa2679a095cd92"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-dedup-lot-3/catalogue.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-dedup-lot-3/catalogue.mjs",
+      "bytes": 1460,
+      "sha256": "37c77ee528f7154523c17b92c2277f65e05efd9ce4d78bfa520b5a43902271f7"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-dedup-lot-3/hair.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-dedup-lot-3/hair.mjs",
+      "bytes": 9824,
+      "sha256": "9f5a34b50fa9ef04afd3f9d2b60e9cc5e3f949ced4e3bfb074f1e36974c185b5"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-dedup-lot-3/render.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-dedup-lot-3/render.mjs",
+      "bytes": 1487,
+      "sha256": "8538c16b1a8eb50d0a87c88e866108f907956d0140c0f9f021a90d0dcccb9965"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-dedup-lot-3/selection.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-dedup-lot-3/selection.mjs",
+      "bytes": 54,
+      "sha256": "f51350147d50db6257b209a0b74fbcd4d8c10f8b6e2ae9af72e0de85772521fd"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/catalogue.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/catalogue.mjs",
+      "bytes": 2187,
+      "sha256": "0db04aa604b5e18390387bee6f67c4f57bff90779b3bbf38bdd36182c81ca2db"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/hair.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/hair.mjs",
+      "bytes": 9585,
+      "sha256": "b960e2ae38853d91a850da54e19dc325a7938f4f9d2364eb4d32bb2fa637f1e2"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/catalogue.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/catalogue.mjs",
+      "bytes": 2133,
+      "sha256": "c06ab1b3392805fce00a1f00803979b1ff814990c7144caaddef9fc522206181"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/hair.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/hair.mjs",
+      "bytes": 11761,
+      "sha256": "f0fab0f738da631186722e5fa5e11beb299cba86f92fd6e80065f9ad5ab6a319"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/catalogue.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/catalogue.mjs",
+      "bytes": 1894,
+      "sha256": "15635feb8fbe399aac5427d4b0837b076f1fc381284626f2767209b7628fc2bb"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/hair.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/hair.mjs",
+      "bytes": 12576,
+      "sha256": "a61483e84d8d91d0caadf250e82eb4cfcd7992030b4f8fe412ac929e94a9f35d"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/catalogue.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/catalogue.mjs",
+      "bytes": 1744,
+      "sha256": "b1b6287860d54caa817aca5625245f14c6250c6d478ea1d6fabb185151aafa37"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/hair.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/hair.mjs",
+      "bytes": 12028,
+      "sha256": "9f1595e62b93ef7ab30e92c46fb130467718ecc66c10e25a6f9bd29eef335223"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/catalogue.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/catalogue.mjs",
+      "bytes": 2029,
+      "sha256": "d02425d2a3af7a2d70fafa3faa2d7a3e66e47ea37380a5ab64354c87960f10e5"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/hair.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/hair.mjs",
+      "bytes": 11550,
+      "sha256": "f9b4d5d8ba96de393f1ee5aef9c0b633b4aac39221b46d9c4ececdfd47e130c8"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/catalogue.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/catalogue.mjs",
+      "bytes": 3260,
+      "sha256": "03ebf00049af10635d35e9d7dc62850f162e2fa9b9870abae70b880327792094"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/model.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/model.mjs",
+      "bytes": 914,
+      "sha256": "45d0840d3d154dc32c26bc49135f99b2b55b02f7ccb01f8c9326bd0c88e6a41d"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/p4-render.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/p4-render.mjs",
+      "bytes": 9230,
+      "sha256": "1eaf2efc90c9a8cb19c2b7ddb3bb7bc40ee78364f1cfdd601e944617a8b14769"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/coverage.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/coverage.mjs",
+      "bytes": 3688,
+      "sha256": "00ea593da6503cf3a6159db48d0964be667f7cee7f720976fd7944a357423fee"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/model.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/model.mjs",
+      "bytes": 4393,
+      "sha256": "51701f79042daa4f14ad49140191063dea30c80a6e816e7caab97910a7c1f0ca"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/model.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/model.mjs",
+      "bytes": 3058,
+      "sha256": "baa2c3e9b433d569b9689a64bc3cff2cfe81b4a5a272a13f65b98be11f3671be"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/render.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/base/render.mjs",
+      "bytes": 8851,
+      "sha256": "9b817cfb4877cb90fd62c85063a48caaf80b5d62b45f6f8cf40df64071bf7781"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/hair-model.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/p2/hair-model.mjs",
+      "bytes": 2040,
+      "sha256": "045f830010e2c68ded6e1472333bcb5405c5320adc4ea4ee621c638fcb245fb9"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/render.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/render.mjs",
+      "bytes": 1228,
+      "sha256": "11c0fe70f89f970a45384435e6563ec5b8407ad61d90a4e762e9a24067348c11"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/source-render.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/r1/source-render.mjs",
+      "bytes": 6778,
+      "sha256": "b686021278b6a0b0261790b1afcaccfd323e5fdbad80dacf049361cedddab47b"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/render.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/base/render.mjs",
+      "bytes": 817,
+      "sha256": "9e7208dacc5b17a94d83559f460c20d1cb3c42331e6268f536f507e85e3cd490"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/catalogue.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/catalogue.mjs",
+      "bytes": 1722,
+      "sha256": "4a0a50e9dbf258aa67fc832129c104a7b07305bd3d9192eb0b83485d6ea37667"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/hair.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/hair.mjs",
+      "bytes": 10015,
+      "sha256": "c848f6544570d2b04852819cfe620c3b29f30b12194087283d43b254d9a556f9"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/model.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/model.mjs",
+      "bytes": 1075,
+      "sha256": "b5c9a699928441be9842241296fe0ba2be7d9f2d253b7a99288de91a8b98c31d"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/render.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/i1/render.mjs",
+      "bytes": 1838,
+      "sha256": "fb13ff08c9fcd6ad549ce62ae50725111de6c2dbef26721f518eb3162f2105ad"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/model.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/model.mjs",
+      "bytes": 1153,
+      "sha256": "accfec4e292f36503650ee4a13267b3099b2c5404450259762d1087ce8c37ae6"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/render.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/i2/render.mjs",
+      "bytes": 1645,
+      "sha256": "bd27d8b6fab933979552b67660f707d97a34a5d79edc8a3c09041fb3bba3a4b6"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/model.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/model.mjs",
+      "bytes": 1166,
+      "sha256": "1689e4489ab8a2560c57979b1874a4563589e137b0ea13bd23b2a31c1fe8f6b5"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/render.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/render.mjs",
+      "bytes": 1834,
+      "sha256": "eb2a566aa3e2b1085da6927287983dc3846f2d3355429f409671e26c174ae13d"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/strand.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/i3/strand.mjs",
+      "bytes": 1016,
+      "sha256": "a12551087c4b14e0d59ad6f2af30bc23e6189156519bba57d9432e45e7841341"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/model.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/model.mjs",
+      "bytes": 1211,
+      "sha256": "010c0a3e51c73caef9a2ef81a78ffdfe18b6fd84aba2b88674aa45cbbefdd471"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/render.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/i4/render.mjs",
+      "bytes": 1848,
+      "sha256": "faaf809eb737c38c1e9df9da082e8a3a2a0b2bf0b640fff9236675c285ffbdee"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/model.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/model.mjs",
+      "bytes": 1278,
+      "sha256": "4443b9156335b3049256904ef877e96c0849f634f1e9c147036d47302f74ed53"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/render.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/i5/render.mjs",
+      "bytes": 2053,
+      "sha256": "509e7065e37f349ef49b039a4f83e696d47b9b6f33f4019c13942fe81ae740d5"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/model.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/model.mjs",
+      "bytes": 1291,
+      "sha256": "3d9b7a8c4016809576013f3349c121a9f5c4b7f47e530585dfc3ae16c93cbae5"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/render.mjs",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/bio-vis-p5-i6/render.mjs",
+      "bytes": 2120,
+      "sha256": "ff6acb5d9ad82a8081a14980a8c7ac7227c37d7d64d7a21dbe43df92cf40bf40"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v1/material-world.js",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v1/material-world.js",
+      "bytes": 21542,
+      "sha256": "cbf95948b4f771444f05a6189618d85051aa322dd6a25bdc05ff8dfafa9782d7"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/LICENSE.txt",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/LICENSE.txt",
+      "bytes": 277,
+      "sha256": "23932dc0186f82b51b6551f1c3e74bd5e38fd98cc197f108d5f20b37313e57df"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/bush.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/bush.svg",
+      "bytes": 3010,
+      "sha256": "fbdfbb2e5933aed48b12f36692ea2ece06a7a418644852272cfc3020f38ac972"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/cave.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/cave.svg",
+      "bytes": 56423,
+      "sha256": "ee6b0203debcf2228ad8287204f95e35b3891b23e8a41c0e67a16e5c3356098d"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/flowers.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/flowers.svg",
+      "bytes": 864,
+      "sha256": "74bf94d8f9d5e4c59193a2d9f4a62102917364fc102013ebf2b1dd3553d7dc21"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/forest-0.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/forest-0.svg",
+      "bytes": 1249,
+      "sha256": "e244f5293b4307c2413cf59a8bea49d47ef58028533aab310d34fb62dbe8a682"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/forest-1.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/forest-1.svg",
+      "bytes": 1251,
+      "sha256": "e603f02eace36c538516a191d3b03022c6a61f1cb7cc161dc0b23e80259760cc"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/forest-2.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/forest-2.svg",
+      "bytes": 1240,
+      "sha256": "b9b789f26eb1b11fc6806049d2a2fddfd6ee7ed36e1d44280c37aded7ca9161b"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/forest-3.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/forest-3.svg",
+      "bytes": 1229,
+      "sha256": "6f3756cfc3dd746f1f2d0bd62e29fe5c510839984512f5eb0e24a85a09c11b19"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/grass-0.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/grass-0.svg",
+      "bytes": 1257,
+      "sha256": "dedb7c2ac1342b08f857501f56011143a790cf40bf81c38759ad9109b68844e5"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/grass-1.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/grass-1.svg",
+      "bytes": 1242,
+      "sha256": "b18e92d70b40b671eacf54758f161c84d5983df1e46ca92898635fe7f17440f4"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/grass-2.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/grass-2.svg",
+      "bytes": 1246,
+      "sha256": "20f809e6e83441100c7575ac9c877836fa4a96b9636a7bfd01d6218f8b2ebc5c"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/grass-3.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/grass-3.svg",
+      "bytes": 1254,
+      "sha256": "aac7d48f58d933d494b4d0344dcce77671953e009009eed931e600cdd5f3f430"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/log.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/log.svg",
+      "bytes": 496,
+      "sha256": "4fcb8de1da2fb4e98ec111f1a7de6de449198c67788fcc37d82869e57a666f0c"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/manifest.json",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/manifest.json",
+      "bytes": 8600,
+      "sha256": "726e3955eb31d9438120051915791dce9872d2f0c0c724fa3d1fba7cc49480fa"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/oak-0-crown.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/oak-0-crown.svg",
+      "bytes": 21168,
+      "sha256": "5b0ef55d12e0d5053db0c605ee1118c52a933ae8f05e777ba028754cda0a4522"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/oak-0-trunk.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/oak-0-trunk.svg",
+      "bytes": 1118,
+      "sha256": "ffbd64dc264955eac7e092401f4c6a045c7c02a0c3627f0ea778129c98de8398"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/oak-1-crown.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/oak-1-crown.svg",
+      "bytes": 21264,
+      "sha256": "bf76c32888a4c04625817ffbe1de7e095f9156411a6350ec77dc5ab06277b4d0"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/oak-1-trunk.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/oak-1-trunk.svg",
+      "bytes": 1118,
+      "sha256": "31fd43fc00917b39a0b8f368420880fae49968d2385d4f71c19824d187c2cc0a"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/oak-2-crown.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/oak-2-crown.svg",
+      "bytes": 21495,
+      "sha256": "09d19f36cfc0aaf5a8b315479781cc75d272330624fdcc246158f0440a13ee6d"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/oak-2-trunk.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/oak-2-trunk.svg",
+      "bytes": 1118,
+      "sha256": "f02af66d8c1f17924b0c664152987231a4dc82e8b225f2f7c265d4b7853e5454"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/pine-crown.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/pine-crown.svg",
+      "bytes": 16078,
+      "sha256": "1da0a61af50195c64c6419dad74e390a66af1cdfa4d3a97cfc81927bde7b1024"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/pine-trunk.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/pine-trunk.svg",
+      "bytes": 249,
+      "sha256": "b9776842d1dfd69d02faf747db88c416651e1e500cfc06b9ca7120e658fe0c60"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/reeds.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/reeds.svg",
+      "bytes": 726,
+      "sha256": "28259040983945c8edd39cbe93e4582c6204e57e7bbd1cae7d94632b56f48264"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/rock.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/rock.svg",
+      "bytes": 6616,
+      "sha256": "bcf3f077b160fc375f1db3069dc8c47566f7e9134d80ac04b4a1a224c4e75a92"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/snow-0.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/snow-0.svg",
+      "bytes": 1033,
+      "sha256": "de86704cc7b553fb90061c045a362f97c2270b0a9efbab36cbf4c8f41aad5df3"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/snow-1.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/snow-1.svg",
+      "bytes": 1027,
+      "sha256": "80fc622acb2f9bc3d2d92da686202ddae5aeecb21e47556d7d2f6751f15f865d"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/snow-2.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/snow-2.svg",
+      "bytes": 1034,
+      "sha256": "26ea4e2b623f1a8788fc724bca219cd7f33f6549217f57fa159de580ae15abde"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/snow-3.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/snow-3.svg",
+      "bytes": 1030,
+      "sha256": "5bf00e8a8d69c532365be2868b2e64071277f00c32193c0e0f72dea40fa236dc"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/soil-0.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/soil-0.svg",
+      "bytes": 1033,
+      "sha256": "88fb43dc19b501c101ad520c10403957601efcc05c6db5260e6124b3fba024eb"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/soil-1.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/soil-1.svg",
+      "bytes": 1027,
+      "sha256": "f2a95f63b2742f9537617d1bb61a323681d5ceaaa64c2c7955f40e94f55c66ea"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/soil-2.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/soil-2.svg",
+      "bytes": 1034,
+      "sha256": "c6ea5d2b7f065c5ac6b6ca46f0fda3d6538b1de1fbbd34a2b7f230547eb0a069"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/soil-3.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/soil-3.svg",
+      "bytes": 1030,
+      "sha256": "e2a1365c785ffbe75a3f79751898630ba9017221c724a17ac2492640abb12479"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/stone-0.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/stone-0.svg",
+      "bytes": 1039,
+      "sha256": "34b5eaf04163330187baa525447fd1acb1c1594fa9a3e925e26df64cf3204bb3"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/stone-1.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/stone-1.svg",
+      "bytes": 1026,
+      "sha256": "166215b611f3ebe7c21b13fd38540beff5200947af720788211c1480f4b93bdd"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/stone-2.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/stone-2.svg",
+      "bytes": 1033,
+      "sha256": "175aa00c1ce6cb4ea69800654ff51be6d8f52417e0b6901618cae1184fb86f33"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/stone-3.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/stone-3.svg",
+      "bytes": 1033,
+      "sha256": "c3cc51e5dd7b8f4138afb2d75ee78b2cd37496b9dceb67181536ca00ea2c0c3e"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/water-0.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/water-0.svg",
+      "bytes": 1504,
+      "sha256": "e1aa6101081d08faddc238d4b10b3cb7fff204deca11dd98f45ab2d6c5317558"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/water-1.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/water-1.svg",
+      "bytes": 1490,
+      "sha256": "5a9c3e5b7829c2a15993e6a888d274fffd7f5a88acae156a2b0adefc84bde4e3"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/water-2.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/water-2.svg",
+      "bytes": 1505,
+      "sha256": "f730a6272f6e35bcc1231f460796ec3dd17e9e48bc0695a9a2a495985dc5ee3a"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/water-3.svg",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/assets/forest/water-3.svg",
+      "bytes": 1496,
+      "sha256": "b99917d8bbd391c99b6962c5048272a9ea31f9af71dcaaa832f021dc0e817dd5"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/forest-model.js",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/forest-model.js",
+      "bytes": 7230,
+      "sha256": "8ce568dbab5e4e54016140d4fe828a45a91605a4a0c437721bd2c6a3063ea7b6"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/forest-renderer.js",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/forest-renderer.js",
+      "bytes": 12766,
+      "sha256": "709f1ed4aba9f30257243ef10d674f694fb28515e79cc5073a2e0e512d660afe"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/forest.css",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/forest.css",
+      "bytes": 6587,
+      "sha256": "bdd8075429356d040556fd971fc1b8b2e3f929f9b4bb6f623481d1d39dca4674"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/island-camera.js",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/island-camera.js",
+      "bytes": 1386,
+      "sha256": "24c610cefcc023cffe24d344b34953e1aa2c9fbad8990ab537849e38c7471947"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/island-motion.js",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/island-motion.js",
+      "bytes": 3065,
+      "sha256": "631d2a8373005ce0788cb7104689c3a37fe50d09f978c886e6cbabb0d0dc1635"
+    },
+    {
+      "path": "preview/mp03-r02/dependencies/preview/v4-i1/island-world.js",
+      "sourcePath": "preview/mp03-r02/dependencies/preview/v4-i1/island-world.js",
+      "bytes": 10327,
+      "sha256": "c06bc8b8293cfd31e7d8ed65fb82c4997ea979fcf3fc05d5f655712b15a89f60"
+    },
+    {
+      "path": "preview/mp03-r02/game.mjs",
+      "sourcePath": "preview/mp03-r02/game.mjs",
+      "bytes": 9894,
+      "sha256": "21277b34bef74cae83ff9b679b2998a1ddf7f4438485172baec0c4e15eac6230"
+    },
+    {
+      "path": "preview/mp03-r02/index.html",
+      "sourcePath": "preview/mp03-r02/index.html",
+      "bytes": 3819,
+      "sha256": "2265849656c321dacb8a095d79833f758bad6e5d9a2baf88c015d921a67ab3b2"
+    },
+    {
+      "path": "preview/mp03-r02/map.mjs",
+      "sourcePath": "preview/mp03-r02/map.mjs",
+      "bytes": 8943,
+      "sha256": "fa8a20abdd9bfbea11976f1cb9aab4cca66651638ff9b79b7a5a6213c9263438"
+    },
+    {
+      "path": "preview/mp03-r02/play.css",
+      "sourcePath": "preview/mp03-r02/play.css",
+      "bytes": 4037,
+      "sha256": "f87f8fa2c5cfd8056771ca938b605210e7099104f0d0d6d5b1ed1c3b2d27e4ed"
+    },
+    {
+      "path": "preview/mp03-r02/play.mjs",
+      "sourcePath": "preview/mp03-r02/play.mjs",
+      "bytes": 9705,
+      "sha256": "54537512bab6c27c613f325f762710fc1b98406e08d545ceb3c3029aabf2cd42"
+    },
+    {
+      "path": "preview/mp03-r02/saves.mjs",
+      "sourcePath": "preview/mp03-r02/saves.mjs",
+      "bytes": 3943,
+      "sha256": "681d14d378438bed4e5c44463d10d510828e5e6d5c92b54686b022ea3584c51c"
+    },
+    {
+      "path": "preview/mp03-r02/territory.mjs",
+      "sourcePath": "preview/mp03-r02/territory.mjs",
+      "bytes": 3984,
+      "sha256": "8b2f6df08188aacc320022e130f083b4c7c39c068190927a092f06d5e65d83c7"
+    },
+    {
+      "path": "preview/mp03-r02/version.json",
+      "sourcePath": "preview/mp03-r02/version.json",
+      "bytes": 49596,
+      "sha256": "dbcdf29236b6a029e9d37fdbbafa6129f8b4d69a4f00d155b0dcff736448de7e"
+    },
+    {
+      "path": "preview/mp04-dev/editor.mjs",
+      "sourcePath": "preview/mp04-dev/editor.mjs",
+      "bytes": 18635,
+      "sha256": "4943c8acd04132fc9324e69972d5c9218b648236e895247767c054226a09125c"
+    },
+    {
+      "path": "preview/mp04-dev/founders.mjs",
+      "sourcePath": "preview/mp04-dev/founders.mjs",
+      "bytes": 10761,
+      "sha256": "f279f9f8cf5248647bd5cc09456094fb51f26b46307c8841e925e912530a60f6"
+    },
+    {
+      "path": "preview/mp04-dev/genesis.css",
+      "sourcePath": "preview/mp04-dev/genesis.css",
+      "bytes": 2947,
+      "sha256": "ddf9beeff89b07d60c667cba5295df1d114f16521988249e88792f9a0dad0711"
+    },
+    {
+      "path": "preview/mp04-dev/genesis.mjs",
+      "sourcePath": "preview/mp04-dev/genesis.mjs",
+      "bytes": 8316,
+      "sha256": "777f913cfda39acff3e053cc18782786d2c792934b89866ec3469dd42dc56260"
+    },
+    {
+      "path": "preview/mp04-dev/index.html",
+      "sourcePath": "preview/mp04-dev/index.html",
+      "bytes": 7341,
+      "sha256": "6dcb5a33d76a77060447875f68bc777f17401c756780167ae6570c80bb731d97"
+    },
+    {
+      "path": "preview/mp04-dev/play.mjs",
+      "sourcePath": "preview/mp04-dev/play.mjs",
+      "bytes": 15719,
+      "sha256": "7a9ff4e6e3baf1bc9c85ab7efa918e2ead5f3510b2b5cd974d10d9ae7cd04ef9"
+    },
+    {
+      "path": "preview/mp04-dev/saves.mjs",
+      "sourcePath": "preview/mp04-dev/saves.mjs",
+      "bytes": 7292,
+      "sha256": "ade51370d80a362734faaec2da657a0f59991ec503edecd03b49034f288e7a7d"
+    },
+    {
+      "path": "preview/v1/material-world.js",
+      "sourcePath": "preview/v1/material-world.js",
+      "bytes": 21542,
+      "sha256": "cbf95948b4f771444f05a6189618d85051aa322dd6a25bdc05ff8dfafa9782d7"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/LICENSE.txt",
+      "sourcePath": "preview/v4-i1/assets/forest/LICENSE.txt",
+      "bytes": 277,
+      "sha256": "23932dc0186f82b51b6551f1c3e74bd5e38fd98cc197f108d5f20b37313e57df"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/bush.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/bush.svg",
+      "bytes": 3010,
+      "sha256": "fbdfbb2e5933aed48b12f36692ea2ece06a7a418644852272cfc3020f38ac972"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/cave.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/cave.svg",
+      "bytes": 56423,
+      "sha256": "ee6b0203debcf2228ad8287204f95e35b3891b23e8a41c0e67a16e5c3356098d"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/flowers.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/flowers.svg",
+      "bytes": 864,
+      "sha256": "74bf94d8f9d5e4c59193a2d9f4a62102917364fc102013ebf2b1dd3553d7dc21"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/forest-0.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/forest-0.svg",
+      "bytes": 1249,
+      "sha256": "e244f5293b4307c2413cf59a8bea49d47ef58028533aab310d34fb62dbe8a682"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/forest-1.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/forest-1.svg",
+      "bytes": 1251,
+      "sha256": "e603f02eace36c538516a191d3b03022c6a61f1cb7cc161dc0b23e80259760cc"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/forest-2.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/forest-2.svg",
+      "bytes": 1240,
+      "sha256": "b9b789f26eb1b11fc6806049d2a2fddfd6ee7ed36e1d44280c37aded7ca9161b"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/forest-3.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/forest-3.svg",
+      "bytes": 1229,
+      "sha256": "6f3756cfc3dd746f1f2d0bd62e29fe5c510839984512f5eb0e24a85a09c11b19"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/grass-0.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/grass-0.svg",
+      "bytes": 1257,
+      "sha256": "dedb7c2ac1342b08f857501f56011143a790cf40bf81c38759ad9109b68844e5"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/grass-1.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/grass-1.svg",
+      "bytes": 1242,
+      "sha256": "b18e92d70b40b671eacf54758f161c84d5983df1e46ca92898635fe7f17440f4"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/grass-2.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/grass-2.svg",
+      "bytes": 1246,
+      "sha256": "20f809e6e83441100c7575ac9c877836fa4a96b9636a7bfd01d6218f8b2ebc5c"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/grass-3.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/grass-3.svg",
+      "bytes": 1254,
+      "sha256": "aac7d48f58d933d494b4d0344dcce77671953e009009eed931e600cdd5f3f430"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/log.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/log.svg",
+      "bytes": 496,
+      "sha256": "4fcb8de1da2fb4e98ec111f1a7de6de449198c67788fcc37d82869e57a666f0c"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/manifest.json",
+      "sourcePath": "preview/v4-i1/assets/forest/manifest.json",
+      "bytes": 8600,
+      "sha256": "726e3955eb31d9438120051915791dce9872d2f0c0c724fa3d1fba7cc49480fa"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/oak-0-crown.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/oak-0-crown.svg",
+      "bytes": 21168,
+      "sha256": "5b0ef55d12e0d5053db0c605ee1118c52a933ae8f05e777ba028754cda0a4522"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/oak-0-trunk.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/oak-0-trunk.svg",
+      "bytes": 1118,
+      "sha256": "ffbd64dc264955eac7e092401f4c6a045c7c02a0c3627f0ea778129c98de8398"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/oak-1-crown.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/oak-1-crown.svg",
+      "bytes": 21264,
+      "sha256": "bf76c32888a4c04625817ffbe1de7e095f9156411a6350ec77dc5ab06277b4d0"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/oak-1-trunk.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/oak-1-trunk.svg",
+      "bytes": 1118,
+      "sha256": "31fd43fc00917b39a0b8f368420880fae49968d2385d4f71c19824d187c2cc0a"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/oak-2-crown.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/oak-2-crown.svg",
+      "bytes": 21495,
+      "sha256": "09d19f36cfc0aaf5a8b315479781cc75d272330624fdcc246158f0440a13ee6d"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/oak-2-trunk.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/oak-2-trunk.svg",
+      "bytes": 1118,
+      "sha256": "f02af66d8c1f17924b0c664152987231a4dc82e8b225f2f7c265d4b7853e5454"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/pine-crown.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/pine-crown.svg",
+      "bytes": 16078,
+      "sha256": "1da0a61af50195c64c6419dad74e390a66af1cdfa4d3a97cfc81927bde7b1024"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/pine-trunk.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/pine-trunk.svg",
+      "bytes": 249,
+      "sha256": "b9776842d1dfd69d02faf747db88c416651e1e500cfc06b9ca7120e658fe0c60"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/reeds.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/reeds.svg",
+      "bytes": 726,
+      "sha256": "28259040983945c8edd39cbe93e4582c6204e57e7bbd1cae7d94632b56f48264"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/rock.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/rock.svg",
+      "bytes": 6616,
+      "sha256": "bcf3f077b160fc375f1db3069dc8c47566f7e9134d80ac04b4a1a224c4e75a92"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/snow-0.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/snow-0.svg",
+      "bytes": 1033,
+      "sha256": "de86704cc7b553fb90061c045a362f97c2270b0a9efbab36cbf4c8f41aad5df3"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/snow-1.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/snow-1.svg",
+      "bytes": 1027,
+      "sha256": "80fc622acb2f9bc3d2d92da686202ddae5aeecb21e47556d7d2f6751f15f865d"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/snow-2.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/snow-2.svg",
+      "bytes": 1034,
+      "sha256": "26ea4e2b623f1a8788fc724bca219cd7f33f6549217f57fa159de580ae15abde"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/snow-3.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/snow-3.svg",
+      "bytes": 1030,
+      "sha256": "5bf00e8a8d69c532365be2868b2e64071277f00c32193c0e0f72dea40fa236dc"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/soil-0.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/soil-0.svg",
+      "bytes": 1033,
+      "sha256": "88fb43dc19b501c101ad520c10403957601efcc05c6db5260e6124b3fba024eb"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/soil-1.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/soil-1.svg",
+      "bytes": 1027,
+      "sha256": "f2a95f63b2742f9537617d1bb61a323681d5ceaaa64c2c7955f40e94f55c66ea"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/soil-2.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/soil-2.svg",
+      "bytes": 1034,
+      "sha256": "c6ea5d2b7f065c5ac6b6ca46f0fda3d6538b1de1fbbd34a2b7f230547eb0a069"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/soil-3.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/soil-3.svg",
+      "bytes": 1030,
+      "sha256": "e2a1365c785ffbe75a3f79751898630ba9017221c724a17ac2492640abb12479"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/stone-0.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/stone-0.svg",
+      "bytes": 1039,
+      "sha256": "34b5eaf04163330187baa525447fd1acb1c1594fa9a3e925e26df64cf3204bb3"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/stone-1.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/stone-1.svg",
+      "bytes": 1026,
+      "sha256": "166215b611f3ebe7c21b13fd38540beff5200947af720788211c1480f4b93bdd"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/stone-2.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/stone-2.svg",
+      "bytes": 1033,
+      "sha256": "175aa00c1ce6cb4ea69800654ff51be6d8f52417e0b6901618cae1184fb86f33"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/stone-3.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/stone-3.svg",
+      "bytes": 1033,
+      "sha256": "c3cc51e5dd7b8f4138afb2d75ee78b2cd37496b9dceb67181536ca00ea2c0c3e"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/water-0.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/water-0.svg",
+      "bytes": 1504,
+      "sha256": "e1aa6101081d08faddc238d4b10b3cb7fff204deca11dd98f45ab2d6c5317558"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/water-1.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/water-1.svg",
+      "bytes": 1490,
+      "sha256": "5a9c3e5b7829c2a15993e6a888d274fffd7f5a88acae156a2b0adefc84bde4e3"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/water-2.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/water-2.svg",
+      "bytes": 1505,
+      "sha256": "f730a6272f6e35bcc1231f460796ec3dd17e9e48bc0695a9a2a495985dc5ee3a"
+    },
+    {
+      "path": "preview/v4-i1/assets/forest/water-3.svg",
+      "sourcePath": "preview/v4-i1/assets/forest/water-3.svg",
+      "bytes": 1496,
+      "sha256": "b99917d8bbd391c99b6962c5048272a9ea31f9af71dcaaa832f021dc0e817dd5"
+    },
+    {
+      "path": "preview/v4-i1/forest-model.js",
+      "sourcePath": "preview/v4-i1/forest-model.js",
+      "bytes": 7230,
+      "sha256": "8ce568dbab5e4e54016140d4fe828a45a91605a4a0c437721bd2c6a3063ea7b6"
+    },
+    {
+      "path": "preview/v4-i1/forest-renderer.js",
+      "sourcePath": "preview/v4-i1/forest-renderer.js",
+      "bytes": 12766,
+      "sha256": "709f1ed4aba9f30257243ef10d674f694fb28515e79cc5073a2e0e512d660afe"
+    },
+    {
+      "path": "preview/v4-i1/forest.css",
+      "sourcePath": "preview/v4-i1/forest.css",
+      "bytes": 6587,
+      "sha256": "bdd8075429356d040556fd971fc1b8b2e3f929f9b4bb6f623481d1d39dca4674"
+    },
+    {
+      "path": "preview/v4-i1/island-camera.js",
+      "sourcePath": "preview/v4-i1/island-camera.js",
+      "bytes": 1386,
+      "sha256": "24c610cefcc023cffe24d344b34953e1aa2c9fbad8990ab537849e38c7471947"
+    },
+    {
+      "path": "preview/v4-i1/island-motion.js",
+      "sourcePath": "preview/v4-i1/island-motion.js",
+      "bytes": 3065,
+      "sha256": "631d2a8373005ce0788cb7104689c3a37fe50d09f978c886e6cbabb0d0dc1635"
+    },
+    {
+      "path": "preview/v4-i1/island-world.js",
+      "sourcePath": "preview/v4-i1/island-world.js",
+      "bytes": 10327,
+      "sha256": "c06bc8b8293cfd31e7d8ed65fb82c4997ea979fcf3fc05d5f655712b15a89f60"
+    }
+  ]
+}

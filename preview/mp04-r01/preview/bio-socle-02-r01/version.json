@@ -1,0 +1,20 @@
+{
+  "mission": "BIO-SOCLE-02-R02",
+  "sourceCommit": "daa23709d32b84b9c565e9e71d92045accba03db",
+  "artisticReference": "c18aa4d54873f19186d6c1af7e17aa22e566dda1",
+  "startup": "atelier-6d1c9e65da52b558.js",
+  "files": [
+    {
+      "path": "atelier-6d1c9e65da52b558.js",
+      "sha256": "6d1c9e65da52b558c9d33edc94c14556b4722cb945eb8b94a1090b8cae758a41"
+    },
+    {
+      "path": "style.css",
+      "sha256": "13073d923f855e632b9dfb4ac5acbd200ca5310dbbc93530cd8b24972f9c25c3"
+    },
+    {
+      "path": "index.html",
+      "sha256": "b508cf5e73793ba537cda01a155121ad88344b74c6c75baa14cf98ba07fd7396"
+    }
+  ]
+}
