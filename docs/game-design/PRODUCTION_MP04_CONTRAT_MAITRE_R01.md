@@ -1,5 +1,5 @@
 # MP04.04 — Contrat maître R01
-Statut : proposition de consolidation à valider ; 21 arbitrages fonctionnels acquis sans réserve nouvelle. Sources normatives : documents individuels MP04.01/.02/.03, MP02 contrat et preuves, MP03 clôture et conformité, GD04.02/.03/.05/.07/.08, GD05.05/.06, protocole permanent. Base documentaire 3b80f9e9233028c365fbf192790efaead8247b29 ; fusion MP03 13d923e739369f2727a1c74b8afbee46ca74455f. Vérifier tête main et diff ciblé avant exécution ; ne pas écraser évolutions.
+Statut : consolidation validée ; 21 arbitrages fonctionnels acquis sans réserve nouvelle. Sources normatives : documents individuels MP04.01/.02/.03, MP02 contrat et preuves, MP03 clôture et conformité, GD04.02/.03/.05/.07/.08, GD05.05/.06, protocole permanent. Base documentaire 3b80f9e9233028c365fbf192790efaead8247b29 ; fusion MP03 13d923e739369f2727a1c74b8afbee46ca74455f. Vérifier tête main et diff ciblé avant exécution ; ne pas écraser évolutions.
 ## Objectif
 T01 : une nouvelle partie permet de créer six fondateurs dans un monde préparé, puis de les éveiller et observer leur autonomie élémentaire réelle. REC01, REC07 partielle, CR01 >=2 ; FJ01/02 et FJ03 élémentaire. Aucune prétention de validation finale GD04.
 ## Registre contractuel (documents individuels font autorité)
@@ -14,3 +14,11 @@ Réutiliser territoire MP03, navigation, autorité spatiale, horloge, simulation
 MP05 besoins/ressources/temps/moteurs approfondis, MP06 et suite, biologie approfondie, reproduction, générateur monde, effets matière, religion, nouvelles cinématiques/DA, refonte générale. Générateur monde et effets réels matière restent engagements obligatoires futurs ; nature/transmission non arbitrées. Réserves MP02/MP03 maintenues.
 ## Sortie
 PR technique non fusionnée, rapport de preuves ciblées, CI, preview indépendante autorisée séparément avec manifeste exact, recette physique porteur, conformité et autorisation distincte de fusion. Voir critères et recette. Niveau Codex élevé. Aucun lancement autorisé par ce document.
+
+## Validation du porteur — MP04.04-R01
+D01 — Validé
+D02 — Validé
+D03 — Validé
+D04 — Validé
+Remarques : Aucune
+Formalise mes validations dans GitHub. Si tous les documents sont validés, finalise le contrat maître et prépare le prompt Codex MP04-R01 directement utilisable, avec les références GitHub exactes et le niveau Codex. Aucun nouvel audit exhaustif, aucune fusion, aucun développement ni lancement Codex sans autorisation distincte.
