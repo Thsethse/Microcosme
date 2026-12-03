@@ -228,3 +228,6 @@ MP05.07 préparation documentaire autorisée uniquement.
 - [PRODUCTION_MP05_RECETTE_IPAD_R01.md](PRODUCTION_MP05_RECETTE_IPAD_R01.md)
 - [PRODUCTION_MP05_MISSION_CODEX_R01.md](PRODUCTION_MP05_MISSION_CODEX_R01.md)
 Aucune autorisation de développement, publication, fusion ou Codex.
+
+## MP05.07 — Validation définitive
+[Retour original et références](PRODUCTION_MP05.07-R01_VALIDATION.md). C01–C04 et D01–D05 validés, aucune remarque. 106/106 décisions. Cinq documents finalisés. Phase de conception close ; production en attente d'autorisation distincte. Aucun nouvel audit, développement, fusion, publication ou lancement Codex. Compatibilité, viabilité, performance et recette restent non attestées.
