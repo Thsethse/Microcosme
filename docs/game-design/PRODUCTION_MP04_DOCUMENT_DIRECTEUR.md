@@ -48,3 +48,6 @@ A01-R02 validé explicitement : dimension cosmique épurée, vectorielle et synt
 
 ## MP04-R02.03 — Validation acquise
 [Présentation et navigation](PRODUCTION_MP04-R02.03_PRESENTATION.md) : 7/7 validés sans remarque. A01 modèles immobiles et noms ; A02 consultation distincte ; A03 option B retour ou suivant ; A04 modifications et protections avant rituel ; A05 interface contextuelle minimale ; A06 accompagnement discret ; A07 activation visuelle du centre et déclenchement volontaire. 21/21 cumulés R02.01–03. R02.04 autorisé en conception uniquement. Aucun développement, fusion ou Codex.
+
+## MP04-R02.04 — Validation acquise
+[Rituel, transition et incarnation](PRODUCTION_MP04-R02.04_RITUEL.md) : 8/8 validés sans remarque. A01 déclenchement volontaire ; A02 manifestation quatre temps passable ; A03 modelage puis rituel puis lieu puis incarnation ; A04 placement collectif prévisualisé ; A05 naissance unique et six lumières ; A06 autonomie immédiate sans foi imposée ; A07 sauvegardes états stables ; A08 retour avant incarnation uniquement. 29/29 cumulés R02.01–04. R02.05 autorisé en conception uniquement. Aucun développement, fusion ou Codex.
