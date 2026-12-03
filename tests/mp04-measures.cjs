@@ -37,9 +37,64 @@ async function gestures(page, pinch) {
   }, pinch);
 }
 
+function fixInitialRandomness() {
+  let state = 0x7f21ea93;
+  // Fix the history ID, the initial RNG and the naming and appearance draws.
+  // The actual engine continues deciding through its own saved RNG.
+  crypto.getRandomValues = (buffer) => {
+    for (let i = 0; i < buffer.length; i++) {
+      state ^= state << 13;
+      state ^= state >>> 17;
+      state ^= state << 5;
+      buffer[i] = state >>> 0;
+    }
+    return buffer;
+  };
+}
+
+async function coldReopen(browser, options, story) {
+  const context = await browser.newContext(options);
+  try {
+    const page = await context.newPage();
+    await page.goto(origin + "/preview/mp04-dev/genesis.css");
+    await page.evaluate((story) => new Promise((resolve, reject) => {
+      const open = indexedDB.open("microcosme-mp04-r01", 1);
+      open.onerror = () => reject(open.error);
+      open.onupgradeneeded = () => {
+        for (const store of ["stories", "snapshots", "selection"]) open.result.createObjectStore(store);
+      };
+      open.onsuccess = () => {
+        const db = open.result;
+        const commit = db.transaction(["stories", "snapshots", "selection"], "readwrite");
+        commit.oncomplete = () => { db.close(); resolve(); };
+        commit.onabort = () => reject(commit.error);
+        commit.objectStore("stories").put({
+          id: story.id, revision: 1, phase: story.phase, place: story.event.place, savedAt: 1,
+        }, story.id);
+        commit.objectStore("snapshots").put({ revision: 1, raw: JSON.stringify(story), backup: null }, story.id);
+        commit.objectStore("selection").put(story.id, "active");
+      };
+    }), story);
+    await page.goto(url);
+    await page.waitForFunction(() => window.MicrocosmeMesures?.samples.premièreApparition);
+    const reopened = await page.evaluate(() => ({
+      clock: document.querySelector("#clock").textContent,
+      story: JSON.parse(MicrocosmeMesures.snapshot()),
+      readings: MicrocosmeMesures.samples,
+    }));
+    assert.match(reopened.clock, /Pause/);
+    assert.deepEqual(reopened.story, story);
+    return reopened.readings;
+  } finally {
+    await context.close();
+  }
+}
+
 async function measure(browser, number) {
   const viewport = { width: 1180, height: 820 };
-  const ctx = await browser.newContext({ viewport, hasTouch: true, deviceScaleFactor: 2 });
+  const options = { viewport, hasTouch: true, deviceScaleFactor: 2 };
+  const ctx = await browser.newContext(options);
+  await ctx.addInitScript(fixInitialRandomness);
   const page = await ctx.newPage();
   const click = (id) => page.locator("#" + id).click();
   const wait = () => page.waitForFunction(() => Boolean(window.MicrocosmeMesures));
@@ -72,18 +127,29 @@ async function measure(browser, number) {
     await click("save");
     await page.getByText("Partie sauvegardée.", { exact: true }).waitFor();
     const bytesGenèse = await page.evaluate(() => new Blob([MicrocosmeMesures.snapshot()]).size);
+    await page.evaluate(() => {
+      const skip = document.querySelector("#skip-breath");
+      const observer = new MutationObserver(() => {
+        if (skip.hidden) return;
+        observer.disconnect();
+        document.querySelector("#play").click();
+        skip.click();
+        window.benchBirthPaused = true;
+      });
+      observer.observe(skip, { attributeFilter: ["hidden"] });
+    });
     await click("first-breath");
-    await page.locator("#skip-breath").waitFor();
-    await click("play");
-    await click("skip-breath");
+    await page.waitForFunction(() => window.benchBirthPaused);
     const atBirth = await snapshot();
     assert.equal(atBirth.world.people.length, 6);
+    assert.equal(atBirth.world.hour, 8);
     const coldResources = await resources();
     const fixed = await frames(2600);
     const row = page.locator("#residents button");
     await row.nth(0).click();
     await row.nth(1).click();
     await row.nth(0).click();
+    const [ficheFroide, autreFicheFroide, ficheChaude] = (await samples()).inspection;
     await click("follow");
     const integrated = {};
     for (const speed of [1, 4]) {
@@ -99,9 +165,12 @@ async function measure(browser, number) {
         if (i === 3) await click("save");
       }
       if (speed === 4) await click("remove-field");
-      integrated[speed] = { frames: distribution(await frameData) };
+      const imageIntervals = await frameData;
       await click("play");
-      integrated[speed].ticks = distribution((await samples()).pasSimulation.slice(before));
+      const tickTimes = (await samples()).pasSimulation.slice(before);
+      integrated[speed] = {
+        frames: distribution(imageIntervals), ticks: distribution(tickTimes), imageIntervals, tickTimes,
+      };
     }
     const before = await samples();
     const bytesMonde = await page.evaluate(() => new Blob([MicrocosmeMesures.snapshot()]).size);
@@ -114,21 +183,24 @@ async function measure(browser, number) {
       return clock;
     });
     assert.match(visibility, /Pause/);
+    const written = before.validationÉcriture.length;
     await click("save");
-    await page.getByText("Partie sauvegardée.", { exact: true }).waitFor();
+    await page.waitForFunction((count) => MicrocosmeMesures.samples.validationÉcriture.length > count, written);
     const final = await snapshot();
     await page.reload();
     await wait();
+    await page.waitForFunction(() => MicrocosmeMesures.samples.premièreApparition);
     assert.deepEqual(await snapshot(), final);
     const reread = await samples();
+    const cold = await coldReopen(browser, options, final);
     return {
       series: number, viewport, DPR: 2, motion: "no-preference",
-      étatFixe: distribution(fixed), intégré: integrated,
+      étatFixe: distribution(fixed), intervallesÉtatFixe: fixed, intégré: integrated,
+      gestesBruts: warm, ficheFroide: [ficheFroide, autreFicheFroide], ficheChaude: [ficheChaude],
+      repriseÀFroid: cold, repriseÀChaud: reread,
       gestes: Object.fromEntries(Object.entries(warm).map(([key, data]) => [key, distribution(data)])),
       durées: Object.fromEntries(Object.entries(before).map(([key, data]) => [key, distribution(data)])),
-      brutes: {
-        ...before, restaurationInitiale: reread.restaurationInitiale, prochaineApparition: reread.premièreApparition,
-      },
+      brutes: before,
       taillesOctets: { genèse: bytesGenèse, monde: bytesMonde },
       ressourcesÀLaNaissance: coldResources, ressourcesAprèsGestes: sampleResources,
       reprisePause: true,

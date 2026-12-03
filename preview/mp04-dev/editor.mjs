@@ -63,7 +63,7 @@ function field(parent, label, value, settings, apply) {
     control.type = "number";
     control.min = settings.min;
     control.max = settings.max;
-    control.step = "any";
+    control.step = settings.integer || (settings.unit === "" && settings.step === 1) ? 1 : "any";
     control.required = true;
     control.value = value;
     get = () => control.valueAsNumber;
@@ -338,7 +338,7 @@ export function mountAppearanceEditor(root, read, commit, swapBody, reportError)
       preset(row, "Préréglage", scarPresets, (values) => update({ mode: "line", sutures: false, ...values }, true));
       choose(row, "Type", item.mode, [["line", "Linéaire"], ["patch", "Surfacique"]], (mode) => update({ mode }));
       for (const [key, spec] of Object.entries(scarAxes)) {
-        field(row, spec.label, item[key], spec, (value) => update({ [key]: value }));
+        field(row, spec.label, item[key], { ...spec, integer: key === "traces" }, (value) => update({ [key]: value }));
       }
       field(row, "Sutures", item.sutures, {}, (sutures) => update({ sutures }));
       field(row, "Graine de texture", item.seed, {}, (seed) => update({ seed }));
