@@ -14,3 +14,12 @@ Projet à valider. Préconditions : URL réelle, SHA/manifeste exact, CI et dép
 | R10 | Gestes, curseurs, paysage/portrait, menus, atelier et previews historiques | Ergonomie, fluidité, pas de conflit/débordement ; réserve WebKit distincte |
 CR01 : questions ouvertes avant notation : qu'as-tu eu l'impression de faire ? Quels habitants reconnais-tu et quels choix te rappelles-tu ? Comment considères-tu ce peuple ? Score 0 absent/1 fragile/2 convaincant/3 marquant, >=2.
 Puis cinq aspects distincts même échelle : immersion (dimension divine), modelage (façonner), ergonomie (obtenir personnage imaginé), attachement (reconnaissance), incarnation (sens naissance). Chacun >=2, aucune compensation ; non évalué distinct de 0. Retour R01–R10 OK/échec/non attesté + remarques, scores et justifications, matériel/URL/SHA. Aucun test destructif réel ; tests d'erreur isolés automatisés. Corrections locales : recette ciblée et invariants affectés.
+
+## Validation définitive du porteur — dossier MP04-R02
+D01 — Validé
+D02 — Validé
+D03 — Validé
+D04 — Validé
+Remarques : Aucune
+Retour original : « Formalise mes validations dans GitHub. Si tous les documents sont validés, prépare le prompt Codex intégré directement utilisable, avec les références GitHub exactes et le niveau de raisonnement. Prévois une autorisation explicite de publication conditionnelle dans le prompt. Aucune fusion ni lancement Codex. »
+37/37 arbitrages et 4/4 documents validés. Les mentions antérieures de projet à valider sont historiques. Préparation du prompt autorisée ; développement et publication seulement lors de la transmission explicite du prompt par le porteur. Aucun lancement ni fusion à ce stade. Réserves techniques maintenues.
