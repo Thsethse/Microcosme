@@ -6,13 +6,15 @@ on:
     branches: [main]
 permissions:
   contents: read
+env:
+  MP04_EDITION: ${{ github.head_ref == 'codex/mp04-r02' && 'r02' || 'r01' }}
 jobs:
   tests:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.head_ref == 'codex/mp04-r01' && github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ (github.head_ref == 'codex/mp04-r01' || github.head_ref == 'codex/mp04-r02') && github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -21,28 +23,28 @@ jobs:
       - run: npm test
       - run: npx playwright install --with-deps chromium webkit
       - run: npm run test:browser
-      - name: Préparer le paquet MP04-R01
-        if: ${{ github.event_name == 'pull_request' && github.head_ref == 'codex/mp04-r01' }}
+      - name: Préparer le paquet MP04
+        if: ${{ github.event_name == 'pull_request' && (github.head_ref == 'codex/mp04-r01' || github.head_ref == 'codex/mp04-r02') }}
         env:
           SOURCE_COMMIT: ${{ github.event.pull_request.head.sha }}
-        run: python3 scripts/package-mp04.py "$SOURCE_COMMIT" /tmp/mp04-package
+        run: python3 scripts/package-mp04.py "$SOURCE_COMMIT" /tmp/mp04-package --edition "$MP04_EDITION"
       - uses: actions/upload-artifact@v4
-        if: ${{ github.event_name == 'pull_request' && github.head_ref == 'codex/mp04-r01' }}
+        if: ${{ github.event_name == 'pull_request' && (github.head_ref == 'codex/mp04-r01' || github.head_ref == 'codex/mp04-r02') }}
         with:
-          name: microcosme-mp04-r01
+          name: microcosme-mp04-${{ env.MP04_EDITION }}
           path: /tmp/mp04-package/
           if-no-files-found: error
-      - name: Mesurer le parcours MP04-R01 à six habitants
-        if: ${{ github.event_name == 'pull_request' && github.head_ref == 'codex/mp04-r01' }}
+      - name: Mesurer le parcours MP04 à six habitants
+        if: ${{ github.event_name == 'pull_request' && (github.head_ref == 'codex/mp04-r01' || github.head_ref == 'codex/mp04-r02') }}
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/mp04-http.log 2>&1 &
           server=$!
           trap 'kill "$server"' EXIT
-          curl --silent --fail --retry 10 --retry-connrefused http://127.0.0.1:8765/preview/mp04-dev/ >/dev/null
+          curl --silent --fail --retry 10 --retry-connrefused http://127.0.0.1:8765/ >/dev/null
           node tests/mp04-measures.cjs http://127.0.0.1:8765 >/tmp/mp04-qt06.json
       - uses: actions/upload-artifact@v4
-        if: ${{ github.event_name == 'pull_request' && github.head_ref == 'codex/mp04-r01' }}
+        if: ${{ github.event_name == 'pull_request' && (github.head_ref == 'codex/mp04-r01' || github.head_ref == 'codex/mp04-r02') }}
         with:
-          name: microcosme-mp04-r01-qt06
+          name: microcosme-mp04-${{ env.MP04_EDITION }}-qt06
           path: /tmp/mp04-qt06.json
           if-no-files-found: error

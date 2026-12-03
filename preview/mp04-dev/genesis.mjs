@@ -119,11 +119,11 @@ export function ready(founder) {
   return Boolean(founder?.name.trim() && Object.hasOwn(matters, founder.matter) && founder.appearance);
 }
 
-export function firstBreath(story, allocate = identifier) {
+export function firstBreath(story, allocate = identifier, placement = territory.birthCells) {
   requireValid(story?.phase === "genesis", "Le premier souffle a déjà eu lieu.");
   const { story: draft } = restore(JSON.stringify(story));
   const place = getPlace(draft.place);
-  const cells = territory.birthCells(place, founderCount);
+  const cells = placement(place, founderCount);
   requireValid(cells.length === founderCount && draft.founders.every(ready),
     "Choisissez un lieu utilisable et préparez six fiches complètes.");
   const people = draft.founders.map(({ name, matter, appearance }, index) =>
@@ -136,10 +136,10 @@ export function firstBreath(story, allocate = identifier) {
     schema, version: 1, territory: territory.id, id: draft.id, phase: "living",
     event, traces, world: world.state,
   };
-  return restore(JSON.stringify(born));
+  return restore(JSON.stringify(born), placement);
 }
 
-export function restore(raw) {
+export function restore(raw, placement = territory.birthCells) {
   const story = JSON.parse(raw);
   const shared = ["schema", "version", "territory", "id", "phase"];
   requireValid(story?.schema === schema && story.version === 1 && story.territory === territory.id &&
@@ -165,7 +165,7 @@ export function restore(raw) {
   const initialHour = day === initialTime.day && hour === initialTime.hour;
   requireValid(day > initialTime.day || hour >= initialTime.hour, "Horloge antérieure au premier souffle.");
   if (initialHour) {
-    const cells = territory.birthCells(getPlace(event.place), founderCount);
+    const cells = placement(getPlace(event.place), founderCount);
     requireValid(people.every(({ position }, index) => territory.index(position) === cells[index]),
       "Placement de naissance incohérent.");
   }

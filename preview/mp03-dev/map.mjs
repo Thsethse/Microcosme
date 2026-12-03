@@ -16,7 +16,7 @@ const woodPositions = new Map(resources.filter((r) => r.kind === "tree")
     return [p.x + ":" + p.y, r.id];
   }));
 
-export async function makeMap({ canvas, minimap, view, targets, state, select, drawings }) {
+export async function makeMap({ canvas, minimap, view, targets, state, select, drawings, paintOverlay, pickCell, showActors }) {
   const pawns = new Map();
   const ids = new Map();
   const motion = Motion.create();
@@ -28,7 +28,7 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
   let request;
   let nextTime = 0;
   let onFrame;
-  const poses = () => state().people.map((p) => ({ id: p.id, pos: p.position }));
+  const poses = () => showActors?.() === false ? [] : state().people.map((p) => ({ id: p.id, pos: p.position }));
   function overview() {
     // Match the V4 composition at close range and use a wider extent for both birthplaces.
     return { x: 25, y: 17, width: 36, height: 27, zoom: 16 / 36 };
@@ -113,6 +113,8 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
       button.style.left = `${100 * x}%`;
       button.style.top = `${100 * y}%`;
     }
+    if (showActors?.() === false) for (const button of ids.values()) button.hidden = true;
+    paintOverlay?.(camera);
     onFrame?.(time);
     if (motion.active(time) || time < nextTime) queue();
   }
@@ -189,6 +191,10 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
   view.addEventListener("pointercancel", release);
   view.addEventListener("click", (e) => {
     if (suppressClick && e.target.closest(".target")) e.stopPropagation();
+    if (!suppressClick && e.target === canvas && pickCell) {
+      const { x, y } = normalize(e);
+      pickCell(Math.floor(camera.x + x * camera.width), Math.floor(camera.y + y * camera.height));
+    }
   }, true);
   view.addEventListener("wheel", (e) => {
     e.preventDefault();

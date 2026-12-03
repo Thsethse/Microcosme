@@ -2,15 +2,15 @@ import { identical } from "../../bio-yeux-01/appearance.mjs";
 import { restore } from "./genesis.mjs";
 
 export const databaseName = "microcosme-mp04-r01";
-const lockName = databaseName + "-parties";
+
 const catalogStore = "stories";
 const snapshotStore = "snapshots";
 const selectionStore = "selection";
 const active = "active";
 
-function openDatabase() {
+function openDatabase(name) {
   return new Promise((resolve, reject) => {
-    const request = indexedDB.open(databaseName, 1);
+    const request = indexedDB.open(name, 1);
     request.onupgradeneeded = () => {
       for (const name of [catalogStore, snapshotStore, selectionStore]) request.result.createObjectStore(name);
     };
@@ -20,7 +20,7 @@ function openDatabase() {
   });
 }
 
-function acquire() {
+function acquire(lockName) {
   return new Promise((resolve, reject) => {
     if (!navigator.locks) return resolve(null);
     navigator.locks.request(lockName, { ifAvailable: true }, (lock) => {
@@ -37,7 +37,7 @@ function read(request) {
   });
 }
 
-function commit(db, { story, raw, expected, selectOnly = false }) {
+function commit(db, { story, raw, expected, decode, selectOnly = false }) {
   return new Promise((resolve, reject) => {
     const transaction = db.transaction([catalogStore, snapshotStore, selectionStore], "readwrite", { durability: "strict" });
     const catalog = transaction.objectStore(catalogStore);
@@ -65,8 +65,8 @@ function commit(db, { story, raw, expected, selectOnly = false }) {
           return;
         }
         if (previous?.phase === "living") {
-          const old = restore(copy.result.raw).story;
-          if (story.phase !== "living" || !identical(old.event, story.event) ||
+          const old = decode(copy.result.raw).story;
+          if (story.phase !== "living" || (!identical(old.event, story.event) || old.anchor !== story.anchor) ||
               old.world.people.some((person, i) => person.id !== story.world.people[i].id ||
                 person.name !== story.world.people[i].name ||
                 person.origin.matter !== story.world.people[i].origin.matter ||
@@ -96,13 +96,13 @@ function commit(db, { story, raw, expected, selectOnly = false }) {
   });
 }
 
-export async function connectSaves() {
-  const db = await openDatabase();
+export async function connectSaves({ name = databaseName, decode = restore } = {}) {
+  const db = await openDatabase(name);
   let release;
   let records;
   let activeId;
   try {
-    release = await acquire();
+    release = await acquire(name + "-parties");
     const transaction = db.transaction([catalogStore, selectionStore]);
     [records, activeId] = await Promise.all([
       read(transaction.objectStore(catalogStore).getAll()),
@@ -132,7 +132,7 @@ export async function connectSaves() {
     const copy = await read(db.transaction(snapshotStore).objectStore(snapshotStore).get(id));
     const meta = catalog.get(id);
     const validate = (raw) => {
-      const session = restore(raw);
+      const session = decode(raw);
       if (session.story.id !== id || session.story.phase !== meta?.phase) {
         throw new Error("Référence de partie incohérente.");
       }
@@ -163,7 +163,7 @@ export async function connectSaves() {
     assertWritable(id);
     const expected = catalog.get(id)?.revision ?? 0;
     try {
-      const entry = await commit(db, { story, raw, expected, selectOnly });
+      const entry = await commit(db, { story, raw, expected, decode, selectOnly });
       if (entry) catalog.set(id, entry);
     } catch (error) {
       if (error.name === "RevisionConflict") {
@@ -181,7 +181,7 @@ export async function connectSaves() {
     canSave(id) { return writable && !damaged.has(id); },
     stories() { return [...catalog.values()].sort((a, b) => b.savedAt - a.savedAt); },
     save(raw) {
-      return enqueue(() => publish(restore(raw).story, raw));
+      return enqueue(() => publish(decode(raw).story, raw));
     },
     select(id) {
       return enqueue(async () => {
@@ -197,4 +197,38 @@ export async function connectSaves() {
       db.close();
     },
   };
+}
+
+// The R02 import menu reads the legacy store without taking its writer lock.
+export function readLegacyCopies() {
+  return new Promise((resolve, reject) => {
+    const open = indexedDB.open(databaseName, 1);
+    open.onupgradeneeded = () => open.transaction.abort();
+    open.onerror = () => open.error?.name === "AbortError" ? resolve([]) : reject(open.error);
+    open.onsuccess = async () => {
+      const db = open.result;
+      try {
+        const tx = db.transaction([catalogStore, snapshotStore]);
+        const [catalog, copies, keys] = await Promise.all([
+          read(tx.objectStore(catalogStore).getAll()), read(tx.objectStore(snapshotStore).getAll()),
+          read(tx.objectStore(snapshotStore).getAllKeys()),
+        ]);
+        resolve(catalog.map((record) => {
+          const copy = copies[keys.indexOf(record.id)];
+          if (record.revision === copy?.revision) {
+            for (const raw of [copy.raw, copy.backup]) {
+              if (!raw) continue;
+              try {
+                const { story } = restore(raw);
+                if (story.id === record.id && story.phase === record.phase) return { ...record, raw };
+              } catch { /* Leave the legacy store untouched. */ }
+            }
+          }
+          // Even if both copies are damaged, a recorded birth closes the draft.
+          return { ...record, raw: null };
+        }));
+      } catch (error) { reject(error); }
+      finally { db.close(); }
+    };
+  });
 }

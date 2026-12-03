@@ -34,9 +34,9 @@ def git(*args):
     return subprocess.check_output(["git", "-C", str(ROOT), *args])
 
 
-def collect(revision):
+def collect(revision, entry):
     tracked = set(git("ls-tree", "-r", "--name-only", revision).decode().splitlines())
-    pending = [ENTRY, *(path for path in sorted(tracked) if path.startswith((*ARCHIVES, ASSETS)))]
+    pending = [entry, *(path for path in sorted(tracked) if path.startswith((*ARCHIVES, ASSETS)))]
     files = {}
     references = {}
     while pending:
@@ -65,20 +65,26 @@ def collect(revision):
     return files, references
 
 
-def package(revision, output):
+def package(revision, output, edition):
     revision = git("rev-parse", "--verify", revision + "^{commit}").decode().strip()
-    files, references = collect(revision)
+    second = edition == "r02"
+    entry_path = ENTRY.replace("mp04-dev", "mp04-r02-dev") if second else ENTRY
+    files, references = collect(revision, entry_path)
     names = sorted(files)
-    files["index.html"] = START
+    files["index.html"] = (START.replace(b"mp04-dev", b"mp04-r02-dev")
+                           .replace("La première souche".encode(), "Le sanctuaire de la création".encode())
+                           if second else START)
     digest = lambda content: sha256(content).hexdigest()
     manifest = {
-        "mission": "MP04-R01",
+        "mission": "MP04-" + edition.upper(),
         "sourceCommit": revision,
-        "technicalBase": "3b80f9e9233028c365fbf192790efaead8247b29",
-        "documentaryCommit": "8c59a7e03aa7688ee5a2c81095d3cb34173ea150",
+        "technicalBase": ("c0aa75b6c7b8223a2e4e8f170218314813f0971f" if second else
+                          "3b80f9e9233028c365fbf192790efaead8247b29"),
+        "documentaryCommit": ("4532a4091076b92d198ad932b9640cd09a6d04fb" if second else
+                              "8c59a7e03aa7688ee5a2c81095d3cb34173ea150"),
         "startup": "index.html",
-        "sourceEntry": ENTRY,
-        "publishDirectory": "preview/mp04-r01/",
+        "sourceEntry": entry_path,
+        "publishDirectory": f"preview/mp04-{edition}/",
         "runtimeDependencies": "JavaScript, CSS, HTML et SVG statiques du dépôt. Aucun paquet tiers à installer.",
         "requirements": ["IndexedDB", "Web Locks", "Web Crypto", "Canvas 2D", "modules ES"],
         "archivedEntries": [prefix + "index.html" for prefix in ARCHIVES],
@@ -93,7 +99,7 @@ def package(revision, output):
     }
     files["version.json"] = json.dumps(manifest, indent=2, ensure_ascii=False).encode() + b"\n"
     output.mkdir(parents=True, exist_ok=True)
-    archive = output / "microcosme-mp04-r01.zip"
+    archive = output / f"microcosme-mp04-{edition}.zip"
     with ZipFile(archive, "w", compression=ZIP_DEFLATED) as zipped:
         for path, content in sorted(files.items()):
             entry = ZipInfo(path, (1980, 1, 1, 0, 0, 0))
@@ -115,5 +121,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("revision")
     parser.add_argument("output", type=Path)
+    parser.add_argument("--edition", choices=["r01", "r02"], default="r01")
     args = parser.parse_args()
-    package(args.revision, args.output)
+    package(args.revision, args.output, args.edition)
