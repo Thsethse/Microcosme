@@ -102,6 +102,7 @@ test("C04/C14 · 5 minutes de cueillette, 10 de consommation, accès réel et un
   assert.equal(shrub.stock, 1);
   assert.equal(reservations.length, 1);
   const [winner, reservation] = reservations[0];
+  const gathering = restore(snapshot(session));
   const person = world.state.people.find(({ id }) => id === winner);
   assert(events.some(({ type, facts, actor }) => type === "outcome" &&
     actor !== winner && facts.outcome === "Portion indisponible"));
@@ -114,6 +115,8 @@ test("C04/C14 · 5 minutes de cueillette, 10 de consommation, accès réel et un
   const taken = events.find(({ type }) => type === "harvest");
   assert.equal(taken.at - events.find(({ id }) => id === reservation).at, 5);
   const stateAtHarvest = snapshot(session);
+  advance(gathering.world, 5);
+  assert.equal(snapshot(gathering), stateAtHarvest);
   const resumed = restore(stateAtHarvest);
   advance(world, 9);
   assert.equal(person.portion.harvest, taken.id);
@@ -158,6 +161,19 @@ test("C04/C14 · flux et régénération, plafond, propriétés indépendantes e
   assert.equal(custom.rule.duration, 7);
   assert.deepEqual(custom.rule.effects, { water: 31 });
   assert.equal(source.rule.duration, 5);
+
+  const events = [];
+  const { world } = initialWorld(events);
+  const actual = find(world, "spring");
+  Object.assign(actual.rule, { duration: custom.rule.duration, effects: custom.rule.effects });
+  setActors(world, actual, 1, { water: 5 });
+  advance(world, 7);
+  assert(world.state.people[0].body.water < 5);
+  advance(world, 1);
+  const [, outcome] = events.filter(({ actor, type }) => actor === world.state.people[0].id &&
+    (type === "decision" || type === "outcome"));
+  near(outcome.facts.effect.water, 31);
+  assert.equal(outcome.at - 481, 7);
   assert.equal(P01.speeds[2] * P01.dayMs / (minuteMs * 4), 1440);
   assert.deepEqual(P01.speeds.map((speed) => P01.minutesPerDay * minuteMs / speed), [720000, 360000, 180000]);
 });

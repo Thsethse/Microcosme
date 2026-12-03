@@ -56,7 +56,7 @@ function fixInitialRandomness() {
   };
 }
 
-async function coldReopen(browser, options, story) {
+async function coldReopen(browser, options, story, run) {
   const context = await browser.newContext(options);
   try {
     const page = await context.newPage();
@@ -87,7 +87,7 @@ async function coldReopen(browser, options, story) {
     }));
     assert.match(reopened.clock, /Pause/);
     assert.deepEqual(reopened.story, story);
-    return reopened.readings;
+    return run ? await run(page, reopened.readings) : reopened.readings;
   } finally {
     await context.close();
   }
@@ -249,6 +249,52 @@ async function measure(browser, number) {
   }
 }
 
+async function measureMature(browser, story) {
+  const options = { viewport: { width: 1180, height: 820 }, hasTouch: true, deviceScaleFactor: 2 };
+  return coldReopen(browser, options, story, async (page, cold) => {
+    const click = (id) => page.locator("#" + id).click();
+    const counts = () => page.evaluate(() => MicrocosmeMesures.resources());
+    const row = page.locator("#residents button");
+    await row.first().click();
+    await click("follow");
+    await click("speed");
+    await click("speed");
+    await click("play");
+    const frames = page.evaluate(() => MicrocosmeMesures.frames(5000));
+    for (let i = 1; i <= 3; i++) {
+      await gestures(page, i > 1);
+      await row.nth(i).click();
+      await click("follow");
+      await click("save");
+      await page.waitForFunction((count) => MicrocosmeMesures.samples.validationÉcriture?.length >= count, i);
+    }
+    const intervals = await frames;
+    await click("play");
+    const resourcesBefore = await counts();
+    for (let i = 0; i < 3; i++) {
+      await click("leave-story");
+      await click("continue-story");
+    }
+    const after = await page.evaluate(() => ({
+      clock: document.getElementById("clock").textContent,
+      samples: MicrocosmeMesures.samples,
+    }));
+    assert.match(after.clock, /Pause/);
+    const resourcesAfter = await counts();
+    for (const key of ["assets", "groundCaches", "objects", "dom"]) {
+      assert.equal(resourcesAfter[key], resourcesBefore[key]);
+    }
+    return {
+      initialBytes: Buffer.byteLength(JSON.stringify(story)), cold,
+      frames: distribution(intervals), intervals,
+      simulation: distribution(after.samples.pasSimulation),
+      serialize: distribution(after.samples.sérialisation),
+      write: distribution(after.samples.validationÉcriture),
+      raw: after.samples, resourcesBefore, resourcesAfter,
+    };
+  });
+}
+
 (async () => {
   const result = {
     entry, saveDatabase,
@@ -257,14 +303,25 @@ async function measure(browser, number) {
       availableParallelism: os.availableParallelism(), totalMemory: os.totalmem(), node: process.version },
     engines: {},
   };
+  let mature;
+  if (autonomy) {
+    const { initial, advance } = await import("./mp05-fixture.mjs");
+    const { snapshot } = await import("../preview/mp05-dev/story.mjs");
+    const session = initial();
+    advance(session.world, 7 * 1440);
+    mature = JSON.parse(snapshot(session));
+  }
   for (const type of engines) {
     const options = { headless: true };
     if (type === chromium) options.args = ["--enable-precise-memory-info"];
     const browser = await type.launch(options);
     try {
       const runs = [];
-      for (const index of [1, 2, 3]) runs.push(await measure(browser, index));
+      if (!autonomy || process.env.MP05_MATURE_ONLY !== "1") {
+        for (const index of [1, 2, 3]) runs.push(await measure(browser, index));
+      }
       result.engines[type.name()] = { version: browser.version(), runs };
+      if (mature) result.engines[type.name()].mature = await measureMature(browser, mature);
     } finally {
       await browser.close();
     }

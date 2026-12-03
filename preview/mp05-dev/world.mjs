@@ -94,7 +94,7 @@ export function openAutonomy(base, state, onEvent) {
       // Learn the observed recovery rate from real time spent resting.
       const { gained, elapsed } = rest;
       const actual = gained * 60 / elapsed;
-      learn(person, source, { energy: actual }, source.rule.effectsPerHour.energy, entry, emit);
+      learn(person, source, { energy: actual }, entry, emit);
     }
     return entry;
   }
@@ -231,7 +231,7 @@ export function openAutonomy(base, state, onEvent) {
     const outcome = finish(person, "completed", eating ? "Fruit consommé" : "Eau bue",
       { ...(eating ? { harvest: harvested } : {}), effect });
     const need = taskNeeds[intention.task];
-    learn(person, source, effect, source.rule.effects[need], outcome, emit);
+    learn(person, source, effect, outcome, emit, person.body[need] === 100);
   }
 
   function act(person, ability, previous) {
@@ -280,11 +280,13 @@ export function openAutonomy(base, state, onEvent) {
       abilities.set(person, actBio(person));
     }
     for (const person of living) {
-      if (person.death) continue;
-      if (state.time % P01.perceptionMinutes === 0 || !sensed.has(person)) {
+      if (!person.death && (state.time % P01.perceptionMinutes === 0 || !sensed.has(person))) {
         sensed.set(person, perceive(person, result, emit));
       }
-      select(person, sensed.get(person));
+    }
+    // Complete every observation before an interrupted intention releases its claim.
+    for (const person of living) {
+      if (!person.death) select(person, sensed.get(person));
     }
     // Rotate per minute over the stable identities, not over array/DOM order.
     const offset = (state.time - state.startedAt) % ordered.length;

@@ -59,13 +59,13 @@ export function forgetExpiredFailures(memory, time) {
   }
 }
 
-export function learn(person, source, effect, potential, result, emit) {
+export function learn(person, source, effect, result, emit, saturated = false) {
   const need = taskNeeds[source.rule.task];
-  if (!effect[need] || !potential) return;
+  if (!effect[need]) return;
   const update = (knowledge, key) => {
     const former = knowledge[key];
     // A clamped effect proves this much, and does not invalidate a larger prior effect.
-    const estimate = effect[need] < potential ? Math.max(effect[need], former?.estimate ?? 0) : effect[need];
+    const estimate = saturated ? Math.max(effect[need], former?.estimate ?? 0) : effect[need];
     knowledge[key] = { need, estimate, count: (former?.count ?? 0) + 1,
       firstAt: former?.firstAt ?? result.at, at: result.at, source: source.id,
       origin: "experience-directe", result: result.id, event: experience.id };
