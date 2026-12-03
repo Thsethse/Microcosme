@@ -11,3 +11,6 @@ Ergonomie 1/3 (dette future, dérogation au seuil), R09 non testé physiquement,
 
 ## Acceptation explicite du porteur — 03/12/2026
 J’accepte explicitement les réserves résiduelles de MP04, notamment l’ergonomie à 1/3, R09 non testé, les limites documentaires et les réserves de performance. Je reporte les améliorations ultérieurement. Je t’autorise à intégrer séquentiellement les PR #100 et #101 conformément à la stratégie proposée, sous condition de réussite des contrôles GitHub Actions et de préservation des previews. Formalise ensuite la clôture définitive de MP04 et prépare le dossier et le prompt de migration vers MP05 dans un nouveau chat. Arrête-toi en cas de blocage. Aucun nouvel audit exhaustif, aucun développement ni lancement Codex.
+
+## Point de reprise intégration
+PR100 fusionnée par merge commit bc58eb6157e14c3a31a50a227768f6215e0f61b9 après CI363 réussie et tête exacte. Les 633 blobs des previews R01/R02 sont identiques avant/après fusion (arbres récursifs). CI367 run 47195348257 et Pages145 run 47195345603 en cours au dernier contrôle. PR101 non fusionnée et non redirigée : attendre réussite des deux contrôles intermédiaires conformément à autorisation. Autorisation conditionnelle conservée ; aucune clôture définitive.
