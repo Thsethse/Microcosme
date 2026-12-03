@@ -45,3 +45,6 @@ A01-R02 validé explicitement : dimension cosmique épurée, vectorielle et synt
 
 ## MP04-R02.02 — Validation acquise
 [Modelage](PRODUCTION_MP04-R02.02_MODELAGE.md) : 8/8 validés, choix visuel matière, transformation symbolique, génération H/F/aléatoire, six familles et aperçu, trois méthodes libres, génération ciblée, protection et nom/validation. Complément porteur : curseurs plutôt que saisies numériques, références visuelles cheveux/yeux/nez puis affinage par curseurs. Faisabilité ciblage et annulation à confirmer. 14/14 cumulés ; R02.03 autorisé en conception uniquement. Aucun développement, fusion ou Codex.
+
+## MP04-R02.03 — Validation acquise
+[Présentation et navigation](PRODUCTION_MP04-R02.03_PRESENTATION.md) : 7/7 validés sans remarque. A01 modèles immobiles et noms ; A02 consultation distincte ; A03 option B retour ou suivant ; A04 modifications et protections avant rituel ; A05 interface contextuelle minimale ; A06 accompagnement discret ; A07 activation visuelle du centre et déclenchement volontaire. 21/21 cumulés R02.01–03. R02.04 autorisé en conception uniquement. Aucun développement, fusion ou Codex.
