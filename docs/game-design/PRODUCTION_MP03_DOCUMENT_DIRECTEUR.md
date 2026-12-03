@@ -4,3 +4,6 @@ T01, convergence. Base main 46959f70cc35d35ca658abb5059d168d2d39a9f5. CI343/344/
 
 ## État actualisé — MP03-R02
 Les indications initiales « non lancé » et « aucune preuve » ci-dessus sont historiques et remplacées par cet état : R01 livré PR #99, CI346 réussie, publication indépendante 1fa0285 (CI349/Pages133 réussies), recette physique 8/8 OK avec trois remarques. [Recette et contrat R02](PRODUCTION_MP03-R02_CONTRAT.md) : A01–A03 validés, remarques aucune. [Mission corrective](PRODUCTION_MP03-R02_MISSION_CODEX.md), niveau moyen, préparée non lancée. MP03 reste ouvert jusqu'à recette R02 et autorisation distincte de fusion. Aucun lancement ni fusion autorisés à ce stade.
+
+## Fusion et transition MP04
+R02 définitivement validé par le porteur ; PR #99 fusionnée au commit 13d923e739369f2727a1c74b8afbee46ca74455f. [Conformité](PRODUCTION_MP03_RAPPORT_CONFORMITE.md), [clôture](PRODUCTION_MP03_CLOTURE_DEFINITIVE.md), [migration MP04](PRODUCTION_MP04_DOSSIER_MIGRATION.md). Clôture technique sous réserve des contrôles post-fusion. Aucun développement ni Codex.
