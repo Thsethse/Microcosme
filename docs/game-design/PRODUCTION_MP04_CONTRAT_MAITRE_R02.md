@@ -13,3 +13,12 @@ Canon adult-resident v2, contraintes, latences, provenance, RNG, identités SVG 
 iPad paysage prioritaire, portrait utilisable, cibles 44 px, aucun survol/débordement/conflit gestes. Cohérence visuelle commune, palette indicative. Exclusions R02.05 A04, MP05 interdit. Si ciblage, annulation ou compatibilité bloquants, arrêter et soumettre options, pas de refonte silencieuse.
 ## Sortie
 C01–C19 adaptés, recette R01–R10 révisée et CR01 + cinq aspects >=2 chacun, PR non fusionnée, CI, paquet/manifeste, publication seulement après autorisation explicite, recette physique distincte. Niveau Codex élevé. Aucun lancement autorisé.
+
+## Validation définitive du porteur — dossier MP04-R02
+D01 — Validé
+D02 — Validé
+D03 — Validé
+D04 — Validé
+Remarques : Aucune
+Retour original : « Formalise mes validations dans GitHub. Si tous les documents sont validés, prépare le prompt Codex intégré directement utilisable, avec les références GitHub exactes et le niveau de raisonnement. Prévois une autorisation explicite de publication conditionnelle dans le prompt. Aucune fusion ni lancement Codex. »
+37/37 arbitrages et 4/4 documents validés. Les mentions antérieures de projet à valider sont historiques. Préparation du prompt autorisée ; développement et publication seulement lors de la transmission explicite du prompt par le porteur. Aucun lancement ni fusion à ce stade. Réserves techniques maintenues.
