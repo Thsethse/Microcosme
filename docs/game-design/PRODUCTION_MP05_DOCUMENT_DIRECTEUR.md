@@ -175,3 +175,47 @@ Lors de la lecture j’ai relevé deux points. Le premier c’est qu’est ce qu
 
 Deux idées ouvertes du porteur, non arbitrées : profondeur des propriétés découvrables selon perception, intelligence, curiosité et connaissance ; brouillard semi-opaque de connaissance géographique individuelle/cumulée préservant vision divine. Recommandations assistant non validées : propriétés objectives réellement simulées, extensibilité MP05 limitée aux besoins d'autonomie, approfondissement cognitif ultérieur ; MP06 couche cartographique distinguant perception actuelle, territoire mémorisé et inconnu, cumul distinct du partage effectif. Aucun élargissement de développement autorisé.
 MP05.06 autorisé en conception uniquement. Aucun développement, fusion ou Codex.
+
+## MP05.06 — Validé
+[Document individuel](PRODUCTION_MP05.06-R01_CONVERGENCE.md) — 18/18.
+A01 — Profil P01 centralisé versionné ajustable, réutiliser configurations compatibles.
+
+A02 — Journée cible 12 min réelles à ×1 ; pause ×1 ×2 ×4 ; interface MP06.
+
+A03 — Réserves 0–100 : hydratation −4, alimentation −2, énergie −5 points/h simulée au repos éveillé.
+
+A04 — Multiplicateurs eau/alimentation/énergie : repos éveillé 1/1/1 ; marche exploration 1,25/1,15/1,4 ; exigeant 1,75/1,5/2 ; repos récupérateur 0,65/0,65/récupération.
+
+A05 — Seuils réserve : satisfait [70,100], léger [45,70[, significatif [25,45[, pressant [10,25[, critique [0,10[ ; motivation non action forcée.
+
+A06 — Eau +40/portion en 5 min simulées ; fruit +20 en 10 min ; repos +12 énergie/h ; effets réels, bornés, partiels possibles.
+
+A07 — Santé distincte : eau épuisée −4/h, alimentation épuisée −1,5/h, cumul ; énergie épuisée aucun dommage direct ; toutes réserves >=45 récupération +2/h ; santé zéro décès irréversible causal.
+
+A08 — Facteur capacité selon énergie ou santé : >=70 100%, >=45 90%, >=25 75%, >=10 60%, <10 vivant 50% ; minimum des deux, pas multiplication ; mobilité et efficacité physique, perception organique ultérieure.
+
+A09 — Fondateurs : eau 85, alimentation 85, énergie 90, santé 100 ; aucune connaissance géographique ni intention imposée ; instinct actif.
+
+A10 — Au moins une source accessible non limitante ordinaire ; six arbustes équivalents, stock initial 8 chacun, renouvellement 4 fruits/jour chacun ; repos accessible ; capacité comparable compatible territoire, pas coordonnées imposées ; référence 14,4 fruits/jour pour six au taux de base, production 24 ; pas garantie survie.
+
+A11 — Portée perceptive cible distance de 15 min simulées de marche normale ; échelle existante, obstacles MP05.03 ; exploration locale puis extension selon pertinence ; modulation future.
+
+A12 — Horloge commune biologie/actions ; perception périodique et événements ; décision ordinaire toutes 5 min simulées, critique prioritaire ; poids urgence 55%, efficacité 20%, faisabilité 15%, effort 10% (préférer moindre effort) ; stabilité 10 points ; interruptions justifiées prioritaires ; affichage indépendant.
+
+A13 — Apprentissage événementiel immédiat si effet constaté ; déduplication ; stock hors perception incertain ; échec temporaire réévalué après 1h ou nouvelle information ; acquis fondamentaux sans expiration, lieux révisables, états qualitatifs.
+
+A14 — Invariants : effets réels seulement, pas double consommation, pas omniscience, apprentissage attesté et influent, décès arrête activité, sauvegarde sans duplication, temps commun ; MP02.
+
+A15 — T contrôlés, R nominal 7 jours avec observations 1/3/7, V cinq variations autonomes 3 jours ; pas trajectoires imposées ; extinction systématique, blocages répétés, absence totale apprentissage signaux d'échec.
+
+A16 — Distinguer technique, fonctionnel, ludique : biologie, écologie, cognition, autonomie, apprentissage, individualité, continuité, performance ; T02 final MP06.
+
+A17 — Préserver perspectives fiche biologique fonctionnelle, profondeur propriétés découvrables, brouillard connaissance semi-opaque ; données/extensibilité MP05, conception observation MP06, approfondissement ultérieur ; aucune extension obligatoire.
+
+A18 — Arrêt conception extensive ; consolidation MP05.07 puis une mission intégrée niveau élevé ; compatibilité à vérifier, incompatibilités importantes arbitrées, ajustements mineurs documentés et validés avant clôture.
+
+### Remarque originale
+Dernières remarques: on n’as pas déterminé le temps que prend une action pour un habitant. Par exemple,coeuillir,une baie, la manger etc. Ensuite il faudra sans doute plus tard que les valeur de conso et recup sois soumis aux caractéristiques des éléments. Par exemple; manger une baie apporte x points d’énergie mais manger un tubercule apporte Y. Idem pour le renouvellement, la planète possédera plusieurs éléments, tous ne se renouvelle pas à la même fréquence, ni de la même manière en fonction es saisons etc.
+
+Remarques ouvertes : durée de prélèvement distincte de consommation ; proposition assistant non validée cueillette 5 min simulées, sans inventaire complexe ; propriétés de ressource pilotant effets, durées et renouvellement, saisons ultérieures. Clarifier alimentation vs énergie : P01 fruit restaure alimentation, pas énergie de repos. Aucun changement silencieux.
+MP05.07 préparation documentaire autorisée uniquement.
