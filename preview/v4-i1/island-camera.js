@@ -4,8 +4,8 @@
   else root.IslandCamera = factory();
 })(globalThis, function () {
   "use strict";
-  function clamp(region, c) {
-    const zoom = Math.max(0.75, Math.min(3, c.zoom || 16 / c.width || 1)),
+  function clamp(region, c, minZoom = 0.75, maxZoom = 3) {
+    const zoom = Math.max(minZoom, Math.min(maxZoom, c.zoom || 16 / c.width || 1)),
       width = 16 / zoom,
       height = 12 / zoom;
     return {
@@ -16,23 +16,23 @@
       zoom,
     };
   }
-  function center(region, x, y, zoom = 1) {
-    return clamp(region, { x: x - 8 / zoom, y: y - 6 / zoom, zoom });
+  function center(region, x, y, zoom = 1, minZoom, maxZoom) {
+    return clamp(region, { x: x - 8 / zoom, y: y - 6 / zoom, zoom }, minZoom, maxZoom);
   }
-  function pan(region, start, dx, dy) {
+  function pan(region, start, dx, dy, minZoom, maxZoom) {
     return clamp(region, {
       ...start,
       x: start.x - dx * start.width,
       y: start.y - dy * start.height,
-    });
+    }, minZoom, maxZoom);
   }
-  function pinch(region, start, anchor, mid, ratio) {
-    const zoom = Math.max(0.75, Math.min(3, start.zoom * ratio));
+  function pinch(region, start, anchor, mid, ratio, minZoom = 0.75, maxZoom = 3) {
+    const zoom = Math.max(minZoom, Math.min(maxZoom, start.zoom * ratio));
     return clamp(region, {
       x: anchor.x - (mid.x * 16) / zoom,
       y: anchor.y - (mid.y * 12) / zoom,
       zoom,
-    });
+    }, minZoom, maxZoom);
   }
   return { clamp, center, pan, pinch };
 });

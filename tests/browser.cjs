@@ -6,11 +6,17 @@ const fs = require("node:fs");
 const path = require("node:path");
 (async () => {
   const root = path.resolve(__dirname, "..");
+  const verifyMP03 = require("./mp03-browser.cjs");
   const server = http.createServer((req, res) => {
-    const requestPath = req.url.replace(/^\/Microcosme/, "");
-    const name = requestPath === "/" ? "index.html" : requestPath.slice(1);
+    const requestPath = new URL(req.url, "http://localhost").pathname.replace(/^\/Microcosme/, "");
+    const name = requestPath.endsWith("/") ? requestPath.slice(1) + "index.html" : requestPath.slice(1);
+    const type = { ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css",
+      ".html": "text/html", ".svg": "image/svg+xml" }[path.extname(name)];
+    const candidate = path.resolve(root, name);
+    const preview = /^(preview|bio-col-01|bio-yeux-01)\//.test(name) &&
+      candidate.startsWith(root + path.sep) && !name.split("/").includes("..");
     if (
-      ![
+      (!preview && ![
         "index.html",
         "cognition.js",
         "engine.js",
@@ -19,16 +25,13 @@ const path = require("node:path");
         "interface.js",
         "interface.css",
         "graphics.js", "atmosphere.js", "renderer.js",
-      ].includes(name)
+      ].includes(name)) || !type || !fs.statSync(candidate, { throwIfNoEntry: false })?.isFile()
     ) {
       res.writeHead(404).end();
       return;
     }
-    res.setHeader(
-      "Content-Type",
-      name.endsWith(".js") ? "text/javascript" : name.endsWith(".css") ? "text/css" : "text/html",
-    );
-    res.end(fs.readFileSync(path.join(root, name)));
+    res.setHeader("Content-Type", type);
+    res.end(fs.readFileSync(candidate));
   });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   try {
@@ -206,6 +209,7 @@ const path = require("node:path");
         await verifyV08(page);
         await verifyV09(page, type.name());
         assert.deepEqual(errors, []);
+        await verifyMP03(browser, "http://127.0.0.1:" + server.address().port);
         console.log(
           type.name() +
             ": interface tactile sous /Microcosme/, champ disparu, inspecteur sans mutation, mémoire restaurée, hors ligne et non-régression OK",

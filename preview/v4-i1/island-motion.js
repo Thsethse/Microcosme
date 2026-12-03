@@ -60,6 +60,14 @@
         }
       }
     }
+    function retime(nextDuration, time) {
+      if (nextDuration === duration) return;
+      for (const [id, track] of tracks) {
+        track.from = sample(id, time).pos;
+        track.start = time;
+      }
+      duration = nextDuration;
+    }
     function active(time) {
       for (const id of tracks.keys()) if (sample(id, time).moving) return true;
       return false;
@@ -67,6 +75,7 @@
     return {
       sync,
       sample,
+      retime,
       active,
       get size() {
         return tracks.size;

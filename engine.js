@@ -2,7 +2,7 @@
   if (typeof module === "object" && module.exports)
     module.exports = factory(require("./cognition"));
   else root.MicrocosmeEngine = factory(root.MicrocosmeCognition);
-})(typeof globalThis !== "undefined" ? globalThis : this, function (cognition) {
+})(typeof globalThis !== "undefined" ? globalThis : this, function (villageCognition) {
   "use strict";
   const W = 12,
     H = 9;
@@ -20,7 +20,9 @@
     "Lina",
     "Milo",
   ];
-  function create(state, random = Math.random) {
+  function create(state, random = Math.random, territory) {
+    const { W, H } = territory || { W: 12, H: 9 };
+    const cognition = territory ? villageCognition.grid(W, H, { obstacles: true }) : villageCognition;
     let s = state;
     const idx = (x, y) => y * W + x;
     const xy = (i) => [i % W, Math.floor(i / W)];
@@ -68,6 +70,7 @@
       return p.pos === t;
     }
     const distance = cognition.distance;
+    const tile = (i) => territory ? territory.kind(s, i) : s.tiles[i];
     const now = () => (s.day - 1) * 24 + s.hour;
     function prepare(p) {
       if (!p.memory) p.memory = { places: [], people: {}, events: [] };
@@ -104,8 +107,9 @@
       p.memory.events.unshift(message);
       p.memory.events = p.memory.events.slice(0, 5);
     }
-    function note(p, type, message) {
-      p.memory.journal.unshift({ at: now(), type, message });
+    function note(p, type, message, causeEvent) {
+      p.memory.journal.unshift({ at: now(), type, message,
+        ...(causeEvent === undefined ? {} : { causeEvent }) });
       p.memory.journal = p.memory.journal.slice(0, 12);
     }
     function perceive(p) {
@@ -114,29 +118,36 @@
       p.memory.stock.wood = s.wood;
       if (!p.memory.visited.includes(p.pos)) p.memory.visited.push(p.pos);
       let discoveries = 0;
-      for (let i = 0; i < W * H; i++) {
-        if (distance(p.pos, i) > 2) continue;
-        const previous = p.memory.terrain[i],
-          kind = s.tiles[i];
-        if (previous && previous.kind !== null && previous.kind !== kind)
-          note(
-            p,
-            "revision",
-            "Case " +
-              i +
-              " : souvenir " +
-              previous.kind +
-              " remplacé par " +
-              kind,
-          );
-        if (!previous || previous.kind === null) discoveries++;
-        p.memory.terrain[i] = {
-          kind,
-          observedAt: now(),
-          revision:
-            (previous?.revision || 0) + (previous?.kind === kind ? 0 : 1),
-        };
-        if (!p.memory.places.includes(i)) p.memory.places.push(i);
+      const [x, y] = xy(p.pos);
+      for (let dy = -2; dy <= 2; dy++) {
+        for (let dx = -2; dx <= 2; dx++) {
+          if (Math.abs(dx) + Math.abs(dy) > 2 ||
+              x + dx < 0 || x + dx >= W || y + dy < 0 || y + dy >= H) continue;
+          const i = idx(x + dx, y + dy);
+          const previous = p.memory.terrain[i],
+            kind = tile(i);
+          if (previous && previous.kind !== null && previous.kind !== kind)
+            note(
+              p,
+              "revision",
+              "Case " +
+                i +
+                " : souvenir " +
+                previous.kind +
+                " remplacé par " +
+                kind,
+              territory && s.witnessEvent?.target === i && previous.kind === "field"
+                ? s.witnessEvent.id : undefined,
+            );
+          if (!previous || previous.kind === null) discoveries++;
+          p.memory.terrain[i] = {
+            kind,
+            observedAt: now(),
+            revision:
+              (previous?.revision || 0) + (previous?.kind === kind ? 0 : 1),
+          };
+          if (!p.memory.places.includes(i)) p.memory.places.push(i);
+        }
       }
       if (discoveries)
         note(
@@ -270,6 +281,7 @@
       return p.intention;
     }
     function act(p) {
+      if (territory) return actOnTerritory(p);
       const intent = p.intention,
         task = intent.task;
       if (task === "eat") {
@@ -324,6 +336,73 @@
       }
       if (task !== "rest") encounter(p);
     }
+    // All actors decide before any action can change the reference world.
+    // These commits run synchronously and revalidate each material effect.
+    function actOnTerritory(p) {
+      const intent = p.intention;
+      const { task, target } = intent;
+      const report = (outcome, cause, amount = 0) => {
+        territory.record(s, { actor: p.id, task, target, outcome, cause, amount });
+      };
+      const finish = (outcome, cause, amount) => {
+        result(p, intent, outcome, cause);
+        intent.status = outcome === "success" ? "completed" : "failed";
+        report(outcome, cause, amount);
+      };
+      if (task === "eat") {
+        if (p.food <= 0) return finish("failure", "Réserve personnelle épuisée");
+        p.food--;
+        p.hunger = Math.max(0, p.hunger - 38);
+        return finish("success", "Repas pris", 1);
+      }
+      if (task === "rest" && target === null) {
+        p.energy = Math.min(100, p.energy + 6);
+        return finish("success", "Repos sur place");
+      }
+      if (p.pos !== target) {
+        const next = territory.next(p.pos, target, p.memory.terrain);
+        if (next === null || tile(next) === "blocked") {
+          perceive(p);
+          return finish("failure", "Passage impraticable");
+        }
+        p.pos = next;
+        perceive(p);
+        if (p.pos !== target) {
+          if (cognition.kinds[task] && !cognition.eligible(p, task, target))
+            return finish("failure", "Destination devenue indisponible");
+          if (task !== "rest") encounter(p);
+          return;
+        }
+      }
+      if (cognition.kinds[task] && tile(target) !== cognition.kinds[task]) {
+        perceive(p);
+        return finish("failure", "Ressource ou lieu indisponible à l’arrivée");
+      }
+      let amount = 0;
+      if (task === "farm" || task === "wood") {
+        amount = territory.take(s, target, Number(s.laws.productivity));
+        if (task === "farm") {
+          p.food += amount;
+          remember(p, "A récolté au champ");
+        } else s.wood += amount;
+        p.energy = Math.max(0, p.energy - 3);
+      } else if (task === "rest") p.energy = Math.min(100, p.energy + 18);
+      else remember(p, "A exploré une nouvelle zone");
+      finish("success", cognition.labels[task], amount);
+      if (task !== "rest") encounter(p);
+    }
+
+    function removeResource(target) {
+      if (!territory) throw new Error("Intervention indisponible.");
+      const amount = tile(target) === "field" ? territory.take(s, target, Infinity) : 0;
+      territory.record(s, {
+        actor: null, task: "remove", target, amount,
+        outcome: amount ? "success" : "failure",
+        cause: amount ? "Champ retiré" : "Champ indisponible",
+      });
+      return amount;
+    }
+
     function step() {
       s.hour++;
       if (s.hour >= 24) {
@@ -331,13 +410,17 @@
         s.day++;
         log("Un nouveau jour commence.");
       }
-      for (const p of s.people) {
+      const actors = territory ? territory.turnOrder(s) : s.people;
+      for (const p of actors) {
         prepare(p);
         p.hunger = Math.min(130, p.hunger + Number(s.laws.hunger));
         p.energy = Math.max(0, p.energy - 1);
         perceive(p);
         decide(p);
-        act(p);
+        if (!territory) act(p);
+      }
+      if (territory) {
+        for (const p of actors) act(p);
       }
     }
 
@@ -348,6 +431,7 @@
         return s;
       },
       step,
+      removeResource,
       prepare,
       perceive,
       travel,
