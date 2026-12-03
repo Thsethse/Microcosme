@@ -2,5 +2,8 @@
 Jour 24h = 12 min réelles ×1 ; pause ×1 ×2 ×4. Réserves 0–100 ; initial eau 85, alimentation 85, énergie 90, santé 100 ; aucune connaissance géographique/intention imposée.
 Taux par heure simulée éveillé immobile : eau −4, alimentation −2, énergie −5. Marche/exploration multiplicateurs 1,25/1,15/1,4 ; exigeant 1,75/1,5/2 ; repos récupérateur 0,65/0,65 et énergie +12/h. Seuils [0,10[ critique, [10,25[ pressant, [25,45[ significatif, [45,70[ léger, [70,100] satisfait. Eau +40/portion en 5 min ; fruit +20 alimentation en 10 min ; bornes 0–100. Santé −4/h eau à zéro, −1,5/h alimentation à zéro, cumul ; énergie zéro pas dommage direct ; toutes réserves >=45 santé +2/h ; décès à santé zéro. Capacité minimum des facteurs santé/énergie : 100/90/75/60/50% aux mêmes plages décroissantes ; mort zéro activité.
 Source non limitante ordinaire, six arbustes équivalents stock initial 8 chacun, renouvellement 4/jour chacun ; repos accessible. Demande de référence 14,4 fruits/jour, production 24, non garantie de survie. Portée perception distance marche normale 15 min ; décision 5 min, urgence/efficacité/faisabilité/effort 55/20/15/10, effort moindre favorisé, stabilité 10 points, critique prioritaire. Apprentissage événementiel, échec temporaire réévaluation 1h ou nouvelle info ; connaissances fondamentales durables, stock hors perception incertain.
-## Compléments proposés non validés
+## Compléments validés MP05.07
 C01 cueillette 5 min ; C02 propriétés par ressource ; C03 perception périodique 1 min ; C04 plafond 8 et renouvellement +1/6h. Voir contrat. Aucun chiffre n'est attesté compatible ou viable avant expérimentation. Adaptations documentées, pas de changement silencieux.
+
+## Validation du porteur
+MP05.07-R01 : C01–C04 et D01–D05 validés sans remarque. Voir PRODUCTION_MP05.07-R01_VALIDATION.md. Les paramètres expérimentaux restent à éprouver ; aucune autorisation de lancement, développement, publication ou fusion.
