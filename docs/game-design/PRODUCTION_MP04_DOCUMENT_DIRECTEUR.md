@@ -68,3 +68,6 @@ Retour original : « Formalise mes validations dans GitHub. Si tous les document
 URL testée par le porteur : https://thsethse.github.io/Microcosme/preview/mp04-r02/preview/mp04-r02-dev/
 Retour original : « c’est vraiment pas mal on complètera plus tard, l’expérience est déjà là. Je valide ».
 Validation qualitative globale de l'expérience et décision de reporter les compléments. Aucun score individuel CR01 ou cinq aspects, aucun résultat détaillé R01–R10 déduit. Rapport technique R02, SHA, CI, manifeste et déploiement à vérifier avant clôture. Aucune fusion autorisée par ce retour.
+
+## MP04 — Recette finale et préparation de clôture
+[Retour physique](PRODUCTION_MP04_RECETTE_PHYSIQUE_R02_RETOUR.md) : 9 OK, R09 non testé, CR01 2, immersion 2, modelage 2, ergonomie 1, attachement 3, incarnation 3. C09 non intégralement conforme. [Préparation clôture](PRODUCTION_MP04_CLOTURE_PREPARATION.md) : CI et Pages confirmées, PR100/101 clean selon REST, 633 chemins publication et 26 techniques sans intersection. Stratégie séquentielle proposée, réserves à accepter explicitement. Aucun développement, fusion ni Codex autorisé.
