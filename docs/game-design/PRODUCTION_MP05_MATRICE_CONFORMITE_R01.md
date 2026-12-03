@@ -1,4 +1,4 @@
-# Matrice de conformité MP05 R01 — proposée
+# Matrice de conformité MP05 R01 — validée
 Chaque ligne exige SHA, environnement, scénario, résultat (réussi/échoué/non attesté/non applicable justifié), preuve et limites. Sources : documents individuels MP05.00–06 et MP02 E01. T contrôlé ne prouve pas émergence ; R/V agents libres.
 | ID | Exigence / preuve | Source |
 |---|---|---|
@@ -15,5 +15,8 @@ Chaque ligne exige SHA, environnement, scénario, résultat (réussi/échoué/no
 | C11 | V cinq variations 3 jours, diversité et viabilité, pas de trajectoires imposées | MP05.06 |
 | C12 | Performance QT06 §8, comparaison contextualisée MP04, Safari physique distinct Linux | MP05.00,06 |
 | C13 | Recette physique, lisibilité et limites ; T02 final MP06 | MP05.06 |
-| C14 | Compléments C01–C04 du contrat si validés : durée cueillette, portion, propriétés, cadence, plafond | MP05.07 |
+| C14 | Compléments C01–C04 du contrat validés : durée cueillette, portion, propriétés, cadence, plafond | MP05.07 |
 Toutes les lignes sont non attestées à ce stade. Extinction systématique, blocages répétés ou absence totale d'apprentissage signalent échec. Pas de quota individuel inventé. Rapport séparé technique/fonctionnel/ludique.
+
+## Validation du porteur
+MP05.07-R01 : C01–C04 et D01–D05 validés sans remarque. Voir PRODUCTION_MP05.07-R01_VALIDATION.md. Les paramètres expérimentaux restent à éprouver ; aucune autorisation de lancement, développement, publication ou fusion.
