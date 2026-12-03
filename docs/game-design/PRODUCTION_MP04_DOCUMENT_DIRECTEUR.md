@@ -17,9 +17,19 @@ A01 terre/bois/roche ; A02 choix libre sans coût ; A03 origine persistante et e
 
 A01 manifestation courte passable ; A02 placement valide ; A03 viabilité ; A04 fait unique et six traces ; A05 autonomie réelle à vitesse normale ; A06 inspection fidèle ; A07 sauvegarde avant/après ; A08 transition atomique unique. Retour original conservé. MP04.04 autorisé en préparation documentaire uniquement.
 
-## MP04.04 — Dossier proposé à validation
+## MP04.04 — Dossier validé
 - [PRODUCTION_MP04_CONTRAT_MAITRE_R01.md](PRODUCTION_MP04_CONTRAT_MAITRE_R01.md)
 - [PRODUCTION_MP04_CRITERES_CONFORMITE_R01.md](PRODUCTION_MP04_CRITERES_CONFORMITE_R01.md)
 - [PRODUCTION_MP04_RECETTE_IPAD_R01.md](PRODUCTION_MP04_RECETTE_IPAD_R01.md)
 - [PRODUCTION_MP04_MISSION_CODEX_R01.md](PRODUCTION_MP04_MISSION_CODEX_R01.md)
-21 arbitrages acquis ; consolidation, C01–C09, R01–R10 et mission unique niveau élevé proposés. Aucune preuve exécutée, aucune autorisation de lancement, publication ou fusion. Réserves héritées conservées ; contrôle ciblé de concordance uniquement.
+21 arbitrages acquis ; consolidation, C01–C09, R01–R10 et mission unique niveau élevé validés 4/4. Aucune preuve exécutée, aucune autorisation de lancement, publication ou fusion. Réserves héritées conservées ; contrôle ciblé de concordance uniquement.
+
+## Validation du porteur — MP04.04-R01
+D01 — Validé
+D02 — Validé
+D03 — Validé
+D04 — Validé
+Remarques : Aucune
+Formalise mes validations dans GitHub. Si tous les documents sont validés, finalise le contrat maître et prépare le prompt Codex MP04-R01 directement utilisable, avec les références GitHub exactes et le niveau Codex. Aucun nouvel audit exhaustif, aucune fusion, aucun développement ni lancement Codex sans autorisation distincte.
+
+Conception terminée : 21 arbitrages + 4 validations documentaires. Production non autorisée ; aucune preuve exécutée.
