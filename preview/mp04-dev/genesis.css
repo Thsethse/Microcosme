@@ -1,0 +1,42 @@
+.game { grid-template-columns: minmax(0, 1.65fr) minmax(290px, 1fr); }
+#genesis, #observation { min-width: 0; }
+.primary { background: #28523d; color: #fff7df; }
+#place-facts { margin: 12px 0; font-size: .9rem; }
+#place-facts ul { padding-left: 1.25em; }
+#progress, #summary-note, #founding-event, #genesis-message { font-size: .88rem; line-height: 1.4; }
+#genesis-message:empty { display: none; }
+.genesis-nav { margin-top: 0; }
+.founder-slots, .summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.founder-slots button { min-width: 0; padding: 6px; overflow-wrap: anywhere; }
+#fill { width: 100%; margin-top: 8px; }
+#founder h3 { margin: 16px 0 8px; font: 1.2rem Georgia, serif; }
+#founder fieldset { margin: 12px 0; padding: 8px; border: 1px solid var(--line); min-width: 0; }
+#founder legend { padding: 0 6px; font-weight: 600; }
+.editor-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(126px, 100%), 1fr)); gap: 7px; }
+.editor-fields > details, .editor-fields > fieldset { grid-column: 1 / -1; min-width: 0; }
+.editor-fields label { display: grid; gap: 3px; align-content: start; font-size: .84rem; min-width: 0; }
+.editor-fields input:not([type="checkbox"]), .editor-fields select, .saved-stories select {
+  max-width: 100%; min-width: 0; min-height: 44px; padding: 6px;
+  border: 1px solid #718477; border-radius: 6px; background: #fffdf6; color: #223b2c;
+  font: inherit;
+}
+.editor-fields input[type="checkbox"] { width: 23px; height: 23px; margin: 5px 0; accent-color: #28523d; }
+#appearance-editor details { margin-top: 6px; border-left: 1px solid var(--line); padding-left: 7px; }
+#appearance-editor summary { cursor: pointer; min-height: 40px; padding: 8px 0; font-size: .88rem; }
+#appearance-editor summary + div { margin-bottom: 5px; }
+#founder fieldset > button { margin-top: 7px; }
+.summary-grid button { display: grid; align-content: start; justify-items: center; gap: 4px; min-width: 0; padding: 4px; overflow-wrap: anywhere; }
+.summary-grid svg { display: block; width: min(100%, 112px); height: 90px; }
+.summary-grid small { font-weight: 400; }
+#resident-identity { overflow-wrap: anywhere; font: .78rem monospace; }
+.saved-stories { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: .88rem; }
+.archive-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: .88rem; }
+.breath-light { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, #fff4bcdd, #f8d88350 35%, transparent 68%); animation: first-light 2.4s ease-in-out both; }
+@keyframes first-light { 0%, 100% { opacity: 0; } 30% { opacity: .94; } }
+@media (prefers-reduced-motion: reduce) {
+  .breath-light { animation: none; opacity: .42; }
+}
+@media (max-width: 770px) {
+  .game { grid-template-columns: minmax(0, 1fr); }
+  #founder-name, .editor-fields input:not([type="checkbox"]), .editor-fields select { font-size: 16px; }
+}

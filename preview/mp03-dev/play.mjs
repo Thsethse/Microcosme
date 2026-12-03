@@ -1,6 +1,7 @@
 import { establish, restore, snapshot } from "./game.mjs";
-import { position, places, witness } from "./territory.mjs";
+import { position, witness } from "./territory.mjs";
 import { connectSaves } from "./saves.mjs";
+import { residentReadout } from "./inspection.mjs";
 import { makeMap, svgImage } from "./map.mjs";
 import { createDrawingCache } from "../bio-socle-04-r01/drawings.mjs";
 
@@ -106,16 +107,9 @@ async function start() {
     if (!selected) return;
 
     const p = s.people.find((p) => p.id === selected);
-    const origin = places.find(({ id }) => id === p.origin.place).name;
-    $("name").textContent = p.name;
-    $("origin").textContent = p.origin.matter ? origin + " · " + p.origin.matter : origin;
-    $("position").textContent = `(${p.position.x}, ${p.position.y})`;
-    $("energy").textContent = p.energy;
-    $("hunger").textContent = p.hunger;
-    $("food").textContent = p.food;
-    $("activity").textContent = labels[p.intention?.task] ?? "Observation";
-    const outcome = p.memory.journal.find((entry) => entry.type === "failure" && entry.at === (s.day - 1) * 24 + s.hour);
-    $("reason").textContent = outcome ? p.reason + " · " + outcome.message : p.reason;
+    const { place, ...readout } = residentReadout(p, s, labels);
+    for (const [id, value] of Object.entries(readout)) $(id).textContent = value;
+    $("origin").textContent = p.origin.matter ? place + " · " + p.origin.matter : place;
     showFollow();
   }
   async function persist(explicit = false) {
