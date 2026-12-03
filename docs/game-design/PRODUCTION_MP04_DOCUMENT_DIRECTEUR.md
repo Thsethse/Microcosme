@@ -11,3 +11,6 @@ A01 monde inhabité en pause ; A02 deux lieux existants ; A03 préparation puis 
 [MP04.02-R01 — Modelage](PRODUCTION_MP04.02-R01_MODELAGE.md) : huit arbitrages A01–A08, matière, modes, éditeur, nom, génération protégée et récapitulatif. 8/8 validés selon recommandation, sans remarque. MP04.01 reste acquis.
 
 A01 terre/bois/roche ; A02 choix libre sans coût ; A03 origine persistante et effets différés ; A04 éditeur commun ; A05 accès rapide/détails ; A06 nom libre/généré ; A07 génération protégée ; A08 récapitulatif sans quotas supplémentaires. Formulations et retour original dans le document individuel. MP04.03 autorisé en conception uniquement.
+
+## MP04.03 — Propositions ouvertes
+[MP04.03-R01 — Éveil et continuité](PRODUCTION_MP04.03-R01_EVEIL.md) : A01 manifestation, A02 placement, A03 viabilité, A04 trace, A05 autonomie, A06 observation, A07 sauvegarde avant/après, A08 continuité. Huit propositions ouvertes, 13 arbitrages antérieurs acquis. Aucun développement ni fusion.
