@@ -171,6 +171,7 @@ module.exports = async function verifyMP04(browser, origin) {
     assert.equal(await page.locator("#residents button").count(), 6);
     await page.locator("#residents button").first().click();
     assert.match(await page.locator("#trace").textContent(), /Éveil au premier souffle/);
+    assert.equal(await page.locator("#reason").textContent(), "");
     await click("follow");
     await click("zoom-in");
     assert.equal(await page.locator("#follow").getAttribute("aria-pressed"), "true");

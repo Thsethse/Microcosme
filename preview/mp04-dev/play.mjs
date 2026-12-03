@@ -144,8 +144,10 @@ async function start() {
     if (!selected) return;
 
     const person = s.people.find((p) => p.id === selected);
-    const { place, ...readout } = residentReadout(person, s, labels);
+    const { place, activity, reason, ...readout } = residentReadout(person, s, labels);
     for (const [id, value] of Object.entries(readout)) $(id).textContent = value;
+    $("activity").textContent = person.intention ? activity : "En attente d’une initiative";
+    $("reason").textContent = person.intention ? reason : "";
     $("origin").textContent = place;
     $("resident-matter").textContent = matters[person.origin.matter];
     $("resident-identity").textContent = person.id;
