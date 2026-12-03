@@ -14,3 +14,6 @@ J’accepte explicitement les réserves résiduelles de MP04, notamment l’ergo
 
 ## Point de reprise intégration
 PR100 fusionnée par merge commit bc58eb6157e14c3a31a50a227768f6215e0f61b9 après CI363 réussie et tête exacte. Les 633 blobs des previews R01/R02 sont identiques avant/après fusion (arbres récursifs). CI367 run 47195348257 et Pages145 run 47195345603 en cours au dernier contrôle. PR101 non fusionnée et non redirigée : attendre réussite des deux contrôles intermédiaires conformément à autorisation. Autorisation conditionnelle conservée ; aucune clôture définitive.
+
+## Point de reprise R02
+CI367 et Pages145 réussies. PR101 redirigée vers main, diff 17 fichiers, tête b8f0346965a43875c1c655cd5d3b41d8a2771b94 inchangée, REST clean, CI365 réussie sur tête (pas de nouvelle CI préfusion après retarget observée). Fusion merge commit fb6225869d8aaba7d9d682ec712977b3e7cddbe8 réussie. 633 blobs des previews R01/R02 identiques à la publication 808bacfeb4700d184055bd1b1c83794aad13f667. CI368 run 47198060506 et Pages146 run 47198059293 à attendre avant clôture. Aucun développement ni Codex.
