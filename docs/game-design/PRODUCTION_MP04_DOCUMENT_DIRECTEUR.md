@@ -7,5 +7,7 @@ Plan proposé : MP04.01 lieu et parcours ; MP04.02 création, noms et matière ;
 ## MP04.01 — Validation acquise
 A01 monde inhabité en pause ; A02 deux lieux existants ; A03 préparation puis souffle collectif ; A04 six emplacements libres ; A05 confirmation atomique et fin de l'édition de genèse. Formulations complètes et retour original dans le document individuel. MP04.02 autorisé en conception uniquement.
 
-## MP04.02 — Propositions ouvertes
-[MP04.02-R01 — Modelage](PRODUCTION_MP04.02-R01_MODELAGE.md) : huit arbitrages A01–A08, matière, modes, éditeur, nom, génération protégée et récapitulatif. Aucune validation présumée. MP04.01 reste acquis.
+## MP04.02 — Validation acquise
+[MP04.02-R01 — Modelage](PRODUCTION_MP04.02-R01_MODELAGE.md) : huit arbitrages A01–A08, matière, modes, éditeur, nom, génération protégée et récapitulatif. 8/8 validés selon recommandation, sans remarque. MP04.01 reste acquis.
+
+A01 terre/bois/roche ; A02 choix libre sans coût ; A03 origine persistante et effets différés ; A04 éditeur commun ; A05 accès rapide/détails ; A06 nom libre/généré ; A07 génération protégée ; A08 récapitulatif sans quotas supplémentaires. Formulations et retour original dans le document individuel. MP04.03 autorisé en conception uniquement.
