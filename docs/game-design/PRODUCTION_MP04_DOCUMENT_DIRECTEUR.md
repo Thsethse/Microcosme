@@ -39,3 +39,6 @@ Conception terminée : 21 arbitrages + 4 validations documentaires. Production n
 
 ## MP04-R02.01 — Révision de l'expérience de genèse
 [Dimension originelle](PRODUCTION_MP04-R02.01_DIMENSION.md). Preview R01 accessible selon porteur, fonctionnement général et save/load confirmés ; recette détaillée et CR01 non attestés, réserve WebKit maintenue. Révision demandée pour immersion et ergonomie, sans réouverture des moteurs. A02–A06 validés : six plateformes et centre, vue globale/rapprochement, quatre états persistants, interactions décor, dimension réutilisable conceptuellement. A01 à modifier : référence d'ambiance A02, épurée, vectorielle, cosmique synthétique ; proposition R02 à confirmer. 5/6 validés. MP04-R02.02 en attente. Aucun développement, fusion ou Codex.
+
+### MP04-R02.01 — Validation définitive
+A01-R02 validé explicitement : dimension cosmique épurée, vectorielle et synthétique selon référence A02. A02–A06 inchangés. 6/6 acquis ; MP04-R02.02 autorisé en conception uniquement. Aucun développement, fusion ou Codex.
