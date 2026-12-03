@@ -71,3 +71,6 @@ Validation qualitative globale de l'expérience et décision de reporter les com
 
 ## MP04 — Recette finale et préparation de clôture
 [Retour physique](PRODUCTION_MP04_RECETTE_PHYSIQUE_R02_RETOUR.md) : 9 OK, R09 non testé, CR01 2, immersion 2, modelage 2, ergonomie 1, attachement 3, incarnation 3. C09 non intégralement conforme. [Préparation clôture](PRODUCTION_MP04_CLOTURE_PREPARATION.md) : CI et Pages confirmées, PR100/101 clean selon REST, 633 chemins publication et 26 techniques sans intersection. Stratégie séquentielle proposée, réserves à accepter explicitement. Aucun développement, fusion ni Codex autorisé.
+
+## Clôture définitive MP04 — 03/12/2026
+MP04 clôturé avec réserves explicitement acceptées. PR100/101 fusionnées, CI368 et Pages146 réussies sur fb6225869d8aaba7d9d682ec712977b3e7cddbe8. 633 blobs previews préservés. Voir PRODUCTION_MP04_CLOTURE_DEFINITIVE.md et PRODUCTION_MP05_DOSSIER_MIGRATION.md. Documentation sur docs/mp04, aucune fusion documentaire supplémentaire. MP05 préparation uniquement.
