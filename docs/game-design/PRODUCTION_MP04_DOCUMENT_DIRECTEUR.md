@@ -42,3 +42,6 @@ Conception terminée : 21 arbitrages + 4 validations documentaires. Production n
 
 ### MP04-R02.01 — Validation définitive
 A01-R02 validé explicitement : dimension cosmique épurée, vectorielle et synthétique selon référence A02. A02–A06 inchangés. 6/6 acquis ; MP04-R02.02 autorisé en conception uniquement. Aucun développement, fusion ou Codex.
+
+## MP04-R02.02 — Validation acquise
+[Modelage](PRODUCTION_MP04-R02.02_MODELAGE.md) : 8/8 validés, choix visuel matière, transformation symbolique, génération H/F/aléatoire, six familles et aperçu, trois méthodes libres, génération ciblée, protection et nom/validation. Complément porteur : curseurs plutôt que saisies numériques, références visuelles cheveux/yeux/nez puis affinage par curseurs. Faisabilité ciblage et annulation à confirmer. 14/14 cumulés ; R02.03 autorisé en conception uniquement. Aucun développement, fusion ou Codex.
