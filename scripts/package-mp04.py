@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a relocatable GitHub Pages package from one exact MP04 source commit."""
+"""Build a relocatable GitHub Pages package from one exact source commit."""
 
 import argparse
 from hashlib import sha256
@@ -67,24 +67,36 @@ def collect(revision, entry):
 
 def package(revision, output, edition):
     revision = git("rev-parse", "--verify", revision + "^{commit}").decode().strip()
-    second = edition == "r02"
-    entry_path = ENTRY.replace("mp04-dev", "mp04-r02-dev") if second else ENTRY
+    if edition == "mp05-r01":
+        entry_path = "preview/mp05-dev/index.html"
+        mission = "MP05-R01"
+        technical_base = "fb6225869d8aaba7d9d682ec712977b3e7cddbe8"
+        documentary_commit = "16f8cb63f4c4690b4edf8f811d42ebb9e3ebda39"
+        startup = START.replace(b"mp04-dev", b"mp05-dev").replace(
+            "La première souche".encode(), "L’autonomie des fondateurs".encode())
+    else:
+        second = edition == "r02"
+        entry_path = ENTRY.replace("mp04-dev", "mp04-r02-dev") if second else ENTRY
+        mission = "MP04-" + edition.upper()
+        technical_base = ("c0aa75b6c7b8223a2e4e8f170218314813f0971f" if second else
+                          "3b80f9e9233028c365fbf192790efaead8247b29")
+        documentary_commit = ("4532a4091076b92d198ad932b9640cd09a6d04fb" if second else
+                              "8c59a7e03aa7688ee5a2c81095d3cb34173ea150")
+        startup = (START.replace(b"mp04-dev", b"mp04-r02-dev")
+                   .replace("La première souche".encode(), "Le sanctuaire de la création".encode())
+                   if second else START)
     files, references = collect(revision, entry_path)
-    names = sorted(files)
-    files["index.html"] = (START.replace(b"mp04-dev", b"mp04-r02-dev")
-                           .replace("La première souche".encode(), "Le sanctuaire de la création".encode())
-                           if second else START)
+    names = set(files)
+    files["index.html"] = startup
     digest = lambda content: sha256(content).hexdigest()
     manifest = {
-        "mission": "MP04-" + edition.upper(),
+        "mission": mission,
         "sourceCommit": revision,
-        "technicalBase": ("c0aa75b6c7b8223a2e4e8f170218314813f0971f" if second else
-                          "3b80f9e9233028c365fbf192790efaead8247b29"),
-        "documentaryCommit": ("4532a4091076b92d198ad932b9640cd09a6d04fb" if second else
-                              "8c59a7e03aa7688ee5a2c81095d3cb34173ea150"),
+        "technicalBase": technical_base,
+        "documentaryCommit": documentary_commit,
         "startup": "index.html",
         "sourceEntry": entry_path,
-        "publishDirectory": f"preview/mp04-{edition}/",
+        "publishDirectory": f"preview/{mission.lower()}/",
         "runtimeDependencies": "JavaScript, CSS, HTML et SVG statiques du dépôt. Aucun paquet tiers à installer.",
         "requirements": ["IndexedDB", "Web Locks", "Web Crypto", "Canvas 2D", "modules ES"],
         "archivedEntries": [prefix + "index.html" for prefix in ARCHIVES],
@@ -99,7 +111,7 @@ def package(revision, output, edition):
     }
     files["version.json"] = json.dumps(manifest, indent=2, ensure_ascii=False).encode() + b"\n"
     output.mkdir(parents=True, exist_ok=True)
-    archive = output / f"microcosme-mp04-{edition}.zip"
+    archive = output / f"microcosme-{mission.lower()}.zip"
     with ZipFile(archive, "w", compression=ZIP_DEFLATED) as zipped:
         for path, content in sorted(files.items()):
             entry = ZipInfo(path, (1980, 1, 1, 0, 0, 0))
@@ -121,6 +133,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("revision")
     parser.add_argument("output", type=Path)
-    parser.add_argument("--edition", choices=["r01", "r02"], default="r01")
+    parser.add_argument("--edition", choices=["r01", "r02", "mp05-r01"], default="r01")
     args = parser.parse_args()
     package(args.revision, args.output, args.edition)

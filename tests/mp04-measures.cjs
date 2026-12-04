@@ -5,9 +5,10 @@ const { execFileSync } = require("node:child_process");
 const { chromium, webkit } = require("playwright");
 
 const origin = process.argv[2] ?? "http://127.0.0.1:8765";
-const sanctuary = process.env.MP04_EDITION === "r02";
-const entry = sanctuary ? "mp04-r02-dev" : "mp04-dev";
-const saveDatabase = sanctuary ? "microcosme-mp04-r02" : "microcosme-mp04-r01";
+const autonomy = process.env.MP05 === "1";
+const sanctuary = autonomy || process.env.MP04_EDITION === "r02";
+const entry = autonomy ? "mp05-dev" : sanctuary ? "mp04-r02-dev" : "mp04-dev";
+const saveDatabase = autonomy ? "microcosme-mp05-r01" : sanctuary ? "microcosme-mp04-r02" : "microcosme-mp04-r01";
 const url = origin + "/preview/" + entry + "/?mesures";
 const engines = [chromium, webkit].filter((type) =>
   !process.env.BROWSERS || process.env.BROWSERS.split(",").includes(type.name()));
@@ -55,7 +56,7 @@ function fixInitialRandomness() {
   };
 }
 
-async function coldReopen(browser, options, story) {
+async function coldReopen(browser, options, story, run) {
   const context = await browser.newContext(options);
   try {
     const page = await context.newPage();
@@ -71,11 +72,10 @@ async function coldReopen(browser, options, story) {
         const commit = db.transaction(["stories", "snapshots", "selection"], "readwrite");
         commit.oncomplete = () => { db.close(); resolve(); };
         commit.onabort = () => reject(commit.error);
-        commit.objectStore("stories").put({
-          id: story.id, revision: 1, phase: story.phase, place: story.event.place, savedAt: 1,
-        }, story.id);
-        commit.objectStore("snapshots").put({ revision: 1, raw: JSON.stringify(story), backup: null }, story.id);
-        commit.objectStore("selection").put(story.id, "active");
+        const { id, phase, event } = story.base ?? story;
+        commit.objectStore("stories").put({ id, revision: 1, phase, place: event.place, savedAt: 1 }, id);
+        commit.objectStore("snapshots").put({ revision: 1, raw: JSON.stringify(story), backup: null }, id);
+        commit.objectStore("selection").put(id, "active");
       };
     }), { story, saveDatabase });
     await page.goto(url);
@@ -87,7 +87,7 @@ async function coldReopen(browser, options, story) {
     }));
     assert.match(reopened.clock, /Pause/);
     assert.deepEqual(reopened.story, story);
-    return reopened.readings;
+    return run ? await run(page, reopened.readings) : reopened.readings;
   } finally {
     await context.close();
   }
@@ -175,8 +175,10 @@ async function measure(browser, number) {
     await click("first-breath");
     await page.waitForFunction(() => window.benchBirthPaused);
     const atBirth = await snapshot();
-    assert.equal(atBirth.world.people.length, 6);
-    assert.equal(atBirth.world.hour, 8);
+    const foundingWorld = (atBirth.base ?? atBirth).world;
+    assert.equal(foundingWorld.people.length, 6);
+    assert.equal(foundingWorld.hour, 8);
+    if (autonomy) assert.equal(atBirth.autonomy.time, 480);
     const coldResources = await resources();
     const fixed = await frames(2600);
     const row = page.locator("#residents button");
@@ -187,7 +189,10 @@ async function measure(browser, number) {
     await click("follow");
     const integrated = {};
     for (const speed of [1, 4]) {
-      if (speed === 4) await click("speed");
+      if (speed === 4) {
+        await click("speed");
+        if (autonomy) await click("speed");
+      }
       const before = (await samples()).pasSimulation?.length ?? 0;
       await click("play");
       const frameData = frames(3300);
@@ -244,21 +249,79 @@ async function measure(browser, number) {
   }
 }
 
+async function measureMature(browser, story) {
+  const options = { viewport: { width: 1180, height: 820 }, hasTouch: true, deviceScaleFactor: 2 };
+  return coldReopen(browser, options, story, async (page, cold) => {
+    const click = (id) => page.locator("#" + id).click();
+    const counts = () => page.evaluate(() => MicrocosmeMesures.resources());
+    const row = page.locator("#residents button");
+    await row.first().click();
+    await click("follow");
+    await click("speed");
+    await click("speed");
+    await click("play");
+    const frames = page.evaluate(() => MicrocosmeMesures.frames(5000));
+    for (let i = 1; i <= 3; i++) {
+      await gestures(page, i > 1);
+      await row.nth(i).click();
+      await click("follow");
+      await click("save");
+      await page.waitForFunction((count) => MicrocosmeMesures.samples.validationÉcriture?.length >= count, i);
+    }
+    const intervals = await frames;
+    await click("play");
+    const resourcesBefore = await counts();
+    for (let i = 0; i < 3; i++) {
+      await click("leave-story");
+      await click("continue-story");
+    }
+    const after = await page.evaluate(() => ({
+      clock: document.getElementById("clock").textContent,
+      samples: MicrocosmeMesures.samples,
+    }));
+    assert.match(after.clock, /Pause/);
+    const resourcesAfter = await counts();
+    for (const key of ["assets", "groundCaches", "objects", "dom"]) {
+      assert.equal(resourcesAfter[key], resourcesBefore[key]);
+    }
+    return {
+      initialBytes: Buffer.byteLength(JSON.stringify(story)), cold,
+      frames: distribution(intervals), intervals,
+      simulation: distribution(after.samples.pasSimulation),
+      serialize: distribution(after.samples.sérialisation),
+      write: distribution(after.samples.validationÉcriture),
+      raw: after.samples, resourcesBefore, resourcesAfter,
+    };
+  });
+}
+
 (async () => {
   const result = {
+    entry, saveDatabase,
     revision: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
     host: { platform: os.platform(), release: os.release(), arch: os.arch(), cpu: os.cpus()[0].model,
       availableParallelism: os.availableParallelism(), totalMemory: os.totalmem(), node: process.version },
     engines: {},
   };
+  let mature;
+  if (autonomy) {
+    const { initial, advance } = await import("./mp05-fixture.mjs");
+    const { snapshot } = await import("../preview/mp05-dev/story.mjs");
+    const session = initial();
+    advance(session.world, 7 * 1440);
+    mature = JSON.parse(snapshot(session));
+  }
   for (const type of engines) {
     const options = { headless: true };
     if (type === chromium) options.args = ["--enable-precise-memory-info"];
     const browser = await type.launch(options);
     try {
       const runs = [];
-      for (const index of [1, 2, 3]) runs.push(await measure(browser, index));
+      if (!autonomy || process.env.MP05_MATURE_ONLY !== "1") {
+        for (const index of [1, 2, 3]) runs.push(await measure(browser, index));
+      }
       result.engines[type.name()] = { version: browser.version(), runs };
+      if (mature) result.engines[type.name()].mature = await measureMature(browser, mature);
     } finally {
       await browser.close();
     }

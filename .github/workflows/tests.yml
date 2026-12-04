@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ (github.head_ref == 'codex/mp04-r01' || github.head_ref == 'codex/mp04-r02') && github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ (github.head_ref == 'codex/mp04-r01' || github.head_ref == 'codex/mp04-r02' || github.head_ref == 'codex/mp05-r01') && github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -47,4 +47,30 @@ jobs:
         with:
           name: microcosme-mp04-${{ env.MP04_EDITION }}-qt06
           path: /tmp/mp04-qt06.json
+          if-no-files-found: error
+      - name: Préparer le paquet MP05 et les preuves E01/QT06
+        if: ${{ github.event_name == 'pull_request' && github.head_ref == 'codex/mp05-r01' }}
+        env:
+          SOURCE_COMMIT: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python3 scripts/package-mp04.py "$SOURCE_COMMIT" /tmp/mp05-package --edition mp05-r01
+          node tests/mp05-replay.mjs > /tmp/mp05-replay.json
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/mp05-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --silent --fail --retry 10 --retry-connrefused http://127.0.0.1:8765/ >/dev/null
+          MP05=1 node tests/mp04-measures.cjs http://127.0.0.1:8765 > /tmp/mp05-qt06.json
+      - uses: actions/upload-artifact@v4
+        if: ${{ github.event_name == 'pull_request' && github.head_ref == 'codex/mp05-r01' }}
+        with:
+          name: microcosme-mp05-r01
+          path: /tmp/mp05-package/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ github.event_name == 'pull_request' && github.head_ref == 'codex/mp05-r01' }}
+        with:
+          name: microcosme-mp05-r01-preuves
+          path: |
+            /tmp/mp05-replay.json
+            /tmp/mp05-qt06.json
           if-no-files-found: error
