@@ -1,0 +1,86 @@
+import * as territory from "../mp03-dev/territory.mjs";
+import { cellWalkingMinutes, P01 } from "./profile.mjs";
+
+const { area, index, inside, passable, position, size, W } = territory;
+const cell = (x, y) => index({ space: area.space, x, y });
+const feature = (id, type, x, y) => Object.freeze({ id, type, cell: cell(x, y) });
+
+export const resources = Object.freeze([
+  feature("source-lisiere", "spring", 36, 32),
+  feature("source-gue", "spring", 50, 36),
+  feature("arbuste-lisiere-1", "shrub", 34, 33),
+  feature("arbuste-lisiere-2", "shrub", 38, 35),
+  feature("arbuste-sentier-1", "shrub", 43, 35),
+  feature("arbuste-sentier-2", "shrub", 47, 36),
+  feature("arbuste-gue-1", "shrub", 51, 36),
+  feature("arbuste-gue-2", "shrub", 53, 34),
+]);
+
+export const neighbors = (i) => [
+  i % W < W - 1 ? i + 1 : -1,
+  i + W < size ? i + W : -1,
+  i % W > 0 ? i - 1 : -1,
+  i >= W ? i - W : -1,
+].filter(inside);
+export const distance = (a, b) => Math.abs(a % W - b % W) + Math.abs(Math.floor(a / W) - Math.floor(b / W));
+
+export function makeResource({ id, type, cell: at, properties = {} }, now) {
+  const rule = { ...P01.resources[type], ...properties };
+  if (!passable(at) || !P01.resources[type]) throw new Error("Ressource initiale incompatible avec le terrain.");
+  return { id, type, cell: at, rule, stock: rule.initialStock ?? null, reservations: {},
+    nextRenewal: rule.renewalMinutes ? now + rule.renewalMinutes : null };
+}
+
+export const initialResources = (now) => Object.fromEntries(resources.map((source) => [source.id, makeResource(source, now)]));
+
+export function renew(resources, at) {
+  for (const source of Object.values(resources)) {
+    if (source.nextRenewal === null || source.nextRenewal > at) continue;
+    const { renewalMinutes, renewalAmount, maxStock } = source.rule;
+    const cycles = 1 + Math.floor((at - source.nextRenewal) / renewalMinutes);
+    source.stock = Math.min(maxStock, source.stock + cycles * renewalAmount);
+    source.nextRenewal += cycles * renewalMinutes;
+  }
+}
+
+export const available = (source) => source.stock === null || source.stock > Object.keys(source.reservations).length;
+export const canReach = (source, at) => source && source.cell === at && passable(at);
+export const groundAt = (at) => passable(at) ? { id: "sol:" + at, type: "ground", cell: at,
+  rule: P01.resources.ground } : null;
+
+const rays = [];
+const radius = P01.sightWalkingMinutes / cellWalkingMinutes;
+for (let dy = -radius; dy <= radius; dy++) {
+  for (let dx = -radius; dx <= radius; dx++) {
+    if (Math.abs(dx) + Math.abs(dy) > radius) continue;
+    // Conservative supercover: both sides of a crossed corner can occlude it.
+    const cells = [];
+    let x = 0, y = 0;
+    while (x !== dx || y !== dy) {
+      const across = (1 + 2 * Math.abs(x)) * Math.abs(dy);
+      const down = (1 + 2 * Math.abs(y)) * Math.abs(dx);
+      if (across === down) {
+        cells.push([x + Math.sign(dx), y], [x, y + Math.sign(dy)]);
+      }
+      if (across <= down) x += Math.sign(dx);
+      if (across >= down) y += Math.sign(dy);
+      if (x !== dx || y !== dy) cells.push([x, y]);
+    }
+    rays.push({ dx, dy, cells });
+  }
+}
+const views = new Map();
+
+// The underlying territory is immutable. Cache line of sight by grid cell,
+// without giving any actor access to terrain outside their own observations.
+export function visibleCells(from) {
+  if (views.has(from)) return views.get(from);
+  const { x, y } = position(from);
+  const visible = new Set();
+  for (const ray of rays) {
+    const at = cell(x + ray.dx, y + ray.dy);
+    if (inside(at) && ray.cells.every(([dx, dy]) => passable(cell(x + dx, y + dy)))) visible.add(at);
+  }
+  views.set(from, visible);
+  return visible;
+}

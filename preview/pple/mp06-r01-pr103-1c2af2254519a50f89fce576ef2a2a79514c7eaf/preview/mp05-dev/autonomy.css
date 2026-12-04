@@ -1,0 +1,4 @@
+#forest, #minimap {
+  filter: brightness(calc(.62 + .38 * var(--daylight, 1)))
+    saturate(calc(.7 + .3 * var(--daylight, 1)));
+}

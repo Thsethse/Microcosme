@@ -1,0 +1,160 @@
+:root {
+  color-scheme: dark;
+  --paper: #172033;
+  --line: #546079;
+  --ink: #ede8e0;
+  --warm: #efd39a;
+}
+body { color: var(--ink); background: #0c111d; }
+main { width: min(1440px, 100%); }
+.masthead { padding-bottom: 15px; }
+.masthead h1 { font-size: clamp(1.7rem, 3.4vw, 3rem); color: #f5ece0; }
+.masthead .eyebrow, .clock { color: #cabda9; }
+.game { grid-template-columns: minmax(0, 1fr) minmax(290px, .43fr); }
+.game:has(#founder-panel[hidden]):has(#sanctuary:not([hidden])) { grid-template-columns: minmax(0, 1fr); }
+.game:has(#sanctuary:not([hidden])) .storage { margin-top: 0; }
+button, .file-label, select, input:not([type="range"]) { color: #eee8df; background: #202b42; border: 1px solid #57637d; }
+button, .file-label, select, input:not([type="range"]), summary { min-height: 44px; }
+button:hover, button:focus-visible { background: #303e57; }
+button[aria-pressed="true"], .residents button[aria-pressed="true"] { background: #524737; color: #fff3d3; border-color: #dbb878; }
+button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid #f0ca83; outline-offset: 3px; }
+.inspection { background: #171f30; }
+.inspection dt, .controls p { color: #c3c6d3; }
+.archive-links a { color: #e6ca94; }
+#status, #founder-message { color: #e6ca94; }
+.sanctuary-sky {
+  position: relative; overflow: hidden; min-height: 390px; height: clamp(390px, 64vh, 690px);
+  border: 1px solid #465473; border-radius: 17px;
+  background:
+    radial-gradient(circle at 22% 21%, #d2d7fbab 0 1px, transparent 2px),
+    radial-gradient(circle at 54% 26%, #cbd4f69c 0 1px, transparent 2px),
+    radial-gradient(circle at 77% 12%, #cec9ec9e 0 1px, transparent 2px),
+    radial-gradient(circle at 80% 75%, #cbc2e298 0 1px, transparent 2px),
+    radial-gradient(circle at 30% 82%, #9f9ee0a1 0 1px, transparent 2px),
+    radial-gradient(ellipse at 50% 50%, #282b47, #0d1323 65%, #090d17);
+  background-size: 173px 111px, 239px 199px, 303px 263px, 147px 233px, 331px 201px, auto;
+}
+.sanctuary-scene {
+  position: absolute; inset: 4% 2% 5%; transform-origin: 50% 50%;
+  transition: transform 650ms cubic-bezier(.2,.72,.24,1), opacity 400ms;
+}
+.sanctuary-scene.focused { transform: translate(var(--focus-x), var(--focus-y)) scale(1.46); }
+.sanctuary-scene > svg, #platforms, #ritual-lights { position: absolute; width: 100%; height: 100%; inset: 0; }
+.platform {
+  --material: #a17b5c;
+  position: absolute; transform: translate(-50%, -50%);
+  width: clamp(48px, 13%, 132px); height: clamp(44px, 8.5%, 68px);
+  min-height: 44px; isolation: isolate; border: 0; padding: 0; background: none;
+  overflow: visible;
+}
+.platform:hover, .platform:focus-visible, .platform[aria-pressed=true] { background: none; }
+.platform[data-matter="bois"], [data-matter="bois"] { --material: #967255; }
+.platform[data-matter="roche"], [data-matter="roche"] { --material: #9c9eac; }
+.platform[data-matter="terre"], [data-matter="terre"] { --material: #b9855a; }
+.platform-surface {
+  position: absolute; inset: 12% 0 7%; border-radius: 50%;
+  box-shadow: 0 6px 0 #111725, 0 6px 0 1px #505c78;
+  border: 1px solid #8794ad;
+  background: radial-gradient(ellipse, #303f5c, #202a3f 72%);
+}
+.platform[aria-pressed=true] .platform-surface, .platform[data-state="ready"] .platform-surface {
+  border-color: #d3b881; box-shadow: 0 5px 0 #191b28, 0 5px 0 1px #796241, 0 0 21px #dab87842;
+}
+.platform[data-state="matter"] .platform-surface::after {
+  content: ""; position: absolute; left: 36%; bottom: 36%; width: 28%; height: 74%;
+  background: var(--material); clip-path: polygon(0 90%, 15% 34%, 38% 5%, 77% 17%, 100% 73%, 73% 100%);
+}
+.platform-figure {
+  position: absolute; pointer-events: none; z-index: 1; bottom: 32%; left: 50%; transform: translateX(-50%);
+  display: grid; place-items: end center; width: 94%; height: clamp(60px, 15vw, 150px);
+}
+.platform-figure svg { width: 100%; height: 100%; overflow: visible; }
+.platform-caption {
+  position: absolute; z-index: 2; top: 98%; left: 50%; transform: translateX(-50%); pointer-events: none;
+  max-width: 115%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 400;
+  font-size: clamp(.62rem, 1.25vw, .89rem); color: #e5d8c0; text-shadow: 0 1px 5px #000;
+}
+.platform[data-state="ready"] .platform-caption::before { content: "✦ "; color: var(--warm); }
+.platform.shaping::after {
+  content: ""; position: absolute; z-index: 3; left: 29%; bottom: 28%; width: 42%; height: 100%;
+  border-radius: 50%; background: radial-gradient(ellipse, #ffe2a5a0, transparent 68%);
+  animation: forming 900ms ease-out both; pointer-events: none;
+}
+@keyframes forming { from { opacity: .8; transform: scale(.3); } to { opacity: 0; transform: scale(2); } }
+#ritual {
+  position: absolute; z-index: 2; left: 50%; top: 54.6%; transform: translate(-50%,-50%);
+  width: clamp(47px, 10%, 102px); height: clamp(44px, 10%, 76px); padding: 0; border-radius: 50%;
+  border-color: #bda576; opacity: calc(.54 + .46 * var(--progress,0));
+  background: radial-gradient(ellipse, #bc975870 1%, #604e55 41%, #302941 69%);
+  box-shadow: 0 0 calc(10px + 22px * var(--progress,0)) #e8ba6e82;
+}
+#ritual span { color: #f9dc9e; font-size: 2em; }
+#ritual-lights { pointer-events: none; }
+#ritual-lights i {
+  position: absolute; display: none; left: var(--x); top: var(--y); width: 64px; height: 64px; border-radius: 50%;
+  background: radial-gradient(circle, #fff5cb 0, #eac68599 19%, transparent 65%); transform: translate(-50%,-50%);
+}
+.ritual-active { animation: veil 3.6s linear both; }
+.ritual-active .platform-figure { animation: transfigure 3.6s linear both; }
+.ritual-active #ritual { animation: gather 3.6s linear both; }
+.ritual-active #ritual-lights i { display: block; animation: radiate 3.6s linear both; }
+@keyframes gather { 0%, 15% { opacity: .68; } 40%, 65% { opacity: 1; box-shadow: 0 0 58px #efc982ab; } 100% { opacity: 0; } }
+@keyframes radiate {
+  0%, 23% { opacity: 0; left: 50%; top: 55%; }
+  51% { opacity: .57; }
+  68%, 82% { opacity: .94; left: var(--x); top: var(--y); }
+  100% { opacity: 0; }
+}
+@keyframes transfigure { 0%, 49% { opacity: 1; } 70%, 100% { opacity: 0; } }
+@keyframes veil { 0%, 76% { opacity: 1; } 100% { opacity: .12; } }
+.sanctuary-caption {
+  position: absolute; z-index: 4; left: 13px; right: 13px; bottom: 9px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; pointer-events: none;
+}
+.sanctuary-caption > * { pointer-events: auto; }
+#sanctuary-hint { margin: 0; background: #101725e6; border-radius: 8px; padding: 8px 11px; font-size: .88rem; }
+.sanctuary-panel { min-width: 0; max-height: min(740px, 79vh); overflow: auto; overscroll-behavior: contain; }
+.founder-preview {
+  position: sticky; top: -15px; z-index: 3; display: grid; place-items: center;
+  height: clamp(96px, 20vh, 174px); margin-bottom: 9px; background: radial-gradient(ellipse,#34405b,#20283b 70%); border-radius: 9px;
+}
+.founder-preview svg { height: 100%; width: min(100%, 240px); }
+.matters, .family-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; margin: 8px 0; }
+.matters button { padding: 7px 2px; min-height: 70px; }
+.matters button::before { display: block; content: ""; width: 21px; height: 23px; margin: 0 auto 4px; background: var(--material); clip-path: polygon(50% 0, 96% 28%, 100% 80%, 66% 100%, 0 73%, 6% 35%); }
+.family-tabs button { padding: 7px 3px; }
+#modelage > button, #generation button, #after-validation button { margin: 4px 2px 4px 0; }
+#modelage label, #point-label { display: grid; gap: 4px; min-width: 0; }
+#founder-name, #land-panel select, #generation-mode, #legacy-list { min-width: 0; max-width: 100%; padding: 7px; border-radius: 6px; }
+#validate-founder { background: #765730; color: #fff5dc; }
+#appearance-editor fieldset { margin: 8px 0; border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
+#appearance-editor .editor-fields select, #appearance-editor input:not([type="checkbox"],[type="range"]) { background: #242d42; color: #f3eadc; }
+#appearance-editor .editor-fields input[type="range"] { margin: 0; min-height: 44px; height: 44px; width: 100%; accent-color: #ebc384; touch-action: pan-y; }
+#appearance-editor output { color: #f2cf95; line-height: 1; font-variant-numeric: tabular-nums; }
+#appearance-editor summary, #founder-actions summary { display: list-item; padding: 12px 0; }
+.visual-references { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.visual-references button { display: grid; justify-items: center; padding: 3px; font-size: .79rem; }
+.visual-references span, .visual-references svg { width: 100%; height: 58px; }
+.map-lights { position: absolute; inset: 0; pointer-events: none; }
+.map-lights i { position: absolute; border-radius: 50%; width: 18px; height: 18px; background: #fff1bb85; border: 1px solid #fff4bd; transform: translate(-50%,-50%); box-shadow: 0 0 13px #ffe294ad; }
+.map-lights.manifesting i { width: 58px; height: 58px; border: 0; background: radial-gradient(circle,#fff6c9,#ffdd847f 21%,transparent 68%); box-shadow: none; animation: forming 1.8s ease-out both; margin: -29px; }
+#legacy-label { min-width: 0; }
+@media (max-width: 760px) {
+  .game, .game:has(#founder-panel[hidden]):has(#sanctuary:not([hidden])) { grid-template-columns: minmax(0,1fr); }
+  .sanctuary-sky { min-height: 320px; height: 51vh; }
+  .sanctuary-panel { max-height: 76vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sanctuary-scene { transition: none; }
+  .ritual-active, .ritual-active .platform-figure, .ritual-active #ritual, .ritual-active #ritual-lights i,
+  .platform.shaping::after, .map-lights.manifesting i { animation: none; }
+}
+.less-effects .sanctuary-scene, .less-effects .platform-figure, .less-effects #ritual,
+.less-effects #ritual-lights i, .less-effects .platform.shaping::after, .less-effects .map-lights.manifesting i {
+  animation: none; transition: none;
+}
+#settings summary { padding: 9px 0; cursor: pointer; }
+#settings label { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; }
+.residents button { background: #222b41; }
+.target { background: transparent; border: 0; }
+.target:hover { background: #fff3bf26; }
