@@ -357,3 +357,13 @@ D04 — Validé
 D05 — Validé
 Remarques : Aucune
 113 arbitrages validés. E01–E05 prévalent sur les dispositions ergonomiques incompatibles antérieures. Finalisation des cinq livrables autorisée après relecture. Aucun développement, fusion, publication ni Codex.
+
+
+## État courant — consolidation documentaire MP06
+113/113 arbitrages validés ; les intitulés de proposition antérieurs sont historiques. E01–E05 prévalent sur dispositions incompatibles. Cinq livrables créés et relus à l'identique :
+- [CONTRAT_MAITRE_R01](PRODUCTION_MP06_CONTRAT_MAITRE_R01.md)
+- [MATRICE_TRACABILITE](PRODUCTION_MP06_MATRICE_TRACABILITE.md)
+- [PROFIL_O01](PRODUCTION_MP06_PROFIL_O01.md)
+- [RECETTE_IPAD](PRODUCTION_MP06_RECETTE_IPAD.md)
+- [MISSION_CODEX_R01](PRODUCTION_MP06_MISSION_CODEX_R01.md)
+Contrôle ciblé : contrat 113 exigences, matrice 113 lignes ; P01 préservé, O01 distinct, x10 conditionnel, recette physique non exécutée, publication distincte. Matrice preuves par familles, à préciser lors de livraison ; seuils QT06 référencés MP02 §8, non recopiés. SHA technique de départ à confirmer avant lancement. Niveau Codex élevé. Aucun développement, fusion, publication ni lancement. MP06 non clôturé fonctionnellement.
