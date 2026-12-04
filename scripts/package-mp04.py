@@ -20,6 +20,11 @@ REFERENCES = {
     ".mjs": re.compile(r"""\b(?:from\s+|import\s*\(\s*|import\s+)["'](\.[^"']+)["']"""),
 }
 REFERENCES[".js"] = REFERENCES[".mjs"]
+STRICT_SCRIPT = re.compile(r"""\b(?:from\s+|import\s*\(\s*|import\s+)["']([^"']+)["']""")
+EXTERNAL_HTML_ASSET = re.compile(
+    r"""<(?:script|img|link|source|video|audio|iframe)\b[^>]*?\b(?:src|href)=["'](?:https?:|//)""",
+    re.IGNORECASE,
+)
 START = """<!doctype html>
 <html lang="fr">
 <meta charset="utf-8">
@@ -34,7 +39,7 @@ def git(*args):
     return subprocess.check_output(["git", "-C", str(ROOT), *args])
 
 
-def collect(revision, entry):
+def collect(revision, entry, *, read_blob=None, strict=False):
     tracked = set(git("ls-tree", "-r", "--name-only", revision).decode().splitlines())
     pending = [entry, *(path for path in sorted(tracked) if path.startswith((*ARCHIVES, ASSETS)))]
     files = {}
@@ -45,17 +50,29 @@ def collect(revision, entry):
             continue
         if path not in tracked:
             raise ValueError(f"Dépendance absente du commit {revision}: {path}")
-        content = git("show", f"{revision}:{path}")
+        content = read_blob(path) if read_blob else git("show", f"{revision}:{path}")
         files[path] = content
         pattern = REFERENCES.get(PurePosixPath(path).suffix)
-        if not pattern or path.startswith(ARCHIVES):
+        if not pattern or (not strict and path.startswith(ARCHIVES)):
             continue
         resolved = set()
-        for reference in pattern.findall(content.decode()):
+        source = content.decode()
+        suffix = PurePosixPath(path).suffix
+        if strict and suffix == ".html" and (EXTERNAL_HTML_ASSET.search(source) or re.search(r"<base\b", source, re.I)):
+            raise ValueError(f"Dépendance HTML externe ou base imposée : {path}")
+        script = strict and suffix in {".js", ".mjs"}
+        for reference in (STRICT_SCRIPT if script else pattern).findall(source):
+            if script and not reference.startswith(("./", "../")):
+                raise ValueError(f"Import non relatif dans {path} : {reference!r}")
+            if strict and suffix == ".css" and "://" in reference:
+                raise ValueError(f"Dépendance CSS externe dans {path} : {reference!r}")
+            if strict and reference.startswith("/"):
+                raise ValueError(f"Chemin absolu incompatible avec une preview isolée : {path} → {reference!r}")
             if reference.startswith(("/", "#", "data:", "blob:")) or "://" in reference:
                 continue
-            relative = posixpath.normpath(posixpath.join(posixpath.dirname(path), reference.split("?")[0]))
-            if reference.endswith("/"):
+            clean = reference.split("?")[0]
+            relative = posixpath.normpath(posixpath.join(posixpath.dirname(path), clean))
+            if (clean if strict else reference).endswith("/"):
                 relative += "/index.html"
             resolved.add(relative)
         if path == "preview/mp03-dev/map.mjs":
