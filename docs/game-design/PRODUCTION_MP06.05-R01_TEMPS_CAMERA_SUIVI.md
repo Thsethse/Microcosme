@@ -22,3 +22,24 @@ A17 — Tests T pause/temps/identité/couche et lecture seule, R/V comparaisons 
 P01 24h=12min x1, x2=6min, x4=3min, x10=72s. Modes libre/inspection/suivi ; sujet inspecté distinct du suivi. Maquettes non contractuelles.
 ## Frontières
 Convergence ergonomie/performance .06, contrat maître .07, publication isolée distincte, MP07/08 préservés. Aucun développement, fusion, publication ni Codex.
+
+## Validation MP06.05-R01 — 2026-12-04
+A01 — Validé
+A02 — Validé
+A03 — Validé
+A04 — Validé
+A05 — Validé
+A06 — Validé
+A07 — Validé
+A08 — Validé
+A09 — Validé
+A10 — Validé
+A11 — Validé
+A12 — Validé
+A13 — Validé
+A14 — Validé
+A15 — Validé
+A16 — Validé
+A17 — Validé
+Remarques : Aucune
+MP06.05 intégralement validé ; MP06.06 autorisé en conception après relecture. x10 conditionné à fidélité et performance. Aucun développement, fusion, publication ni Codex.
