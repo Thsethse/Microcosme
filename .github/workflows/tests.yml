@@ -14,7 +14,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ (github.head_ref == 'codex/mp04-r01' || github.head_ref == 'codex/mp04-r02' || github.head_ref == 'codex/mp05-r01') && github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Vérifier le SHA testé
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - name: Tester PPLE
+        run: python3 -m unittest discover -s scripts/pple -p 'test_*.py'
       - uses: actions/setup-node@v4
         with:
           node-version: 22

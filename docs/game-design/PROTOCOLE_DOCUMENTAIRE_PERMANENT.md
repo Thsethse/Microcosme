@@ -15,3 +15,7 @@ Règle validée par le porteur dans MP03-PUBLICATION-01 : toute livraison néces
 - Publier par commit distinct limité au paquet de preview sur main, conformément aux précédents BIO-SOCLE-03 et BIO-SOCLE-04, sans modifier la source GitHub Pages ni fusionner la PR technique. Autorisation de publication distincte requise.
 - Vérifier la fidélité du paquet, la résolution des dépendances, GitHub Actions, le déploiement et l'accessibilité réelle avant de présenter la preview comme prête. La recette Safari iPad physique et l'autorisation de fusion restent distinctes. Si la fidélité ne peut être établie, arrêter avant publication et signaler le blocage.
 - Aucun développement fonctionnel ni lancement Codex n'est autorisé par cette règle.
+
+## Révision PPLE-01 · Previews de missions autorisées
+
+PPLE-01 remplace, pour les previews jouables de missions fonctionnelles ou correctives autorisées, la demande d’autorisation séparée de publication ci-dessus. La recette physique, la fusion, la clôture et la publication de production conservent leurs décisions propres. Enregistrer l’identité de chaque livraison et exiger la vérification CI/Pages de son SHA avant d’annoncer un lien jouable. [Protocole PPLE-01 validé](https://github.com/Thsethse/Microcosme/blob/06e49db375e7c6c9e22743d6abed2cdfa1d1ef96/docs/game-design/PRODUCTION_PROTOCOLE_PPLE-01.md) · [Instructions d’exploitation et missions Codex](PRODUCTION_PPLE_EXPLOITATION.md)

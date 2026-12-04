@@ -1,0 +1,196 @@
+name: PPLE · Previews jouables
+
+on:
+  workflow_run:
+    workflows: [Non-régression]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Run de Non-régression à reprendre
+        required: true
+      pr:
+        description: Numéro de la PR autorisée
+        required: true
+      source_sha:
+        description: SHA source autorisé à 40 caractères
+        required: true
+
+permissions: {}
+concurrency:
+  group: microcosme-pple-pages
+  queue: max
+
+env:
+  CI_RUN: ${{ github.event.workflow_run.id || inputs.run_id }}
+  REQUEST_PR: ${{ inputs.pr }}
+  REQUEST_SHA: ${{ inputs.source_sha }}
+  PPLE_APPROVALS: ${{ vars.PPLE_APPROVALS }}
+
+jobs:
+  package:
+    if: github.repository == 'Thsethse/Microcosme' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    outputs:
+      eligible: ${{ steps.build.outputs.eligible }}
+      directory: ${{ steps.build.outputs.directory }}
+      pr: ${{ steps.build.outputs.pr }}
+      sha: ${{ steps.build.outputs.sha }}
+      entry: ${{ steps.build.outputs.entry }}
+      digest: ${{ steps.build.outputs.digest }}
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.workflow_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Autoriser la livraison et construire le paquet depuis Git
+        id: build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          args=(--run "$CI_RUN")
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            args+=(--pr "$REQUEST_PR" --sha "$REQUEST_SHA")
+          fi
+          python3 scripts/pple/publish.py prepare "$RUNNER_TEMP/pple/bundle.zip" "${args[@]}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: steps.build.outputs.eligible == 'true'
+        id: upload
+        with:
+          name: pple-package-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pple/bundle.zip
+          if-no-files-found: error
+          retention-days: 7
+
+  smoke:
+    needs: package
+    if: needs.package.outputs.eligible == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          artifact-ids: ${{ needs.package.outputs.artifact }}
+          path: ${{ runner.temp }}/pple
+      - name: Vérifier le démarrage du paquet isolé
+        env:
+          DIRECTORY: ${{ needs.package.outputs.directory }}
+          ENTRY: ${{ needs.package.outputs.entry }}
+          BUNDLE_SHA: ${{ needs.package.outputs.digest }}
+        run: |
+          printf '%s  %s\n' "$BUNDLE_SHA" "$RUNNER_TEMP/pple/bundle.zip" | sha256sum -c
+          python3 scripts/pple/publish.py extract "$RUNNER_TEMP/pple/bundle.zip" --output "$RUNNER_TEMP/site"
+          npm install --prefix "$RUNNER_TEMP/pple-tools" --no-save --ignore-scripts playwright@1.62.1
+          "$RUNNER_TEMP/pple-tools/node_modules/.bin/playwright" install --with-deps chromium webkit
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/site" &
+          server=$!
+          trap 'kill "$server"' EXIT
+          local_url="http://127.0.0.1:8765/$DIRECTORY/"
+          curl --silent --fail --retry 5 --retry-connrefused "${local_url}version.json" >/dev/null
+          NODE_PATH="$RUNNER_TEMP/pple-tools/node_modules" node scripts/pple/smoke.cjs "$local_url" "$ENTRY"
+
+  publish:
+    needs: [package, smoke]
+    runs-on: ubuntu-latest
+    environment: pple-publication
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+      pages: read
+    outputs:
+      commit: ${{ steps.commit.outputs.commit }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.workflow_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          artifact-ids: ${{ needs.package.outputs.artifact }}
+          path: ${{ runner.temp }}/pple
+      - name: Revérifier la provenance et préparer un commit additif
+        id: commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ needs.package.outputs.pr }}
+          SHA: ${{ needs.package.outputs.sha }}
+          BUNDLE_SHA: ${{ needs.package.outputs.digest }}
+        run: |
+          git fetch origin main
+          printf '%s  %s\n' "$BUNDLE_SHA" "$RUNNER_TEMP/pple/bundle.zip" | sha256sum -c
+          python3 scripts/pple/publish.py commit "$RUNNER_TEMP/pple/bundle.zip" \
+            --run "$CI_RUN" --pr "$PR" --sha "$SHA" --base "$(git rev-parse FETCH_HEAD)"
+      # Commits made with GITHUB_TOKEN do not trigger this repository's branch-based Pages deployment.
+      - uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
+        if: steps.commit.outputs.push == 'true'
+        id: writer
+        with:
+          app-id: ${{ vars.PPLE_APP_ID }}
+          private-key: ${{ secrets.PPLE_APP_PRIVATE_KEY }}
+          permission-contents: write
+      - name: Envoyer le commit sans force sur main
+        if: steps.commit.outputs.push == 'true'
+        env:
+          GH_TOKEN: ${{ steps.writer.outputs.token }}
+          COMMIT: ${{ steps.commit.outputs.commit }}
+        run: git -c 'credential.helper=!gh auth git-credential' push origin "$COMMIT:refs/heads/main"
+
+  verify:
+    needs: [package, publish]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pages: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          artifact-ids: ${{ needs.package.outputs.artifact }}
+          path: ${{ runner.temp }}/pple
+      - name: Attendre Pages et comparer tous les fichiers servis
+        id: live
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISHED: ${{ needs.publish.outputs.commit }}
+          BUNDLE_SHA: ${{ needs.package.outputs.digest }}
+        run: |
+          printf '%s  %s\n' "$BUNDLE_SHA" "$RUNNER_TEMP/pple/bundle.zip" | sha256sum -c
+          python3 scripts/pple/publish.py public "$RUNNER_TEMP/pple/bundle.zip" --published "$PUBLISHED"
+      - name: Vérifier le démarrage public et produire le rapport
+        env:
+          DIRECTORY: ${{ needs.package.outputs.directory }}
+          ENTRY: ${{ needs.package.outputs.entry }}
+          PR: ${{ needs.package.outputs.pr }}
+          SHA: ${{ needs.package.outputs.sha }}
+          PUBLISHED: ${{ needs.publish.outputs.commit }}
+          DIRECT: ${{ steps.live.outputs.url }}
+          PAGES_RUN: ${{ steps.live.outputs.pages_run }}
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pple-tools" --no-save --ignore-scripts playwright@1.62.1
+          "$RUNNER_TEMP/pple-tools/node_modules/.bin/playwright" install --with-deps chromium webkit
+          base="https://thsethse.github.io/Microcosme/$DIRECTORY/"
+          NODE_PATH="$RUNNER_TEMP/pple-tools/node_modules" node scripts/pple/smoke.cjs "$base" "$ENTRY"
+          {
+            printf '## Preview PPLE vérifiée\n\n'
+            printf '[Ouvrir pour la recette Safari iPad](%s) · [Manifeste](%sversion.json)\n\n' "$DIRECT" "$base"
+            printf 'PR #%s · source `%s` · publication `%s`\n\n' "$PR" "$SHA" "$PUBLISHED"
+            printf '[CI source](https://github.com/%s/actions/runs/%s) · [Déploiement Pages](%s)\n\n' "$GITHUB_REPOSITORY" "$CI_RUN" "$PAGES_RUN"
+            printf 'Empreintes et démarrage Chromium/WebKit Linux vérifiés. Recette Safari iPad physique à effectuer.\n'
+          } >> "$GITHUB_STEP_SUMMARY"
