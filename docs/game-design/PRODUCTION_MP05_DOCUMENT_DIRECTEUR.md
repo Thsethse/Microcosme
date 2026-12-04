@@ -231,3 +231,7 @@ Aucune autorisation de développement, publication, fusion ou Codex.
 
 ## MP05.07 — Validation définitive
 [Retour original et références](PRODUCTION_MP05.07-R01_VALIDATION.md). C01–C04 et D01–D05 validés, aucune remarque. 106/106 décisions. Cinq documents finalisés. Phase de conception close ; production en attente d'autorisation distincte. Aucun nouvel audit, développement, fusion, publication ou lancement Codex. Compatibilité, viabilité, performance et recette restent non attestées.
+
+## MP05-R01 — Recette et préparation de clôture (2026-12-04)
+Livraison PR #102, SHA 3a5416f167b037b86b8562ed793182eeb108b1a8 ; publication isolée 52ab86984f36218d1abfb2a1ef9e813679a26628 ; CI370/371 et Pages147 réussies. R01–04, R06–07, R09–10 réussis ; R05/R08 non attestés. D01–D06 validés : huit réussites acceptées, réserves R05/R08 maintenues, aucun R02, quatre observations transmises à MP06, T02 ouvert, clôture préparée. Absence QT06 quantitatif physique explicitement acceptée. Métadonnées manquantes signalées.
+OBS01 difficulté à observer adaptation ; OBS02 suggestion ×10 ; OBS03 manque de repères jour/nuit et calendrier ; OBS04 besoin d'émoticônes, barres de progression, icônes et feedback. Texte original et décisions : [retour physique](PRODUCTION_MP05_RECETTE_PHYSIQUE_R01_RETOUR.md). [Conformité](PRODUCTION_MP05_RAPPORT_CONFORMITE_R01.md), [préparation clôture](PRODUCTION_MP05_CLOTURE_PREPARATION.md), [migration MP06](PRODUCTION_MP06_DOSSIER_MIGRATION.md). Clôture non définitive, PR ouverte en brouillon, aucune fusion, aucun développement ni Codex autorisé.
