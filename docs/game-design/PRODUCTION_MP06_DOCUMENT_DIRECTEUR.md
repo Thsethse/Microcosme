@@ -265,3 +265,30 @@ A16 — Validé
 A17 — Validé
 Remarques : Aucune
 MP06.05 intégralement validé ; MP06.06 autorisé en conception après relecture. x10 conditionné à fidélité et performance. Aucun développement, fusion, publication ni Codex.
+
+
+## MP06.06-R01 — Proposition
+[Document individuel](PRODUCTION_MP06.06-R01_CONVERGENCE_ERGONOMIQUE.md)
+# MP06.06-R01 — Convergence ergonomique et performance iPad
+Statut : proposition non validée. Sources : MP06.00–.05 validés, MP02 QT06 et preuves, MP03/04/05 recettes et réserves. Objectif : expérience unifiée Safari iPad physique.
+## Arbitrages proposés
+A01 — Monde prioritaire, commandes permanentes minimales (temps, vitesse, état suivi, accès brouillard), informations contextuelles à la demande.
+A02 — Surface d'inspection principale unique, profondeur progressive, fiche détaillée déployable ; éviter panneaux concurrents, conserver contexte à fermeture.
+A03 — Navigation cohérente libre/inspection/suivi, sujet inspecté distinct de cible suivie ; retour explicite, pas de pause/recentrage implicite.
+A04 — Gestes tactiles : toucher sélection, glisser panoramique, pincement zoom ; distinguer gestes UI et monde, annuler sélection accidentelle, préserver suivi selon .05.
+A05 — Adaptation aux orientations et dimensions Safari iPad, zones sûres, aucun débordement bloquant ; cibles tactiles recommandées >=44 points CSS, texte lisible sans zoom navigateur imposé.
+A06 — Priorités signaux selon .01/.05, contraste et forme/texte complémentaires, pas de couleur seule ; limiter occultation monde, pas de faux événements.
+A07 — Cohérence temporelle et cognitive de toutes vues : même état autoritatif, identité et horloge ; aucune mutation par inspection.
+A08 — Brouillard et perception lisibles à différents zooms, désactivation accessible, distinction objectif/cognitif ; ne pas inventer données manquantes.
+A09 — Réutiliser DA et composants existants, cohérence sanctuaire/village, pas de refonte globale ni nouveaux systèmes hors périmètre.
+A10 — Optimisation présentation : limiter calculs/rendus redondants, actualiser selon pertinence, cache dérivé invalidable, données autoritatives préservées ; aucune suppression de ticks ou faits.
+A11 — Priorité fidélité simulation > fluidité > richesse graphique ; dégradation uniquement visuelle explicite si nécessaire, pas de réduction silencieuse des capacités validées.
+A12 — QT06 : reprendre seuils et protocole MP02 sans les inventer ni les assouplir ; mesurer sur iPad physique avec contexte appareil/Safari, scénario, vitesse, durée, métriques disponibles ; Linux WebKit complément non substitut.
+A13 — x10 conditionné équivalence à durée simulée égale et performance physique ; si échec, suspendre livraison x10 et soumettre réserve/arbitrage, pas de changement silencieux.
+A14 — Recette physique intégrée : libre, inspection, fiche, cognition, brouillard, suivi/zoom/panoramique, pause/vitesses, jour/nuit, sauvegarde/reprise, transitions et autonomie ; tests ciblés T/R/V distincts.
+A15 — REC02 et CR02/03/04 chacun >=2/3 sans compensation ; non évalué distinct, réserves historiques R05/R08 et QT06 physique absente conservées, aucune validation par maquette.
+A16 — Consolidation .07 : contrat maître, matrice traçabilité, profil observation sans changement P01, recette, mission Codex intégrée ; publication isolée MP06-PUBLICATION-01 séparée et autorisation distincte, manifestes et previews historiques préservés.
+## Illustrations non normatives
+Interface monde prioritaire, panneau contextuel unique, commandes temporelles et brouillard, fiche déployable. Positionnement exact, couleurs et géométrie à éprouver. Aucun test physique réalisé.
+## Frontières
+Pas de MP07/08, refonte biologique, développement, fusion, publication ou Codex. Niveau Codex à confirmer .07 selon complexité intégration.
