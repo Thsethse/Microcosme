@@ -103,3 +103,21 @@ A13 — Tests T de correspondance et non-mutation, R/V de décisions autonomes, 
 Cherche eau → besoin réel → source mémorisée si utilisée ; arbuste épuisé → constat réel → changement de cible si décidé ; deux habitants mêmes besoins mais connaissances différentes, sans imposer leurs trajectoires. M1–M6 grille de lecture non ordre rigide.
 ## Frontières
 Fiche personnelle .03, inspection du monde et brouillard individuel/collectif .04, filtrage suivi .05/.06 (remarques originales préservées). Pas de psychologie MP07 ni journal MP08, aucun développement, fusion, publication ou Codex.
+
+
+## Validation MP06.02-R01 — 2026-12-04
+A01 — Validé
+A02 — Validé
+A03 — Validé
+A04 — Validé
+A05 — Validé
+A06 — Validé
+A07 — Validé
+A08 — Validé
+A09 — Validé
+A10 — Validé
+A11 — Validé
+A12 — Validé
+A13 — Validé
+Remarques : Aucune
+MP06.02 intégralement validé ; MP06.03 autorisé en conception après relecture. Aucun développement, fusion, publication ni Codex.
