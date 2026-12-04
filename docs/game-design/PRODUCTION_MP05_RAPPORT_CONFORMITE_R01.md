@@ -6,3 +6,6 @@ P01 conservé selon livraison ; calibrage 5 min/case et positions de ressources 
 PR #102 ouverte en brouillon, non fusionnée, tête 3a5416f167b037b86b8562ed793182eeb108b1a8. Main 52ab86984f36218d1abfb2a1ef9e813679a26628. CI #370 et #371 réussies, Pages #147 réussie, manifeste publié 326 entrées et source conforme. Intégrité complète et préservation historiques rapportées par Codex, pas de nouveau calcul exhaustif. Fusionnabilité : réponse normalisée false puis REST true/clean ; revérifier avant intégration.
 [CI370](https://github.com/Thsethse/Microcosme/actions/runs/47229228936) · [CI371](https://github.com/Thsethse/Microcosme/actions/runs/47296811102) · [Pages147](https://github.com/Thsethse/Microcosme/actions/runs/47296809988).
 Conclusion : clôture préparée avec réserves acceptées, intégration et contrôles post-intégration non effectués. Métadonnées physiques manquantes signalées.
+
+## Actualisation finale — 2026-12-04
+PR #102 fusionnée ; main 60520b308892b2fcdd1082a4153526606fb1c32b ; CI #372 et Pages #148 terminées avec succès ; 960 fichiers previews préservés. MP05 définitivement clos avec réserves déjà acceptées. T02 ouvert. [Clôture définitive](PRODUCTION_MP05_CLOTURE_DEFINITIVE.md). Aucun nouvel audit, développement ni Codex.
