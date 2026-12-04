@@ -19,3 +19,21 @@ A14 — Preuves T de fidélité identité/état/capacité et lecture seule, R/V 
 Corps interactif : yeux vers perception, tête vers connaissances, corps vers besoins, jambes vers mobilité ; aucune capacité anatomique inventée. Réserves P01 eau/nourriture/énergie 0–100 et santé ; qualifications selon seuils P01 applicables, santé distincte. Fiche qualitative et détail numérique. Identités et valeurs illustratives.
 ## Frontières
 Inspection du monde, brouillard et cognition détaillée .04 ; temps/suivi .05 ; ergonomie .06 ; MP07/08 et biologie avancée préservés. Aucun développement, fusion, publication ni Codex.
+
+## Validation MP06.03-R01 — 2026-12-04
+A01 — Validé
+A02 — Validé
+A03 — Validé
+A04 — Validé
+A05 — Validé
+A06 — Validé
+A07 — Validé
+A08 — Validé
+A09 — Validé
+A10 — Validé
+A11 — Validé
+A12 — Validé
+A13 — Validé
+A14 — Validé
+Remarque originale : On commence comme ça et tu me diras à quel moment on enrichiras les habitants.
+Orientation : conserver le socle actuel ; signaler les occasions d'enrichissement, notamment MP07 pour dispositions/préférences/interactions, MP08 pour continuité historique ; biologie avancée à arbitrer ultérieurement, sans engagement de calendrier. MP06.03 intégralement validé ; MP06.04 autorisé en conception après relecture. Aucun développement, fusion, publication ni Codex.
