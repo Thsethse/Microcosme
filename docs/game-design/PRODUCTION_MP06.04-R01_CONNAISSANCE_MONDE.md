@@ -22,3 +22,24 @@ A17 — Tests T de fidélité stock/échéance, séparation des savoirs, union e
 Arbuste stock 3/8, prochaine échéance 2h15 fictive ; P01 +1/6h et fruit +20. Habitant peut se souvenir de 5 fruits sans connaître stock actuel. Brouillard individuel A/B et union en observation libre, sans transmission. Propriétés avancées futures, aucune invention.
 ## Frontières
 Filtrage signaux et suivi .05, ergonomie/performance .06, MP07/08 et biologie avancée préservés. Aucun développement, fusion, publication ni Codex.
+
+## Validation MP06.04-R01 — 2026-12-04
+A01 — Validé
+A02 — Validé
+A03 — Validé
+A04 — Validé
+A05 — Validé
+A06 — Validé
+A07 — Validé
+A08 — Validé
+A09 — Validé
+A10 — Validé
+A11 — Validé
+A12 — Validé
+A13 — Validé
+A14 — Validé
+A15 — Validé
+A16 — Validé
+A17 — Validé
+Remarques : Aucune
+MP06.04 intégralement validé ; MP06.05 autorisé en conception après relecture. Aucun développement, fusion, publication ni Codex.
