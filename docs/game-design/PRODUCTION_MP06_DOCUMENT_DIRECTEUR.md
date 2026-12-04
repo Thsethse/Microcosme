@@ -338,3 +338,22 @@ D05 — Après validation, finaliser cinq livrables documentaires, relecture cib
 ## Préparation des livrables
 Contrat : périmètre .00–.06 et révisions E, invariants, critères, frontières. Matrice : 99 lignes sources + décisions complémentaires, preuves non exécutées. O01 : projection lecture seule, P01 intact. Recette : observation libre, gestes, portraits, suivi, inspection ressource, scène pause/reprise, causalité, cognition, brouillard, temps, sauvegarde, QT06, REC02/CR. Mission : intégrer sur branche dédiée, préserver historiques, tests T/R/V, rapport et limites, aucune publication automatique. Ces plans ne sont pas les livrables finaux.
 
+
+
+## Validation MP06.07-R01 — 2026-12-04
+E01 — Validé
+E02 — Validé
+E03 — Validé
+E04 — Validé
+E05 — Validé
+C01 — Validé
+C02 — Validé
+C03 — Validé
+C04 — Validé
+D01 — Validé
+D02 — Validé
+D03 — Validé
+D04 — Validé
+D05 — Validé
+Remarques : Aucune
+113 arbitrages validés. E01–E05 prévalent sur les dispositions ergonomiques incompatibles antérieures. Finalisation des cinq livrables autorisée après relecture. Aucun développement, fusion, publication ni Codex.
