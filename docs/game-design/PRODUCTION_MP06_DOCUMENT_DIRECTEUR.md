@@ -61,3 +61,21 @@ A12 — Preuves ciblées : T correspondance signal/fait et absence de mutation, 
 Recherche eau → boisson avec progression réelle → résultat hydratation → apprentissage uniquement si nouvel acquis → nouvelle intention alimentaire si choisie. Aucun scénario imposé. Signal d'échec si ressource épuisée constatée. Maquettes et pictogrammes illustratifs.
 ## Frontières
 Causes détaillées .02, fiche .03, inspection objective du monde et cognition .04 (remarque originale MP06.00), temps/caméra .05, convergence .06. Pas de journal MP08, psychologie MP07, refonte P01. Aucun développement, fusion, publication ou Codex.
+
+
+## Validation MP06.01-R01 — 2026-12-04
+A01 — Validé
+A02 — Validé
+A03 — Validé
+A04 — Validé
+A05 — Validé
+A06 — Validé
+A07 — Validé
+A08 — Validé
+A09 — Validé
+A10 — Validé
+A11 — Validé
+A12 — Validé
+
+Remarque originale : Après en dehors des interactions sociales, on pourrais ne voir que les informations des habitants qu’on suit. Je relance le brouillard de guerre semi opaque comme information sur la découverte du monde, qu’il soit par habitant suivit, et quand on ne suit personne, qu’il soit la somme de la découverte des habitants
+Propositions ouvertes : filtrage des signaux selon attention/suivi, exception sociale et éventuelles alertes critiques à arbitrer .05/.06 ; brouillard semi-opaque individuel en suivi, union des découvertes en observation libre à arbitrer .04, sans partage automatique des connaissances ni confusion avec savoir divin ou perception actuelle. Ne remplace pas implicitement A03–A05/A08 validés. MP06.02 autorisé en conception après relecture. Aucun développement, fusion, publication ni Codex.
