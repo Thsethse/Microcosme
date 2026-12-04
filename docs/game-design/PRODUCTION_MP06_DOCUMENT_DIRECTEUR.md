@@ -367,3 +367,7 @@ Remarques : Aucune
 - [RECETTE_IPAD](PRODUCTION_MP06_RECETTE_IPAD.md)
 - [MISSION_CODEX_R01](PRODUCTION_MP06_MISSION_CODEX_R01.md)
 Contrôle ciblé : contrat 113 exigences, matrice 113 lignes ; P01 préservé, O01 distinct, x10 conditionnel, recette physique non exécutée, publication distincte. Matrice preuves par familles, à préciser lors de livraison ; seuils QT06 référencés MP02 §8, non recopiés. SHA technique de départ à confirmer avant lancement. Niveau Codex élevé. Aucun développement, fusion, publication ni lancement. MP06 non clôturé fonctionnellement.
+
+
+## Décision permanente PPLE-01 — 2026-12-04
+[Protocole validé](PRODUCTION_PROTOCOLE_PPLE-01.md). Autorisation de mission fonctionnelle/corrective inclut preview de test conditionnée aux contrôles ; révise A09/D04 et mission sur ce seul point. Fusion distincte. Mise en œuvre MP06-PUBLICATION-01 encore nécessaire.
