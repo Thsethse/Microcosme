@@ -371,3 +371,7 @@ Contrôle ciblé : contrat 113 exigences, matrice 113 lignes ; P01 préservé, O
 
 ## Décision permanente PPLE-01 — 2026-12-04
 [Protocole validé](PRODUCTION_PROTOCOLE_PPLE-01.md). Autorisation de mission fonctionnelle/corrective inclut preview de test conditionnée aux contrôles ; révise A09/D04 et mission sur ce seul point. Fusion distincte. Mise en œuvre MP06-PUBLICATION-01 encore nécessaire.
+
+
+## MP06-PUBLICATION-01 — préparation
+[Contrat de réalisation](PRODUCTION_MP06-PUBLICATION-01_CONTRAT.md). PR103 SHA 1c2af2254519a50f89fce576ef2a2a79514c7eaf, CI373 réussie, draft non fusionnée. Préparation uniquement ; infrastructure existante à identifier, activation et recette non réalisées. PPLE-01 applicable.
