@@ -21,3 +21,23 @@ A16 — Consolidation .07 : contrat maître, matrice traçabilité, profil obser
 Interface monde prioritaire, panneau contextuel unique, commandes temporelles et brouillard, fiche déployable. Positionnement exact, couleurs et géométrie à éprouver. Aucun test physique réalisé.
 ## Frontières
 Pas de MP07/08, refonte biologique, développement, fusion, publication ou Codex. Niveau Codex à confirmer .07 selon complexité intégration.
+
+## Validation MP06.06-R01 — 2026-12-04
+A01 — Validé
+A02 — Validé
+A03 — Validé
+A04 — Validé
+A05 — Validé
+A06 — Validé
+A07 — Validé
+A08 — Validé
+A09 — Validé
+A10 — Validé
+A11 — Validé
+A12 — Validé
+A13 — Validé
+A14 — Validé
+A15 — Validé
+A16 — Validé
+Remarque originale : Alors je suis ok sur le principe des arbitrages, mais je pense qu’on peut revoir l’ergonomie. Par exemple pour connaître l’état d’un élément, exemple;e buisson, il suffit de cliquer dessus. Pour suivre automatiquement un habitant idem, il suffit de cliquer dessus. Garder un scroll avec les visages et noms de tous les habitant dans un menu défilant, peut être en bas de l’écran. Cliquer dessus permet de se rendre à l’habitant sur lequel on a cliqué. Possibilité de réduire le scroll pour les phases contemplatives . À partir du,moment où on suit un habitant on peut consulter sa fiche en détail en mettant le jeu en pause dans une nouvelle scène. Puis revenir au monde en quittant l’inspection. Je ne sais pas si tout est à garder dans ce que je viens de dire, mais c’est une vision
+Validation des principes ; propositions ergonomiques ouvertes à arbitrer en .07, notamment révision explicite .05 A01/A05/A12 et .03 A12, accès direct, bandeau portraits réductible, scène détaillée avec pause et restauration du contexte. Aucun remplacement implicite. MP06.07 autorisé après relecture. Aucun développement, fusion, publication ni Codex.
