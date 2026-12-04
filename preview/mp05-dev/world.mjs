@@ -52,6 +52,7 @@ export function openAutonomy(base, state, onEvent) {
   };
   const ordered = [...people].sort((a, b) => a.id.localeCompare(b.id));
   const sensed = new Map();
+  let observations;
 
   function emit(data) {
     const entry = { id: state.nextEvent++, at: state.time, ...data };
@@ -281,7 +282,9 @@ export function openAutonomy(base, state, onEvent) {
     }
     for (const person of living) {
       if (!person.death && (state.time % P01.perceptionMinutes === 0 || !sensed.has(person))) {
-        sensed.set(person, perceive(person, result, emit));
+        const local = perceive(person, result, emit);
+        sensed.set(person, local);
+        observations?.set(person.id, { at: state.time, cell: person.pos, local });
       }
     }
     // Complete every observation before an interrupted intention releases its claim.
@@ -306,7 +309,14 @@ export function openAutonomy(base, state, onEvent) {
     return amount;
   }
 
-  return { state: result, autonomy: state, step, removeField };
+  return {
+    state: result, autonomy: state, step, removeField,
+    observe(id) {
+      observations ??= new Map();
+      const entry = observations.get(id);
+      return entry && { at: entry.at, cell: entry.cell, resources: [...entry.local] };
+    },
+  };
 }
 
 export function displayPosition(person) {
