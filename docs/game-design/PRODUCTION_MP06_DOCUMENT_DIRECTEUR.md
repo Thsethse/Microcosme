@@ -22,3 +22,19 @@ A10 — Protocole permanent, contrôles ciblés, niveau Codex prévisionnel moye
 OBS01 adaptation/échec .01/.02 ; OBS02 ×10 .05 ; OBS03 cycle et repères .05 ; OBS04 pictogrammes, émoticônes, progression réelle .01. Remarques originales conservées dans directeur et retour physique MP05, incorporés par référence. Perspectives non arbitrées : fiche biologique, propriétés découvrables, brouillard semi-opaque distinguant savoir divin et individuel. R05/R08 non attestés, QT06 physique quantitatif absent acceptés ; métadonnées manquantes et limites WebKit signalées ; R09 qualitatif seulement. T02 ouvert. Aucune réouverture MP05.
 ## Statut
 Attente validation A01–A10 et complément de lecture ciblée. Aucun développement, fusion, publication ou lancement Codex.
+
+## Validation du porteur — 2026-12-04
+A01 — Validé
+A02 — Validé
+A03 — Validé
+A04 — Validé
+A05 — Validé
+A06 — Validé
+A07 — Validé
+A08 — Validé
+A09 — Validé
+A10 — Validé
+
+Remarque originale : J’aimerais aussi que le joueur puisse comprendre le monde. Par exemple je touche un buisson je sais combien il lui reste de nourriture et quand il en produira de nouveau.
+Proposition assistant non arbitrée : traiter en MP06.04 l'inspection objective des ressources (stock, renouvellement réel, propriétés simulées), distincte des connaissances individuelles ; aucune extension de simulation implicite.
+Lecture complémentaire réalisée : GD-04.03/.04/.07/.08 (sources individuelles main), GD-05.05/.06 (main), PRODUCTION_MP02_CONTRAT_MAITRE_R01 et PRODUCTION_MP02_PROTOCOLE_PREUVES (main), PRODUCTION_MP04_CLOTURE_DEFINITIVE (6e20c8081722e9a7c01320fc1e27cf72dea9cbc2). Cohérence ciblée : trois niveaux authentiques, observation libre, signalement significatif, temps commun, T/R/V, CR02–04 >=2 chacun, MP06 moyen, frontières MP07/08 et réserves MP04. Aucun conflit identifié. Le blocage de lecture initial est levé. A01–A10 validés, MP06.01 autorisé en conception après relecture. Aucune autorisation de développement, fusion, publication ou Codex.
