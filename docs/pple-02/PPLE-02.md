@@ -83,3 +83,6 @@ Captures : PPLE-01 disabled manually, neuf runs terminés (confirmés API) ; Pag
 
 ## Première reconstruction native réussie
 Run manuel 47531571167 (#2), main 5c1d4b266889643e9719cd69b60a53925ce600b1 : plan, assemble, deploy, verify success ; contrôle fichiers publics réussi, smoke candidat ignoré (reconstruction). Releases vide, PPLE-01 disabled_manually, PR106 ouverte SHA inchangé. Permissions reconstruction/déploiement démontrées ; archivage distant candidat et recette physique restent à démontrer. Publication MP06 non autorisée.
+
+## Recette physique historique
+Retour original du porteur : « Les trois preview fonctionnent ». Témoins : accueil, MP03-R02, MP05-R01. Accès confirmé sur iPad ; pas de recette fonctionnelle exhaustive. Reconstruction historique acceptée. Publication MP06-R02 en attente d'autorisation distincte ; archivage distant et isolation physique restent à démontrer.
