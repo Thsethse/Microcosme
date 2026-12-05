@@ -76,3 +76,7 @@ PR107 fusionnée après E01-E03, SHA source 276da92bb557d63238b2a76d74e5435f29f0
 
 ## Validation post-fusion définitive
 CI 47525579800 et Pages 47525579151 réussies. PPLE-02 47525876875 : plan seul, archivage/déploiement ignorés ; PPLE-01 47525876946 publication ignorée ; Releases vide. PR106 inchangée. [Validation et préparation](PPLE-02.04-VALIDATION-POST-FUSION.md). Basculement en attente d'autorisation distincte.
+
+## Basculement administratif — 5 décembre 2026
+Porteur : « Je valide la configuration administrative de PPLE-02. Formalise le basculement dans GitHub et je t'autorise à lancer la première reconstruction du site historique avec PPLE-02, sans publier MP06-R02. Vérifie le déploiement et la préservation des anciennes previews. Aucun développement ni lancement Codex. Ne modifie pas la PR #106. »
+Captures : PPLE-01 disabled manually, neuf runs terminés (confirmés API) ; Pages source GitHub Actions enregistrée, ancien mode main /root ; environnement github-pages main seul, aucun tag, reviewer ni timer, aucun secret ni variable d'environnement. Configuration validée par porteur ; permissions effectives à démontrer. Reconstruction historique autorisée, champs run_id/pr/source_sha vides. Connecteur sans action de dispatch : lancement manuel par porteur nécessaire. Publication MP06 interdite.
