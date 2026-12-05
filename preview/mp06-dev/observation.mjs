@@ -67,7 +67,7 @@ function gauges(data) {
   }));
 }
 
-export function createObservation({ map, drawings, refresh, getSession, enterScene, exitScene, selectResident }) {
+export function createObservation({ map, drawings, refresh, getSession, enterScene, exitScene, selectResident }, extension) {
   const layer = $("knowledge-layer");
   layer.width = area.width;
   layer.height = area.height;
@@ -99,7 +99,7 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
   const world = () => getSession().world;
   const actors = () => world()?.state.people ?? [];
   const followed = () => actors().find(({ id }) => id === map.following);
-  const preference = () => "microcosme-mp06-r02-observation:" + getSession().story.id;
+  const preference = () => (extension?.preferenceKey ?? "microcosme-mp06-r02-observation:") + getSession().story.id;
 
   function storeFollow(id) {
     try {
@@ -271,7 +271,7 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
     notices.update(autonomy.events);
     const seen = person && perception(current, person);
     setResourceTargets(state);
-    const info = person && explain(person, current, autonomy.events);
+    const info = person && read(person, current);
     signal = info;
     updateSignal(person);
     if (activeElement) resourcePanel(person, seen, autonomy.events);
@@ -326,7 +326,8 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
     }
     const shown = [];
     for (const actor of people) {
-      const notice = !contemplating && !map.following && notices.local.get(actor.id);
+      const notice = !contemplating && !map.following && (notices.local.get(actor.id) ??
+        extension?.notice(actor.id, world()));
       let marker = localMarkers.get(actor.id);
       if (!notice) {
         if (marker) marker.hidden = true;
@@ -371,10 +372,11 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
     }
     lastResult = result?.id;
     outcome.hidden = !result;
-    display("signal-intent", intention ? `${icon[signal.family]} ${signal.intention}` : "");
+    const glyph = signal.glyph ?? icon[signal.family];
+    display("signal-intent", intention ? `${glyph} ${signal.intention}` : "");
     $("signal-action").hidden = !action;
     $("signal-action").dataset.family = signal.family ?? "";
-    if (action) write("signal-execution", `${icon[signal.family]} ${signal.action}`);
+    if (action) write("signal-execution", `${glyph} ${signal.action}`);
     const progress = $("signal-progress");
     progress.hidden = !action || !signal.progress;
     if (!progress.hidden) {
@@ -407,6 +409,7 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
     rows("topic-facts", facts[topic]);
     $("person-values").hidden = topic !== "etat";
     rows("person-technical", data.reserves);
+    extension?.topic(topic, person, world());
     for (const button of modal.querySelectorAll("[data-body-topic]")) {
       button.setAttribute("aria-pressed", String(button.dataset.bodyTopic === topic));
     }
@@ -535,7 +538,7 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
     scenePerson = person;
     const current = world();
     sceneSeen = perception(current, person);
-    const info = explain(person, current, current.autonomy.events);
+    const info = read(person, current);
     $("person-title").textContent = person.name;
     $("person-time").textContent = moment(current.state.time) + " · Pause";
     display("person-alerts", $("ambient-alert").hidden ? "" : $("ambient-alert").textContent);
@@ -552,6 +555,10 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
     showTopic("etat");
     modal.showModal();
   };
+  function read(person, current) {
+    const info = explain(person, current, current.autonomy.events);
+    return extension?.explain(person, current, info) ?? info;
+  }
   $("close-person").onclick = () => modal.close();
   modal.addEventListener("close", () => { scenePerson = undefined; exitScene(); });
   for (const button of modal.querySelectorAll("[data-body-topic]")) button.onclick = () => showTopic(button.dataset.bodyTopic);

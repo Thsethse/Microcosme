@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <script>
+    // PPLE wraps these objects before the head. Keep those same JS objects
+    // alive while WebKit loads the styles, modules and map resources.
+    const storageAPIs = { factory: window.indexedDB, locks: navigator.locks };
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e6eadc">
+  <title>La Forêt des Sources · Microcosme</title>
+  <link rel="stylesheet" href="../v4-i1/forest.css">
+  <link rel="stylesheet" href="../mp03-dev/play.css">
+  <link rel="stylesheet" href="../mp04-dev/genesis.css">
+  <link rel="stylesheet" href="../mp04-r02-dev/sanctuary.css">
+  <link rel="stylesheet" href="../mp05-dev/autonomy.css">
+  <link rel="stylesheet" href="../mp06-dev/observation.css">
+  <link rel="stylesheet" href="./social.css">
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div class="world-title">
+        <h1>La Forêt des Sources</h1>
+        <p class="clock" id="clock">Chargement…</p>
+      </div>
+      <div class="controls" id="world-controls" hidden>
+        <button type="button" id="play">Reprendre</button>
+        <button type="button" id="speed" aria-pressed="false">Vitesse ×1</button>
+      </div>
+      <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="game-menu">Menu</button>
+    </header>
+    <div class="game" id="game" hidden>
+      <section class="world" id="world" aria-label="Forêt des Sources">
+        <div class="map" id="map">
+          <canvas id="forest" width="960" height="720" aria-label="Carte du territoire"></canvas>
+          <canvas id="knowledge-layer" aria-hidden="true"></canvas>
+          <div id="resource-targets" class="targets"></div>
+          <div class="targets" id="targets"></div>
+          <div id="map-lights" class="map-lights" aria-hidden="true"></div>
+          <div id="actor-signal" class="actor-signal" hidden>
+            <div id="signal-result" hidden></div>
+            <div id="signal-action" hidden><span id="signal-execution"></span><progress id="signal-progress" aria-label="Progression de l’action" hidden></progress></div>
+            <button type="button" id="signal-intent" aria-controls="explanation" aria-expanded="false" hidden></button>
+          </div>
+        </div>
+        <div id="local-events" aria-hidden="true"></div>
+        <div class="alert-area">
+          <button type="button" id="ambient-alert" class="ambient-alert" aria-controls="alert-list" aria-expanded="false" aria-live="polite" hidden></button>
+          <section id="alert-list" aria-label="Alertes critiques" hidden></section>
+        </div>
+        <div class="map-controls" aria-label="Zoom et cadrage">
+          <button type="button" id="zoom-out" aria-label="Éloigner">−</button>
+          <button type="button" id="zoom-in" aria-label="Rapprocher">+</button>
+          <button type="button" id="home">Vue d’ensemble</button>
+        </div>
+        <div class="map-actions">
+          <button type="button" id="edge">Lisière</button>
+          <button type="button" id="ford">Gué</button>
+          <canvas id="minimap" width="192" height="120" aria-hidden="true"></canvas>
+        </div>
+        <div class="follow-controls">
+          <span id="follow-state" role="status"></span>
+          <button type="button" id="inspect-follow" aria-controls="subject-panel" hidden>Inspection</button>
+          <button type="button" id="stop-follow" hidden>Quitter le suivi</button>
+        </div>
+        <p id="fog-key" class="fog-key" hidden></p>
+        <section id="portrait-strip" class="portrait-strip" aria-label="Fondateurs" hidden>
+          <button type="button" id="toggle-roster" aria-controls="residents" aria-expanded="true">Masquer les portraits</button>
+          <div class="residents" id="residents"></div>
+        </section>
+      </section>
+      <section id="sanctuary" aria-label="Sanctuaire de la création">
+        <div class="sanctuary-sky">
+          <div class="sanctuary-scene" id="sanctuary-scene">
+            <svg viewBox="0 0 1000 650" preserveAspectRatio="none" aria-hidden="true">
+              <ellipse cx="500" cy="370" rx="440" ry="206" fill="#192034" stroke="#525c78"/>
+              <ellipse cx="500" cy="355" rx="440" ry="205" fill="#141b2d" stroke="#8d8ba1"/>
+              <ellipse cx="500" cy="355" rx="402" ry="181" fill="none" stroke="#364362"/>
+              <ellipse cx="500" cy="355" rx="335" ry="137" fill="none" stroke="#635c78" stroke-dasharray="2 7"/>
+              <ellipse cx="500" cy="355" rx="151" ry="66" fill="none" stroke="#72677f"/>
+              <path d="M92 355H908M500 150V560M210 219L790 491M790 219L210 491" fill="none" stroke="#35415c"/>
+              <ellipse cx="500" cy="355" rx="239" ry="102" fill="none" stroke="#3b4460"/>
+            </svg>
+            <div id="platforms"></div>
+            <button type="button" id="ritual" aria-label="Commencer le rituel"><span aria-hidden="true">✧</span></button>
+            <div id="ritual-lights" aria-hidden="true"></div>
+          </div>
+          <div class="sanctuary-caption">
+            <p id="sanctuary-hint">Donne forme à ton premier peuple.</p>
+            <button type="button" id="overview" hidden>Vue d’ensemble</button>
+            <button type="button" id="skip-ritual" hidden>Passer le rituel</button>
+          </div>
+        </div>
+      </section>
+      <section class="inspection sanctuary-panel" id="founder-panel" hidden aria-labelledby="founder-title">
+        <h2 id="founder-title" tabindex="-1">Fondateur</h2>
+        <div id="founder-preview" class="founder-preview" hidden></div>
+        <div id="matter-picker">
+          <p>Choisis une matière.</p>
+          <div class="matters" id="matter-options"></div>
+        </div>
+        <section id="consultation" hidden>
+          <p id="consultation-matter"></p>
+          <button type="button" id="edit-founder">Modifier le fondateur</button>
+        </section>
+        <section id="modelage" hidden>
+          <div class="family-tabs" id="family-tabs" aria-label="Familles de modelage"></div>
+          <div id="generation">
+            <label>Génération <select id="generation-mode"></select></label>
+            <button type="button" id="generate">Générer l’apparence</button>
+            <button type="button" id="manual-h">Modeler sur base H</button>
+            <button type="button" id="manual-f">Modeler sur base F</button>
+          </div>
+          <button type="button" id="generate-family" hidden>Générer cette famille</button>
+          <button type="button" id="undo-generation" hidden>Annuler la dernière génération</button>
+          <div id="appearance-editor"></div>
+          <details id="modelage-dispositions"><summary>Dispositions du fondateur</summary><div id="modelage-values"></div></details>
+          <label>Nom <input type="text" id="founder-name" maxlength="2048"></label>
+          <button type="button" id="generate-name">Générer un nom</button>
+          <button type="button" id="validate-founder">Valider le fondateur</button>
+        </section>
+        <div id="after-validation" hidden>
+          <button type="button" id="next-founder">Création suivante</button>
+          <button type="button" id="after-overview">Retour au sanctuaire</button>
+        </div>
+        <details id="founder-actions" hidden>
+          <summary>Autres actions</summary>
+          <button type="button" id="change-matter">Changer de matière</button>
+          <button type="button" id="restart-founder">Recommencer</button>
+          <button type="button" id="delete-founder">Libérer la plateforme</button>
+        </details>
+        <p id="founder-message" role="status"></p>
+      </section>
+      <section class="inspection" id="land-panel" hidden aria-labelledby="land-title">
+        <h2 id="land-title">Le lieu d’incarnation</h2>
+        <div class="controls">
+          <button type="button" data-place="lisiere" aria-pressed="false">Lisière forestière</button>
+          <button type="button" data-place="gue" aria-pressed="false">Rive du gué</button>
+        </div>
+        <p id="land-info">Explore la carte et choisis un lieu.</p>
+        <label id="point-label" hidden>Point d’incarnation <select id="birth-point"></select></label>
+        <p id="birth-preview"></p>
+        <div class="controls">
+          <button type="button" id="back-sanctuary">Retour au sanctuaire</button>
+          <button type="button" id="first-breath" class="primary" disabled>Confirmer l’incarnation</button>
+        </div>
+      </section>
+      <aside class="inspection" id="observation" aria-label="Inspection" hidden>
+        <p id="founding-event"></p>
+        <p id="extinction" role="status" hidden></p>
+        <button type="button" id="skip-breath" hidden>Passer les lumières</button>
+        <section id="subject-panel" hidden>
+          <div class="context-heading"><h2 id="subject-name"></h2>
+            <button type="button" id="close-subject">Fermer</button></div>
+          <button type="button" id="subject-intent" aria-controls="explanation" aria-expanded="false"></button>
+          <dl id="quick-facts"></dl>
+          <div id="progress-box" hidden><label for="action-progress" id="progress-label"></label>
+            <progress id="action-progress"></progress></div>
+          <section id="explanation" hidden>
+            <h3>Pourquoi cette intention ?</h3>
+            <p id="motive"></p>
+            <details id="causal-panel">
+              <summary>Voir les facteurs de la décision</summary>
+              <dl id="causal-facts"></dl>
+            </details>
+          </section>
+          <details id="recent-panel">
+            <summary>Transitions récentes</summary>
+            <ul id="recent-events"></ul>
+          </details>
+          <button type="button" id="open-person">Voir la fiche personnelle</button>
+        </section>
+        <section id="element-panel" hidden>
+          <div class="context-heading">
+            <h2 id="element-name"></h2>
+            <button type="button" id="close-element">Fermer</button>
+          </div>
+          <label id="element-choice" hidden>Élément <select id="element-id"></select></label>
+          <h3>Dans le monde</h3>
+          <dl id="objective-facts"></dl>
+          <section id="individual-panel" hidden>
+            <h3 id="individual-title"></h3>
+            <dl id="individual-facts"></dl>
+          </section>
+        </section>
+      </aside>
+      <section class="inspection" id="paused-menu" hidden>
+        <h2>Partie en pause</h2>
+        <button type="button" id="continue-story">Revenir à la partie</button>
+      </section>
+      <section class="storage" id="game-menu" aria-label="Sauvegarde et réglages" hidden>
+        <div class="context-heading"><h2>Partie et réglages</h2><button type="button" id="close-menu">Fermer</button></div>
+        <div class="controls">
+          <button type="button" id="contemplate" aria-pressed="false" hidden>Contempler</button>
+          <button type="button" id="fog" aria-pressed="true" hidden>Brouillard cognitif</button>
+          <button type="button" id="save">Sauvegarder</button>
+          <button type="button" id="leave-story">Quitter la partie</button>
+          <button type="button" id="new-story">Nouvelle partie</button>
+          <label class="saved-stories">Parties sauvegardées
+            <select id="stories"><option value="">Choisir…</option></select>
+          </label>
+          <button type="button" id="legacy-saves">Copier une partie MP06</button>
+          <label id="legacy-label" hidden>Parties MP06 <select id="legacy-list"></select></label>
+          <button type="button" id="export">Exporter une copie</button>
+          <label class="file-label">Importer une copie<input type="file" id="import" accept=".json,application/json"></label>
+        </div>
+        <p role="status" id="status"></p>
+        <details id="settings">
+          <summary>Réglages</summary>
+          <section id="field-tools" hidden aria-label="Champ témoin">
+            <div class="controls"><button type="button" id="witness">Voir le champ témoin</button>
+              <button type="button" id="remove-field">Retirer le champ</button></div>
+            <p id="field" aria-live="polite"></p>
+          </section>
+          <label><input id="less-effects" type="checkbox"> Réduire les effets lumineux</label>
+        </details>
+        <nav class="archive-links" aria-label="Atelier et archives">
+          <a href="../bio-socle-02-r01/" target="_blank" rel="noopener">Atelier historique</a>
+          <a href="https://thsethse.github.io/Microcosme/preview/mp04-r01/" target="_blank" rel="noopener">Première souche R01</a>
+          <a href="../mp03-r02/" target="_blank" rel="noopener">Population expérimentale MP03</a>
+        </nav>
+      </section>
+    </div>
+    <p role="alert" id="error" hidden></p>
+  </main>
+  <dialog id="person-scene" aria-labelledby="person-title">
+    <div class="scene-heading">
+      <div><p id="person-time" class="eyebrow"></p><h2 id="person-title"></h2><p id="person-origin"></p></div>
+      <button type="button" id="close-person" autofocus>Retour au monde</button>
+    </div>
+    <p id="person-alerts" class="scene-alert" hidden></p>
+    <div class="person-layout">
+      <div id="person-figure" class="person-figure">
+        <div id="person-body" class="portrait"></div>
+        <button type="button" class="zone eyes" data-body-topic="aptitudes" aria-label="Yeux et perception">Œil</button>
+        <button type="button" class="zone head" data-body-topic="savoir">Tête</button>
+        <button type="button" class="zone torso" data-body-topic="etat">Corps</button>
+        <button type="button" class="zone mobility" data-body-topic="aptitudes">Mobilité</button>
+      </div>
+      <section>
+        <nav class="body-topics" aria-label="Rubriques de la fiche">
+          <button type="button" data-body-topic="etat" aria-controls="person-topic">État</button>
+          <button type="button" data-body-topic="aptitudes" aria-controls="person-topic">Aptitudes</button>
+          <button type="button" data-body-topic="savoir" aria-controls="person-topic">Savoir</button>
+          <button type="button" data-body-topic="vecu" aria-controls="person-topic">Vécu</button>
+        </nav>
+        <div id="person-topic">
+          <h3 id="topic-title"></h3>
+          <div id="person-reserves"></div>
+          <dl id="topic-facts"></dl>
+          <div id="person-knowledge" hidden></div>
+          <div id="person-social" hidden></div>
+          <ol id="person-chronicle" hidden></ol>
+        </div>
+        <details id="person-values"><summary>Valeurs des réserves et de la santé</summary><dl id="person-technical"></dl></details>
+        <details id="person-tech"><summary>Comportement et décision</summary><dl id="person-cause"></dl></details>
+      </section>
+    </div>
+  </dialog>
+  <script src="../../graphics.js"></script>
+  <script src="../v4-i1/island-world.js"></script>
+  <script src="../v4-i1/island-camera.js"></script>
+  <script src="../v4-i1/island-motion.js"></script>
+  <script src="../v4-i1/forest-model.js"></script>
+  <script src="../v4-i1/forest-renderer.js"></script>
+  <script type="module" src="./play.mjs"></script>
+</body>
+</html>

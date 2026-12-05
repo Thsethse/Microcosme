@@ -37,7 +37,7 @@ export function initialAutonomy(base, fresh) {
   };
 }
 
-export function openAutonomy(base, state, onEvent, corrective = false) {
+export function openAutonomy(base, state, onEvent, corrective = false, createExtension) {
   const people = state.actors.map((actor, i) => {
     const { resident, name, origin } = base.people[i];
     return Object.defineProperties(actor, {
@@ -57,6 +57,7 @@ export function openAutonomy(base, state, onEvent, corrective = false) {
   const peopleById = new Map(people.map((person) => [person.id, person]));
   const sensed = new Map();
   let observations;
+  const extension = createExtension?.({ state, people: ordered, peopleById, emit, finish, planMovement });
 
   function emit(data) {
     const entry = { id: state.nextEvent++, at: state.time, ...data };
@@ -90,11 +91,11 @@ export function openAutonomy(base, state, onEvent, corrective = false) {
         cell: person.pos, ...recovery, ...details } });
     person.lastIntention = { ...intention, status, outcome, endedAt: state.time, result: entry.id };
     person.intention = null;
-    if (status === "failed") {
+    if (status === "failed" && intention.task !== "social") {
       const key = intention.target ?? "case:" + intention.cell;
       person.memory.failures[key] = { at: state.time, event: entry.id, outcome };
     }
-    if (status === "completed" && intention.target && intention.travelled > 0) {
+    if (status === "completed" && intention.target && intention.travelled > 0 && intention.task !== "social") {
       person.memory.routes[intention.target] = { from: intention.from, steps: intention.travelled,
         at: state.time, event: entry.id, ...(corrective ? { distance: intention.distance ?? intention.travelled } : {}) };
     }
@@ -104,6 +105,7 @@ export function openAutonomy(base, state, onEvent, corrective = false) {
       const actual = gained * 60 / elapsed;
       observeEffect(person, source, { energy: actual }, entry, emit, person.body.energy === 100);
     }
+    extension?.finished(person, intention, entry);
     return entry;
   }
 
@@ -132,6 +134,7 @@ export function openAutonomy(base, state, onEvent, corrective = false) {
     person.death = { at: death.at, event: death.id, causes };
     finish(person, "interrupted", "Décès", { death: death.id });
     losePortion(person, death);
+    extension?.departed(person);
     if (people.every((actor) => actor.death)) {
       state.extinction = emit({ type: "extinction", actor: null, target: null,
         because: death.id, facts: { deaths: people.map((actor) => actor.death.event) } });
@@ -159,6 +162,7 @@ export function openAutonomy(base, state, onEvent, corrective = false) {
 
   function arrived(person) {
     const intention = person.intention;
+    if (extension && intention.task === "social") return extension.arrived(person);
     if (intention.task === "explore" || intention.task === "wait") {
       finish(person, "completed", intention.task === "wait" ? "Attente terminée" : "Lieu exploré");
       return;
@@ -205,7 +209,7 @@ export function openAutonomy(base, state, onEvent, corrective = false) {
     if (person.intention && !nextDecision && !immediate) return;
     forgetExpiredFailures(person.memory, state.time);
     person.nextDecision = state.time + P01.decisionMinutes;
-    const picked = choose(person, local, state.time, () => rng(state), corrective);
+    const picked = choose(person, local, state.time, () => rng(state), corrective, extension);
     if (!picked) return;
     const previous = person.intention;
     const interrupted = previous ? finish(person, "interrupted",
@@ -215,6 +219,7 @@ export function openAutonomy(base, state, onEvent, corrective = false) {
         score: picked.score, cause: picked.cause, evidence: picked.evidence } });
     person.intention = { ...picked, status: "chosen", at: state.time, event: entry.id, from: person.pos,
       travelled: 0, action: null, ...(corrective ? { distance: 0 } : {}) };
+    extension?.selected(person);
   }
 
   function takePortion(person, source, action) {
@@ -280,6 +285,9 @@ export function openAutonomy(base, state, onEvent, corrective = false) {
         if (++action.elapsed >= source.rule.duration) consume(person, source);
         break;
       }
+      case "social":
+        extension.act(person);
+        break;
     }
   }
 
@@ -295,11 +303,12 @@ export function openAutonomy(base, state, onEvent, corrective = false) {
     }
     for (const person of living) {
       if (!person.death && (state.time % P01.perceptionMinutes === 0 || !sensed.has(person))) {
-        const local = perceive(person, result, emit);
+        const local = perceive(person, result, emit, extension?.perceive);
         sensed.set(person, local);
         observations?.set(person.id, { at: state.time, cell: person.pos, local });
       }
     }
+    extension?.advance();
     // Complete every observation before an interrupted intention releases its claim.
     for (const person of living) {
       if (!person.death) select(person, sensed.get(person));

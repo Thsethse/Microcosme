@@ -1,0 +1,14 @@
+# Mission Codex MP07-R01 — prête à soumettre après autorisation
+Raisonnement recommandé High. Ne pas exécuter avant autorisation distincte du porteur. Dépôt Thsethse/Microcosme ; base technique 9c35ff00431c7a9ac0d89aac518425f3fc606a0f ; récupérer dossier docs/mp07 au SHA communiqué par le porteur, et références docs/mp05 et docs/mp06. Vérifier compatibilité de la base sans réaudit exhaustif ; signaler divergence bloquante.
+Lire directeur, documents individuels 00–07 et cinq documents de production. Réaliser sur branche dédiée une seule livraison intégrée, réutiliser architecture existante, aucun changement administratif PPLE-02. Lots internes : L01 dispositions/préférences/modelage ; L02 cognition ; L03 relations ; L04 interactions ; L05 mémoire ; L06 observation ; L07 intégration, preuves, publication. Respecter tous les arbitrages, P01-S, invariants MP02/05 et réserves MP06. Documenter les choix d'implémentation non fixés, ne pas modifier un principe sans arbitrage. Aucun scénario forcé, aucun moteur parallèle, aucune refonte générale, aucune fonctionnalité MP08.
+Exécuter tests ciblés et non-régression existante, V01–12 et E01, vérifier persistance et concurrence, parcours navigateur dont WebKit Linux distinct de Safari physique. Renseigner matrice ligne par ligne avec références et statut réel, rapporter mesures et limites. Préparer recette physique R01–10/CR01–07 sans la déclarer exécutée. Préserver previews historiques selon chaîne PPLE-02. Ouvrir PR non fusionnée, attendre CI réussie et publication automatique PPLE-02, vérifier URL jouable et correspondance SHA. Première ligne du rapport : URL complète vérifiée ; si échec, première ligne indique publication non vérifiée, ne pas inventer URL jouable. Rapport : PR, SHA, CI, PPLE, preuves, paramètres ajustés et raisons, réserves, recette. Ne jamais fusionner ni clôturer MP07 sans autorisation du porteur.
+
+## Référentiel
+Base technique 9c35ff00431c7a9ac0d89aac518425f3fc606a0f ; documentation docs/mp06 à 1911b8c96889b344e663ee11a9807ad6ff21dd40 ; contrat MP05 sur docs/mp05. MP02, GD04/GD05, directeur MP07 et documents individuels normatifs. Les 137 arbitrages et 12 décisions de consolidation sont applicables. Réserves MP06 et registre OBS01–15 conservés par référence, aucune clôture implicite. PPLE-02 opérationnel selon clôture MP06, pas de réaudit. Dossier préparé, aucun lancement autorisé.
+
+- [PRODUCTION_MP07.07-R01_CONSOLIDATION.md](PRODUCTION_MP07.07-R01_CONSOLIDATION.md)
+- [PRODUCTION_MP07_CONTRAT_MAITRE_R01.md](PRODUCTION_MP07_CONTRAT_MAITRE_R01.md)
+- [PRODUCTION_MP07_PROFIL_P01-S.md](PRODUCTION_MP07_PROFIL_P01-S.md)
+- [PRODUCTION_MP07_MATRICE_PREUVES.md](PRODUCTION_MP07_MATRICE_PREUVES.md)
+- [PRODUCTION_MP07_RECETTE_IPAD_R01.md](PRODUCTION_MP07_RECETTE_IPAD_R01.md)
+- [PRODUCTION_MP07_MISSION_CODEX_R01.md](PRODUCTION_MP07_MISSION_CODEX_R01.md)

@@ -1,0 +1,47 @@
+#modelage-values {
+  display: grid;
+  gap: .6rem;
+  padding-block: .6rem;
+}
+#modelage-values label {
+  display: grid;
+  grid-template-columns: minmax(7rem, 1fr) 2fr;
+  align-items: center;
+  gap: .25rem .75rem;
+}
+#modelage-values output {
+  grid-column: 2;
+  font-size: .86rem;
+}
+#modelage-values input {
+  width: 100%;
+  min-height: 2rem;
+  accent-color: #506342;
+}
+#person-social {
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+#person-social section {
+  margin-block: .75rem;
+}
+#person-social h4 {
+  margin-block: .45rem;
+}
+#person-social details {
+  margin-block: .65rem;
+}
+#person-social summary,
+#modelage-dispositions summary {
+  padding-block: .5rem;
+  cursor: pointer;
+}
+#person-social ul {
+  padding-inline-start: 1.2rem;
+}
+#person-social li + li {
+  margin-top: .35rem;
+}
+#signal-action[data-family="social"] {
+  border-inline-start: 3px solid #6a688d;
+}

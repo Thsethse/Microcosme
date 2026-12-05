@@ -26,9 +26,9 @@ const status = ["available", "unavailable"];
 const eventTypes = ["decision", "reservation", "outcome", "discovery", "revision", "harvest",
   "learning", "death", "portion-returned", "extinction", "remove-field", "terrain-revision"];
 
-export function validateAutonomy(state, base, corrective = false) {
+export function validateAutonomy(state, base, corrective = false, extension) {
   requireValid(exact(state, ["version", "profile", "time", "startedAt", "rngState", "stock", "resources",
-    "nextEvent", "events", "witnessEvent", "extinction", "actors"]) &&
+    "nextEvent", "events", "witnessEvent", "extinction", "actors", ...(extension ? ["social"] : [])]) &&
     state.version === 1 && state.profile === P01.id, "version ou profil");
   const started = ((base.day - 1) * 24 + base.hour) * 60;
   requireValid(state.startedAt === started && int(state.time, started) &&
@@ -41,7 +41,8 @@ export function validateAutonomy(state, base, corrective = false) {
   const when = (at, low = started) => int(at, low, state.time);
   const eventId = (id) => int(id, 1, state.nextEvent - 1);
   const event = (value) => object(value) && eventId(value.id) && when(value.at) &&
-    (eventTypes.includes(value.type) || corrective && experienceTypes.includes(value.type)) && (value.actor === null || ids.has(value.actor)) &&
+    (eventTypes.includes(value.type) || corrective && experienceTypes.includes(value.type) ||
+      extension?.eventTypes.includes(value.type)) && (value.actor === null || ids.has(value.actor)) &&
     (value.target === null || text(value.target)) && object(value.facts) &&
     (value.because === undefined || int(value.because, 1, value.id - 1));
 
@@ -136,6 +137,7 @@ export function validateAutonomy(state, base, corrective = false) {
   const targetMatches = ({ task, target, cell }, person, historical) => {
     if (task === "rest") return target === "sol:" + cell;
     if (task === "explore" || task === "wait") return target === null;
+    if (task === "social") return Boolean(extension) && ids.has(target) && target !== person.id;
     return resource(target) && state.resources[target].rule.task === task &&
       (historical || state.resources[target].cell === cell || (task === "eat" && person.portion?.source === target));
   };
@@ -152,6 +154,8 @@ export function validateAutonomy(state, base, corrective = false) {
     if (action.phase === "rest") return intention.task === "rest" &&
       exact(action, ["phase", "elapsed", "gained"]) && int(action.elapsed) && number(action.gained, 0, 100) &&
       (historical || person.pos === intention.cell);
+    if (action.phase === "social") return Boolean(extension) && intention.task === "social" &&
+      exact(action, ["phase", "elapsed"]) && int(action.elapsed) && (historical || person.pos === intention.cell);
     if (!resource(intention.target)) return false;
     const source = state.resources[intention.target];
     if (action.phase === "gather") return intention.task === "eat" &&
@@ -167,8 +171,11 @@ export function validateAutonomy(state, base, corrective = false) {
     const fields = ["task", "need", "target", "cell", "score", "evidence", "cause", "status",
       "at", "event", "from", "travelled", "action"];
     if (Object.hasOwn(value, "distance")) fields.push("distance");
+    const social = extension && value.task === "social";
+    if (social) fields.push("socialEpisode");
     if (historical) fields.push("outcome", "endedAt", "result");
-    return exact(value, fields) && tasks.includes(value.task) && needs.includes(value.need) &&
+    return exact(value, fields) && (social ? value.need === "company" && extension.intention(value, actor, eventId) :
+      tasks.includes(value.task) && needs.includes(value.need)) &&
       territory.passable(value.cell) && targetMatches(value, actor, historical) &&
       number(value.score, 0, 100) && object(value.evidence) && text(value.evidence.knowledge) &&
       text(value.cause) && when(value.at) && eventId(value.event) && territory.passable(value.from) &&
@@ -179,7 +186,8 @@ export function validateAutonomy(state, base, corrective = false) {
   };
   requireValid(Array.isArray(state.actors) && state.actors.length === ids.size && state.actors.every((actor, i) => {
     if (!exact(actor, ["id", "pos", "body", "memory", "intention", "lastIntention", "portion", "death",
-      "nextDecision", "critical", ...(Object.hasOwn(actor ?? {}, "chronicle") ? ["chronicle"] : [])]) || actor.id !== base.people[i].id || !territory.passable(actor.pos) ||
+      "nextDecision", "critical", ...(Object.hasOwn(actor ?? {}, "chronicle") ? ["chronicle"] : []),
+      ...(extension ? ["social"] : [])]) || actor.id !== base.people[i].id || !territory.passable(actor.pos) ||
       !exact(actor.body, [...reserves, "deprivation"]) ||
       !reserves.every((reserve) => number(actor.body[reserve], 0, 100)) ||
       !exact(actor.body.deprivation, causes) || !Object.values(actor.body.deprivation).every((n) => number(n)) ||
@@ -198,7 +206,8 @@ export function validateAutonomy(state, base, corrective = false) {
           state.resources[portion.source].type !== "shrub" || !when(portion.at) ||
           !eventId(portion.harvest) || held.has(portion.harvest)) return false;
       const recent = state.events.find(({ id }) => id === portion.harvest);
-      if (recent && (recent.type !== "harvest" || recent.actor !== actor.id ||
+      const owner = extension?.holder(state, actor, portion);
+      if (owner === false || recent && (recent.type !== "harvest" || !owner && recent.actor !== actor.id ||
           recent.target !== portion.source || recent.at !== portion.at)) return false;
       if (state.events.some(({ type, facts }) => type !== "harvest" && facts.harvest === portion.harvest)) return false;
       held.add(portion.harvest);
@@ -217,5 +226,6 @@ export function validateAutonomy(state, base, corrective = false) {
   requireValid(extinct ? event(end) && agrees(end) && end.type === "extinction" && end.actor === null &&
     Array.isArray(end.facts.deaths) && end.facts.deaths.length === ids.size &&
     state.actors.every((actor, i) => actor.death.event === end.facts.deaths[i]) : end === null, "extinction");
+  extension?.validate(state, base, { ids, when, eventId, resource });
   return state;
 }

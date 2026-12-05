@@ -8,9 +8,9 @@ const snapshotStore = "snapshots";
 const selectionStore = "selection";
 const active = "active";
 
-function openDatabase(name) {
+function openDatabase(name, factory) {
   return new Promise((resolve, reject) => {
-    const request = indexedDB.open(name, 1);
+    const request = factory.open(name, 1);
     request.onupgradeneeded = () => {
       for (const name of [catalogStore, snapshotStore, selectionStore]) request.result.createObjectStore(name);
     };
@@ -20,10 +20,10 @@ function openDatabase(name) {
   });
 }
 
-function acquire(lockName) {
+function acquire(lockName, locks) {
   return new Promise((resolve, reject) => {
-    if (!navigator.locks) return resolve(null);
-    navigator.locks.request(lockName, { ifAvailable: true }, (lock) => {
+    if (!locks) return resolve(null);
+    locks.request(lockName, { ifAvailable: true }, (lock) => {
       if (!lock) return resolve(null);
       return new Promise((release) => resolve(release));
     }).catch(reject);
@@ -96,13 +96,14 @@ function commit(db, { story, raw, expected, decode, selectOnly = false }) {
   });
 }
 
-export async function connectSaves({ name = databaseName, decode = restore } = {}) {
-  const db = await openDatabase(name);
+export async function connectSaves({ name = databaseName, decode = restore,
+  factory = window.indexedDB, locks = navigator.locks } = {}) {
+  const db = await openDatabase(name, factory);
   let release;
   let records;
   let activeId;
   try {
-    release = await acquire(name + "-parties");
+    release = await acquire(name + "-parties", locks);
     const transaction = db.transaction([catalogStore, selectionStore]);
     [records, activeId] = await Promise.all([
       read(transaction.objectStore(catalogStore).getAll()),
@@ -117,7 +118,7 @@ export async function connectSaves({ name = databaseName, decode = restore } = {
   const damaged = new Set();
   let writable = Boolean(release);
   let pending = Promise.resolve();
-  const message = writable ? "" : navigator.locks ?
+  const message = writable ? "" : locks ?
     "Stockage en lecture seule. Fermez l’autre onglet puis rechargez pour écrire." :
     "Verrou d’écriture indisponible sur ce navigateur.";
 
@@ -200,9 +201,9 @@ export async function connectSaves({ name = databaseName, decode = restore } = {
 }
 
 // The R02 import menu reads the legacy store without taking its writer lock.
-export function readLegacyCopies(name = databaseName, decode = restore) {
+export function readLegacyCopies(name = databaseName, decode = restore, factory = window.indexedDB) {
   return new Promise((resolve, reject) => {
-    const open = indexedDB.open(name, 1);
+    const open = factory.open(name, 1);
     open.onupgradeneeded = () => open.transaction.abort();
     open.onerror = () => open.error?.name === "AbortError" ? resolve([]) : reject(open.error);
     open.onsuccess = async () => {
