@@ -1,0 +1,28 @@
+# Registre permanent des observations
+## Principe validé
+Porteur : « Oui les observations sont sans limite, l’organisation de quand traiter les choses t’appartient. Il faudra jusque que tout soit traité à un moment » puis « Validé ».
+Conserver les formulations originales, classer, planifier, rattacher aux dépendances, réintroduire au moment opportun, vérifier en recette. Statuts : recueillie, planifiée, en traitement, à vérifier, validée, reportée (justification et condition de reprise). Aucun abandon définitif sans accord explicite. La planification relève du pilotage ; les solutions restent soumises aux arbitrages du porteur.
+## MP06-R01 — verbatim
+« Plusieurs points. 1: l’espace de jeu. Il n’est pas du tout pratique, j’ai une page internet qui scroll en haut en bas, tout n’est pas sur mon écran, du,point de vue ergonomique c’est pas top.  2: Ensuite, les habitants apprennent à boire à chaque fois qu »ils boivent, apprennent à manger à chaque fois qu’ils mangent etc. 3: les,mouvement devrait se faire dans toutes les directions pour des mouvements plus naturels 4: fiches personnages incompréhensibles pour un joueur 5. Mauvais hub , difficilement compréhensible, pas de hiérarchie d’information, pas de clarté dans les propos destiné à la compréhension des joueurs. Point positif, même si mal calé dans l’image, la barre des portraits et le suivis des perso sont bien. Le fait de pouvoir cliquer sur un décor pour accéder à ses infos,sont bien. Les actions des persos sont mal calibrées à l’écran, et cache le perso. Après on reviendra sur le côté artistique mais le décors en pixel ne me convient plus du tout. Pas d’effet jour nuit, des temps de someils qui durent parfois 1h et qui se font à répétition, et donc qui ne sont pas forcément réglé par le systéme diurne nocturne. ( même si on en a jamais parlé) grossi modo une difficulté à comprendre de manière plaisante se que fait le personnage. On comprend avec un mot mais je ne trouve pas un début d’histoire dans leurs manière de percevoir le monde. D’autres aspects me reviendrons là je te livre tout en bloque. J’ai bien aimé avoir un message critique pour un colon qui manquait d’eau. »
+« Une autre pensée, actuellement quand un villageois passe derrière un arbre on ne le vois plus. Ce pourrais être intéressant que sur la map on garde cela, mais quand on clique dessus pour le suivre, l’habitant doit être visible en permanence. On pourrait avoir un halo autour de lui qui masque ce qu’il ya au dessus de lui, je en sais pas si tu vois ce que je veux dire. J’ai remarqué que la vitesse x10 n’as pas été implantée. »
+« Les barres de remplissage et d’actions actuellement sont dans un panneau , je préférerais qu’elle soit au dessus du personnage qui est en train de faire son action. Par exemple boire ( icône boire) jauge qui se remplie jusqu’à atteindre le remplissage puis feed-back pop up soif +40 (par exemple) ou plus descriptive « a bu » ou autre formulation »
+## Planification initiale (solutions non arbitrées)
+| ID | Observation | Chantier | Statut |
+|---|---|---|---|
+| OBS01 | Défilement page | R02.01 | Planifiée |
+| OBS02 | Apprentissage répétitif apparent | R02.03/.04 diagnostic | Planifiée |
+| OBS03 | Mobilité multidirectionnelle | R02.04 | Planifiée |
+| OBS04 | Fiches incompréhensibles | R02.03 | Planifiée |
+| OBS05 | HUD hiérarchie et langage | R02.01/.03 | Planifiée |
+| OBS06 | Actions masquent personnage | R02.02 | Planifiée |
+| OBS07 | Rejet décor pixel | R02.05 orientation puis chantier artistique | Planifiée |
+| OBS08 | Jour/nuit imperceptible | R02.02 | Planifiée |
+| OBS09 | Repos répétitifs | R02.04 diagnostic | Planifiée |
+| OBS10 | Rythme biologique | R02.04 cadrage puis chantier biologique si nécessaire | Planifiée |
+| OBS11 | Compréhension peu plaisante | R02.03 | Planifiée |
+| OBS12 | Histoire individuelle imperceptible | R02.03 | Planifiée |
+| OBS13 | Occultation habitant suivi | R02.01 | Planifiée |
+| OBS14 | ×10 inaccessible | R02.04 QT06 | Planifiée |
+| OBS15 | Jauges et résultats au-dessus du personnage | R02.02 | Planifiée |
+## Acquis à préserver
+Portraits, suivi individuel, inspection tactile du décor, notification critique de manque d'eau. Recette qualitative non exhaustive, aucune validation définitive MP06. Causes techniques non vérifiées. Captures non archivées ici. Aucun développement ni fusion.
