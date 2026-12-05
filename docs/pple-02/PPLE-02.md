@@ -61,3 +61,12 @@ Conception clôturée : 22/22 arbitrages validés. PPLE-02.04 en attente de lanc
 
 ## PPLE-02.04 — Réception R01 et correction R02
 D01-D03 validés, remarques originales : Aucune. R01 acceptée avec réserves ; correction limitée autorisée, mission non lancée. [Arbitrages](PPLE-02.04-ARBITRAGES-R01.md) · [Mission R02](PPLE-02.04-MISSION-CODEX-R02.md). Aucune fusion, basculement ni publication autorisés.
+
+## Retour original PPLE-02.04-R02
+E01 — Validé
+E02 — Validé
+E03 — Validé
+
+Remarques : Aucune
+
+R02 acceptée, réserves de mise en service acceptées sans clôture. Fusion conditionnelle PR107 SHA 276da92bb557d63238b2a76d74e5435f29f0d879 uniquement si CI et absence de publication prématurée garanties. Aucun basculement, archivage distant, publication ni modification PR106.
