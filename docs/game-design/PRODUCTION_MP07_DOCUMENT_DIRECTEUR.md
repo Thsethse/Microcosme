@@ -366,3 +366,17 @@ Remarques originales : Aucune.
 - [PRODUCTION_MP07_MISSION_CODEX_R01.md](PRODUCTION_MP07_MISSION_CODEX_R01.md)
 
 High recommandé. Paramètres expérimentaux validés ; détails d'implémentation non fixés à documenter. Aucun nouvel audit exhaustif, développement, fusion ni lancement Codex.
+
+
+## Recette physique MP07-R01 — 5 décembre 2026
+[Compte rendu original et arbitrages proposés](PRODUCTION_MP07_RECETTE_PHYSIQUE_COMPTE_RENDU_R01.md)
+[Complément au registre permanent](REGISTRE_PERMANENT_OBSERVATIONS_MP07_COMPLEMENT.md)
+9 OK déclarés, R06 non observé, 0 KO déclarés. CR total 9/21, moyenne 1,29/3, 2/7 à la cible. R09 satisfaction à ×10 uniquement, comparaison 5/2,5/1 non attestée ; R10 OK déclaré mais ×1/2/4 et QT06 physique non attestés. Décès par faim près de nourriture connue : cause indéterminée, possible régression vitale, diagnostic ciblé des preuves existantes avant fusion ; ne pas conclure à un bug ni à une causalité sociale sans preuve. R06 non observé ne vaut pas preuve physique. Appropriation à approfondir ultérieurement, MP08 contribue sans refonte générale. Réserves non acceptées définitivement à ce stade. PR #109 et SHA f7069f2c48c81817fde0555a56aa748696f8162f issus de l'URL validée, non vérifiés indépendamment.
+
+D01 — Valider recette déclarée et réserves de couverture R06, R09/R10, QT06 ; vérifier preuves techniques existantes de continuité avant clôture.
+D02 — Conserver ×10 expérimental, satisfaction mobilité à ×10, aucun changement de référence 5 min/case ni comparaison déclarée réussie.
+D03 — Diagnostic ciblé non modifiant du décès par faim : examiner preuves et traces disponibles, protections vitales, accessibilité/stock, intentions, arbitrage soif/faim, interruption, durée et concurrence ; si anomalie avérée ou risque vital non levé, suspendre clôture et soumettre options ; aucun développement autorisé.
+D04 — Accepter sous réserve explicite les cinq CR à 1/3, conserver observations, programmer appropriation/compréhension après maturation sans fixer chantier non arbitré ; MP08 contribue.
+D05 — Préserver registre et réserves héritées, aucune clôture implicite ; vérifier PR #109, SHA, CI, PPLE-02 et preuves existantes de conformité sans audit exhaustif.
+D06 — Préparer clôture documentaire seulement si contrôles satisfaisants et D03 traité ; fusion et migration définitive nécessitent autorisation distincte.
+Statut : arbitrages en attente, aucune fusion, aucun développement ni lancement Codex.
