@@ -39,3 +39,6 @@ Source originale : [recette](PRODUCTION_MP06_R02_RETOUR_RECETTE.md). Classificat
 ## Observation complémentaire MP06-R03.04
 Remarque originale : À mon avis pour le,temps;le;seule problème c’est la vitesse de marche d’un habitant. Qu’est ce qu’il fait en une heure. Combien de pas, quelle,distance il fait, combien d’interaction etc. C’est,surtout ça le problème. Sinon je valide
 Statut : recueillie. Rattachée au rythme joueur et à OBS03 (mobilité), sans présumer la cause. Diagnostic ciblé proposé avant arbitrage des paramètres ; aucune correction autorisée. Source : PRODUCTION_MP06_R03_04_TEMPORALITE.md.
+
+## Suite MP06-R03.04 bis — mobilité
+Observation complémentaire temporelle MP06-R03.04 : planifiée pour expérimentation contrôlée lors de la prochaine mission corrective. A01–A12 validés. Référence : PRODUCTION_MP06_R03_04_BIS_MOBILITE.md. Aucune valeur définitive validée ; point d'arrêt avant modification définitive. OBS03 reste à vérifier pour la mobilité effective.
