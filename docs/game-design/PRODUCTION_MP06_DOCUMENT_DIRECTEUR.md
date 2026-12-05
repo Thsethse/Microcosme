@@ -755,3 +755,12 @@ A20 — Limiter MP06-R03 à la compréhension et à l'observation des systèmes 
 Maquettes fonctionnelles non définitives. Gestes directs, monde permanent, inspection contextuelle, progression au-dessus de l'habitant, état physiologique distinct, continuité caméra/suivi/vitesse/pause. Aucun développement ni fusion.
 
 [Document individuel](PRODUCTION_MP06_R03_05_ERGONOMIE.md).
+
+
+## Consolidation MP06-R03 — conception validée, réalisation non lancée
+97/97 arbitrages (13+16+18+18+12+20). Documents consolidés créés et relus :
+- [CONTRAT_CORRECTIF](PRODUCTION_MP06_R03_CONTRAT_CORRECTIF.md)
+- [MATRICE_TRACABILITE](PRODUCTION_MP06_R03_MATRICE_TRACABILITE.md)
+- [RECETTE_IPAD](PRODUCTION_MP06_R03_RECETTE_IPAD.md)
+- [MISSION_CODEX](PRODUCTION_MP06_R03_MISSION_CODEX.md)
+PPLE-02 remplace les anciennes instructions PPLE-01 pour cette livraison. Mission unique Extra High, sept lots internes proposés ; point d'arrêt sur mobilité définitive, profil jouable inchangé. Recette physique, QT06, CR02–04 et arbitrage mobilité restent à démontrer. Aucune fusion ni lancement Codex.
