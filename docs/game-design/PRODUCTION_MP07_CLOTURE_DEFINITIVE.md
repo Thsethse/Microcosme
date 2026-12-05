@@ -1,0 +1,14 @@
+# MP07 — Clôture documentaire préparée
+Statut : MP07 définitivement clôturé, six arbitrages D01–D06 acceptés, D03 option A.
+
+## Retour original
+Je valide D03 option A. J’accepte explicitement la réserve concernant le décès inexpliqué ainsi que les limites d’émergence constatées. Conserve les observations ouvertes, formalise ma décision et prépare la clôture documentaire MP07 et le dossier de migration MP08. Aucun nouvel audit, développement, fusion ni lancement Codex.
+
+## Références et réserves
+PR #109 ouverte, fusionnable lors du dernier contrôle ; SHA livré f7069f2c48c81817fde0555a56aa748696f8162f ; CI #386 run 47562327408 réussie ; PPLE-02 #8 run 47562696260 quatre jobs réussis. Préservation historique attestée par Codex, manifestes non revérifiés indépendamment. Aucun contrôle nouveau demandé. Référentiel conception 149 décisions, docs/mp07 à d613f2d35c2afe053137d025e86a6c8d93015057. Rapport livré docs/game-design/mp07-r01/LIVRAISON.md au SHA livré. Recette 9 OK déclarés, R06 non observé ; R09/R10 couverture ×10 seulement, QT06 physique non quantifié ; CR01/05 2/3, CR02/03/04/06/07 1/3 acceptés. E01 38 contacts, 6 aides, 25 trajets, 3 transmissions, 326 décisions citant acquis social ; partage, report et demande indication non émergents, réemploi direct transmission contrôlé seulement. Décès par faim inexpliqué accepté comme réserve, diagnostic borné terminé sans régression démontrée ; MP07-OBS02 ouvert, reprendre si récidive. MP07-OBS01 satisfaction ×10, référence 5 min/case provisoire, ×10 expérimental ; MP07-OBS03 appropriation à approfondir ultérieurement, aucun jalon imposé. Toutes OBS01–15 et réserves MP05/06 conservées par référence au registre historique docs/mp06 à 1911b8c96889b344e663ee11a9807ad6ff21dd40 ; aucune résolution implicite. Voir [recette](PRODUCTION_MP07_RECETTE_PHYSIQUE_COMPTE_RENDU_R01.md), [diagnostic](PRODUCTION_MP07_DIAGNOSTIC_CLOTURE_R01.md), [complément registre](REGISTRE_PERMANENT_OBSERVATIONS_MP07_COMPLEMENT.md).
+
+## Suite conditionnelle
+Après autorisation distincte, vérifier tête PR, fusionnabilité et contrôles au SHA livré, fusionner seulement si conformes, vérifier CI post-fusion et publication applicable, consigner SHA main et clôture définitive, actualiser migration MP08. Aucun développement ni lancement Codex.
+
+## Clôture définitive — 5 décembre 2026
+Autorisation conditionnelle du porteur appliquée. PR #109 fusionnée avec tête validée f7069f2c48c81817fde0555a56aa748696f8162f ; SHA technique main 22af17525c901b3408215feaab5fbf54c116a81e. CI post-fusion #387 (47573868576) et PPLE-02 #9 (47574212758) terminées avec succès, retrouvées par SHA, événements push et workflow_run respectivement. Aucun nouvel audit, développement ou lancement Codex. Toutes réserves et observations du bilan conservées, D03 option A acceptée ; aucune résolution implicite. MP07 définitivement clôturé ; migration MP08 autorisée pour cadrage seulement. Documents de clôture sur docs/mp07, distincts de main.
