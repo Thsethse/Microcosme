@@ -31,3 +31,17 @@ Les exemples proviennent des blocs `proof` et `cumulative` des données enregist
 | 531 | 1407 | 826 178 | 96 | 76/1880 | 722 912 |
 
 Les octets sont les tailles UTF-8 du JSON non compressé, hors stockage navigateur. Le rapport de trente jours sert à éprouver le plafond de conservation. Les temps de pas Node sont des mesures locales brutes qui excluent le rendu et l’écriture IndexedDB. La recette iPad doit recueillir la fluidité perçue et les cas d’influence effectivement compris. [Recette](RECETTE_IPAD.md)
+
+
+## Épreuve de conservation à trente jours
+
+Chaque partie a continué pendant 43 200 minutes simulées. Les comparaisons exactes avec MP07 et avec la reprise concordent pour les quatre graines. Les groupes atteignent la limite de 96. Le nombre de liens vers un fait éliminé mesure la perte de profondeur. Le journal signale cette indisponibilité lorsque le lien est demandé.
+
+| Graine | Faits J30 | Octets patrimoine J30 | Pic quotidien d’octets | Liens vers source absente à J30 | p95 MP07 (ms/pas) | p95 MP08 (ms/pas) |
+|---|---:|---:|---:|---:|---:|---:|
+| 17 | 1600 | 942 835 | 949 990 | 366/2350 | 0,5793 | 1,7477 |
+| 1984 | 1600 | 991 028 | 994 863 | 454/2376 | 0,4365 | 0,6423 |
+| 91 | 1600 | 994 827 | 1 000 637 | 355/2433 | 0,4136 | 0,5785 |
+| 531 | 1600 | 983 297 | 984 904 | 382/2459 | 0,4515 | 0,6748 |
+
+[Mesures quotidiennes, variance et empreintes des sauvegardes](CONSERVATION-30J.json)

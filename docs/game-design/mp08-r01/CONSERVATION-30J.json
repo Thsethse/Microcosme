@@ -1,0 +1,1335 @@
+{
+  "experiment": "MP08-P01",
+  "runtime": "v24.22.3",
+  "territory": "Forêt des Sources",
+  "cases": [
+    {
+      "seed": 17,
+      "site": "lisiere",
+      "anchor": {
+        "space": "surface",
+        "x": 34,
+        "y": 32
+      },
+      "days": 30,
+      "interventions": [],
+      "identicalSimulationAndEvents": true,
+      "exactResume": true,
+      "referenceSimulationSha256": "1af47bfbb1403adc523cb728384478d4172987c3c9829f491cd0bce8f429fc9e",
+      "finalSha256": "2806b26a276f6037c89aa7efcbf427ba580f0491e489edc1c0d7ef16b28b06a8",
+      "deaths": [],
+      "retention": [
+        {
+          "day": 1,
+          "heritageBytes": 236369,
+          "simulationBytes": 336715,
+          "records": 439,
+          "groups": 13,
+          "journal": 101,
+          "missingOrigins": 0,
+          "references": 302
+        },
+        {
+          "day": 2,
+          "heritageBytes": 330044,
+          "simulationBytes": 487185,
+          "records": 610,
+          "groups": 36,
+          "journal": 145,
+          "missingOrigins": 3,
+          "references": 544
+        },
+        {
+          "day": 3,
+          "heritageBytes": 414332,
+          "simulationBytes": 563564,
+          "records": 742,
+          "groups": 53,
+          "journal": 169,
+          "missingOrigins": 7,
+          "references": 780
+        },
+        {
+          "day": 4,
+          "heritageBytes": 515194,
+          "simulationBytes": 621490,
+          "records": 909,
+          "groups": 84,
+          "journal": 205,
+          "missingOrigins": 20,
+          "references": 1061
+        },
+        {
+          "day": 5,
+          "heritageBytes": 615977,
+          "simulationBytes": 653911,
+          "records": 1073,
+          "groups": 96,
+          "journal": 242,
+          "missingOrigins": 40,
+          "references": 1321
+        },
+        {
+          "day": 6,
+          "heritageBytes": 725846,
+          "simulationBytes": 686191,
+          "records": 1244,
+          "groups": 96,
+          "journal": 269,
+          "missingOrigins": 65,
+          "references": 1592
+        },
+        {
+          "day": 7,
+          "heritageBytes": 782584,
+          "simulationBytes": 711141,
+          "records": 1352,
+          "groups": 96,
+          "journal": 285,
+          "missingOrigins": 97,
+          "references": 1783
+        },
+        {
+          "day": 8,
+          "heritageBytes": 834214,
+          "simulationBytes": 731019,
+          "records": 1439,
+          "groups": 96,
+          "journal": 301,
+          "missingOrigins": 99,
+          "references": 1927
+        },
+        {
+          "day": 9,
+          "heritageBytes": 902496,
+          "simulationBytes": 743811,
+          "records": 1545,
+          "groups": 96,
+          "journal": 321,
+          "missingOrigins": 145,
+          "references": 2103
+        },
+        {
+          "day": 10,
+          "heritageBytes": 927564,
+          "simulationBytes": 759527,
+          "records": 1600,
+          "groups": 96,
+          "journal": 329,
+          "missingOrigins": 189,
+          "references": 2216
+        },
+        {
+          "day": 11,
+          "heritageBytes": 875429,
+          "simulationBytes": 768051,
+          "records": 1492,
+          "groups": 96,
+          "journal": 341,
+          "missingOrigins": 287,
+          "references": 2105
+        },
+        {
+          "day": 12,
+          "heritageBytes": 919100,
+          "simulationBytes": 777015,
+          "records": 1563,
+          "groups": 96,
+          "journal": 342,
+          "missingOrigins": 301,
+          "references": 2188
+        },
+        {
+          "day": 13,
+          "heritageBytes": 940183,
+          "simulationBytes": 781241,
+          "records": 1600,
+          "groups": 96,
+          "journal": 346,
+          "missingOrigins": 351,
+          "references": 2289
+        },
+        {
+          "day": 14,
+          "heritageBytes": 941862,
+          "simulationBytes": 780094,
+          "records": 1595,
+          "groups": 96,
+          "journal": 346,
+          "missingOrigins": 335,
+          "references": 2288
+        },
+        {
+          "day": 15,
+          "heritageBytes": 947247,
+          "simulationBytes": 784647,
+          "records": 1598,
+          "groups": 96,
+          "journal": 344,
+          "missingOrigins": 336,
+          "references": 2306
+        },
+        {
+          "day": 16,
+          "heritageBytes": 929363,
+          "simulationBytes": 789345,
+          "records": 1571,
+          "groups": 96,
+          "journal": 356,
+          "missingOrigins": 324,
+          "references": 2280
+        },
+        {
+          "day": 17,
+          "heritageBytes": 931714,
+          "simulationBytes": 789729,
+          "records": 1582,
+          "groups": 96,
+          "journal": 346,
+          "missingOrigins": 328,
+          "references": 2273
+        },
+        {
+          "day": 18,
+          "heritageBytes": 942855,
+          "simulationBytes": 795209,
+          "records": 1600,
+          "groups": 96,
+          "journal": 350,
+          "missingOrigins": 341,
+          "references": 2314
+        },
+        {
+          "day": 19,
+          "heritageBytes": 932830,
+          "simulationBytes": 795983,
+          "records": 1577,
+          "groups": 96,
+          "journal": 349,
+          "missingOrigins": 341,
+          "references": 2289
+        },
+        {
+          "day": 20,
+          "heritageBytes": 942834,
+          "simulationBytes": 794746,
+          "records": 1593,
+          "groups": 96,
+          "journal": 352,
+          "missingOrigins": 342,
+          "references": 2322
+        },
+        {
+          "day": 21,
+          "heritageBytes": 949990,
+          "simulationBytes": 796887,
+          "records": 1600,
+          "groups": 96,
+          "journal": 353,
+          "missingOrigins": 349,
+          "references": 2349
+        },
+        {
+          "day": 22,
+          "heritageBytes": 943538,
+          "simulationBytes": 794310,
+          "records": 1594,
+          "groups": 96,
+          "journal": 355,
+          "missingOrigins": 356,
+          "references": 2315
+        },
+        {
+          "day": 23,
+          "heritageBytes": 926790,
+          "simulationBytes": 795539,
+          "records": 1568,
+          "groups": 96,
+          "journal": 353,
+          "missingOrigins": 338,
+          "references": 2261
+        },
+        {
+          "day": 24,
+          "heritageBytes": 947325,
+          "simulationBytes": 797245,
+          "records": 1600,
+          "groups": 96,
+          "journal": 355,
+          "missingOrigins": 341,
+          "references": 2310
+        },
+        {
+          "day": 25,
+          "heritageBytes": 944070,
+          "simulationBytes": 796554,
+          "records": 1600,
+          "groups": 96,
+          "journal": 359,
+          "missingOrigins": 358,
+          "references": 2322
+        },
+        {
+          "day": 26,
+          "heritageBytes": 939690,
+          "simulationBytes": 796277,
+          "records": 1600,
+          "groups": 96,
+          "journal": 363,
+          "missingOrigins": 371,
+          "references": 2334
+        },
+        {
+          "day": 27,
+          "heritageBytes": 946221,
+          "simulationBytes": 795709,
+          "records": 1600,
+          "groups": 96,
+          "journal": 359,
+          "missingOrigins": 361,
+          "references": 2339
+        },
+        {
+          "day": 28,
+          "heritageBytes": 949600,
+          "simulationBytes": 798391,
+          "records": 1600,
+          "groups": 96,
+          "journal": 362,
+          "missingOrigins": 366,
+          "references": 2347
+        },
+        {
+          "day": 29,
+          "heritageBytes": 947816,
+          "simulationBytes": 798781,
+          "records": 1600,
+          "groups": 96,
+          "journal": 365,
+          "missingOrigins": 379,
+          "references": 2359
+        },
+        {
+          "day": 30,
+          "heritageBytes": 942835,
+          "simulationBytes": 800613,
+          "records": 1600,
+          "groups": 96,
+          "journal": 370,
+          "missingOrigins": 366,
+          "references": 2350
+        }
+      ],
+      "timing": {
+        "mp07": {
+          "n": 43200,
+          "medianMs": 0.1322,
+          "p95Ms": 0.5793,
+          "maxMs": 52.9031
+        },
+        "mp08": {
+          "n": 43200,
+          "medianMs": 0.1301,
+          "p95Ms": 1.7477,
+          "maxMs": 71.4732
+        }
+      }
+    },
+    {
+      "seed": 1984,
+      "site": "lisiere",
+      "anchor": {
+        "space": "surface",
+        "x": 36,
+        "y": 35
+      },
+      "days": 30,
+      "interventions": [],
+      "identicalSimulationAndEvents": true,
+      "exactResume": true,
+      "referenceSimulationSha256": "bba6e1672489d3be55480c0d00cecbd825769c78a423084aae5b89a574ca15cb",
+      "finalSha256": "622dabdf4a9247e7e2e3be852e62fa8eacabb4bf22c7f01dd6d335af56462322",
+      "deaths": [],
+      "retention": [
+        {
+          "day": 1,
+          "heritageBytes": 336368,
+          "simulationBytes": 347062,
+          "records": 593,
+          "groups": 23,
+          "journal": 172,
+          "missingOrigins": 1,
+          "references": 474
+        },
+        {
+          "day": 2,
+          "heritageBytes": 422746,
+          "simulationBytes": 477957,
+          "records": 743,
+          "groups": 42,
+          "journal": 208,
+          "missingOrigins": 5,
+          "references": 714
+        },
+        {
+          "day": 3,
+          "heritageBytes": 530292,
+          "simulationBytes": 593379,
+          "records": 913,
+          "groups": 64,
+          "journal": 262,
+          "missingOrigins": 13,
+          "references": 985
+        },
+        {
+          "day": 4,
+          "heritageBytes": 596137,
+          "simulationBytes": 632749,
+          "records": 1027,
+          "groups": 81,
+          "journal": 289,
+          "missingOrigins": 25,
+          "references": 1185
+        },
+        {
+          "day": 5,
+          "heritageBytes": 692588,
+          "simulationBytes": 669317,
+          "records": 1171,
+          "groups": 96,
+          "journal": 339,
+          "missingOrigins": 35,
+          "references": 1434
+        },
+        {
+          "day": 6,
+          "heritageBytes": 772296,
+          "simulationBytes": 702788,
+          "records": 1304,
+          "groups": 96,
+          "journal": 358,
+          "missingOrigins": 52,
+          "references": 1669
+        },
+        {
+          "day": 7,
+          "heritageBytes": 866215,
+          "simulationBytes": 730933,
+          "records": 1466,
+          "groups": 96,
+          "journal": 386,
+          "missingOrigins": 80,
+          "references": 1951
+        },
+        {
+          "day": 8,
+          "heritageBytes": 948837,
+          "simulationBytes": 749047,
+          "records": 1600,
+          "groups": 96,
+          "journal": 397,
+          "missingOrigins": 183,
+          "references": 2171
+        },
+        {
+          "day": 9,
+          "heritageBytes": 956355,
+          "simulationBytes": 770716,
+          "records": 1600,
+          "groups": 96,
+          "journal": 408,
+          "missingOrigins": 280,
+          "references": 2186
+        },
+        {
+          "day": 10,
+          "heritageBytes": 870967,
+          "simulationBytes": 785663,
+          "records": 1442,
+          "groups": 96,
+          "journal": 419,
+          "missingOrigins": 262,
+          "references": 2012
+        },
+        {
+          "day": 11,
+          "heritageBytes": 941153,
+          "simulationBytes": 807118,
+          "records": 1549,
+          "groups": 96,
+          "journal": 433,
+          "missingOrigins": 284,
+          "references": 2239
+        },
+        {
+          "day": 12,
+          "heritageBytes": 940933,
+          "simulationBytes": 812637,
+          "records": 1600,
+          "groups": 96,
+          "journal": 444,
+          "missingOrigins": 427,
+          "references": 2124
+        },
+        {
+          "day": 13,
+          "heritageBytes": 945743,
+          "simulationBytes": 822595,
+          "records": 1600,
+          "groups": 96,
+          "journal": 453,
+          "missingOrigins": 388,
+          "references": 2149
+        },
+        {
+          "day": 14,
+          "heritageBytes": 952269,
+          "simulationBytes": 834131,
+          "records": 1600,
+          "groups": 96,
+          "journal": 456,
+          "missingOrigins": 409,
+          "references": 2135
+        },
+        {
+          "day": 15,
+          "heritageBytes": 946093,
+          "simulationBytes": 834808,
+          "records": 1575,
+          "groups": 96,
+          "journal": 461,
+          "missingOrigins": 451,
+          "references": 2140
+        },
+        {
+          "day": 16,
+          "heritageBytes": 946760,
+          "simulationBytes": 839542,
+          "records": 1574,
+          "groups": 96,
+          "journal": 466,
+          "missingOrigins": 448,
+          "references": 2139
+        },
+        {
+          "day": 17,
+          "heritageBytes": 970600,
+          "simulationBytes": 843399,
+          "records": 1589,
+          "groups": 96,
+          "journal": 474,
+          "missingOrigins": 438,
+          "references": 2240
+        },
+        {
+          "day": 18,
+          "heritageBytes": 983955,
+          "simulationBytes": 847087,
+          "records": 1592,
+          "groups": 96,
+          "journal": 489,
+          "missingOrigins": 431,
+          "references": 2296
+        },
+        {
+          "day": 19,
+          "heritageBytes": 985809,
+          "simulationBytes": 849167,
+          "records": 1600,
+          "groups": 96,
+          "journal": 496,
+          "missingOrigins": 458,
+          "references": 2332
+        },
+        {
+          "day": 20,
+          "heritageBytes": 984105,
+          "simulationBytes": 849558,
+          "records": 1600,
+          "groups": 96,
+          "journal": 502,
+          "missingOrigins": 454,
+          "references": 2351
+        },
+        {
+          "day": 21,
+          "heritageBytes": 965972,
+          "simulationBytes": 852919,
+          "records": 1600,
+          "groups": 96,
+          "journal": 507,
+          "missingOrigins": 497,
+          "references": 2252
+        },
+        {
+          "day": 22,
+          "heritageBytes": 970679,
+          "simulationBytes": 855112,
+          "records": 1594,
+          "groups": 96,
+          "journal": 515,
+          "missingOrigins": 479,
+          "references": 2275
+        },
+        {
+          "day": 23,
+          "heritageBytes": 981902,
+          "simulationBytes": 855066,
+          "records": 1600,
+          "groups": 96,
+          "journal": 515,
+          "missingOrigins": 480,
+          "references": 2309
+        },
+        {
+          "day": 24,
+          "heritageBytes": 956776,
+          "simulationBytes": 856891,
+          "records": 1565,
+          "groups": 96,
+          "journal": 508,
+          "missingOrigins": 501,
+          "references": 2226
+        },
+        {
+          "day": 25,
+          "heritageBytes": 977007,
+          "simulationBytes": 855042,
+          "records": 1593,
+          "groups": 96,
+          "journal": 513,
+          "missingOrigins": 486,
+          "references": 2327
+        },
+        {
+          "day": 26,
+          "heritageBytes": 992766,
+          "simulationBytes": 859974,
+          "records": 1600,
+          "groups": 96,
+          "journal": 520,
+          "missingOrigins": 489,
+          "references": 2380
+        },
+        {
+          "day": 27,
+          "heritageBytes": 988280,
+          "simulationBytes": 859464,
+          "records": 1600,
+          "groups": 96,
+          "journal": 525,
+          "missingOrigins": 503,
+          "references": 2330
+        },
+        {
+          "day": 28,
+          "heritageBytes": 994863,
+          "simulationBytes": 860664,
+          "records": 1600,
+          "groups": 96,
+          "journal": 524,
+          "missingOrigins": 479,
+          "references": 2388
+        },
+        {
+          "day": 29,
+          "heritageBytes": 970053,
+          "simulationBytes": 860028,
+          "records": 1557,
+          "groups": 96,
+          "journal": 520,
+          "missingOrigins": 474,
+          "references": 2294
+        },
+        {
+          "day": 30,
+          "heritageBytes": 991028,
+          "simulationBytes": 861649,
+          "records": 1600,
+          "groups": 96,
+          "journal": 524,
+          "missingOrigins": 454,
+          "references": 2376
+        }
+      ],
+      "timing": {
+        "mp07": {
+          "n": 43200,
+          "medianMs": 0.1266,
+          "p95Ms": 0.4365,
+          "maxMs": 50.8329
+        },
+        "mp08": {
+          "n": 43200,
+          "medianMs": 0.1219,
+          "p95Ms": 0.6423,
+          "maxMs": 112.5599
+        }
+      }
+    },
+    {
+      "seed": 91,
+      "site": "gue",
+      "anchor": {
+        "space": "surface",
+        "x": 49,
+        "y": 36
+      },
+      "days": 30,
+      "interventions": [],
+      "identicalSimulationAndEvents": true,
+      "exactResume": true,
+      "referenceSimulationSha256": "cb5ea17080032c44ccdae5ced297325fd1e99f871ddda008ace7b5d851841870",
+      "finalSha256": "19b6dafd89d445de5951e4c956fb6793bc733a21321799eae0f2e15b48966e56",
+      "deaths": [],
+      "retention": [
+        {
+          "day": 1,
+          "heritageBytes": 314093,
+          "simulationBytes": 353089,
+          "records": 556,
+          "groups": 19,
+          "journal": 157,
+          "missingOrigins": 1,
+          "references": 447
+        },
+        {
+          "day": 2,
+          "heritageBytes": 399739,
+          "simulationBytes": 467899,
+          "records": 719,
+          "groups": 40,
+          "journal": 205,
+          "missingOrigins": 7,
+          "references": 691
+        },
+        {
+          "day": 3,
+          "heritageBytes": 485083,
+          "simulationBytes": 571867,
+          "records": 868,
+          "groups": 57,
+          "journal": 247,
+          "missingOrigins": 10,
+          "references": 925
+        },
+        {
+          "day": 4,
+          "heritageBytes": 581209,
+          "simulationBytes": 625835,
+          "records": 1019,
+          "groups": 76,
+          "journal": 283,
+          "missingOrigins": 21,
+          "references": 1200
+        },
+        {
+          "day": 5,
+          "heritageBytes": 698191,
+          "simulationBytes": 670914,
+          "records": 1190,
+          "groups": 96,
+          "journal": 338,
+          "missingOrigins": 31,
+          "references": 1509
+        },
+        {
+          "day": 6,
+          "heritageBytes": 784379,
+          "simulationBytes": 703814,
+          "records": 1321,
+          "groups": 96,
+          "journal": 351,
+          "missingOrigins": 46,
+          "references": 1744
+        },
+        {
+          "day": 7,
+          "heritageBytes": 956317,
+          "simulationBytes": 728150,
+          "records": 1600,
+          "groups": 96,
+          "journal": 373,
+          "missingOrigins": 189,
+          "references": 2176
+        },
+        {
+          "day": 8,
+          "heritageBytes": 965802,
+          "simulationBytes": 739774,
+          "records": 1600,
+          "groups": 96,
+          "journal": 383,
+          "missingOrigins": 247,
+          "references": 2234
+        },
+        {
+          "day": 9,
+          "heritageBytes": 957432,
+          "simulationBytes": 757940,
+          "records": 1584,
+          "groups": 96,
+          "journal": 394,
+          "missingOrigins": 231,
+          "references": 2270
+        },
+        {
+          "day": 10,
+          "heritageBytes": 931594,
+          "simulationBytes": 773548,
+          "records": 1533,
+          "groups": 96,
+          "journal": 395,
+          "missingOrigins": 228,
+          "references": 2228
+        },
+        {
+          "day": 11,
+          "heritageBytes": 967199,
+          "simulationBytes": 790548,
+          "records": 1600,
+          "groups": 96,
+          "journal": 399,
+          "missingOrigins": 257,
+          "references": 2356
+        },
+        {
+          "day": 12,
+          "heritageBytes": 969522,
+          "simulationBytes": 799096,
+          "records": 1596,
+          "groups": 96,
+          "journal": 401,
+          "missingOrigins": 287,
+          "references": 2324
+        },
+        {
+          "day": 13,
+          "heritageBytes": 931304,
+          "simulationBytes": 806541,
+          "records": 1568,
+          "groups": 96,
+          "journal": 401,
+          "missingOrigins": 374,
+          "references": 2085
+        },
+        {
+          "day": 14,
+          "heritageBytes": 892301,
+          "simulationBytes": 809343,
+          "records": 1486,
+          "groups": 96,
+          "journal": 405,
+          "missingOrigins": 380,
+          "references": 2095
+        },
+        {
+          "day": 15,
+          "heritageBytes": 970273,
+          "simulationBytes": 811036,
+          "records": 1600,
+          "groups": 96,
+          "journal": 409,
+          "missingOrigins": 393,
+          "references": 2289
+        },
+        {
+          "day": 16,
+          "heritageBytes": 941615,
+          "simulationBytes": 810811,
+          "records": 1540,
+          "groups": 96,
+          "journal": 407,
+          "missingOrigins": 332,
+          "references": 2257
+        },
+        {
+          "day": 17,
+          "heritageBytes": 952463,
+          "simulationBytes": 813913,
+          "records": 1538,
+          "groups": 96,
+          "journal": 404,
+          "missingOrigins": 328,
+          "references": 2312
+        },
+        {
+          "day": 18,
+          "heritageBytes": 973486,
+          "simulationBytes": 815147,
+          "records": 1574,
+          "groups": 96,
+          "journal": 402,
+          "missingOrigins": 343,
+          "references": 2364
+        },
+        {
+          "day": 19,
+          "heritageBytes": 971256,
+          "simulationBytes": 819506,
+          "records": 1557,
+          "groups": 96,
+          "journal": 404,
+          "missingOrigins": 337,
+          "references": 2369
+        },
+        {
+          "day": 20,
+          "heritageBytes": 985922,
+          "simulationBytes": 821030,
+          "records": 1586,
+          "groups": 96,
+          "journal": 412,
+          "missingOrigins": 326,
+          "references": 2391
+        },
+        {
+          "day": 21,
+          "heritageBytes": 994541,
+          "simulationBytes": 820245,
+          "records": 1600,
+          "groups": 96,
+          "journal": 412,
+          "missingOrigins": 332,
+          "references": 2406
+        },
+        {
+          "day": 22,
+          "heritageBytes": 994510,
+          "simulationBytes": 819981,
+          "records": 1600,
+          "groups": 96,
+          "journal": 413,
+          "missingOrigins": 319,
+          "references": 2400
+        },
+        {
+          "day": 23,
+          "heritageBytes": 989544,
+          "simulationBytes": 824258,
+          "records": 1582,
+          "groups": 96,
+          "journal": 416,
+          "missingOrigins": 340,
+          "references": 2405
+        },
+        {
+          "day": 24,
+          "heritageBytes": 989432,
+          "simulationBytes": 823915,
+          "records": 1600,
+          "groups": 96,
+          "journal": 411,
+          "missingOrigins": 345,
+          "references": 2421
+        },
+        {
+          "day": 25,
+          "heritageBytes": 995152,
+          "simulationBytes": 825972,
+          "records": 1600,
+          "groups": 96,
+          "journal": 410,
+          "missingOrigins": 340,
+          "references": 2424
+        },
+        {
+          "day": 26,
+          "heritageBytes": 980316,
+          "simulationBytes": 824066,
+          "records": 1567,
+          "groups": 96,
+          "journal": 411,
+          "missingOrigins": 354,
+          "references": 2408
+        },
+        {
+          "day": 27,
+          "heritageBytes": 997598,
+          "simulationBytes": 826657,
+          "records": 1600,
+          "groups": 96,
+          "journal": 417,
+          "missingOrigins": 329,
+          "references": 2422
+        },
+        {
+          "day": 28,
+          "heritageBytes": 1000637,
+          "simulationBytes": 825826,
+          "records": 1600,
+          "groups": 96,
+          "journal": 415,
+          "missingOrigins": 351,
+          "references": 2442
+        },
+        {
+          "day": 29,
+          "heritageBytes": 995888,
+          "simulationBytes": 826418,
+          "records": 1600,
+          "groups": 96,
+          "journal": 423,
+          "missingOrigins": 368,
+          "references": 2454
+        },
+        {
+          "day": 30,
+          "heritageBytes": 994827,
+          "simulationBytes": 826924,
+          "records": 1600,
+          "groups": 96,
+          "journal": 417,
+          "missingOrigins": 355,
+          "references": 2433
+        }
+      ],
+      "timing": {
+        "mp07": {
+          "n": 43200,
+          "medianMs": 0.1216,
+          "p95Ms": 0.4136,
+          "maxMs": 38.3067
+        },
+        "mp08": {
+          "n": 43200,
+          "medianMs": 0.117,
+          "p95Ms": 0.5785,
+          "maxMs": 47.2743
+        }
+      }
+    },
+    {
+      "seed": 531,
+      "site": "lisiere",
+      "anchor": {
+        "space": "surface",
+        "x": 34,
+        "y": 32
+      },
+      "days": 30,
+      "interventions": [],
+      "identicalSimulationAndEvents": true,
+      "exactResume": true,
+      "referenceSimulationSha256": "3e614059b0616b16557c6c3f2545dd9136dca97f2a66767bb572951254462474",
+      "finalSha256": "d724b1e7cbd9a36033abfb27274c5605c641c5e2c8b25589b23f3a47407e7584",
+      "deaths": [],
+      "retention": [
+        {
+          "day": 1,
+          "heritageBytes": 264439,
+          "simulationBytes": 350439,
+          "records": 485,
+          "groups": 18,
+          "journal": 124,
+          "missingOrigins": 4,
+          "references": 348
+        },
+        {
+          "day": 2,
+          "heritageBytes": 352093,
+          "simulationBytes": 471285,
+          "records": 640,
+          "groups": 41,
+          "journal": 169,
+          "missingOrigins": 4,
+          "references": 588
+        },
+        {
+          "day": 3,
+          "heritageBytes": 472181,
+          "simulationBytes": 582167,
+          "records": 824,
+          "groups": 60,
+          "journal": 215,
+          "missingOrigins": 8,
+          "references": 879
+        },
+        {
+          "day": 4,
+          "heritageBytes": 555542,
+          "simulationBytes": 630247,
+          "records": 964,
+          "groups": 86,
+          "journal": 250,
+          "missingOrigins": 19,
+          "references": 1109
+        },
+        {
+          "day": 5,
+          "heritageBytes": 644342,
+          "simulationBytes": 671162,
+          "records": 1112,
+          "groups": 96,
+          "journal": 273,
+          "missingOrigins": 28,
+          "references": 1370
+        },
+        {
+          "day": 6,
+          "heritageBytes": 753645,
+          "simulationBytes": 704923,
+          "records": 1281,
+          "groups": 96,
+          "journal": 315,
+          "missingOrigins": 53,
+          "references": 1656
+        },
+        {
+          "day": 7,
+          "heritageBytes": 826178,
+          "simulationBytes": 722912,
+          "records": 1407,
+          "groups": 96,
+          "journal": 326,
+          "missingOrigins": 76,
+          "references": 1880
+        },
+        {
+          "day": 8,
+          "heritageBytes": 914555,
+          "simulationBytes": 740127,
+          "records": 1541,
+          "groups": 96,
+          "journal": 338,
+          "missingOrigins": 140,
+          "references": 2096
+        },
+        {
+          "day": 9,
+          "heritageBytes": 959031,
+          "simulationBytes": 754388,
+          "records": 1600,
+          "groups": 96,
+          "journal": 351,
+          "missingOrigins": 212,
+          "references": 2219
+        },
+        {
+          "day": 10,
+          "heritageBytes": 941604,
+          "simulationBytes": 767316,
+          "records": 1600,
+          "groups": 96,
+          "journal": 366,
+          "missingOrigins": 306,
+          "references": 2160
+        },
+        {
+          "day": 11,
+          "heritageBytes": 944024,
+          "simulationBytes": 771111,
+          "records": 1584,
+          "groups": 96,
+          "journal": 366,
+          "missingOrigins": 296,
+          "references": 2196
+        },
+        {
+          "day": 12,
+          "heritageBytes": 908266,
+          "simulationBytes": 780915,
+          "records": 1490,
+          "groups": 96,
+          "journal": 381,
+          "missingOrigins": 288,
+          "references": 2179
+        },
+        {
+          "day": 13,
+          "heritageBytes": 973185,
+          "simulationBytes": 790579,
+          "records": 1597,
+          "groups": 96,
+          "journal": 400,
+          "missingOrigins": 299,
+          "references": 2347
+        },
+        {
+          "day": 14,
+          "heritageBytes": 963640,
+          "simulationBytes": 797394,
+          "records": 1572,
+          "groups": 96,
+          "journal": 412,
+          "missingOrigins": 295,
+          "references": 2341
+        },
+        {
+          "day": 15,
+          "heritageBytes": 968739,
+          "simulationBytes": 806206,
+          "records": 1585,
+          "groups": 96,
+          "journal": 432,
+          "missingOrigins": 285,
+          "references": 2361
+        },
+        {
+          "day": 16,
+          "heritageBytes": 984904,
+          "simulationBytes": 810318,
+          "records": 1600,
+          "groups": 96,
+          "journal": 431,
+          "missingOrigins": 317,
+          "references": 2402
+        },
+        {
+          "day": 17,
+          "heritageBytes": 979769,
+          "simulationBytes": 810702,
+          "records": 1600,
+          "groups": 96,
+          "journal": 438,
+          "missingOrigins": 349,
+          "references": 2434
+        },
+        {
+          "day": 18,
+          "heritageBytes": 980204,
+          "simulationBytes": 817030,
+          "records": 1600,
+          "groups": 96,
+          "journal": 448,
+          "missingOrigins": 335,
+          "references": 2398
+        },
+        {
+          "day": 19,
+          "heritageBytes": 924521,
+          "simulationBytes": 822794,
+          "records": 1529,
+          "groups": 96,
+          "journal": 451,
+          "missingOrigins": 378,
+          "references": 2211
+        },
+        {
+          "day": 20,
+          "heritageBytes": 975330,
+          "simulationBytes": 826976,
+          "records": 1597,
+          "groups": 96,
+          "journal": 455,
+          "missingOrigins": 405,
+          "references": 2359
+        },
+        {
+          "day": 21,
+          "heritageBytes": 963768,
+          "simulationBytes": 828261,
+          "records": 1570,
+          "groups": 96,
+          "journal": 455,
+          "missingOrigins": 408,
+          "references": 2346
+        },
+        {
+          "day": 22,
+          "heritageBytes": 961010,
+          "simulationBytes": 832860,
+          "records": 1600,
+          "groups": 96,
+          "journal": 457,
+          "missingOrigins": 430,
+          "references": 2305
+        },
+        {
+          "day": 23,
+          "heritageBytes": 972764,
+          "simulationBytes": 836310,
+          "records": 1600,
+          "groups": 96,
+          "journal": 457,
+          "missingOrigins": 409,
+          "references": 2395
+        },
+        {
+          "day": 24,
+          "heritageBytes": 974673,
+          "simulationBytes": 836252,
+          "records": 1600,
+          "groups": 96,
+          "journal": 459,
+          "missingOrigins": 408,
+          "references": 2384
+        },
+        {
+          "day": 25,
+          "heritageBytes": 971685,
+          "simulationBytes": 840523,
+          "records": 1590,
+          "groups": 96,
+          "journal": 452,
+          "missingOrigins": 399,
+          "references": 2392
+        },
+        {
+          "day": 26,
+          "heritageBytes": 975886,
+          "simulationBytes": 842018,
+          "records": 1588,
+          "groups": 96,
+          "journal": 453,
+          "missingOrigins": 403,
+          "references": 2426
+        },
+        {
+          "day": 27,
+          "heritageBytes": 983789,
+          "simulationBytes": 841673,
+          "records": 1597,
+          "groups": 96,
+          "journal": 463,
+          "missingOrigins": 396,
+          "references": 2454
+        },
+        {
+          "day": 28,
+          "heritageBytes": 955889,
+          "simulationBytes": 843649,
+          "records": 1592,
+          "groups": 96,
+          "journal": 471,
+          "missingOrigins": 420,
+          "references": 2310
+        },
+        {
+          "day": 29,
+          "heritageBytes": 975627,
+          "simulationBytes": 844604,
+          "records": 1590,
+          "groups": 96,
+          "journal": 463,
+          "missingOrigins": 395,
+          "references": 2387
+        },
+        {
+          "day": 30,
+          "heritageBytes": 983297,
+          "simulationBytes": 843670,
+          "records": 1600,
+          "groups": 96,
+          "journal": 464,
+          "missingOrigins": 382,
+          "references": 2459
+        }
+      ],
+      "timing": {
+        "mp07": {
+          "n": 43200,
+          "medianMs": 0.1263,
+          "p95Ms": 0.4515,
+          "maxMs": 102.863
+        },
+        "mp08": {
+          "n": 43200,
+          "medianMs": 0.1222,
+          "p95Ms": 0.6748,
+          "maxMs": 189.9121
+        }
+      }
+    }
+  ]
+}
