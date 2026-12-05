@@ -330,4 +330,39 @@ Remarques originales : Aucune.
 Références : MP07.00–05, MP06 et registre permanent OBS01–15, MP05, GD04/GD05. OBS08 non-régression ; OBS11 plaisir et OBS12 histoires individuelles objectifs expérientiels, non résolus par conception. Maquettes non contractuelles. Aucune carte sociale, généalogie, refonte caméra ou DA. Aucun développement, fusion ni Codex.
 
 ## MP07.07
-Conception autorisée ; consolidation non encore validée.
+12/12 validés ; 149 décisions cumulées ; conception 8/8 terminée, réalisation non autorisée.
+
+C01 — Six contrats intégrés M1–M6, aucune architecture parallèle. — Validé
+
+C02 — Profil P01-S centralisé complémentaire P01. — Validé
+
+C03 — Échelles, distributions, amplitudes, durées et limites expérimentales initiales validées. — Validé
+
+C04 — Influences bornées, sans double comptage, protections vitales, calibration non utilitaire explicite. — Validé
+
+C05 — Sélection, consolidation, surveillance à 128 souvenirs sans suppression arbitraire. — Validé
+
+C06 — Gel du périmètre ; aucun moteur émotionnel, réputation, économie, reproduction, généalogie ou journal global. — Validé
+
+D01 — Mission unique MP07-R01, sept lots internes. — Validé
+
+D02 — V01–V12, preuves T/E/R distinctes, traçabilité 137 arbitrages. — Validé
+
+D03 — Trois graines reproductibles, six fondateurs, sept jours, sans scénario ni quota. — Validé
+
+D04 — R01–R10, CR01–07, cible 2/3, réserves explicitement arbitrées. — Validé
+
+D05 — PPLE-02 automatique, URL vérifiée première ligne, PR non fusionnée, preuves. — Validé
+
+D06 — Préparation des cinq documents uniquement ; lancement, développement et fusion non autorisés. — Validé
+
+Remarques originales : Aucune.
+
+- [PRODUCTION_MP07.07-R01_CONSOLIDATION.md](PRODUCTION_MP07.07-R01_CONSOLIDATION.md)
+- [PRODUCTION_MP07_CONTRAT_MAITRE_R01.md](PRODUCTION_MP07_CONTRAT_MAITRE_R01.md)
+- [PRODUCTION_MP07_PROFIL_P01-S.md](PRODUCTION_MP07_PROFIL_P01-S.md)
+- [PRODUCTION_MP07_MATRICE_PREUVES.md](PRODUCTION_MP07_MATRICE_PREUVES.md)
+- [PRODUCTION_MP07_RECETTE_IPAD_R01.md](PRODUCTION_MP07_RECETTE_IPAD_R01.md)
+- [PRODUCTION_MP07_MISSION_CODEX_R01.md](PRODUCTION_MP07_MISSION_CODEX_R01.md)
+
+High recommandé. Paramètres expérimentaux validés ; détails d'implémentation non fixés à documenter. Aucun nouvel audit exhaustif, développement, fusion ni lancement Codex.
