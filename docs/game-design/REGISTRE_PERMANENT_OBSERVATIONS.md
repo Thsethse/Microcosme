@@ -26,3 +26,6 @@ Conserver les formulations originales, classer, planifier, rattacher aux dépend
 | OBS15 | Jauges et résultats au-dessus du personnage | R02.02 | Planifiée |
 ## Acquis à préserver
 Portraits, suivi individuel, inspection tactile du décor, notification critique de manque d'eau. Recette qualitative non exhaustive, aucune validation définitive MP06. Causes techniques non vérifiées. Captures non archivées ici. Aucun développement ni fusion.
+
+## Actualisation R02.01–04
+OBS01–06, OBS08–09, OBS11–15 : conception en traitement, arbitrages validés, livraison et recette restantes. OBS10 : reportée, conception biologique dédiée à reprendre lors de la planification de l'enrichissement biologique, afin de ne pas fragiliser MP05. OBS07 reste planifiée R02.05. Aucun traitement effectif encore validé.
