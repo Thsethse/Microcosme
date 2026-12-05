@@ -1,0 +1,17 @@
+# MP06-R03 — Recette physique iPad
+Préconditions : preview PPLE-02 accessible, SHA exact, modèle iPad/OS/Safari/date, seed, six fondateurs, sauvegarde initiale, durée et vitesses. Résultat par parcours : réussi/échoué/non testé, observations et preuves. Ne pas déduire une réussite physique des tests Linux.
+
+P01 — Observer librement, portrait/paysage, sans scroll page ; HUD compact, portraits rétractables, minicarte, gestes et zoom, informations ordinaires non redondantes, événements significatifs locaux.
+P02 — Toucher un habitant ou portrait, suivre, voir intention stable et progression réelle au-dessus du corps, toucher intention et obtenir pourquoi, approfondir facultativement, distinguer action/résultat/objectif ; vérifier un changement réel et un échec si observés.
+P03 — Observer une ressource inconnue de l'habitant, vérifier distinction savoir joueur/habitant, inspecter ressource objective sans pause ni perte suivi ; brouillard individuel/union sans partage automatique.
+P04 — Ouvrir fiche en suivi ×4 puis en pause préalable ; identité/apparence réelle en pied, État/Aptitudes/Savoir/Vécu, jauges et qualificatifs exacts, valeurs secondaires, connaissances datées/incertaines, chronique significative, aucun trait fictif ; fermer et vérifier restauration exacte sans temps écoulé.
+P05 — Contemplation, alerte critique visible sans caméra forcée, consultation puis choix de rejoindre ; vérifier transparence douce locale et visibilité du suivi derrière décor ; pas d'alerte ordinaire superflue.
+P06 — Observer aube/jour/crépuscule/nuit, transition visible cohérente horloge, nuit lisible ; vérifier repos courts si observés, distinguer repos/sommeil ; ne pas prétendre avoir testé le sommeil biologique.
+P07 — Pause ×1/2/4/10, changement manuel, notifications lisibles en temps réel, préférence admissible à la reprise, sauvegarde/chargement, pas de ralentissement imposé.
+P08 — QT06 selon MP02 §8, mesures physiques et contexte ; équivalence des états à durée simulée égale ×1/2/4/10, aucune perte de tick ; ×10 expérimental tant que critères non démontrés.
+P09 — Parcours libre complet : observer, choisir habitant, comprendre intention, inspecter décor, consulter fiche, revenir, changer vitesse et contempler ; relever frictions et répétitions. REC02 à démontrer ; CR02 illusion de vie, CR03 compréhension, CR04 individualité chacun 0 absent/1 fragile/2 convaincant/3 marquant ou non évalué ; chacun >=2 sans compensation. Ne pas exiger une expérience sociale ou historique non encore développée.
+
+## Expérimentation technique distincte (rapport Codex, pas recette physique présumée)
+E01 paramètres et échelle attestée/inconnue ; E02 comparaison contrôlée 5/2,5/1 sur 1h et 24h, perception constante ; E03 métriques et effets secondaires par habitant et agrégat ; E04 rapport et point d'arrêt, aucune sélection définitive, profil jouable inchangé. Le porteur arbitrera ensuite.
+
+Rejouer les 18 contrôles R02 et 12 historiques R01 (documents PRODUCTION_MP06_R02_RECETTE_IPAD.md et PRODUCTION_MP06_RECETTE_IPAD.md), notamment R02 R13 échoué, R16/R17 non testés, historique R10 non testé, R12 échoué. Les résultats historiques restent distincts. OBS07/10 ouvertes, OBS09 réserve ; QT06 physique non attesté, T02 ouvert. Aucune clôture automatique.
