@@ -32,3 +32,6 @@ OBS01–06, OBS08–09, OBS11–15 : conception en traitement, arbitrages valid�
 
 ## Actualisation R02.05
 OBS07 : reportée au chantier artistique dédié, reprise lors de la planification artistique après stabilisation ergonomique et fonctionnelle MP06. Attentes artistiques à définir avec le porteur ; aucune direction définitive. OBS10 reste reportée au chantier biologique. Les 13 autres observations restent en traitement, aucune résolution validée. Remarque originale : « Validé on précisera se qu’on attend réellement artistique:ent lors du chantier dédié ».
+
+## Retour physique MP06-R02
+Source originale : [recette](PRODUCTION_MP06_R02_RETOUR_RECETTE.md). Classification provisoire, sans clôture des observations : OBS01/02/03/06/15 progrès fonctionnels déclarés ; OBS04/05/11/12 compréhension et ergonomie encore insuffisantes ; OBS08 échec R13 ; OBS09 repos courts persistants malgré R14 réussi ; OBS13 effet fonctionnel à embellir ; OBS14 ×10 accessible, équivalence et QT06 non attestés ; OBS07/10 reportées. Alertes et sauvegarde non testées. Nouvelles pistes recueillies : accès au pourquoi par toucher intention, suppression information redondante, rythme joueur ×1/×2 jugé trop lent, chronique orientée joueur. Aucun arbitrage nouveau présumé validé.
