@@ -42,3 +42,6 @@ Statut : recueillie. Rattachée au rythme joueur et à OBS03 (mobilité), sans p
 
 ## Suite MP06-R03.04 bis — mobilité
 Observation complémentaire temporelle MP06-R03.04 : planifiée pour expérimentation contrôlée lors de la prochaine mission corrective. A01–A12 validés. Référence : PRODUCTION_MP06_R03_04_BIS_MOBILITE.md. Aucune valeur définitive validée ; point d'arrêt avant modification définitive. OBS03 reste à vérifier pour la mobilité effective.
+
+## Clôture préparatoire MP06-R03
+Retour qualitatif et C01–C07 validés : voir PRODUCTION_MP06_CLOTURE_PREPARATOIRE.md. OBS08 changement jour/nuit constaté, transitions complètes non attestées. OBS03 mobilité effective reportée, profil 5 min/case conservé provisoirement. OBS07/10 reportées, OBS09 réserve persistante. Toutes autres observations non résolues maintenues sans clôture implicite ; reprendre lors des chantiers pertinents. Aucun R04.
