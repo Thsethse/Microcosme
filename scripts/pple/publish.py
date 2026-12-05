@@ -140,14 +140,13 @@ def collector():
     return module
 
 
-def build(release, output):
-    revision = release["sha"]
+def collect_files(revision, entry):
     require(git("rev-parse", "--verify", revision + "^{commit}").decode().strip() == revision, "SHA Git absent.")
     tracked = {}
-    for entry in git("ls-tree", "-rlz", revision).split(b"\0"):
-        if not entry:
+    for record in git("ls-tree", "-rlz", revision).split(b"\0"):
+        if not record:
             continue
-        metadata, raw_path = entry.split(b"\t", 1)
+        metadata, raw_path = record.split(b"\t", 1)
         mode, _, _, length = metadata.decode().split()
         tracked[raw_path.decode()] = (mode, length)
 
@@ -162,7 +161,14 @@ def build(release, output):
         require(byte_count <= LIMIT, "Paquet trop volumineux.")
         return git("show", f"{revision}:{path}")
 
-    files, references = collector().collect(revision, release["entry"], read_blob=read_blob, strict=True)
+    return collector().collect(revision, entry, read_blob=read_blob, strict=True)
+
+
+def build(release, output, *, manifest_fields=None, prepare_files=None):
+    revision = release["sha"]
+    files, references = collect_files(revision, release["entry"])
+    if prepare_files:
+        prepare_files(files, references)
     require("index.html" not in files and "version.json" not in files, "Collision avec le lanceur ou le manifeste.")
     require(len(files) <= FILE_LIMIT and sum(map(len, files.values())) <= LIMIT, "Paquet trop volumineux.")
     startup = "./" + release["entry"].removesuffix("index.html")
@@ -175,6 +181,8 @@ def build(release, output):
         "directory": destination(release), "references": references,
         "files": [{"path": path, "bytes": len(data), "sha256": digest(data)} for path, data in sorted(files.items())],
     }
+    if manifest_fields:
+        manifest.update(manifest_fields)
     require(len(files) == len({name.casefold() for name in files}), "Collision entre chemins statiques.")
     files["version.json"] = (json.dumps(manifest, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode()
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -187,7 +195,7 @@ def build(release, output):
     return manifest
 
 
-def validated_bundle(path):
+def read_bundle(path):
     with ZipFile(path) as archive:
         infos = archive.infolist()
         require(len(infos) <= FILE_LIMIT + 2 and sum(i.file_size for i in infos) <= LIMIT + 2 * 1024 * 1024,
@@ -196,6 +204,11 @@ def validated_bundle(path):
         require(len(set(n.casefold() for n in names)) == len(names), "Entrées dupliquées dans le paquet.")
         require(all(i.external_attr >> 16 == 0o100644 for i in infos), "Entrée non régulière dans le paquet.")
         files = {name: archive.read(name) for name in names}
+    return files
+
+
+def validated_bundle(path):
+    files = read_bundle(path)
     manifest = json.loads(files["version.json"])
     require(manifest["schema"] == "microcosme.pple.v1", "Version de manifeste inconnue.")
     require(approval({"pr": manifest["pr"], "sha": manifest["sourceCommit"],
