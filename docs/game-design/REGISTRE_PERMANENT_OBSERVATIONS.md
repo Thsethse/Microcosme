@@ -29,3 +29,6 @@ Portraits, suivi individuel, inspection tactile du décor, notification critique
 
 ## Actualisation R02.01–04
 OBS01–06, OBS08–09, OBS11–15 : conception en traitement, arbitrages validés, livraison et recette restantes. OBS10 : reportée, conception biologique dédiée à reprendre lors de la planification de l'enrichissement biologique, afin de ne pas fragiliser MP05. OBS07 reste planifiée R02.05. Aucun traitement effectif encore validé.
+
+## Actualisation R02.05
+OBS07 : reportée au chantier artistique dédié, reprise lors de la planification artistique après stabilisation ergonomique et fonctionnelle MP06. Attentes artistiques à définir avec le porteur ; aucune direction définitive. OBS10 reste reportée au chantier biologique. Les 13 autres observations restent en traitement, aucune résolution validée. Remarque originale : « Validé on précisera se qu’on attend réellement artistique:ent lors du chantier dédié ».
