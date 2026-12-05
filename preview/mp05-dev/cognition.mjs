@@ -3,6 +3,8 @@ import { available, distance, groundAt, neighbors, visibleCells } from "./ecolog
 import { capacity, degree, vitalCritical } from "./biology.mjs";
 import { P01 } from "./profile.mjs";
 
+import { walkingDistance } from "./mobility.mjs";
+
 export const labels = Object.freeze({ drink: "Boire", eat: "Manger", rest: "Se reposer",
   explore: "Explorer", wait: "Attendre", gather: "Cueillir", travel: "Se déplacer", dead: "Décédé" });
 export const taskNeeds = Object.freeze({ drink: "water", eat: "food", rest: "energy" });
@@ -112,7 +114,7 @@ const scoring = (urgency, efficacy, feasibility, ease) => {
   return Object.entries(P01.weights).reduce((total, [factor, weight]) => total + factors[factor] * weight, 0);
 };
 
-function resourceCandidate(person, { id, cell, task, type, firstAt, event, discovered, status }, local) {
+function resourceCandidate(person, { id, cell, task, type, firstAt, event, discovered, status }, local, corrective) {
   const { body, pos, memory } = person;
   if (memory.failures[id] || (local.has(id) && status !== "available")) return null;
   const need = taskNeeds[task];
@@ -123,10 +125,10 @@ function resourceCandidate(person, { id, cell, task, type, firstAt, event, disco
   const learned = experience?.need === need ? experience : null;
   const expected = task === "rest" ? 30 : task === "drink" ? 24 : 12;
   const efficacy = Math.min(1, Math.min(100 - body[need], learned?.estimate ?? expected) / 40);
-  const steps = distance(pos, cell);
+  const steps = (corrective ? walkingDistance : distance)(pos, cell);
   const feasibility = local.has(id) ? 1 : status === "available" ? .75 : .30;
   const route = memory.routes[id];
-  const effort = Math.max(steps, route?.from === pos ? route.steps : 0);
+  const effort = Math.max(steps, route?.from === pos ? route.distance ?? route.steps : 0);
   const ease = 1 / (1 + effort / (4 * capacity(body)));
   return { task, need, target: id, cell, score: scoring(urgency, efficacy, feasibility, ease),
     evidence: { knowledge: certainty(local.has(id), event), observed: event ?? null,
@@ -136,20 +138,20 @@ function resourceCandidate(person, { id, cell, task, type, firstAt, event, disco
       degree: degree(body[need]), factors: { urgency, efficacy, feasibility, ease } } };
 }
 
-export function candidates(person, local, time) {
+export function candidates(person, local, time, corrective = false) {
   const { pos, body, memory, portion } = person;
   const ground = groundAt(pos);
   const critical = vitalCritical(body);
   const list = [];
   for (const [id, source] of Object.entries(memory.places)) {
     if (source.task === "eat" && portion) continue;
-    const item = resourceCandidate(person, { ...source, id }, local);
+    const item = resourceCandidate(person, { ...source, id }, local, corrective);
     if (item) list.push(item);
   }
-  list.push(resourceCandidate(person, { ...ground, task: "rest", status: "available" }, local));
+  list.push(resourceCandidate(person, { ...ground, task: "rest", status: "available" }, local, corrective));
   if (portion) list.push(resourceCandidate(person,
     { id: portion.source, type: "shrub", cell: pos, task: "eat", status: "available" },
-    new Set([portion.source])));
+    new Set([portion.source]), corrective));
 
   const usable = list.filter(Boolean);
   const search = (critical.length ? critical : P01.needs)
@@ -173,8 +175,8 @@ export function candidates(person, local, time) {
 
 const same = (left, right) => left?.task === right.task && left?.target === right.target && left.cell === right.cell;
 
-export function choose(person, local, time, random) {
-  const list = candidates(person, local, time);
+export function choose(person, local, time, random, corrective = false) {
+  const list = candidates(person, local, time, corrective);
   const active = person.intention;
   const critical = vitalCritical(person.body);
   const goalValid = active && (!critical.length || critical.includes(active.need));
