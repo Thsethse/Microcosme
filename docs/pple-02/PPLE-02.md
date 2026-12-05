@@ -19,7 +19,7 @@ Remarques originales du porteur : « Aucune ».
 ## Progression
 - 02.01 : diagnostic initial et principes validés ([diagnostic](PPLE-02.01-DIAGNOSTIC.md)).
 - 02.02 : architecture validée ([décisions](PPLE-02.02-ARCHITECTURE.md)).
-- 02.03 : contrat minimal et mission unique.
+- 02.03 : contrat minimal et mission unique validés.
 - 02.04 : implémentation et recette après autorisation distincte, PR #106 comme premier cas.
 - 02.05 : clôture et retour MP06.
 
@@ -36,5 +36,25 @@ B06 — Validé : isolation des sauvegardes Safari.
 B07 — Validé : migration non destructive, PR #106 sans fusion ni modification fonctionnelle.
 Remarques originales : Aucune.
 
-## PPLE-02.03 — En attente de validation C01-C07
-[Contrat minimal](PPLE-02.03-CONTRAT.md) · [Recette](PPLE-02.04-RECETTE.md) · [Mission Codex non lancée](PPLE-02.03-MISSION-CODEX.md). RT01/RT04 solutions identifiées ; RT02/RT03 restent à démontrer. Aucun changement infrastructure.
+## PPLE-02.03 — C01-C07 validés
+[Contrat minimal](PPLE-02.03-CONTRAT.md) · [Recette](PPLE-02.04-RECETTE.md) · [Mission Codex définitive non lancée](PPLE-02.03-MISSION-CODEX.md). RT01/RT04 solutions identifiées ; RT02/RT03 restent à démontrer. Aucun changement infrastructure.
+
+## Retour original PPLE-02.03-R01
+
+C01 — Validé
+
+C02 — Validé
+
+C03 — Validé
+
+C04 — Validé
+
+C05 — Validé
+
+C06 — Validé
+
+C07 — Validé
+
+Remarques : Aucune
+
+Conception clôturée : 22/22 arbitrages validés. PPLE-02.04 en attente de lancement explicite de la mission. Réserves techniques à démontrer lors de la réalisation et recette ; aucune fusion ni publication autorisée.
