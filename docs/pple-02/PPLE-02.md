@@ -58,3 +58,6 @@ C07 — Validé
 Remarques : Aucune
 
 Conception clôturée : 22/22 arbitrages validés. PPLE-02.04 en attente de lancement explicite de la mission. Réserves techniques à démontrer lors de la réalisation et recette ; aucune fusion ni publication autorisée.
+
+## PPLE-02.04 — Réception R01 et correction R02
+D01-D03 validés, remarques originales : Aucune. R01 acceptée avec réserves ; correction limitée autorisée, mission non lancée. [Arbitrages](PPLE-02.04-ARBITRAGES-R01.md) · [Mission R02](PPLE-02.04-MISSION-CODEX-R02.md). Aucune fusion, basculement ni publication autorisés.
