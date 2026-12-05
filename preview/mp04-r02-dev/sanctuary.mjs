@@ -28,7 +28,7 @@ export function founderPreview(appearance, id, representation = "portrait") {
   return renderResident(asResident(appearance, `modelage-${id}`), { representation });
 }
 
-export function sanctuaryView({ story, dirty, duration, ritual, skip }) {
+export function sanctuaryView({ story, dirty, duration, ritual, skip, modelage }) {
   let index = null;
   let section = "overview";
   let family = "generation";
@@ -98,6 +98,7 @@ export function sanctuaryView({ story, dirty, duration, ritual, skip }) {
     $("matter-picker").hidden = section !== "matter";
     $("consultation").hidden = section !== "consult";
     $("modelage").hidden = section !== "edit";
+    if (section === "edit") modelage?.refresh(story(), index, dirty, blocked);
     $("after-validation").hidden = section !== "consult" || !f.ready;
     $("next-founder").hidden = story().founders.every((slot) => slot?.ready);
     $("founder-actions").hidden = f === emptyFounder || section === "matter";
@@ -257,11 +258,13 @@ export function sanctuaryView({ story, dirty, duration, ritual, skip }) {
   };
   $("restart-founder").onclick = () => {
     if (!confirm("Recommencer cette création ? Son modelage sera remplacé.")) return;
+    modelage?.reset(story(), index);
     setFounder({ ...emptyFounder, matter: draft().matter, mode: draft().mode });
     open(index);
   };
   $("delete-founder").onclick = () => {
     if (!confirm("Effacer ce fondateur et libérer sa plateforme ?")) return;
+    modelage?.reset(story(), index);
     setFounder(null);
     overview();
   };

@@ -14,7 +14,7 @@ export const needLabels = Object.freeze({ water: "Hydratation", food: "Alimentat
 export const emptyMemory = () => ({ terrain: {}, visited: {}, places: {}, effects: {}, categories: {},
   failures: {}, routes: {}, people: {} });
 
-export function perceive(person, world, emit) {
+export function perceive(person, world, emit, observePeople) {
   const { pos, memory, id } = person;
   const visible = visibleCells(pos);
   const local = new Set([groundAt(pos).id]);
@@ -52,6 +52,7 @@ export function perceive(person, world, emit) {
     memory.places[target] = { cell, type, task: P01.resources[type].task, status,
       firstAt: old?.firstAt ?? world.time, at: world.time, event, discovered: old?.discovered ?? event };
   }
+  observePeople?.(person, visible);
   return local;
 }
 
@@ -114,7 +115,7 @@ const scoring = (urgency, efficacy, feasibility, ease) => {
   return Object.entries(P01.weights).reduce((total, [factor, weight]) => total + factors[factor] * weight, 0);
 };
 
-function resourceCandidate(person, { id, cell, task, type, firstAt, event, discovered, status }, local, corrective) {
+function resourceCandidate(person, { id, cell, task, type, firstAt, event, discovered, status, inferredFeasibility }, local, corrective) {
   const { body, pos, memory } = person;
   if (memory.failures[id] || (local.has(id) && status !== "available")) return null;
   const need = taskNeeds[task];
@@ -126,7 +127,7 @@ function resourceCandidate(person, { id, cell, task, type, firstAt, event, disco
   const expected = task === "rest" ? 30 : task === "drink" ? 24 : 12;
   const efficacy = Math.min(1, Math.min(100 - body[need], learned?.estimate ?? expected) / 40);
   const steps = (corrective ? walkingDistance : distance)(pos, cell);
-  const feasibility = local.has(id) ? 1 : status === "available" ? .75 : .30;
+  const feasibility = local.has(id) ? 1 : status === "available" ? .75 : inferredFeasibility ?? .30;
   const route = memory.routes[id];
   const effort = Math.max(steps, route?.from === pos ? route.distance ?? route.steps : 0);
   const ease = 1 / (1 + effort / (4 * capacity(body)));
@@ -138,7 +139,7 @@ function resourceCandidate(person, { id, cell, task, type, firstAt, event, disco
       degree: degree(body[need]), factors: { urgency, efficacy, feasibility, ease } } };
 }
 
-export function candidates(person, local, time, corrective = false) {
+export function candidates(person, local, time, corrective = false, extension) {
   const { pos, body, memory, portion } = person;
   const ground = groundAt(pos);
   const critical = vitalCritical(body);
@@ -154,6 +155,15 @@ export function candidates(person, local, time, corrective = false) {
     new Set([portion.source]), corrective));
 
   const usable = list.filter(Boolean);
+  extension?.knownOptions(person, local, (known) => {
+    const item = resourceCandidate(person, known, local, corrective);
+    if (item) {
+      const existing = usable.findIndex((entry) => entry.target === item.target);
+      if (existing < 0) usable.push(item);
+      else usable[existing] = item;
+    }
+    return item;
+  });
   const search = (critical.length ? critical : P01.needs)
     .filter((need) => !usable.some((item) => item.need === need))
     .sort((a, b) => body[a] - body[b])[0];
@@ -169,14 +179,17 @@ export function candidates(person, local, time, corrective = false) {
         factors: { urgency, efficacy, feasibility, ease }, unknownEdges: route.unknown } });
   }
   const eligible = critical.length ? usable.filter((item) => critical.includes(item.need)) : usable;
+  if (!critical.length && extension) eligible.push(...extension.candidates(person, time));
+  extension?.adjust(person, eligible);
   return eligible.length ? eligible : [{ task: "wait", need: search ?? critical[0] ?? "curiosity",
     target: null, cell: pos, score: 0, evidence: { knowledge: "aucune option connue" } }];
 }
 
-const same = (left, right) => left?.task === right.task && left?.target === right.target && left.cell === right.cell;
+const same = (left, right) => left?.task === right.task && left?.target === right.target &&
+  left.cell === right.cell && left.evidence?.social?.key === right.evidence?.social?.key;
 
-export function choose(person, local, time, random, corrective = false) {
-  const list = candidates(person, local, time, corrective);
+export function choose(person, local, time, random, corrective = false, extension) {
+  const list = candidates(person, local, time, corrective, extension);
   const active = person.intention;
   const critical = vitalCritical(person.body);
   const goalValid = active && (!critical.length || critical.includes(active.need));
@@ -187,14 +200,15 @@ export function choose(person, local, time, random, corrective = false) {
     if (frontier) list.push({ ...frontier, cell: active.cell,
       score: frontier.score - 2, evidence: active.evidence });
   }
-  const rank = (item) => item.score + (goalValid && same(active, item) ? P01.stability : 0);
+  const stability = extension?.stability(person, active) ?? P01.stability;
+  const rank = (item) => item.score + (goalValid && same(active, item) ? stability : 0);
   const maximum = Math.max(...list.map(rank));
   const tied = list.filter((item) => Math.abs(rank(item) - maximum) < 1e-10);
   if (goalValid && tied.some((item) => same(active, item))) return null;
   const picked = tied.length > 1 ? tied[Math.floor(random() * tied.length)] : tied[0];
-  return { ...picked, cause: critical.length ? "privation-critique" :
+  return { ...picked, cause: critical.length ? "privation-critique" : picked.evidence.social ? picked.evidence.social.motive :
     picked.task === "explore" ? "exploration" : "pertinence",
-    evidence: { ...picked.evidence, alternatives: list.length, stability: goalValid ? P01.stability : 0 } };
+    evidence: { ...picked.evidence, alternatives: list.length, stability: goalValid ? stability : 0 } };
 }
 
 export function reasonOf(person) {

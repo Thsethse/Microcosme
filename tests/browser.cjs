@@ -219,6 +219,7 @@ const path = require("node:path");
         await verifyR02(browser, "http://127.0.0.1:" + server.address().port);
         await verifyMP05(browser, "http://127.0.0.1:" + server.address().port);
         await verifyMP06(browser, "http://127.0.0.1:" + server.address().port);
+        await require("./mp07-browser.cjs")(browser, "http://127.0.0.1:" + server.address().port);
         console.log(
           type.name() +
             ": interface tactile sous /Microcosme/, champ disparu, inspecteur sans mutation, mémoire restaurée, hors ligne et non-régression OK",

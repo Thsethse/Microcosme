@@ -5,6 +5,7 @@ export const experienceTypes = ["experiment", "confirmation"];
 
 export function rememberMilestone(actor, event) {
   const { type, facts } = event;
+  if (facts.task === "social") return;
   const reuse = type === "decision" && facts.evidence?.effect;
   const importantOutcome = type === "outcome" && (facts.status === "failed" ||
     facts.status === "completed" && !["explore", "wait"].includes(facts.task));

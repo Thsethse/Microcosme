@@ -1,0 +1,2381 @@
+{
+  "experiment": "E01",
+  "profile": "P01-S",
+  "walkingMinutesPerCell": 5,
+  "environment": "Node v24.22.3 · linux x64",
+  "runs": [
+    {
+      "seed": 1984,
+      "territory": "Forêt des Sources",
+      "site": "lisiere",
+      "anchor": {
+        "space": "surface",
+        "x": 34,
+        "y": 32
+      },
+      "started": 480,
+      "interventions": [],
+      "founders": 6,
+      "days": 7,
+      "initialSha256": "9a80ba8a48715d2926866d0b3f09c99e3a9a0acfc745cde977e3de430f3eef48",
+      "finalSha256": "5d4f137765d44b8ee12f85db80986d4a483837c4140f036e623c695f57e10150",
+      "resumedFromMinute": 41,
+      "exactReplay": true,
+      "requests": {
+        "contact": 22,
+        "communication": 15,
+        "company": 35,
+        "help": 5
+      },
+      "outcomes": {
+        "contact": {
+          "completed": 15,
+          "failed": 7
+        },
+        "communication": {
+          "completed": 4,
+          "failed": 11
+        },
+        "company": {
+          "completed": 12,
+          "failed": 23
+        },
+        "help": {
+          "completed": 2,
+          "failed": 3
+        }
+      },
+      "answers": {
+        "accepted": 33
+      },
+      "unobservedRequests": [
+        "solicitation",
+        "share"
+      ],
+      "transmissions": 0,
+      "directReuse": 0,
+      "decisionsWithPast": 138,
+      "firstPastDecision": {
+        "event": {
+          "id": 89,
+          "at": 497,
+          "type": "decision",
+          "actor": "00000000000000000000000000000003",
+          "target": "00000000000000000000000000000004",
+          "facts": {
+            "task": "social",
+            "need": "company",
+            "cell": 970,
+            "score": 64,
+            "cause": "répondre à une sollicitation",
+            "evidence": {
+              "knowledge": "sollicitation entendue",
+              "social": {
+                "kind": "contact",
+                "peer": "00000000000000000000000000000004",
+                "cell": 970,
+                "motive": "répondre à une sollicitation",
+                "episode": 69,
+                "benefit": null,
+                "answer": "accepted",
+                "key": "answer:69"
+              },
+              "influences": {
+                "disposition": {
+                  "value": -3,
+                  "event": null
+                },
+                "relation": {
+                  "value": 3,
+                  "event": 19
+                },
+                "strategie": {
+                  "value": -1,
+                  "event": 83
+                }
+              },
+              "alternatives": 12,
+              "stability": 0
+            }
+          }
+        },
+        "prior": [
+          83
+        ]
+      },
+      "firstContact": [
+        {
+          "id": 51,
+          "at": 487,
+          "type": "social-request",
+          "actor": "00000000000000000000000000000004",
+          "target": "00000000000000000000000000000001",
+          "because": 46,
+          "facts": {
+            "kind": "contact",
+            "motive": "faire connaissance",
+            "content": {},
+            "cell": 970,
+            "recipientCell": 1018
+          }
+        },
+        {
+          "id": 56,
+          "at": 489,
+          "type": "social-response",
+          "actor": "00000000000000000000000000000001",
+          "target": "00000000000000000000000000000004",
+          "because": 51,
+          "facts": {
+            "kind": "contact",
+            "episode": 51,
+            "answer": "accepted"
+          }
+        },
+        {
+          "id": 59,
+          "at": 489,
+          "type": "social-execution",
+          "actor": "00000000000000000000000000000004",
+          "target": "00000000000000000000000000000001",
+          "because": 51,
+          "facts": {
+            "kind": "contact",
+            "episode": 51,
+            "cell": 970
+          }
+        },
+        {
+          "id": 60,
+          "at": 490,
+          "type": "social-result",
+          "actor": "00000000000000000000000000000004",
+          "target": "00000000000000000000000000000001",
+          "because": 51,
+          "facts": {
+            "kind": "contact",
+            "episode": 51,
+            "status": "completed",
+            "outcome": "Contact établi",
+            "effect": null,
+            "response": "accepted",
+            "cell": 970,
+            "recipientCell": 1018,
+            "roles": {
+              "initiator": "00000000000000000000000000000004",
+              "recipient": "00000000000000000000000000000001",
+              "beneficiary": null
+            },
+            "duration": 3
+          }
+        }
+      ],
+      "firstCompany": [
+        {
+          "id": 180,
+          "at": 515,
+          "type": "social-request",
+          "actor": "00000000000000000000000000000005",
+          "target": "00000000000000000000000000000004",
+          "because": 173,
+          "facts": {
+            "kind": "company",
+            "motive": "chercher de la compagnie",
+            "content": {
+              "destination": 922
+            },
+            "cell": 970,
+            "recipientCell": 970
+          }
+        },
+        {
+          "id": 199,
+          "at": 521,
+          "type": "social-response",
+          "actor": "00000000000000000000000000000004",
+          "target": "00000000000000000000000000000005",
+          "because": 180,
+          "facts": {
+            "kind": "company",
+            "episode": 180,
+            "answer": "accepted"
+          }
+        },
+        {
+          "id": 200,
+          "at": 521,
+          "type": "social-execution",
+          "actor": "00000000000000000000000000000005",
+          "target": "00000000000000000000000000000004",
+          "because": 180,
+          "facts": {
+            "kind": "company",
+            "episode": 180,
+            "cell": 970
+          }
+        },
+        {
+          "id": 201,
+          "at": 528,
+          "type": "social-result",
+          "actor": "00000000000000000000000000000005",
+          "target": "00000000000000000000000000000004",
+          "because": 180,
+          "facts": {
+            "kind": "company",
+            "episode": 180,
+            "status": "completed",
+            "outcome": "Trajet commun effectué",
+            "effect": {
+              "type": "trajet",
+              "steps": 2
+            },
+            "response": "accepted",
+            "cell": 922,
+            "recipientCell": 922,
+            "roles": {
+              "initiator": "00000000000000000000000000000005",
+              "recipient": "00000000000000000000000000000004",
+              "beneficiary": null
+            },
+            "duration": 13
+          }
+        }
+      ],
+      "firstEffectiveAid": [
+        {
+          "id": 1115,
+          "at": 2192,
+          "type": "social-request",
+          "actor": "00000000000000000000000000000002",
+          "target": "00000000000000000000000000000006",
+          "because": 1114,
+          "facts": {
+            "kind": "help",
+            "motive": "accompagner vers un lieu observé",
+            "content": {
+              "destination": 1179,
+              "resource": "arbuste-gue-1",
+              "observed": 917,
+              "need": "food"
+            },
+            "cell": 1178,
+            "recipientCell": 1178
+          }
+        },
+        {
+          "id": 1122,
+          "at": 2197,
+          "type": "social-response",
+          "actor": "00000000000000000000000000000006",
+          "target": "00000000000000000000000000000002",
+          "because": 1115,
+          "facts": {
+            "kind": "help",
+            "episode": 1115,
+            "answer": "accepted"
+          }
+        },
+        {
+          "id": 1123,
+          "at": 2197,
+          "type": "social-execution",
+          "actor": "00000000000000000000000000000002",
+          "target": "00000000000000000000000000000006",
+          "because": 1115,
+          "facts": {
+            "kind": "help",
+            "episode": 1115,
+            "cell": 1178
+          }
+        },
+        {
+          "id": 1124,
+          "at": 2205,
+          "type": "social-result",
+          "actor": "00000000000000000000000000000002",
+          "target": "00000000000000000000000000000006",
+          "because": 1115,
+          "facts": {
+            "kind": "help",
+            "episode": 1115,
+            "status": "completed",
+            "outcome": "Lieu utile atteint ensemble",
+            "effect": {
+              "type": "accès",
+              "need": "food",
+              "beneficiary": "00000000000000000000000000000006",
+              "resource": "arbuste-gue-1",
+              "steps": 3
+            },
+            "response": "accepted",
+            "cell": 1179,
+            "recipientCell": 1179,
+            "roles": {
+              "initiator": "00000000000000000000000000000002",
+              "recipient": "00000000000000000000000000000006",
+              "beneficiary": "00000000000000000000000000000006"
+            },
+            "duration": 13
+          }
+        }
+      ],
+      "effectiveAid": 2,
+      "life": [
+        {
+          "id": "00000000000000000000000000000001",
+          "name": "Alix",
+          "initialDispositions": {
+            "curiosity": 22,
+            "sociability": 51,
+            "prudence": 25,
+            "altruism": 46,
+            "perseverance": 48
+          },
+          "finalDispositions": {
+            "curiosity": 22,
+            "sociability": 51,
+            "prudence": 25,
+            "altruism": 46,
+            "perseverance": 48
+          },
+          "decisions": {
+            "social": 19,
+            "explore": 398,
+            "rest": 38,
+            "drink": 19,
+            "eat": 17
+          },
+          "distanceCells": 1001.6295,
+          "lastCell": 1164,
+          "death": null,
+          "relationships": 5,
+          "relationshipChanges": {
+            "02": [
+              6,
+              0,
+              0,
+              0
+            ],
+            "03": [
+              6,
+              0,
+              0,
+              0
+            ],
+            "04": [
+              6,
+              0,
+              0,
+              0
+            ],
+            "05": [
+              7,
+              0,
+              2,
+              0
+            ],
+            "06": [
+              9,
+              0,
+              8,
+              0
+            ]
+          }
+        },
+        {
+          "id": "00000000000000000000000000000002",
+          "name": "Aube",
+          "initialDispositions": {
+            "curiosity": 30,
+            "sociability": 63,
+            "prudence": 62,
+            "altruism": 56,
+            "perseverance": 57
+          },
+          "finalDispositions": {
+            "curiosity": 30,
+            "sociability": 63,
+            "prudence": 61,
+            "altruism": 57,
+            "perseverance": 57
+          },
+          "decisions": {
+            "social": 24,
+            "explore": 364,
+            "rest": 34,
+            "drink": 18,
+            "eat": 15
+          },
+          "distanceCells": 1002.3452,
+          "lastCell": 935,
+          "death": null,
+          "relationships": 5,
+          "relationshipChanges": {
+            "01": [
+              6,
+              0,
+              0,
+              0
+            ],
+            "03": [
+              9,
+              0,
+              4,
+              0
+            ],
+            "04": [
+              6,
+              0,
+              0,
+              0
+            ],
+            "05": [
+              7,
+              0,
+              2,
+              0
+            ],
+            "06": [
+              12,
+              5,
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "id": "00000000000000000000000000000003",
+          "name": "Basile",
+          "initialDispositions": {
+            "curiosity": 28,
+            "sociability": 35,
+            "prudence": 79,
+            "altruism": 7,
+            "perseverance": 63
+          },
+          "finalDispositions": {
+            "curiosity": 28,
+            "sociability": 35,
+            "prudence": 79,
+            "altruism": 7,
+            "perseverance": 63
+          },
+          "decisions": {
+            "social": 13,
+            "explore": 445,
+            "rest": 34,
+            "drink": 18,
+            "eat": 15
+          },
+          "distanceCells": 1023.2325,
+          "lastCell": 849,
+          "death": null,
+          "relationships": 5,
+          "relationshipChanges": {
+            "01": [
+              6,
+              0,
+              0,
+              0
+            ],
+            "02": [
+              9,
+              0,
+              4,
+              0
+            ],
+            "04": [
+              7,
+              0,
+              0,
+              0
+            ],
+            "05": [
+              5,
+              0,
+              0,
+              0
+            ],
+            "06": [
+              6,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "00000000000000000000000000000004",
+          "name": "Céleste",
+          "initialDispositions": {
+            "curiosity": 83,
+            "sociability": 71,
+            "prudence": 35,
+            "altruism": 42,
+            "perseverance": 62
+          },
+          "finalDispositions": {
+            "curiosity": 83,
+            "sociability": 71,
+            "prudence": 35,
+            "altruism": 42,
+            "perseverance": 62
+          },
+          "decisions": {
+            "social": 24,
+            "explore": 366,
+            "rest": 32,
+            "drink": 19,
+            "eat": 15
+          },
+          "distanceCells": 975.0732,
+          "lastCell": 249,
+          "death": null,
+          "relationships": 5,
+          "relationshipChanges": {
+            "01": [
+              6,
+              0,
+              0,
+              0
+            ],
+            "02": [
+              7,
+              0,
+              0,
+              0
+            ],
+            "03": [
+              7,
+              0,
+              0,
+              0
+            ],
+            "05": [
+              8,
+              0,
+              2,
+              0
+            ],
+            "06": [
+              8,
+              0,
+              4,
+              0
+            ]
+          }
+        },
+        {
+          "id": "00000000000000000000000000000005",
+          "name": "Dorian",
+          "initialDispositions": {
+            "curiosity": 77,
+            "sociability": 88,
+            "prudence": 69,
+            "altruism": 56,
+            "perseverance": 21
+          },
+          "finalDispositions": {
+            "curiosity": 77,
+            "sociability": 88,
+            "prudence": 69,
+            "altruism": 56,
+            "perseverance": 21
+          },
+          "decisions": {
+            "social": 29,
+            "explore": 390,
+            "rest": 44,
+            "drink": 18,
+            "eat": 16
+          },
+          "distanceCells": 967.333,
+          "lastCell": 1176,
+          "death": null,
+          "relationships": 5,
+          "relationshipChanges": {
+            "01": [
+              7,
+              0,
+              2,
+              0
+            ],
+            "02": [
+              8,
+              0,
+              4,
+              0
+            ],
+            "03": [
+              6,
+              0,
+              0,
+              0
+            ],
+            "04": [
+              8,
+              0,
+              2,
+              0
+            ],
+            "06": [
+              6,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "00000000000000000000000000000006",
+          "name": "Éloïse",
+          "initialDispositions": {
+            "curiosity": 48,
+            "sociability": 61,
+            "prudence": 41,
+            "altruism": 45,
+            "perseverance": 75
+          },
+          "finalDispositions": {
+            "curiosity": 48,
+            "sociability": 61,
+            "prudence": 40,
+            "altruism": 46,
+            "perseverance": 75
+          },
+          "decisions": {
+            "social": 26,
+            "explore": 363,
+            "rest": 30,
+            "drink": 18,
+            "eat": 16
+          },
+          "distanceCells": 997.2447,
+          "lastCell": 1256,
+          "death": null,
+          "relationships": 5,
+          "relationshipChanges": {
+            "01": [
+              9,
+              0,
+              8,
+              0
+            ],
+            "02": [
+              11,
+              5,
+              0,
+              0
+            ],
+            "03": [
+              6,
+              0,
+              0,
+              0
+            ],
+            "04": [
+              8,
+              0,
+              4,
+              0
+            ],
+            "05": [
+              7,
+              0,
+              2,
+              0
+            ]
+          }
+        }
+      ],
+      "memories": [
+        {
+          "day": 1,
+          "bytes": 353663,
+          "perPerson": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "day": 2,
+          "bytes": 488238,
+          "perPerson": [
+            0,
+            2,
+            0,
+            1,
+            0,
+            2
+          ]
+        },
+        {
+          "day": 3,
+          "bytes": 580664,
+          "perPerson": [
+            0,
+            2,
+            0,
+            1,
+            0,
+            2
+          ]
+        },
+        {
+          "day": 4,
+          "bytes": 626580,
+          "perPerson": [
+            0,
+            2,
+            0,
+            1,
+            0,
+            2
+          ]
+        },
+        {
+          "day": 5,
+          "bytes": 674872,
+          "perPerson": [
+            0,
+            2,
+            0,
+            1,
+            0,
+            2
+          ]
+        },
+        {
+          "day": 6,
+          "bytes": 704054,
+          "perPerson": [
+            0,
+            2,
+            0,
+            1,
+            0,
+            2
+          ]
+        },
+        {
+          "day": 7,
+          "bytes": 733099,
+          "perPerson": [
+            1,
+            2,
+            0,
+            1,
+            0,
+            3
+          ]
+        }
+      ],
+      "memoryWatch": false,
+      "perf": {
+        "n": 10080,
+        "medianMs": 0.1468,
+        "p95Ms": 0.6927,
+        "maxMs": 37.862
+      }
+    },
+    {
+      "seed": 17,
+      "territory": "Forêt des Sources",
+      "site": "lisiere",
+      "anchor": {
+        "space": "surface",
+        "x": 34,
+        "y": 32
+      },
+      "started": 480,
+      "interventions": [],
+      "founders": 6,
+      "days": 7,
+      "initialSha256": "4d1576b2ee90852a6f55dcf677bb5d9e15d4a6c8a9bf35a468a9b64f3a958d5a",
+      "finalSha256": "a56b328416a0e81df0504dd4c3b4bb33e2894b38ebbde43c9b6d484a3e3da262",
+      "resumedFromMinute": 4596,
+      "exactReplay": true,
+      "requests": {
+        "contact": 21,
+        "company": 10,
+        "communication": 23,
+        "help": 1
+      },
+      "outcomes": {
+        "contact": {
+          "failed": 11,
+          "completed": 10
+        },
+        "company": {
+          "failed": 7,
+          "completed": 2,
+          "refused": 1
+        },
+        "communication": {
+          "failed": 11,
+          "completed": 12
+        },
+        "help": {
+          "completed": 1
+        }
+      },
+      "answers": {
+        "accepted": 25,
+        "refused": 1
+      },
+      "unobservedRequests": [
+        "solicitation",
+        "share"
+      ],
+      "transmissions": 2,
+      "directReuse": 0,
+      "decisionsWithPast": 57,
+      "firstTransmission": {
+        "id": 2717,
+        "at": 5072,
+        "type": "social-transmission",
+        "actor": "00000000000000000000000000000004",
+        "target": "00000000000000000000000000000005",
+        "because": 2704,
+        "facts": {
+          "kind": "communication",
+          "episode": 2704,
+          "resource": "arbuste-lisiere-2",
+          "cell": 1118,
+          "type": "shrub",
+          "observed": 562,
+          "origin": "perception",
+          "observedAt": 5037
+        }
+      },
+      "firstPastDecision": {
+        "event": {
+          "id": 56,
+          "at": 492,
+          "type": "decision",
+          "actor": "00000000000000000000000000000002",
+          "target": "00000000000000000000000000000006",
+          "facts": {
+            "task": "social",
+            "need": "company",
+            "cell": 970,
+            "score": 66.6,
+            "cause": "répondre à une sollicitation",
+            "evidence": {
+              "knowledge": "sollicitation entendue",
+              "social": {
+                "kind": "contact",
+                "peer": "00000000000000000000000000000006",
+                "cell": 970,
+                "motive": "répondre à une sollicitation",
+                "episode": 51,
+                "benefit": null,
+                "answer": "accepted",
+                "key": "answer:51"
+              },
+              "influences": {
+                "disposition": {
+                  "value": -0.4,
+                  "event": null
+                },
+                "relation": {
+                  "value": 3,
+                  "event": 14
+                },
+                "strategie": {
+                  "value": -1,
+                  "event": 52
+                }
+              },
+              "alternatives": 12,
+              "stability": 0
+            }
+          }
+        },
+        "prior": [
+          52
+        ]
+      },
+      "firstContact": [
+        {
+          "id": 51,
+          "at": 487,
+          "type": "social-request",
+          "actor": "00000000000000000000000000000006",
+          "target": "00000000000000000000000000000002",
+          "because": 48,
+          "facts": {
+            "kind": "contact",
+            "motive": "faire connaissance",
+            "content": {},
+            "cell": 971,
+            "recipientCell": 970
+          }
+        },
+        {
+          "id": 58,
+          "at": 493,
+          "type": "social-response",
+          "actor": "00000000000000000000000000000002",
+          "target": "00000000000000000000000000000006",
+          "because": 51,
+          "facts": {
+            "kind": "contact",
+            "episode": 51,
+            "answer": "accepted"
+          }
+        },
+        {
+          "id": 61,
+          "at": 493,
+          "type": "social-execution",
+          "actor": "00000000000000000000000000000006",
+          "target": "00000000000000000000000000000002",
+          "because": 51,
+          "facts": {
+            "kind": "contact",
+            "episode": 51,
+            "cell": 971
+          }
+        },
+        {
+          "id": 63,
+          "at": 494,
+          "type": "social-result",
+          "actor": "00000000000000000000000000000006",
+          "target": "00000000000000000000000000000002",
+          "because": 51,
+          "facts": {
+            "kind": "contact",
+            "episode": 51,
+            "status": "completed",
+            "outcome": "Contact établi",
+            "effect": null,
+            "response": "accepted",
+            "cell": 971,
+            "recipientCell": 970,
+            "roles": {
+              "initiator": "00000000000000000000000000000006",
+              "recipient": "00000000000000000000000000000002",
+              "beneficiary": null
+            },
+            "duration": 7
+          }
+        }
+      ],
+      "firstCompany": [
+        {
+          "id": 2723,
+          "at": 5074,
+          "type": "social-request",
+          "actor": "00000000000000000000000000000005",
+          "target": "00000000000000000000000000000004",
+          "because": 2722,
+          "facts": {
+            "kind": "company",
+            "motive": "chercher de la compagnie",
+            "content": {
+              "destination": 1218
+            },
+            "cell": 1266,
+            "recipientCell": 1266
+          }
+        },
+        {
+          "id": 2730,
+          "at": 5076,
+          "type": "social-response",
+          "actor": "00000000000000000000000000000004",
+          "target": "00000000000000000000000000000005",
+          "because": 2723,
+          "facts": {
+            "kind": "company",
+            "episode": 2723,
+            "answer": "accepted"
+          }
+        },
+        {
+          "id": 2731,
+          "at": 5076,
+          "type": "social-execution",
+          "actor": "00000000000000000000000000000005",
+          "target": "00000000000000000000000000000004",
+          "because": 2723,
+          "facts": {
+            "kind": "company",
+            "episode": 2723,
+            "cell": 1266
+          }
+        },
+        {
+          "id": 2734,
+          "at": 5084,
+          "type": "social-result",
+          "actor": "00000000000000000000000000000005",
+          "target": "00000000000000000000000000000004",
+          "because": 2723,
+          "facts": {
+            "kind": "company",
+            "episode": 2723,
+            "status": "completed",
+            "outcome": "Trajet commun effectué",
+            "effect": {
+              "type": "trajet",
+              "steps": 2
+            },
+            "response": "accepted",
+            "cell": 1218,
+            "recipientCell": 1218,
+            "roles": {
+              "initiator": "00000000000000000000000000000005",
+              "recipient": "00000000000000000000000000000004",
+              "beneficiary": null
+            },
+            "duration": 10
+          }
+        }
+      ],
+      "firstEffectiveAid": [
+        {
+          "id": 6230,
+          "at": 9676,
+          "type": "social-request",
+          "actor": "00000000000000000000000000000003",
+          "target": "00000000000000000000000000000004",
+          "because": 6229,
+          "facts": {
+            "kind": "help",
+            "motive": "accompagner vers un lieu observé",
+            "content": {
+              "destination": 1175,
+              "resource": "arbuste-sentier-2",
+              "observed": 794,
+              "need": "food"
+            },
+            "cell": 1178,
+            "recipientCell": 1178
+          }
+        },
+        {
+          "id": 6234,
+          "at": 9678,
+          "type": "social-response",
+          "actor": "00000000000000000000000000000004",
+          "target": "00000000000000000000000000000003",
+          "because": 6230,
+          "facts": {
+            "kind": "help",
+            "episode": 6230,
+            "answer": "accepted"
+          }
+        },
+        {
+          "id": 6235,
+          "at": 9678,
+          "type": "social-execution",
+          "actor": "00000000000000000000000000000003",
+          "target": "00000000000000000000000000000004",
+          "because": 6230,
+          "facts": {
+            "kind": "help",
+            "episode": 6230,
+            "cell": 1178
+          }
+        },
+        {
+          "id": 6247,
+          "at": 9697,
+          "type": "social-result",
+          "actor": "00000000000000000000000000000003",
+          "target": "00000000000000000000000000000004",
+          "because": 6230,
+          "facts": {
+            "kind": "help",
+            "episode": 6230,
+            "status": "completed",
+            "outcome": "Lieu utile atteint ensemble",
+            "effect": {
+              "type": "accès",
+              "need": "food",
+              "beneficiary": "00000000000000000000000000000004",
+              "resource": "arbuste-sentier-2",
+              "steps": 6
+            },
+            "response": "accepted",
+            "cell": 1175,
+            "recipientCell": 1175,
+            "roles": {
+              "initiator": "00000000000000000000000000000003",
+              "recipient": "00000000000000000000000000000004",
+              "beneficiary": "00000000000000000000000000000004"
+            },
+            "duration": 21
+          }
+        }
+      ],
+      "effectiveAid": 1,
+      "life": [
+        {
+          "id": "00000000000000000000000000000001",
+          "name": "Alix",
+          "initialDispositions": {
+            "curiosity": 71,
+            "sociability": 22,
+            "prudence": 37,
+            "altruism": 36,
+            "perseverance": 51
+          },
+          "finalDispositions": {
+            "curiosity": 71,
+            "sociability": 22,
+            "prudence": 37,
+            "altruism": 36,
+            "perseverance": 51
+          },
+          "decisions": {
+            "explore": 363,
+            "rest": 37,
+            "drink": 19,
+            "eat": 17,
+            "social": 17
+          },
+          "distanceCells": 996.4457,
+          "lastCell": 1371,
+          "death": null,
+          "relationships": 5,
+          "relationshipChanges": {
+            "02": [
+              10,
+              0,
+              0,
+              0
+            ],
+            "03": [
+              6,
+              0,
+              0,
+              0
+            ],
+            "04": [
+              9,
+              0,
+              0,
+              0
+            ],
+            "05": [
+              6,
+              0,
+              0,
+              0
+            ],
+            "06": [
+              6,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "00000000000000000000000000000002",
+          "name": "Aube",
+          "initialDispositions": {
+            "curiosity": 46,
+            "sociability": 48,
+            "prudence": 57,
+            "altruism": 34,
+            "perseverance": 74
+          },
+          "finalDispositions": {
+            "curiosity": 46,
+            "sociability": 48,
+            "prudence": 57,
+            "altruism": 34,
+            "perseverance": 74
+          },
+          "decisions": {
+            "social": 15,
+            "explore": 463,
+            "rest": 33,
+            "drink": 18,
+            "eat": 15
+          },
+          "distanceCells": 999.1615,
+          "lastCell": 1369,
+          "death": null,
+          "relationships": 5,
+          "relationshipChanges": {
+            "01": [
+              10,
+              0,
+              0,
+              0
+            ],
+            "03": [
+              7,
+              0,
+              0,
+              0
+            ],
+            "04": [
+              5,
+              0,
+              0,
+              0
+            ],
+            "05": [
+              7,
+              0,
+              2,
+              0
+            ],
+            "06": [
+              6,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "00000000000000000000000000000003",
+          "name": "Basile",
+          "initialDispositions": {
+            "curiosity": 38,
+            "sociability": 18,
+            "prudence": 43,
+            "altruism": 25,
+            "perseverance": 49
+          },
+          "finalDispositions": {
+            "curiosity": 38,
+            "sociability": 18,
+            "prudence": 43,
+            "altruism": 26,
+            "perseverance": 49
+          },
+          "decisions": {
+            "explore": 411,
+            "rest": 37,
+            "drink": 19,
+            "eat": 16,
+            "social": 10
+          },
+          "distanceCells": 1003.8183,
+          "lastCell": 847,
+          "death": null,
+          "relationships": 5,
+          "relationshipChanges": {
+            "01": [
+              6,
+              0,
+              0,
+              0
+            ],
+            "02": [
+              7,
+              0,
+              0,
+              0
+            ],
+            "04": [
+              9,
+              0,
+              0,
+              0
+            ],
+            "05": [
+              6,
+              0,
+              0,
+              0
+            ],
+            "06": [
+              8,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "00000000000000000000000000000004",
+          "name": "Céleste",
+          "initialDispositions": {
+            "curiosity": 77,
+            "sociability": 51,
+            "prudence": 39,
+            "altruism": 45,
+            "perseverance": 64
+          },
+          "finalDispositions": {
+            "curiosity": 77,
+            "sociability": 51,
+            "prudence": 38,
+            "altruism": 45,
+            "perseverance": 64
+          },
+          "decisions": {
+            "explore": 399,
+            "social": 23,
+            "rest": 33,
+            "drink": 19,
+            "eat": 17
+          },
+          "distanceCells": 978.5462,
+          "lastCell": 1431,
+          "death": null,
+          "relationships": 5,
+          "relationshipChanges": {
+            "01": [
+              9,
+              0,
+              0,
+              0
+            ],
+            "02": [
+              5,
+              0,
+              0,
+              0
+            ],
+            "03": [
+              9,
+              5,
+              0,
+              0
+            ],
+            "05": [
+              8,
+              0,
+              0,
+              0
+            ],
+            "06": [
+              5,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "00000000000000000000000000000005",
+          "name": "Dorian",
+          "initialDispositions": {
+            "curiosity": 59,
+            "sociability": 68,
+            "prudence": 74,
+            "altruism": 50,
+            "perseverance": 39
+          },
+          "finalDispositions": {
+            "curiosity": 59,
+            "sociability": 68,
+            "prudence": 74,
+            "altruism": 50,
+            "perseverance": 39
+          },
+          "decisions": {
+            "social": 16,
+            "explore": 477,
+            "rest": 41,
+            "drink": 18,
+            "eat": 15
+          },
+          "distanceCells": 986.664,
+          "lastCell": 890,
+          "death": null,
+          "relationships": 5,
+          "relationshipChanges": {
+            "01": [
+              6,
+              0,
+              0,
+              0
+            ],
+            "02": [
+              7,
+              0,
+              2,
+              0
+            ],
+            "03": [
+              6,
+              0,
+              0,
+              0
+            ],
+            "04": [
+              9,
+              0,
+              4,
+              0
+            ],
+            "06": [
+              6,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "00000000000000000000000000000006",
+          "name": "Éloïse",
+          "initialDispositions": {
+            "curiosity": 45,
+            "sociability": 40,
+            "prudence": 29,
+            "altruism": 39,
+            "perseverance": 31
+          },
+          "finalDispositions": {
+            "curiosity": 45,
+            "sociability": 40,
+            "prudence": 29,
+            "altruism": 39,
+            "perseverance": 31
+          },
+          "decisions": {
+            "social": 12,
+            "explore": 370,
+            "rest": 41,
+            "drink": 19,
+            "eat": 16
+          },
+          "distanceCells": 995.3452,
+          "lastCell": 972,
+          "death": null,
+          "relationships": 5,
+          "relationshipChanges": {
+            "01": [
+              6,
+              0,
+              0,
+              0
+            ],
+            "02": [
+              6,
+              0,
+              0,
+              0
+            ],
+            "03": [
+              7,
+              0,
+              0,
+              0
+            ],
+            "04": [
+              5,
+              0,
+              0,
+              0
+            ],
+            "05": [
+              7,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "memories": [
+        {
+          "day": 1,
+          "bytes": 336715,
+          "perPerson": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "day": 2,
+          "bytes": 487185,
+          "perPerson": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "day": 3,
+          "bytes": 563564,
+          "perPerson": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "day": 4,
+          "bytes": 621490,
+          "perPerson": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "day": 5,
+          "bytes": 653911,
+          "perPerson": [
+            1,
+            1,
+            0,
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "day": 6,
+          "bytes": 686191,
+          "perPerson": [
+            1,
+            1,
+            0,
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "day": 7,
+          "bytes": 711141,
+          "perPerson": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            0
+          ]
+        }
+      ],
+      "memoryWatch": false,
+      "perf": {
+        "n": 10080,
+        "medianMs": 0.1801,
+        "p95Ms": 0.6795,
+        "maxMs": 47.0371
+      }
+    },
+    {
+      "seed": 91,
+      "territory": "Forêt des Sources",
+      "site": "lisiere",
+      "anchor": {
+        "space": "surface",
+        "x": 34,
+        "y": 32
+      },
+      "started": 480,
+      "interventions": [],
+      "founders": 6,
+      "days": 7,
+      "initialSha256": "e424eaadcb5e3bc51ff4260055d715982ba9c5e20cd2774d294cdaf9c2780a62",
+      "finalSha256": "d11e7dbfc082b86b347aca592dd1fcba613ad3081bf9227c58a5cff95e119c64",
+      "resumedFromMinute": 45,
+      "exactReplay": true,
+      "requests": {
+        "contact": 33,
+        "company": 33,
+        "help": 5,
+        "communication": 14
+      },
+      "outcomes": {
+        "contact": {
+          "completed": 13,
+          "failed": 20
+        },
+        "company": {
+          "failed": 20,
+          "completed": 11,
+          "refused": 2
+        },
+        "help": {
+          "completed": 3,
+          "failed": 2
+        },
+        "communication": {
+          "failed": 9,
+          "completed": 5
+        }
+      },
+      "answers": {
+        "accepted": 32,
+        "refused": 2
+      },
+      "unobservedRequests": [
+        "solicitation",
+        "share"
+      ],
+      "transmissions": 1,
+      "directReuse": 0,
+      "decisionsWithPast": 131,
+      "firstTransmission": {
+        "id": 4130,
+        "at": 7105,
+        "type": "social-transmission",
+        "actor": "00000000000000000000000000000001",
+        "target": "00000000000000000000000000000002",
+        "because": 4123,
+        "facts": {
+          "kind": "communication",
+          "episode": 4123,
+          "resource": "source-gue",
+          "cell": 1178,
+          "type": "spring",
+          "observed": 1355,
+          "origin": "perception",
+          "observedAt": 7098
+        }
+      },
+      "firstPastDecision": {
+        "event": {
+          "id": 66,
+          "at": 492,
+          "type": "decision",
+          "actor": "00000000000000000000000000000006",
+          "target": "00000000000000000000000000000004",
+          "facts": {
+            "task": "social",
+            "need": "company",
+            "cell": 970,
+            "score": 58.6,
+            "cause": "faire connaissance",
+            "evidence": {
+              "knowledge": "personne perçue",
+              "social": {
+                "kind": "contact",
+                "peer": "00000000000000000000000000000004",
+                "cell": 970,
+                "motive": "faire connaissance",
+                "key": "contact:00000000000000000000000000000004"
+              },
+              "influences": {
+                "disposition": {
+                  "value": -1.4,
+                  "event": null
+                },
+                "relation": {
+                  "value": 3,
+                  "event": 41
+                },
+                "strategie": {
+                  "value": -1,
+                  "event": 64
+                }
+              },
+              "alternatives": 13,
+              "stability": 0
+            }
+          }
+        },
+        "prior": [
+          64
+        ]
+      },
+      "firstContact": [
+        {
+          "id": 51,
+          "at": 487,
+          "type": "social-request",
+          "actor": "00000000000000000000000000000005",
+          "target": "00000000000000000000000000000001",
+          "because": 47,
+          "facts": {
+            "kind": "contact",
+            "motive": "faire connaissance",
+            "content": {},
+            "cell": 970,
+            "recipientCell": 969
+          }
+        },
+        {
+          "id": 55,
+          "at": 489,
+          "type": "social-response",
+          "actor": "00000000000000000000000000000001",
+          "target": "00000000000000000000000000000005",
+          "because": 51,
+          "facts": {
+            "kind": "contact",
+            "episode": 51,
+            "answer": "accepted"
+          }
+        },
+        {
+          "id": 58,
+          "at": 489,
+          "type": "social-execution",
+          "actor": "00000000000000000000000000000005",
+          "target": "00000000000000000000000000000001",
+          "because": 51,
+          "facts": {
+            "kind": "contact",
+            "episode": 51,
+            "cell": 970
+          }
+        },
+        {
+          "id": 59,
+          "at": 490,
+          "type": "social-result",
+          "actor": "00000000000000000000000000000005",
+          "target": "00000000000000000000000000000001",
+          "because": 51,
+          "facts": {
+            "kind": "contact",
+            "episode": 51,
+            "status": "completed",
+            "outcome": "Contact établi",
+            "effect": null,
+            "response": "accepted",
+            "cell": 970,
+            "recipientCell": 969,
+            "roles": {
+              "initiator": "00000000000000000000000000000005",
+              "recipient": "00000000000000000000000000000001",
+              "beneficiary": null
+            },
+            "duration": 3
+          }
+        }
+      ],
+      "firstCompany": [
+        {
+          "id": 174,
+          "at": 523,
+          "type": "social-request",
+          "actor": "00000000000000000000000000000005",
+          "target": "00000000000000000000000000000001",
+          "because": 172,
+          "facts": {
+            "kind": "company",
+            "motive": "chercher de la compagnie",
+            "content": {
+              "destination": 922
+            },
+            "cell": 970,
+            "recipientCell": 970
+          }
+        },
+        {
+          "id": 177,
+          "at": 525,
+          "type": "social-response",
+          "actor": "00000000000000000000000000000001",
+          "target": "00000000000000000000000000000005",
+          "because": 174,
+          "facts": {
+            "kind": "company",
+            "episode": 174,
+            "answer": "accepted"
+          }
+        },
+        {
+          "id": 178,
+          "at": 525,
+          "type": "social-execution",
+          "actor": "00000000000000000000000000000005",
+          "target": "00000000000000000000000000000001",
+          "because": 174,
+          "facts": {
+            "kind": "company",
+            "episode": 174,
+            "cell": 970
+          }
+        },
+        {
+          "id": 184,
+          "at": 532,
+          "type": "social-result",
+          "actor": "00000000000000000000000000000005",
+          "target": "00000000000000000000000000000001",
+          "because": 174,
+          "facts": {
+            "kind": "company",
+            "episode": 174,
+            "status": "completed",
+            "outcome": "Trajet commun effectué",
+            "effect": {
+              "type": "trajet",
+              "steps": 2
+            },
+            "response": "accepted",
+            "cell": 922,
+            "recipientCell": 922,
+            "roles": {
+              "initiator": "00000000000000000000000000000005",
+              "recipient": "00000000000000000000000000000001",
+              "beneficiary": null
+            },
+            "duration": 9
+          }
+        }
+      ],
+      "firstEffectiveAid": [
+        {
+          "id": 823,
+          "at": 1696,
+          "type": "social-request",
+          "actor": "00000000000000000000000000000006",
+          "target": "00000000000000000000000000000004",
+          "because": 820,
+          "facts": {
+            "kind": "help",
+            "motive": "accompagner vers un lieu observé",
+            "content": {
+              "destination": 1179,
+              "resource": "arbuste-gue-1",
+              "observed": 373,
+              "need": "food"
+            },
+            "cell": 1178,
+            "recipientCell": 1178
+          }
+        },
+        {
+          "id": 829,
+          "at": 1700,
+          "type": "social-response",
+          "actor": "00000000000000000000000000000004",
+          "target": "00000000000000000000000000000006",
+          "because": 823,
+          "facts": {
+            "kind": "help",
+            "episode": 823,
+            "answer": "accepted"
+          }
+        },
+        {
+          "id": 830,
+          "at": 1700,
+          "type": "social-execution",
+          "actor": "00000000000000000000000000000006",
+          "target": "00000000000000000000000000000004",
+          "because": 823,
+          "facts": {
+            "kind": "help",
+            "episode": 823,
+            "cell": 1178
+          }
+        },
+        {
+          "id": 833,
+          "at": 1708,
+          "type": "social-result",
+          "actor": "00000000000000000000000000000006",
+          "target": "00000000000000000000000000000004",
+          "because": 823,
+          "facts": {
+            "kind": "help",
+            "episode": 823,
+            "status": "completed",
+            "outcome": "Lieu utile atteint ensemble",
+            "effect": {
+              "type": "accès",
+              "need": "food",
+              "beneficiary": "00000000000000000000000000000004",
+              "resource": "arbuste-gue-1",
+              "steps": 3
+            },
+            "response": "accepted",
+            "cell": 1179,
+            "recipientCell": 1179,
+            "roles": {
+              "initiator": "00000000000000000000000000000006",
+              "recipient": "00000000000000000000000000000004",
+              "beneficiary": "00000000000000000000000000000004"
+            },
+            "duration": 12
+          }
+        }
+      ],
+      "effectiveAid": 3,
+      "life": [
+        {
+          "id": "00000000000000000000000000000001",
+          "name": "Alix",
+          "initialDispositions": {
+            "curiosity": 55,
+            "sociability": 70,
+            "prudence": 92,
+            "altruism": 27,
+            "perseverance": 71
+          },
+          "finalDispositions": {
+            "curiosity": 55,
+            "sociability": 70,
+            "prudence": 91,
+            "altruism": 27,
+            "perseverance": 71
+          },
+          "decisions": {
+            "social": 30,
+            "explore": 443,
+            "rest": 33,
+            "drink": 18,
+            "eat": 15
+          },
+          "distanceCells": 985.7767,
+          "lastCell": 1061,
+          "death": null,
+          "relationships": 5,
+          "relationshipChanges": {
+            "02": [
+              13,
+              5,
+              0,
+              0
+            ],
+            "03": [
+              11,
+              0,
+              12,
+              1
+            ],
+            "04": [
+              7,
+              0,
+              2,
+              0
+            ],
+            "05": [
+              7,
+              0,
+              2,
+              0
+            ],
+            "06": [
+              6,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "00000000000000000000000000000002",
+          "name": "Aube",
+          "initialDispositions": {
+            "curiosity": 52,
+            "sociability": 21,
+            "prudence": 40,
+            "altruism": 22,
+            "perseverance": 87
+          },
+          "finalDispositions": {
+            "curiosity": 52,
+            "sociability": 21,
+            "prudence": 40,
+            "altruism": 23,
+            "perseverance": 87
+          },
+          "decisions": {
+            "explore": 424,
+            "rest": 28,
+            "drink": 18,
+            "eat": 15,
+            "social": 15
+          },
+          "distanceCells": 1002.2325,
+          "lastCell": 158,
+          "death": null,
+          "relationships": 5,
+          "relationshipChanges": {
+            "01": [
+              13,
+              0,
+              0,
+              0
+            ],
+            "03": [
+              6,
+              0,
+              0,
+              0
+            ],
+            "04": [
+              6,
+              0,
+              0,
+              0
+            ],
+            "05": [
+              5,
+              0,
+              0,
+              0
+            ],
+            "06": [
+              5,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "00000000000000000000000000000003",
+          "name": "Basile",
+          "initialDispositions": {
+            "curiosity": 43,
+            "sociability": 76,
+            "prudence": 64,
+            "altruism": 43,
+            "perseverance": 71
+          },
+          "finalDispositions": {
+            "curiosity": 43,
+            "sociability": 76,
+            "prudence": 64,
+            "altruism": 43,
+            "perseverance": 71
+          },
+          "decisions": {
+            "social": 36,
+            "explore": 362,
+            "rest": 33,
+            "drink": 18,
+            "eat": 15
+          },
+          "distanceCells": 992.0021,
+          "lastCell": 1229,
+          "death": null,
+          "relationships": 5,
+          "relationshipChanges": {
+            "01": [
+              8,
+              0,
+              4,
+              0
+            ],
+            "02": [
+              6,
+              0,
+              0,
+              0
+            ],
+            "04": [
+              8,
+              0,
+              4,
+              0
+            ],
+            "05": [
+              7,
+              0,
+              2,
+              0
+            ],
+            "06": [
+              8,
+              0,
+              2,
+              0
+            ]
+          }
+        },
+        {
+          "id": "00000000000000000000000000000004",
+          "name": "Céleste",
+          "initialDispositions": {
+            "curiosity": 43,
+            "sociability": 39,
+            "prudence": 58,
+            "altruism": 29,
+            "perseverance": 22
+          },
+          "finalDispositions": {
+            "curiosity": 43,
+            "sociability": 39,
+            "prudence": 56,
+            "altruism": 29,
+            "perseverance": 22
+          },
+          "decisions": {
+            "social": 14,
+            "explore": 381,
+            "rest": 43,
+            "drink": 18,
+            "eat": 15
+          },
+          "distanceCells": 1006.2031,
+          "lastCell": 1084,
+          "death": null,
+          "relationships": 5,
+          "relationshipChanges": {
+            "01": [
+              7,
+              0,
+              0,
+              0
+            ],
+            "02": [
+              6,
+              0,
+              0,
+              0
+            ],
+            "03": [
+              8,
+              0,
+              4,
+              0
+            ],
+            "05": [
+              6,
+              0,
+              0,
+              0
+            ],
+            "06": [
+              12,
+              10,
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "id": "00000000000000000000000000000005",
+          "name": "Dorian",
+          "initialDispositions": {
+            "curiosity": 33,
+            "sociability": 63,
+            "prudence": 29,
+            "altruism": 44,
+            "perseverance": 46
+          },
+          "finalDispositions": {
+            "curiosity": 33,
+            "sociability": 63,
+            "prudence": 29,
+            "altruism": 44,
+            "perseverance": 46
+          },
+          "decisions": {
+            "social": 22,
+            "explore": 329,
+            "rest": 39,
+            "drink": 20,
+            "eat": 17
+          },
+          "distanceCells": 992.6295,
+          "lastCell": 972,
+          "death": null,
+          "relationships": 5,
+          "relationshipChanges": {
+            "01": [
+              8,
+              0,
+              4,
+              0
+            ],
+            "02": [
+              5,
+              0,
+              0,
+              0
+            ],
+            "03": [
+              7,
+              0,
+              2,
+              0
+            ],
+            "04": [
+              6,
+              0,
+              0,
+              0
+            ],
+            "06": [
+              6,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "00000000000000000000000000000006",
+          "name": "Éloïse",
+          "initialDispositions": {
+            "curiosity": 31,
+            "sociability": 43,
+            "prudence": 70,
+            "altruism": 56,
+            "perseverance": 74
+          },
+          "finalDispositions": {
+            "curiosity": 31,
+            "sociability": 43,
+            "prudence": 70,
+            "altruism": 58,
+            "perseverance": 74
+          },
+          "decisions": {
+            "social": 21,
+            "explore": 392,
+            "rest": 33,
+            "drink": 17,
+            "eat": 18
+          },
+          "distanceCells": 1016.86,
+          "lastCell": 1247,
+          "death": null,
+          "relationships": 5,
+          "relationshipChanges": {
+            "01": [
+              6,
+              0,
+              0,
+              0
+            ],
+            "02": [
+              5,
+              0,
+              0,
+              0
+            ],
+            "03": [
+              7,
+              0,
+              0,
+              0
+            ],
+            "04": [
+              12,
+              0,
+              0,
+              0
+            ],
+            "05": [
+              5,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "memories": [
+        {
+          "day": 1,
+          "bytes": 337614,
+          "perPerson": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "day": 2,
+          "bytes": 462363,
+          "perPerson": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "day": 3,
+          "bytes": 576943,
+          "perPerson": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "day": 4,
+          "bytes": 622603,
+          "perPerson": [
+            2,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "day": 5,
+          "bytes": 664173,
+          "perPerson": [
+            3,
+            2,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "day": 6,
+          "bytes": 692977,
+          "perPerson": [
+            4,
+            2,
+            0,
+            2,
+            0,
+            2
+          ]
+        },
+        {
+          "day": 7,
+          "bytes": 725834,
+          "perPerson": [
+            4,
+            2,
+            0,
+            2,
+            0,
+            2
+          ]
+        }
+      ],
+      "memoryWatch": false,
+      "perf": {
+        "n": 10080,
+        "medianMs": 0.1574,
+        "p95Ms": 0.5932,
+        "maxMs": 35.1636
+      }
+    }
+  ]
+}
