@@ -86,3 +86,29 @@ Journal intime comme perspective subjective du patrimoine commun : visages des p
 
 [Document individuel](PRODUCTION_MP08.02-R01_JOURNAL.md)
 54 arbitrages cumulés. MP08.03 ouvert après relecture concordante.
+
+## MP08.03-R01 — Omniscience du joueur — 19/19 validés
+A01 — Accès aux informations significatives réellement produites et conservées ; aucune omniscience sur données inexistantes, oubliées ou jamais enregistrées.
+A02 — Trois niveaux GD04 : observer fait/intention, comprendre motivations/contexte, approfondir facteurs, connaissances, expériences et relations attestés ; profondeur de consultation, non pouvoirs à débloquer.
+A03 — Option B : explorer toutes les informations sémantiques pertinentes disponibles ; écarter A journal seul et C exposition brute des données techniques.
+A04 — Accès direct à une profondeur sans parcours séquentiel obligatoire.
+A05 — Six portes conceptuelles : identité (caractéristiques, dispositions, aptitudes), état (besoins, conditions), intentions (motivations, décisions, actions), savoirs (connaissances, apprentissages), vécu (expériences, souvenirs, événements), relations (connaissance des autres, familiarité, confiance, affinité, attachement). Pas six écrans imposés.
+A06 — Navigation sémantique vers éléments donnant sens, références réellement disponibles, aucune chaîne explicative artificielle.
+A07 — Formulations qualitatives compréhensibles selon mécanismes et seuils réellement définis ; aucune nouvelle aptitude biologique.
+A08 — Distinguer état présent et état au moment de décision passée ; aucune relation actuelle utilisée rétroactivement.
+A09 — Journal intime : perspective individuelle sur expériences, souvenirs, relations ; données existantes et patrimoine commun, aucun moteur supplémentaire de pensée/narration.
+A10 — Personnes dont connaissance, relation ou souvenir attesté ; véritables portraits privilégiés ; distinguer simple connaissance et expériences significatives.
+A11 — Option B : organisation par personnes complétée par chronologie personnelle ; écarter A chronologie seule et C messagerie simulant conversations ; inspiration ergonomique sans messages inventés.
+A12 — Asymétrie des vécus : événements connus, souvenirs conservés, importance et évolution relationnelle peuvent différer selon individu.
+A13 — Souvenir oublié non présenté comme actuel ; fait retrouvable dans patrimoine si conservé.
+A14 — Distinguer caractéristiques générales et facteurs effectivement mobilisés lors de décision ; générosité ne justifie pas toute action.
+A15 — Remonter décision vers motivations puis expériences/connaissances réellement contributives si données disponibles ; causalité précisée .05.
+A16 — Distinguer information connue, inconnue de l'habitant, non conservée, cause non établie ; aucune explication fictive.
+A17 — Consultation sans effet sur habitants, relations, connaissances ; préserver pause, suivi, restauration MP06 et consultation rapide .02.
+A18 — Option B : enrichir interfaces existantes par perspectives/liens contextuels ; écarter A interface par domaine et C refonte intégrale ; inspiration WhatsApp approfondie .06 puis éventuellement chantier appropriation.
+A19 — Preuves provisoires O01 trois profondeurs, O02 fidélité, O03 navigation, O04 présent/passé, O05 souvenirs par personne, O06 asymétrie, O07 mémoire/patrimoine, O08 absence causalité inventée, O09 lecture seule, O10 utilisabilité/compréhension iPad physique ; consolider CR03–06 et REC03.
+
+Remarques originales : Aucune.
+
+[Document individuel](PRODUCTION_MP08.03-R01_OMNISCIENCE.md)
+73 arbitrages cumulés. MP08.04 ouvert après relecture concordante.
