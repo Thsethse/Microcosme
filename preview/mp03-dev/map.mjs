@@ -49,7 +49,8 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
   function residentCamera(pos, zoom) {
     // At close range, frame the pawn's torso as well as its ground position.
     const scale = boundedZoom(zoom);
-    const lift = fullViewport ? 2 / (scale * aspect) : Math.max(0, (scale - 3) / 3) * 23 / 32;
+    const lift = fullViewport ? (view.clientWidth <= 630 ? -1 : 2) / (scale * aspect) :
+      Math.max(0, (scale - 3) / 3) * 23 / 32;
     return Camera.center(area, pos.x + .5, pos.y + .5 - lift, scale, minZoom, maxZoom, aspect);
   }
   function paintGround(ctx) {
@@ -234,14 +235,16 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
     new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect;
       if (!width || !height) return;
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      // World art is rasterized before compositing. Bound its backing store separately
+      // from the native-resolution HUD and keep the viewport's aspect ratio.
+      const dpr = Math.min(2, window.devicePixelRatio || 1, Math.sqrt(960_000 / (width * height)));
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       aspect = canvas.width / canvas.height;
       minZoom = Math.max(16 / area.width, 16 / (area.height * aspect));
       maxZoom = Math.min(6, 16 / (3.4 * aspect));
       const { x, y, width: oldWidth, height: oldHeight, zoom } = camera;
-      camera = following ? Camera.center(area, x + oldWidth / 2, y + oldHeight / 2, zoom, minZoom, maxZoom, aspect) : overview();
+      camera = following ? Camera.center(area, x + oldWidth / 2, y + oldHeight / 2, boundedZoom(zoom), minZoom, maxZoom, aspect) : overview();
       queue();
     }).observe(view);
   }

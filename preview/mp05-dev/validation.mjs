@@ -88,6 +88,20 @@ export function validateAutonomy(state, base, corrective = false) {
   const resource = (id) => typeof id === "string" && Object.hasOwn(state.resources, id);
   const ground = (id) => typeof id === "string" && /^sol:[0-9]+$/.test(id) && territory.passable(Number(id.slice(4)));
   const where = (id) => resource(id) || ground(id);
+  const milestone = (entry, id) => {
+    if (!event(entry) || !agrees(entry) || entry.actor !== id) return false;
+    const { type, target, facts } = entry;
+    switch (type) {
+      case "discovery": return resource(target) && state.resources[target].type === facts.type;
+      case "learning": return where(target) && P01.needs.includes(facts.need);
+      case "decision": return tasks.includes(facts.task) && needs.includes(facts.need) && eventId(facts.evidence?.effect);
+      case "outcome": return tasks.includes(facts.task) && text(facts.outcome) &&
+        (facts.status === "failed" || facts.status === "completed" && !["explore", "wait"].includes(facts.task));
+      case "terrain-revision": return target === territory.witness.id;
+      case "death": return target === null;
+      default: return false;
+    }
+  };
   const cellKey = (key) => String(Number(key)) === key && territory.inside(Number(key));
   const learned = (entry) => exact(entry, ["need", "estimate", "count", "firstAt", "at", "source", "origin", "result", "event"]) &&
     P01.needs.includes(entry.need) && number(entry.estimate, Number.MIN_VALUE, 100) &&
@@ -173,7 +187,7 @@ export function validateAutonomy(state, base, corrective = false) {
       !["", "water", "food", "water,food"].includes(actor.critical)) return false;
     const { death, portion, body, chronicle } = actor;
     if (chronicle !== undefined && (!corrective || !Array.isArray(chronicle) || chronicle.length > chronicleLimit ||
-      !chronicle.every((entry, i) => event(entry) && agrees(entry) && entry.actor === actor.id &&
+      !chronicle.every((entry, i) => milestone(entry, actor.id) &&
         (i === 0 || chronicle[i - 1].id < entry.id && chronicle[i - 1].at <= entry.at)))) return false;
     if (body.health > 0 ? death !== null : !exact(death, ["at", "event", "causes"]) ||
         !when(death.at) || !eventId(death.event) || !Object.keys(death.causes ?? {}).length ||

@@ -310,7 +310,7 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
   function updateSignal() {
     if (!signal) { badgeContent = false; return; }
     const critical = signal.signal?.type === "critical";
-    const action = !critical && signal.phase;
+    const action = signal.phase;
     const intention = !critical && signal.family;
     const result = critical ? { id: signal.signal.text, text: "! " + signal.signal.text } : signal.result;
     const outcome = $("signal-result");
@@ -390,7 +390,7 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
       ...(categories.ground ? ["Le repos lui permet de reprendre des forces."] : []),
       ...transitions.map((event) => `${moment(event.at)} · ${eventLabel(event)}`),
     ]);
-    const history = chronicle(person, current.autonomy.events);
+    const history = chronicle(person);
     entries("person-chronicle", history.length ? history.map(({ at, title, detail }) =>
       [moment(at), detail || title].join(" · ")) : ["Aucune expérience significative conservée dans cette chronique."]);
     showTopic("etat");

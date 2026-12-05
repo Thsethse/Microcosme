@@ -5,6 +5,7 @@ module.exports = async function verifyMP06(browser, origin, prefix = "/Microcosm
   const { snapshot } = await import("../preview/mp05-dev/story.mjs");
   const fixture = initial({ seed: 1984, site: "lisiere" });
   advance(fixture.world, 45);
+  fixture.world.state.people[5].body.water = 8;
   const raw = snapshot(fixture);
   const context = await browser.newContext({ viewport: { width: 1180, height: 820 }, hasTouch: true, deviceScaleFactor: 2 });
   const errors = [];
@@ -48,6 +49,8 @@ module.exports = async function verifyMP06(browser, origin, prefix = "/Microcosm
     assert.equal(await current(), raw);
     assert.equal(await strip().count(), 6);
     assert.equal((await observe()).following, null);
+    assert.match(await el("ambient-alert").textContent(), /Éloïse · soif critique/);
+    assert(await el("actor-signal").isHidden());
     assert.match(await el("clock").textContent(), /08 h 45 · Jour · Pause/);
     assert.match(await el("fog-key").textContent(), /cumulées/);
     await click("toggle-roster");
@@ -82,6 +85,24 @@ module.exports = async function verifyMP06(browser, origin, prefix = "/Microcosm
     const actor = await selected(pawn);
     await pawn.tap();
     assert.equal((await observe()).following, actor);
+    const beforePinch = (await observe()).camera.zoom;
+    await el("map").evaluate((map) => {
+      const r = map.getBoundingClientRect();
+      const pointer = (kind, id, x) => map.dispatchEvent(new PointerEvent(kind, {
+        pointerId: id, clientX: r.x + r.width * x, clientY: r.y + r.height * .6,
+        pointerType: "touch", bubbles: true,
+      }));
+      pointer("pointerdown", 1, .41);
+      pointer("pointerdown", 2, .59);
+      pointer("pointermove", 1, .34);
+      pointer("pointermove", 2, .66);
+      pointer("pointerup", 1, .34);
+      pointer("pointerup", 2, .66);
+    });
+    const afterPinch = await observe();
+    assert.equal(afterPinch.following, actor);
+    assert.equal(afterPinch.suspended, false);
+    assert(afterPinch.camera.zoom > beforePinch);
     const drag = () => el("map").evaluate((map) => {
       const r = map.getBoundingClientRect();
       const pointer = (kind, x) => map.dispatchEvent(new PointerEvent(kind, {
@@ -195,6 +216,43 @@ module.exports = async function verifyMP06(browser, origin, prefix = "/Microcosm
     assert.equal((await observe()).speed, 10);
     await click("speed");
     assert.equal((await observe()).speed, 1);
+
+    const canopy = initial();
+    advance(canopy.world, 1);
+    const hiddenActor = canopy.world.state.people[0];
+    hiddenActor.pos = 681; // Passable tile just behind the tree at (33, 27).
+    hiddenActor.intention = null;
+    const behindTree = snapshot(canopy);
+    await page.setViewportSize({ width: 1180, height: 820 });
+    await menu(true);
+    await el("import").setInputFiles({ name: "arbre.json", mimeType: "application/json", buffer: Buffer.from(behindTree) });
+    await page.waitForFunction(() => JSON.parse(MicrocosmeMesures.snapshot()).autonomy.actors[0].pos === 681);
+    assert.equal(await page.evaluate(() => MicrocosmeMesures.resources().clearedObjects), 0);
+    await strip().first().tap();
+    await page.waitForFunction(() => MicrocosmeMesures.resources().clearedObjects > 0);
+    assert.equal(await current(), behindTree);
+    await click("stop-follow");
+    await page.waitForFunction(() => MicrocosmeMesures.resources().clearedObjects === 0);
+    assert.equal(await current(), behindTree);
+
+    const drinking = initial();
+    const drinker = drinking.world.state.people[0];
+    drinker.pos = drinking.world.state.resources["source-lisiere"].cell;
+    drinker.body.water = 5;
+    advance(drinking.world, 1);
+    await menu(true);
+    await el("import").setInputFiles({ name: "boisson.json", mimeType: "application/json", buffer: Buffer.from(snapshot(drinking)) });
+    await page.waitForFunction(() => JSON.parse(MicrocosmeMesures.snapshot()).autonomy.actors[0].intention?.task === "drink");
+    await strip().first().tap();
+    await el("signal-progress").waitFor();
+    assert.match(await el("signal-execution").textContent(), /Boire/);
+    assert.equal(await el("signal-progress").evaluate((gauge) => gauge.max), 5);
+    assert.equal(await el("signal-progress").evaluate((gauge) => gauge.value), 0);
+    await click("play");
+    await page.waitForFunction(() => document.getElementById("signal-progress").value > 0);
+    await el("signal-result").getByText(/A bu de l’eau/).waitFor();
+    assert(await el("signal-progress").isHidden());
+    await click("play");
     assert.deepEqual(errors, []);
     console.log(`${browser.browserType().name()} ${browser.version()} MP06 · E01–E05, pause, ressources, brouillard et reprise · images ms ${JSON.stringify(profiles)}`);
   } finally {

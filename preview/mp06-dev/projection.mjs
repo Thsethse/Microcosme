@@ -148,19 +148,18 @@ function resultText(event) {
   if (task === "rest" && effect?.energy > 0) return `A repris des forces (+${precise(effect.energy)})`;
   if (status === "failed") return event.facts.outcome;
   if (status === "interrupted") return "A interrompu son action";
-  if (task === "drink" && effect?.water > 0) return `A étanché sa soif (+${precise(effect.water)})`;
+  if (task === "drink" && effect?.water > 0) return `A bu de l’eau (+${precise(effect.water)} en hydratation)`;
   if (task === "eat" && effect?.food > 0) return `A mangé un fruit (+${precise(effect.food)})`;
   return event.facts.outcome;
 }
 
-export function chronicle(person, events) {
+export function chronicle(person) {
   const lines = person.chronicle ?? [];
   return lines.slice().reverse().map((event) => ({
     id: event.id, title: eventLabel(event), at: event.at,
     detail: event.type === "discovery" ? elementName({ id: event.target, type: event.facts.type }) :
       event.type === "decision" ? intentionTitle(event.facts) :
       event.type === "outcome" ? resultText(event) : undefined,
-    original: event.because && events.find((entry) => entry.id === event.because)?.at,
   }));
 }
 

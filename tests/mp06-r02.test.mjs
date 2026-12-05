@@ -30,7 +30,7 @@ test("MP06-R02 T · phases cognitives et provenance, confirmation habituelle san
   advance(world, 1);
   const reports = () => events.filter((event) => event.actor === actor.id && event.target === spring.id);
   assert.deepEqual(reports().map(({ type }) => type), ["discovery", "decision", "outcome", "experiment", "learning"]);
-  assert.match(projection().result.text, /étanché sa soif \(\+40\)/);
+  assert.match(projection().result.text, /bu de l’eau \(\+40 en hydratation\)/);
   const learned = actor.memory.effects[spring.id].event;
   assert.equal(reports().at(-1).because, reports().find(({ type }) => type === "outcome").id);
   actor.body.water = 5;
@@ -40,7 +40,7 @@ test("MP06-R02 T · phases cognitives et provenance, confirmation habituelle san
   assert.equal(actor.memory.effects[spring.id].event, learned);
   assert.equal(actor.memory.effects[spring.id].count, 2);
   assert.equal(reports().filter(({ type }) => type === "learning").length, 1);
-  assert(chronicle(actor, world.autonomy.events).some(({ title }) => title.includes("guide sa décision")));
+  assert(chronicle(actor).some(({ title }) => title.includes("guide sa décision")));
 });
 
 test("MP06-R02 T · petites récupérations et clamp, aucun sommeil ou réveil ajouté", () => {
@@ -155,7 +155,7 @@ test("MP06-R02 R/V · observation en lecture seule et parité des quatre vitesse
           const person = world.state.people[tick % 6];
           for (const inspect of [() => explain(person, world, world.autonomy.events),
             () => perception(world, person), () => spatialKnowledge(world.state.people, person.id),
-            () => chronicle(person, world.autonomy.events)]) inspect();
+            () => chronicle(person)]) inspect();
         }
       }
       assert.equal(tick, length);
