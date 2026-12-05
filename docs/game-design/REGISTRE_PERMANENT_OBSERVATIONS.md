@@ -35,3 +35,7 @@ OBS07 : reportée au chantier artistique dédié, reprise lors de la planificati
 
 ## Retour physique MP06-R02
 Source originale : [recette](PRODUCTION_MP06_R02_RETOUR_RECETTE.md). Classification provisoire, sans clôture des observations : OBS01/02/03/06/15 progrès fonctionnels déclarés ; OBS04/05/11/12 compréhension et ergonomie encore insuffisantes ; OBS08 échec R13 ; OBS09 repos courts persistants malgré R14 réussi ; OBS13 effet fonctionnel à embellir ; OBS14 ×10 accessible, équivalence et QT06 non attestés ; OBS07/10 reportées. Alertes et sauvegarde non testées. Nouvelles pistes recueillies : accès au pourquoi par toucher intention, suppression information redondante, rythme joueur ×1/×2 jugé trop lent, chronique orientée joueur. Aucun arbitrage nouveau présumé validé.
+
+## Observation complémentaire MP06-R03.04
+Remarque originale : À mon avis pour le,temps;le;seule problème c’est la vitesse de marche d’un habitant. Qu’est ce qu’il fait en une heure. Combien de pas, quelle,distance il fait, combien d’interaction etc. C’est,surtout ça le problème. Sinon je valide
+Statut : recueillie. Rattachée au rythme joueur et à OBS03 (mobilité), sans présumer la cause. Diagnostic ciblé proposé avant arbitrage des paramètres ; aucune correction autorisée. Source : PRODUCTION_MP06_R03_04_TEMPORALITE.md.
