@@ -52,7 +52,7 @@ export function boot(genesis, options) {
 async function start(genesis, {
   database = "microcosme-mp04-r02", dateOf = legacyDate, speeds = [1, 4], stepMs = 600,
   saveEvery = 8, present, pose, paintGround, paintLighting, describe = legacyReadout,
-  createObservation, fullViewport, legacyCopiesForMenu = readLegacyCopies, schedule, speedLabel = (speed) => "Vitesse ×" + speed,
+  createObservation, fullViewport, legacyCopiesForMenu = readLegacyCopies, schedule, speedPreference, speedLabel = (speed) => "Vitesse ×" + speed,
   copyConfirmation = "Ouvrir cette copie dans le sanctuaire R02 ? Les sauvegardes R01 sont conservées.",
 } = {}) {
   const { candidatePoints, finishRitual, getPlace, importStory, incarnate, incarnationCells,
@@ -115,6 +115,7 @@ async function start(genesis, {
   observation = createObservation?.({
     map, drawings, refresh,
     getSession: () => session,
+    selectResident: select,
     enterScene() {
       if (scene || busy || displayBirth || !map.following) return false;
       const view = map.viewContext();
@@ -419,7 +420,13 @@ async function start(genesis, {
     displayCells = [];
     changes = saved = ticks = 0;
     writeWarning = false;
-    speed = 1;
+    speed = speeds[0];
+    if (speedPreference) {
+      try {
+        const stored = localStorage.getItem(speedPreference);
+        speed = speeds.find((value) => String(value) === stored) ?? speed;
+      } catch { /* The saved world can be resumed without browser preferences. */ }
+    }
     timing = undefined;
     selected = null;
     portrait?.replaceChildren();
@@ -550,6 +557,10 @@ async function start(genesis, {
     const running = Boolean(timer);
     if (running) pause();
     speed = speeds[(speeds.indexOf(speed) + 1) % speeds.length];
+    if (speedPreference) {
+      try { localStorage.setItem(speedPreference, String(speed)); }
+      catch { /* Keep the current selection when storage is unavailable. */ }
+    }
     if (running) run();
     else refresh();
   };

@@ -24,6 +24,19 @@ export function lightAt(minute) {
   return transition((hour - 6) / 2) * transition((21 - hour) / 3);
 }
 
+export function forestLighting(minute) {
+  const daylight = lightAt(minute);
+  const hour = minute % P01.minutesPerDay / 60;
+  const twilight = 4 * daylight * (1 - daylight);
+  const night = [26, 42, 75];
+  const glow = hour < 12 ? [155, 94, 59] : [131, 72, 81];
+  return {
+    color: night.map((channel, i) => Math.round(channel + twilight * (glow[i] - channel))),
+    opacity: .31 * (1 - daylight) + .05 * twilight,
+    minimap: .77 + .23 * daylight,
+  };
+}
+
 export function perception(world, person) {
   const seen = world.observe(person.id);
   if (!seen) return null;
@@ -126,7 +139,7 @@ export function intentionTitle(intention) {
   return objectives[intention.task];
 }
 
-const meaningful = (event) => ["learning", "discovery", "revision", "terrain-revision", "death"].includes(event.type) ||
+export const meaningful = (event) => ["learning", "discovery", "revision", "terrain-revision", "death"].includes(event.type) ||
   event.type === "outcome" && !(event.facts.status === "completed" &&
     ["explore", "wait"].includes(event.facts.task));
 
@@ -142,7 +155,29 @@ export function eventLabel(event) {
   return "Observation révisée";
 }
 
-function resultText(event) {
+export function ambientEvent(event) {
+  if (event.type === "discovery") {
+    const name = elementName({ id: event.target, type: event.facts.type });
+    return name ? `Découverte · ${name.toLowerCase()}` : "Ressource découverte";
+  }
+  if (event.type === "learning" || event.type === "terrain-revision") return eventLabel(event);
+  if (event.type === "outcome" && event.facts.status === "failed") return eventLabel(event);
+  return null;
+}
+
+export function criticalNotice(person) {
+  if (person.death) {
+    return { short: "décès", detail: "Décès par privation · " + Object.keys(person.death.causes)
+      .map((key) => needLabels[key].toLowerCase()).join(", ") };
+  }
+  const terms = { water: "soif", food: "faim", energy: "énergie", health: "santé" };
+  const low = Object.keys(terms).filter((key) => person.body[key] < P01.thresholds.at(-1));
+  if (!low.length) return null;
+  const short = low.map((key) => terms[key]).join(" et ") + (low.length > 1 ? " critiques" : " critique");
+  return { short, detail: low.map((key) => `${key === "energy" ? "Énergie" : needLabels[key] ?? "Santé"} · ${precise(person.body[key])} / 100`).join(" · ") };
+}
+
+export function resultText(event) {
   if (event.type === "harvest") return "Un fruit cueilli";
   const { task, status, effect } = event.facts;
   if (task === "rest" && effect?.energy > 0) return `A repris des forces (+${precise(effect.energy)})`;
@@ -181,9 +216,17 @@ export function explain(person, world, events) {
     const { x, y } = position(current.cell);
     const target = current.target ? world.state.resources[current.target] : null;
     causal.push(["Cible au moment du choix", (target ? elementName(target) + " " : "") + `(${x}, ${y})`]);
-    causal.push(["Information mobilisée", evidence.knowledge +
-      (evidence.status === "incertain" ? " · disponibilité incertaine" : "") +
-      (evidence.observed ? ` · observation nº ${evidence.observed}` : "")]);
+    const knowledge = {
+      perçu: "Élément perçu au moment du choix",
+      souvenu: "Lieu connu de mémoire, hors du relevé sensoriel au moment du choix",
+      supposé: "Une possibilité estimée par l’habitant",
+      "frontière connue": "Limite du terrain déjà découvert",
+      "aucune option connue": "Aucun lieu connu répondant au besoin",
+    };
+    causal.push(["Information mobilisée", (knowledge[evidence.knowledge] ?? "Origine non disponible") +
+      (evidence.status === "incertain" ? " · disponibilité alors incertaine" : "") +
+      (evidence.firstAt != null ? ` · lieu découvert à ${moment(evidence.firstAt)}` : "")]);
+    if (evidence.unknownEdges) causal.push(["Repérage", "Des cases restent à découvrir près de la cible."]);
     if (evidence.effect) {
       const learned = events.find((e) => e.id === evidence.effect && ["learning", "confirmation"].includes(e.type) && e.actor === person.id);
       causal.push(["Expérience réutilisée", `Nº ${evidence.effect} · ${evidence.effectKind} · estimation ${precise(evidence.estimate)}` +
@@ -203,8 +246,9 @@ export function explain(person, world, events) {
   const recent = events.filter((event) => event.actor === person.id && meaningful(event)).slice(-O01.recentLimit).reverse()
     .map((event) => ({ id: event.id, title: eventLabel(event), at: event.at }));
   const critical = [...P01.needs, "health"].filter((key) => person.body[key] < P01.thresholds.at(-1))
-    .map((key) => needLabels[key] ?? "Santé");
-  const motive = current ? `${needLabels[current.need]}${current.need !== "curiosity" && current.evidence.degree ?
+    .map((key) => key === "energy" ? "Énergie" : needLabels[key] ?? "Santé");
+  const motive = current?.evidence?.knowledge === "aucune option connue" ?
+    `Aucune option connue pour ${needLabels[current.need].toLowerCase()} à ${moment(current.at)}` : current ? `${needLabels[current.need]}${current.need !== "curiosity" && current.evidence.degree ?
     " · " + current.evidence.degree : ""} à ${moment(current.at)}${current.cause === "privation-critique" ? " · priorité vitale" : ""}` : "Cause non disponible";
   const intention = intentionTitle(choice);
   const outcome = events.findLast((event) => event.actor === person.id &&
@@ -218,7 +262,17 @@ export function explain(person, world, events) {
   const signal = person.death ? { type: "critical", text: labels.dead } : critical.length ?
     { type: "critical", text: `${critical.join(", ")} · critique` } : transient ?
       { type: "event", text: transient } : choice ? { type: "intent", text: intention } : null;
-  return { intention, action, motive, causal, progress, recent, signal, result, phase, family: choice?.task, last: person.lastIntention?.outcome ?? null,
+  const actionOutcome = previous ?? events.findLast((event) => event.actor === person.id && event.type === "outcome" &&
+    event.id === person.lastIntention?.result);
+  const change = previous && previous.facts.need !== current.need ? "Changement d’objectif" :
+    previous ? "Réorientation dans le même objectif" : null;
+  return { intention, action, motive, causal, progress, recent, signal, result, phase,
+    change, actionOutcome: actionOutcome ? {
+      label: actionOutcome.facts.status === "failed" ? "Action échouée" :
+        actionOutcome.facts.status === "interrupted" ? "Action interrompue" : "Action achevée",
+      text: actionOutcome.facts.outcome,
+    } : null,
+    family: choice?.task, last: person.lastIntention?.outcome ?? null,
     ...(phase === "rest" ? { restElapsed: elapsed } : {}) };
 }
 

@@ -51,6 +51,21 @@ module.exports = async function verifyMP06(browser, origin, prefix = "/Microcosm
     assert.equal((await observe()).following, null);
     assert.match(await el("ambient-alert").textContent(), /Éloïse · soif critique/);
     assert(await el("actor-signal").isHidden());
+    await el("ambient-alert").tap();
+    await el("alert-list").getByRole("button", { name: /Éloïse/ }).tap();
+    assert.match(await el("alert-detail").textContent(), /Hydratation · 8/);
+    assert.equal((await observe()).following, null);
+    await el("ambient-alert").tap();
+    await menu(true);
+    await el("contemplate").tap();
+    assert(await el("portrait-strip").isHidden());
+    assert(await el("ambient-alert").isVisible());
+    await el("ambient-alert").tap();
+    await el("alert-list").getByRole("button", { name: /Éloïse/ }).tap();
+    assert.equal((await observe()).following, null);
+    await el("alert-list").getByRole("button", { name: "Rejoindre sur la carte" }).tap();
+    assert.equal((await observe()).following, await selected(strip().last()));
+    await click("stop-follow");
     assert.match(await el("clock").textContent(), /08 h 45 · Jour · Pause/);
     assert.match(await el("fog-key").textContent(), /cumulées/);
     await click("toggle-roster");
@@ -59,6 +74,13 @@ module.exports = async function verifyMP06(browser, origin, prefix = "/Microcosm
     const id = await selected(strip().first());
     await strip().first().tap();
     assert.equal((await observe()).following, id);
+    assert(await el("explanation").isHidden());
+    await el("signal-intent").tap();
+    assert(await el("explanation").isVisible());
+    assert.match(await el("motive").textContent(), / à J1/);
+    assert(await el("causal-panel").locator("dl").isHidden());
+    await el("causal-panel").locator("summary").tap();
+    assert(await el("causal-panel").locator("dl").isVisible());
     assert.match(await el("fog-key").textContent(), /Alix/);
     await click("close-subject");
     assert(await el("subject-panel").isHidden());
@@ -125,6 +147,11 @@ module.exports = async function verifyMP06(browser, origin, prefix = "/Microcosm
     assert.match(await el("topic-facts").textContent(), /3 cases/);
     await page.locator('.body-topics [data-body-topic="etat"]').click();
     assert.equal(await el("person-reserves").locator("meter").count(), 4);
+    assert(await el("person-technical").isHidden());
+    await el("person-values").locator("summary").tap();
+    assert(await el("person-technical").isVisible());
+    await page.locator('.body-topics [data-body-topic="savoir"]').tap();
+    assert.match(await el("person-knowledge").textContent(), /Éléments identifiés/);
     await page.locator('.body-topics [data-body-topic="vecu"]').click();
     assert(await el("person-chronicle").isVisible());
     assert.equal(await current(), raw);
@@ -161,6 +188,20 @@ module.exports = async function verifyMP06(browser, origin, prefix = "/Microcosm
       await click("close-element");
       profiles[planned] = { images: stats(await frames),
         simulation: stats((await samples()).pasSimulation.slice(before)) };
+      if (planned === 4) {
+        const before = await observe();
+        await click("open-person");
+        await el("person-scene").waitFor();
+        const captured = await observe();
+        assert.equal(captured.speed, 4);
+        assert.equal(captured.following, before.following);
+        const frozen = await current();
+        await page.waitForTimeout(300);
+        assert.equal(await current(), frozen);
+        await click("close-person");
+        await page.waitForFunction(() => MicrocosmeMesures.observation().running);
+        assert.equal((await observe()).speed, 4);
+      }
       if (planned !== 10) await click("play");
     }
     await click("open-person");
@@ -187,11 +228,13 @@ module.exports = async function verifyMP06(browser, origin, prefix = "/Microcosm
     assert.equal(await current(), saved);
     assert.equal((await observe()).following, actor);
     assert.equal((await observe()).running, false);
+    assert.equal((await observe()).speed, 10);
     profiles.restauration = (await samples()).restaurationInitiale;
     for (const viewport of [{ width: 820, height: 1180 }, { width: 390, height: 844 }]) {
       await page.setViewportSize(viewport);
       await page.waitForFunction(() => Math.abs(document.getElementById("map").getBoundingClientRect().height - innerHeight) <= 1);
       await fits();
+      assert(await el("minimap").isVisible());
       await click("open-person");
       await el("person-scene").waitFor();
       assert(await page.evaluate(() => {
@@ -208,10 +251,10 @@ module.exports = async function verifyMP06(browser, origin, prefix = "/Microcosm
     await click("contemplate");
     assert(await el("portrait-strip").isHidden());
     assert(await el("map").isVisible());
+    assert.equal(await page.locator(".local-event:visible").count(), 0);
     await menu(true);
     await click("contemplate");
     assert(await el("portrait-strip").isVisible());
-    for (let i = 0; i < 3; i++) await click("speed");
     assert.match(await el("speed").textContent(), /×10 · expérimental/);
     assert.equal((await observe()).speed, 10);
     await click("speed");
@@ -253,6 +296,26 @@ module.exports = async function verifyMP06(browser, origin, prefix = "/Microcosm
     await el("signal-result").getByText(/A bu de l’eau/).waitFor();
     assert(await el("signal-progress").isHidden());
     await click("play");
+    await page.waitForTimeout(1000);
+    assert(await el("signal-result").isVisible());
+    await el("signal-result").waitFor({ state: "hidden", timeout: 6000 });
+
+    const lightAtHour = async (hour, phase) => {
+      const session = initial();
+      advance(session.world, (hour >= 8 ? hour - 8 : hour + 16) * 60);
+      await menu(true);
+      await el("import").setInputFiles({ name: "lumiere.json", mimeType: "application/json", buffer: Buffer.from(snapshot(session)) });
+      await page.waitForFunction(({ hour, phase }) =>
+        document.getElementById("clock").textContent.includes(String(hour).padStart(2, "0") + " h 00 · " + phase), { hour, phase });
+      await menu(false);
+      await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      return page.evaluate(() => Number(getComputedStyle(document.getElementById("world")).getPropertyValue("--world-light")));
+    };
+    const noon = await lightAtHour(12, "Jour");
+    const dusk = await lightAtHour(19, "Crépuscule");
+    const night = await lightAtHour(23, "Nuit");
+    const dawn = await lightAtHour(7, "Aube");
+    assert(noon > dusk && dusk > night && noon > dawn && dawn > night && night >= .75);
     assert.deepEqual(errors, []);
     console.log(`${browser.browserType().name()} ${browser.version()} MP06 · E01–E05, pause, ressources, brouillard et reprise · images ms ${JSON.stringify(profiles)}`);
   } finally {

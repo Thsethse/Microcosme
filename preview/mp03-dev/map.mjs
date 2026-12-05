@@ -26,6 +26,9 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   let camera, selected, following, drawnTarget;
   let clearedObjects = 0;
+  let clearingId, clearingSince, fadeOut;
+  let clearingStrength = 1;
+  const fadeMs = 180;
   let suspended = false;
   let frozen = false;
   let restored = false;
@@ -67,7 +70,7 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
     const x = (actor.pos.x + .5) * 32;
     const y = (actor.pos.y + .5) * 32;
     const pawn = pawns.get(actor.id);
-    if (actor.id === following) drawnTarget = actor;
+    if (actor.id === clearingId) drawnTarget = actor;
     ctx.fillStyle = current === actor.id ? "#fff0a8" : "#254f3bb0";
     ctx.beginPath();
     ctx.ellipse(x, y, 13, 4, 0, 0, 2 * Math.PI);
@@ -87,7 +90,7 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
       const wood = woodPositions.get(x + ":" + y);
       if (object.source === "world-feature" && wood && state().stock[wood] <= 0) return;
       if (fullViewport && drawnTarget && type !== "shadow") {
-        if (paintWithClearView(ctx, object, drawnTarget, paint)) clearedObjects++;
+        if (paintWithClearView(ctx, object, drawnTarget, paint, clearingStrength)) clearedObjects++;
       } else paint();
     },
   });
@@ -125,6 +128,20 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
       }
     }
     lastFrame = time;
+    if (following !== clearingId && (following || !fadeOut)) {
+      if (!following && clearedObjects && !reduce.matches) fadeOut = time + fadeMs;
+      else {
+        clearingId = following;
+        clearingSince = time;
+        fadeOut = undefined;
+      }
+    }
+    if (fadeOut && (time >= fadeOut || reduce.matches)) {
+      clearingId = following;
+      fadeOut = undefined;
+    }
+    clearingStrength = reduce.matches ? 1 :
+      fadeOut ? (fadeOut - time) / fadeMs : Math.min(1, (time - clearingSince + 1) / fadeMs);
     drawnTarget = undefined;
     clearedObjects = 0;
     renderer.render({ camera, kind: "local", poses: people, selected, time, reduced: reduce.matches });
@@ -142,7 +159,7 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
     if (showActors?.() === false) for (const button of ids.values()) button.hidden = true;
     paintOverlay?.(camera, people);
     onFrame?.(time);
-    if (motion.active(time) || time < nextTime) queue();
+    if (motion.active(time) || time < nextTime || clearedObjects && clearingStrength < 1 || fadeOut) queue();
   }
   function sync(snap = false) {
     if (!snap && !frozen) restored = false;

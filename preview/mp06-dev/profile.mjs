@@ -5,6 +5,7 @@ export const O01 = Object.freeze({
   candidateSpeed: 10,
   stepMs: minuteMs,
   fadeMinutes: 12,
+  notificationMs: 4800,
   recentLimit: 5,
   maxCatchUp: 4,
 });

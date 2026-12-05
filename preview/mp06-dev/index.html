@@ -36,10 +36,14 @@
           <div id="actor-signal" class="actor-signal" hidden>
             <div id="signal-result" hidden></div>
             <div id="signal-action" hidden><span id="signal-execution"></span><progress id="signal-progress" aria-label="Progression de l’action" hidden></progress></div>
-            <div id="signal-intent" hidden></div>
+            <button type="button" id="signal-intent" aria-controls="explanation" aria-expanded="false" hidden></button>
           </div>
         </div>
-        <p id="ambient-alert" class="ambient-alert" role="status" hidden></p>
+        <div id="local-events" aria-hidden="true"></div>
+        <div class="alert-area">
+          <button type="button" id="ambient-alert" class="ambient-alert" aria-controls="alert-list" aria-expanded="false" aria-live="polite" hidden></button>
+          <section id="alert-list" aria-label="Alertes critiques" hidden></section>
+        </div>
         <div class="map-controls" aria-label="Zoom et cadrage">
           <button type="button" id="zoom-out" aria-label="Éloigner">−</button>
           <button type="button" id="zoom-in" aria-label="Rapprocher">+</button>
@@ -143,13 +147,18 @@
         <section id="subject-panel" hidden>
           <div class="context-heading"><h2 id="subject-name"></h2>
             <button type="button" id="close-subject">Fermer</button></div>
+          <button type="button" id="subject-intent" aria-controls="explanation" aria-expanded="false"></button>
           <dl id="quick-facts"></dl>
           <div id="progress-box" hidden><label for="action-progress" id="progress-label"></label>
             <progress id="action-progress"></progress></div>
-          <details id="causal-panel">
-            <summary>Comprendre la décision</summary>
-            <dl id="causal-facts"></dl>
-          </details>
+          <section id="explanation" hidden>
+            <h3>Pourquoi cette intention ?</h3>
+            <p id="motive"></p>
+            <details id="causal-panel">
+              <summary>Voir les facteurs de la décision</summary>
+              <dl id="causal-facts"></dl>
+            </details>
+          </section>
           <details id="recent-panel">
             <summary>Transitions récentes</summary>
             <ul id="recent-events"></ul>
@@ -214,6 +223,7 @@
       <div><p id="person-time" class="eyebrow"></p><h2 id="person-title"></h2><p id="person-origin"></p></div>
       <button type="button" id="close-person" autofocus>Retour au monde</button>
     </div>
+    <p id="person-alerts" class="scene-alert" hidden></p>
     <div class="person-layout">
       <div id="person-figure" class="person-figure">
         <div id="person-body" class="portrait"></div>
@@ -233,10 +243,11 @@
           <h3 id="topic-title"></h3>
           <div id="person-reserves"></div>
           <dl id="topic-facts"></dl>
-          <ul id="person-knowledge" hidden></ul>
+          <div id="person-knowledge" hidden></div>
           <ol id="person-chronicle" hidden></ol>
         </div>
-        <details id="person-tech"><summary>Comportement et décision</summary><dl id="person-cause"></dl><dl id="person-technical"></dl></details>
+        <details id="person-values"><summary>Valeurs des réserves et de la santé</summary><dl id="person-technical"></dl></details>
+        <details id="person-tech"><summary>Comportement et décision</summary><dl id="person-cause"></dl></details>
       </section>
     </div>
   </dialog>
