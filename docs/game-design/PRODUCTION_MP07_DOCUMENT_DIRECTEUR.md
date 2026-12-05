@@ -389,3 +389,8 @@ D01/D02/D04/D05/D06 validés ; D03 à revoir. Remarque originale : D03, je ne ve
 ## Clôture documentaire préparée
 D01–D06 validés, D03 option A ; retour original : Je valide D03 option A. J’accepte explicitement la réserve concernant le décès inexpliqué ainsi que les limites d’émergence constatées. Conserve les observations ouvertes, formalise ma décision et prépare la clôture documentaire MP07 et le dossier de migration MP08. Aucun nouvel audit, développement, fusion ni lancement Codex.
 [Clôture documentaire](PRODUCTION_MP07_CLOTURE_DOCUMENTAIRE.md) · [Migration MP08](PRODUCTION_MP08_DOSSIER_MIGRATION.md). Clôture définitive suspendue à autorisation de fusion et contrôles post-fusion.
+
+## Clôture définitive — 5 décembre 2026
+Autorisation conditionnelle du porteur appliquée. PR #109 fusionnée avec tête validée f7069f2c48c81817fde0555a56aa748696f8162f ; SHA technique main 22af17525c901b3408215feaab5fbf54c116a81e. CI post-fusion #387 (47573868576) et PPLE-02 #9 (47574212758) terminées avec succès, retrouvées par SHA, événements push et workflow_run respectivement. Aucun nouvel audit, développement ou lancement Codex. Toutes réserves et observations du bilan conservées, D03 option A acceptée ; aucune résolution implicite. MP07 définitivement clôturé ; migration MP08 autorisée pour cadrage seulement. Documents de clôture sur docs/mp07, distincts de main.
+
+[Clôture définitive MP07](PRODUCTION_MP07_CLOTURE_DEFINITIVE.md)
