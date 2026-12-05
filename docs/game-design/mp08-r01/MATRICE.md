@@ -19,7 +19,7 @@ Les résultats s’appliquent à l’édition de la PR de livraison. Les 135 arb
 | J01 | Fidélité | CF02 | PT | PT établie | Intention, tentative et résultat gardent le type et les données de l’événement. |
 | J02 | Sélection/regroupement | CF03 | PT | PT établie | Même contrôle que V03 et V04, appliqué à la projection commune. |
 | J03 | Perspectives | CF04 | PT | PT établie | Filtres de personne, relation, collectif, milieu, importance et période. Tests Node et tactile. |
-| J04 | Navigation | CF05 | PT | PT partielle | Accès aux détails et aux fiches vérifié. Le passage par un lieu spécifique reste à éprouver en recette. |
+| J04 | Navigation | CF05 | PT | PT établie | Parcours du savoir à la cause directe, retour au savoir, puis accès au lieu sur la carte, testé au toucher. |
 | J05 | Fait/motivation/inconnu | CF08 | PT | PT partielle | Les trois vues distinguent le fait du contexte conservé. La compréhension d’un cas à cause inconnue reste à observer. |
 | J06 | Accélération | CF04 | PT | PT partielle | Journal rapide en marche à ×10, parité des cadences MP06. Observation des faits manqués à compléter en physique. |
 | J07 | Reprise | CF10 | PT | PT établie | Journal et liens retrouvent les mêmes faits après rechargement. |
@@ -27,7 +27,7 @@ Les résultats s’appliquent à l’édition de la PR de livraison. Les 135 arb
 | J09 | Safari iPad | CF11 | PT + PH | PT établie, PH en attente | Parcours tactile Chromium et WebKit de bureau. Safari iPad à réaliser. |
 | O01 | Trois profondeurs | CF05 | PT | PT établie | Trois commandes directes actionnées au toucher. |
 | O02 | Fidélité | CF02 | PT | PT établie | Source du fait et capture des facteurs au moment du choix. |
-| O03 | Navigation | CF05 | PT | PT partielle | Fiches, vécus réciproques et références navigables. Recette des parcours combinés à compléter. |
+| O03 | Navigation | CF05 | PT | PT établie | Fiches, vécus réciproques, liens causaux, retour et carte testés dans les parcours tactiles. |
 | O04 | Présent/passé | CF08 | PT | PT établie | Réserves du choix capturées avant évolution puis relues depuis le patrimoine. |
 | O05 | Souvenirs par personne | CF06 | PT | PT établie | Vécu accessible via les portraits des personnes reconnues et par chronologie personnelle. |
 | O06 | Asymétrie | CF06 | PT | PT établie | Les vues réciproques utilisent les mémoires propres à chacun. |

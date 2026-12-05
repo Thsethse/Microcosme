@@ -77,6 +77,19 @@ module.exports = async function verifyMP08(browser, origin, prefix = "/Microcosm
     assert((await observe()).running);
     await el("history-close").tap();
     await el("play").tap();
+    await el("history-toggle").tap();
+    await el("history-scope").selectOption("");
+    await el("history-importance").selectOption("");
+    const learning = el("history-list").getByRole("button", { name: /apprend l’effet d’un lieu/ }).first();
+    for (let n = 0; n < 8 && !(await learning.count()); n++) await el("history-more").tap();
+    await learning.tap();
+    await el("history-detail").getByRole("button", { name: "Approfondir", exact: true }).tap();
+    await el("history-detail").getByRole("button", { name: /^cause directe/ }).first().tap();
+    await el("history-detail-back").tap();
+    await el("history-detail").getByRole("button", { name: "Observer", exact: true }).tap();
+    await el("history-detail").getByRole("button", { name: /^Sur la carte/ }).tap();
+    await el("element-panel").waitFor({ state: "visible" });
+    assert.equal(await el("history-panel").isVisible(), false);
     assert.deepEqual(errors, []);
     console.log(browser.browserType().name() + ": MP08 journal, profondeurs, portraits, vécu, pause et reprise OK");
   } finally { await context.close(); }

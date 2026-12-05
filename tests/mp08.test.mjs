@@ -4,7 +4,7 @@ import { advance, draft, founderIDs } from "./mp05-fixture.mjs";
 import { incarnate as legacyIncarnate, snapshot as legacySnapshot } from "../preview/mp07-dev/story.mjs";
 import { incarnate, restore, snapshot } from "../preview/mp08-dev/story.mjs";
 import { families, limits, references } from "../preview/mp08-dev/history.mjs";
-import { perspective } from "../preview/mp08-dev/projection.mjs";
+import { eventPlace, perspective } from "../preview/mp08-dev/projection.mjs";
 
 const rawEvent = ({ importance, critical, acquisitions, choice, group, ...event }) => JSON.parse(JSON.stringify(event));
 
@@ -90,7 +90,9 @@ test("MP08 · acquis pris en compte, origines et cause directe ont des liens dis
   assert(result);
   assert(!references(result).some(({ kind }) => kind === "cause directe"));
   const learning = entries.find((event) => event.type === "learning" && session.history.get(event.because));
-  assert.equal(session.history.get(learning.because).type, "outcome");
+  const origin = session.history.get(learning.because);
+  assert.equal(origin.type, "outcome");
+  assert.equal(eventPlace(learning, session.world, session.history).cell, origin.facts.cell);
   assert(references(learning).some(({ kind }) => kind === "cause directe"));
 });
 

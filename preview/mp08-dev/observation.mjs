@@ -212,9 +212,10 @@ export function createHistoryObservation(context) {
         origin ? matters[origin.matter] : shownRoles.join(" · ") || (id === entry.actor ? "À l’origine du fait" : "Personne concernée")));
     }
     if (people.childElementCount) content.push(people);
-    const place = eventPlace(entry, world());
+    const place = eventPlace(entry, world(), history());
     if (place) {
       const go = () => {
+        showJournal(false);
         const { x, y } = position(place.cell);
         map.center(x, y);
         observation.pick(place.cell, place.resource);

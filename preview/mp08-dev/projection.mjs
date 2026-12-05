@@ -84,11 +84,14 @@ function responseOf(answer) {
   return ({ accepted: "acceptation", refused: "refus", deferred: "réponse différée" })[answer] ?? "Réponse inconnue";
 }
 
-export function eventPlace(event, world) {
-  if (!Number.isInteger(event.facts.cell)) return null;
+export function eventPlace(event, world, history) {
   const resource = event.facts.resource ?? event.target;
-  return { cell: event.facts.cell, label: world.state.resources[resource] ?
-    `${resourceOf(world, resource)} · ${placeOf(event.facts.cell)}` : placeOf(event.facts.cell), resource };
+  const source = world.state.resources[resource];
+  const experience = ["experiment", "learning", "confirmation"].includes(event.type) ?
+    history.get(event.because) : null;
+  const cell = event.facts.cell ?? experience?.facts.cell ?? source?.cell;
+  if (!Number.isInteger(cell)) return null;
+  return { cell, label: source ? `${resourceOf(world, resource)} · ${placeOf(cell)}` : placeOf(cell), resource };
 }
 
 export function perspective(entries, { person, peer, scope, importance, period }, world) {
