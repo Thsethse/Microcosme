@@ -45,3 +45,7 @@ Observation complémentaire temporelle MP06-R03.04 : planifiée pour expériment
 
 ## Clôture préparatoire MP06-R03
 Retour qualitatif et C01–C07 validés : voir PRODUCTION_MP06_CLOTURE_PREPARATOIRE.md. OBS08 changement jour/nuit constaté, transitions complètes non attestées. OBS03 mobilité effective reportée, profil 5 min/case conservé provisoirement. OBS07/10 reportées, OBS09 réserve persistante. Toutes autres observations non résolues maintenues sans clôture implicite ; reprendre lors des chantiers pertinents. Aucun R04.
+
+
+## Clôture définitive MP06 — 2026-12-05
+PR #108 fusionnée, main 9c35ff00431c7a9ac0d89aac518425f3fc606a0f ; CI #384 tentative 2 et PPLE-02 #6 réussies. Échec WebKit initial signal-progress ligne 297 non reproduit, réserve conservée. C01–C07 et toutes réserves acceptées maintenues ; aucun changement de statut individuel des observations non résolues. MP06 clôturé sans R04. Voir PRODUCTION_MP06_CLOTURE_DEFINITIVE.md et PRODUCTION_MP07_DOSSIER_MIGRATION.md. Documents sur docs/mp06 ; aucune fusion documentaire supplémentaire.
