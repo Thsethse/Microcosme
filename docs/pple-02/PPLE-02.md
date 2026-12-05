@@ -70,3 +70,6 @@ E03 — Validé
 Remarques : Aucune
 
 R02 acceptée, réserves de mise en service acceptées sans clôture. Fusion conditionnelle PR107 SHA 276da92bb557d63238b2a76d74e5435f29f0d879 uniquement si CI et absence de publication prématurée garanties. Aucun basculement, archivage distant, publication ni modification PR106.
+
+## Intégration R02
+PR107 fusionnée après E01-E03, SHA source 276da92bb557d63238b2a76d74e5435f29f0d879, commit main 5c1d4b266889643e9719cd69b60a53925ce600b1. PPLE-01 actif avant fusion, verrou natif exige sa désactivation et Pages workflow. CI post-fusion 47525579800 et Pages historique 47525579151 déclenchées automatiquement, résultats définitifs non confirmés. PR106 ouverte, SHA inchangé. Basculement non autorisé ; suivre PPLE-02.05-EXPLOITATION-R01.md sur main après CI. Aucun archivage ni publication de nouvelle preview lancé.
