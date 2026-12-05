@@ -385,3 +385,7 @@ Statut : arbitrages en attente, aucune fusion, aucun développement ni lancement
 ## Arbitrages de clôture et diagnostic ciblé
 [Retour original, contrôles et diagnostic](PRODUCTION_MP07_DIAGNOSTIC_CLOTURE_R01.md)
 D01/D02/D04/D05/D06 validés ; D03 à revoir. Remarque originale : D03, je ne veux pas passer trop de temps là dessus non plus. CI #386 et quatre jobs PPLE-02 #8 réussis ; PR #109 ouverte fusionnable. Protections vitales présentes, cause individuelle non établie, réserve MP07-OBS02 ouverte. Limites E01 : partage/report/demande indication non émergents, réemploi direct transmission contrôlé seulement. Clôture et migration suspendues jusqu'à arbitrage explicite. Aucun développement, fusion ni Codex.
+
+## Clôture documentaire préparée
+D01–D06 validés, D03 option A ; retour original : Je valide D03 option A. J’accepte explicitement la réserve concernant le décès inexpliqué ainsi que les limites d’émergence constatées. Conserve les observations ouvertes, formalise ma décision et prépare la clôture documentaire MP07 et le dossier de migration MP08. Aucun nouvel audit, développement, fusion ni lancement Codex.
+[Clôture documentaire](PRODUCTION_MP07_CLOTURE_DOCUMENTAIRE.md) · [Migration MP08](PRODUCTION_MP08_DOSSIER_MIGRATION.md). Clôture définitive suspendue à autorisation de fusion et contrôles post-fusion.
