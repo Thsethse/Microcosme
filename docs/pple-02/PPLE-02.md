@@ -73,3 +73,6 @@ R02 acceptée, réserves de mise en service acceptées sans clôture. Fusion con
 
 ## Intégration R02
 PR107 fusionnée après E01-E03, SHA source 276da92bb557d63238b2a76d74e5435f29f0d879, commit main 5c1d4b266889643e9719cd69b60a53925ce600b1. PPLE-01 actif avant fusion, verrou natif exige sa désactivation et Pages workflow. CI post-fusion 47525579800 et Pages historique 47525579151 déclenchées automatiquement, résultats définitifs non confirmés. PR106 ouverte, SHA inchangé. Basculement non autorisé ; suivre PPLE-02.05-EXPLOITATION-R01.md sur main après CI. Aucun archivage ni publication de nouvelle preview lancé.
+
+## Validation post-fusion définitive
+CI 47525579800 et Pages 47525579151 réussies. PPLE-02 47525876875 : plan seul, archivage/déploiement ignorés ; PPLE-01 47525876946 publication ignorée ; Releases vide. PR106 inchangée. [Validation et préparation](PPLE-02.04-VALIDATION-POST-FUSION.md). Basculement en attente d'autorisation distincte.
