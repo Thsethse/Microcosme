@@ -379,3 +379,16 @@ Contrôle ciblé : contrat 113 exigences, matrice 113 lignes ; P01 préservé, O
 
 ## Retour physique MP06-R01 et registre permanent
 Principe validé par le porteur : observations illimitées, planification déléguée, aucun abandon sans accord. [Registre permanent](REGISTRE_PERMANENT_OBSERVATIONS.md) : OBS01–15 et quatre acquis. R02.01–05 planifiés, solutions à arbitrer. MP06 non validé définitivement.
+
+
+## MP06-R02.01-R01 — Validé
+Validation intégrale du porteur : « Validé ». Aucune remarque supplémentaire.
+- A01 — Le jeu occupe toute la surface disponible dans Safari, sans défilement de la page principale.
+- A02 — Le monde reste au premier plan. Les interfaces se superposent à la carte.
+- A03 — Une barre supérieure compacte regroupe le lieu, le temps, les vitesses et le menu général.
+- A04 — La barre inférieure des portraits reste défilante horizontalement et entièrement rétractable.
+- A05 — Les panneaux d'inspection et de suivi sont contextuels, compacts et refermables.
+- A06 — L'habitant suivi reste visible grâce à une transparence locale du décor qui le masque.
+Fonctionnement portrait et paysage sans plein écran natif Safari. Maquette illustrative, aucune validation artistique. OBS01, OBS05, OBS13 en traitement documentaire, non résolues. Préserver portraits, suivi, inspection tactile et alertes critiques. Aucun développement ni fusion.
+
+Document individuel : [MP06-R02.01](PRODUCTION_MP06_R02_01_ERGONOMIE.md).
