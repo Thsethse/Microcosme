@@ -159,9 +159,10 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
     }
   }
 
-  function pick(cell) {
+  function pick(cell, id) {
     if (!visible || !world()) return;
-    const [element] = worldElements(world().state, cell);
+    const elements = worldElements(world().state, cell);
+    const element = elements.find((entry) => entry.id === id) ?? elements[0];
     if (!element) return;
     setContemplation(false);
     closeAlerts();
@@ -404,9 +405,9 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
     $("person-reserves").hidden = topic !== "etat";
     if (topic === "etat") gauges(data.gauges);
     $("person-knowledge").hidden = topic !== "savoir";
-    $("person-chronicle").hidden = topic !== "vecu";
-    write("topic-title", topics[topic]);
-    rows("topic-facts", facts[topic]);
+    $("person-chronicle").hidden = topic !== "vecu" || Boolean(extension?.customChronicle);
+    write("topic-title", extension?.topics?.[topic] ?? topics[topic]);
+    rows("topic-facts", facts[topic] ?? []);
     $("person-values").hidden = topic !== "etat";
     rows("person-technical", data.reserves);
     extension?.topic(topic, person, world());
@@ -532,9 +533,8 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
     }
   };
 
-  $("open-person").onclick = () => {
-    const person = followed();
-    if (!person || !enterScene()) return;
+  function openPerson(person = followed(), topic = "etat") {
+    if (!person || !modal.open && !enterScene({ fromWorld: Boolean(extension?.openFromWorld) })) return false;
     scenePerson = person;
     const current = world();
     sceneSeen = perception(current, person);
@@ -552,9 +552,11 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
     const history = chronicle(person);
     entries("person-chronicle", history.length ? history.map(({ at, title, detail }) =>
       [moment(at), detail || title].join(" · ")) : ["Aucune expérience significative conservée dans cette chronique."]);
-    showTopic("etat");
-    modal.showModal();
-  };
+    showTopic(topic);
+    if (!modal.open) modal.showModal();
+    return true;
+  }
+  $("open-person").onclick = () => openPerson();
   function read(person, current) {
     const info = explain(person, current, current.autonomy.events);
     return extension?.explain(person, current, info) ?? info;
@@ -612,5 +614,5 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
     refresh();
   };
 
-  return { pick, paint, followState, restored, followed: followedNow, refresh: refreshObservation };
+  return { pick, paint, openPerson, followState, restored, followed: followedNow, refresh: refreshObservation };
 }

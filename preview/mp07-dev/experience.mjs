@@ -15,7 +15,7 @@ export function relative(actor, peer) {
   };
 }
 
-function updateLink(actor, peer, changes, event) {
+function updateLink(actor, peer, changes, event, acquired) {
   const link = relative(actor, peer);
   const updated = {};
   for (const [dimension, change] of Object.entries(changes)) {
@@ -23,6 +23,7 @@ function updateLink(actor, peer, changes, event) {
       level(link[dimension] + change) : bounded(link[dimension] + change, 100);
     if (value === link[dimension]) continue;
     updated[dimension] = value - link[dimension];
+    acquired?.(event, actor, dimension, peer, link.causes[dimension], link[dimension], value);
     link[dimension] = value;
     link.causes[dimension] = event.id;
     link.lastAt = event.at;
@@ -30,15 +31,15 @@ function updateLink(actor, peer, changes, event) {
   return updated;
 }
 
-export function recognize(actor, other, time, emit) {
+export function recognize(actor, other, time, emit, acquired) {
   if (actor.social.identities[other.id]) return;
   const event = emit({ type: "recognition", actor: actor.id, target: other.id,
     facts: { cell: other.pos, origin: "perception" } });
   actor.social.identities[other.id] = { firstAt: time, recognition: event.id, name: null, introduction: null, deathSeen: null };
-  updateLink(actor, other.id, { familiarity: relationship.recognition }, event);
+  updateLink(actor, other.id, { familiarity: relationship.recognition }, event, acquired);
 }
 
-export function learnPreference(actor, intention, event) {
+export function learnPreference(actor, intention, event, acquired) {
   const { task } = intention;
   if (!["drink", "eat", "rest", "explore"].includes(task)) return;
   const { status, effect } = event.facts;
@@ -52,11 +53,14 @@ export function learnPreference(actor, intention, event) {
   const previous = family[key];
   if (previous && event.at - previous.at < P01S.consolidation) return;
   const strength = bounded((previous?.value ?? 0) + value, 10);
+  if (strength || previous) {
+    acquired?.(event, actor, "preference", key, previous?.event, previous?.value ?? 0, strength);
+  }
   if (strength) family[key] = { value: strength, event: event.id, at: event.at };
   else delete family[key];
 }
 
-export function experience(actor, peer, episode, event, role, time) {
+export function experience(actor, peer, episode, event, role, time, acquired) {
   const { kind, status, effect } = event.facts;
   const social = actor.social;
   const traits = social.traits;
@@ -95,7 +99,7 @@ export function experience(actor, peer, episode, event, role, time) {
     changes.trust = relationship.trustFailed;
     appraisal = "engagement sans résultat";
   }
-  const result = updateLink(actor, peer, changes, event);
+  const result = updateLink(actor, peer, changes, event, acquired);
   const encounter = social.encounters[peer] ??= {};
   if (repeated) previous.count++;
   else encounter[kind] = { at: time, count: 1, event: event.id };
@@ -108,6 +112,7 @@ export function experience(actor, peer, episode, event, role, time) {
     const key = beneficiary ? "prudence" : "altruism";
     const next = level(traits[key] + (beneficiary ? -1 : 1));
     if (next !== traits[key]) {
+      acquired?.(event, actor, "disposition", key, social.changes[key], traits[key], next);
       traits[key] = next;
       social.changes[key] = event.id;
     }
@@ -115,6 +120,11 @@ export function experience(actor, peer, episode, event, role, time) {
   if ((reliable && success) || (["refused", "failed"].includes(status) && role === "initiateur")) {
     const strategy = social.strategies[kind];
     const value = bounded((strategy?.value ?? 0) + (success ? 2 : -1), 10);
-    if (!repeated) social.strategies[kind] = { value, at: time, event: event.id };
+    if (!repeated) {
+      if (value || strategy) {
+        acquired?.(event, actor, "strategy", kind, strategy?.event, strategy?.value ?? 0, value);
+      }
+      social.strategies[kind] = { value, at: time, event: event.id };
+    }
   }
 }

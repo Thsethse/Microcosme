@@ -1,0 +1,73 @@
+#history-panel {
+  position: absolute;
+  z-index: 4;
+  inset-block-start: calc(var(--hud-height) + var(--safe-top));
+  inset-inline-end: var(--safe-end);
+  width: min(29rem, calc(100% - var(--safe-start) - var(--safe-end)));
+  max-height: calc(100dvh - var(--hud-height) - var(--safe-top) - var(--safe-bottom));
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  background: #f2f4e9;
+  border: 1px solid #aeb9a3;
+  overflow-wrap: anywhere;
+}
+#history-panel .context-heading, #history-detail .scene-heading {
+  gap: .75rem;
+  flex-wrap: wrap;
+  align-items: start;
+}
+.history-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem .85rem;
+  margin-block: .75rem;
+}
+.history-filters label {
+  display: grid;
+  gap: .15rem;
+}
+#history-panel :is(button, select), #history-detail button, .history-profile button, #history-toggle {
+  min-height: 44px;
+}
+#history-toggle span {
+  color: #273f26;
+  background: #d7e6c6;
+  padding: .12em .45em;
+  border-radius: 1em;
+}
+.history-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: .35rem;
+}
+.history-entry > button {
+  width: 100%;
+  text-align: start;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: .6rem;
+  border-inline-start: .2rem solid #a6b297;
+}
+.history-entry[data-importance="marquant"] > button { border-inline-start-color: #79623b; }
+.history-entry small, .history-people small { display: block; color: #425645; }
+.history-portraits { display: inline-flex; gap: .15rem; }
+.history-portraits svg, .history-people svg { width: 2rem; height: 2rem; }
+.history-people, .history-depths { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: .65rem; }
+.history-people button { display: inline-flex; gap: .4rem; align-items: center; text-align: start; }
+#history-detail {
+  width: min(94vw, 46rem);
+  max-height: 86dvh;
+  border: 1px solid #aeb9a3;
+  border-radius: .65rem;
+  color: #263a29;
+  background: #f2f4e9;
+  padding: clamp(.85rem, 3vw, 1.5rem);
+}
+#history-detail::backdrop { background: rgb(26 39 29 / .45); }
+#history-detail button[aria-pressed="true"], .history-profile button[aria-pressed="true"] { background: #d7e6c6; }
+.history-profile section + section { margin-block-start: 1.1rem; }
+.history-profile ul, #history-detail ul { padding-inline-start: 1.3rem; }
+.history-profile li + li, #history-detail li + li { margin-block-start: .35rem; }

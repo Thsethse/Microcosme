@@ -115,7 +115,7 @@ const scoring = (urgency, efficacy, feasibility, ease) => {
   return Object.entries(P01.weights).reduce((total, [factor, weight]) => total + factors[factor] * weight, 0);
 };
 
-function resourceCandidate(person, { id, cell, task, type, firstAt, event, discovered, status, inferredFeasibility }, local, corrective) {
+function resourceCandidate(person, { id, cell, task, type, firstAt, event, discovered, status, inferredFeasibility }, local, corrective, traces) {
   const { body, pos, memory } = person;
   if (memory.failures[id] || (local.has(id) && status !== "available")) return null;
   const need = taskNeeds[task];
@@ -129,34 +129,37 @@ function resourceCandidate(person, { id, cell, task, type, firstAt, event, disco
   const steps = (corrective ? walkingDistance : distance)(pos, cell);
   const feasibility = local.has(id) ? 1 : status === "available" ? .75 : inferredFeasibility ?? .30;
   const route = memory.routes[id];
-  const effort = Math.max(steps, route?.from === pos ? route.distance ?? route.steps : 0);
+  const knownEffort = route?.from === pos ? route.distance ?? route.steps : 0;
+  const effort = Math.max(steps, knownEffort);
   const ease = 1 / (1 + effort / (4 * capacity(body)));
-  return { task, need, target: id, cell, score: scoring(urgency, efficacy, feasibility, ease),
+  const candidate = { task, need, target: id, cell, score: scoring(urgency, efficacy, feasibility, ease),
     evidence: { knowledge: certainty(local.has(id), event), observed: event ?? null,
       discovered: discovered ?? null, firstAt: firstAt ?? null, effect: learned?.event ?? null,
       effectKind: own ? "instance" : category ? "catégorie supposée" : null,
       estimate: learned?.estimate ?? null, route: route?.event ?? null, status: local.has(id) ? status : "incertain",
       degree: degree(body[need]), factors: { urgency, efficacy, feasibility, ease } } };
+  traces?.set(candidate, { route: knownEffort > steps ? route.event : null });
+  return candidate;
 }
 
-export function candidates(person, local, time, corrective = false, extension) {
+export function candidates(person, local, time, corrective = false, extension, traces) {
   const { pos, body, memory, portion } = person;
   const ground = groundAt(pos);
   const critical = vitalCritical(body);
   const list = [];
   for (const [id, source] of Object.entries(memory.places)) {
     if (source.task === "eat" && portion) continue;
-    const item = resourceCandidate(person, { ...source, id }, local, corrective);
+    const item = resourceCandidate(person, { ...source, id }, local, corrective, traces);
     if (item) list.push(item);
   }
-  list.push(resourceCandidate(person, { ...ground, task: "rest", status: "available" }, local, corrective));
+  list.push(resourceCandidate(person, { ...ground, task: "rest", status: "available" }, local, corrective, traces));
   if (portion) list.push(resourceCandidate(person,
     { id: portion.source, type: "shrub", cell: pos, task: "eat", status: "available" },
-    new Set([portion.source]), corrective));
+    new Set([portion.source]), corrective, traces));
 
   const usable = list.filter(Boolean);
   extension?.knownOptions(person, local, (known) => {
-    const item = resourceCandidate(person, known, local, corrective);
+    const item = resourceCandidate(person, known, local, corrective, traces);
     if (item) {
       const existing = usable.findIndex((entry) => entry.target === item.target);
       if (existing < 0) usable.push(item);
@@ -188,8 +191,9 @@ export function candidates(person, local, time, corrective = false, extension) {
 const same = (left, right) => left?.task === right.task && left?.target === right.target &&
   left.cell === right.cell && left.evidence?.social?.key === right.evidence?.social?.key;
 
-export function choose(person, local, time, random, corrective = false, extension) {
-  const list = candidates(person, local, time, corrective, extension);
+export function choose(person, local, time, random, corrective = false, extension, observeChoice) {
+  const traces = observeChoice && new WeakMap();
+  const list = candidates(person, local, time, corrective, extension, traces);
   const active = person.intention;
   const critical = vitalCritical(person.body);
   const goalValid = active && (!critical.length || critical.includes(active.need));
@@ -197,8 +201,11 @@ export function choose(person, local, time, random, corrective = false, extensio
   if (goalValid && active.task === "explore" && active.cell !== person.pos &&
       !list.some((item) => same(active, item))) {
     const frontier = list.find((item) => item.task === "explore");
-    if (frontier) list.push({ ...frontier, cell: active.cell,
-      score: frontier.score - 2, evidence: active.evidence });
+    if (frontier) {
+      const continuation = { ...frontier, cell: active.cell, score: frontier.score - 2, evidence: active.evidence };
+      traces?.set(continuation, { continuation: true, factors: frontier.evidence.factors });
+      list.push(continuation);
+    }
   }
   const stability = extension?.stability(person, active) ?? P01.stability;
   const rank = (item) => item.score + (goalValid && same(active, item) ? stability : 0);
@@ -206,6 +213,7 @@ export function choose(person, local, time, random, corrective = false, extensio
   const tied = list.filter((item) => Math.abs(rank(item) - maximum) < 1e-10);
   if (goalValid && tied.some((item) => same(active, item))) return null;
   const picked = tied.length > 1 ? tied[Math.floor(random() * tied.length)] : tied[0];
+  observeChoice?.(person, picked, traces.get(picked));
   return { ...picked, cause: critical.length ? "privation-critique" : picked.evidence.social ? picked.evidence.social.motive :
     picked.task === "explore" ? "exploration" : "pertinence",
     evidence: { ...picked.evidence, alternatives: list.length, stability: goalValid ? stability : 0 } };

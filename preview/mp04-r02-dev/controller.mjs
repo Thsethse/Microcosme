@@ -117,8 +117,8 @@ async function start(genesis, {
     map, drawings, refresh,
     getSession: () => session,
     selectResident: select,
-    enterScene() {
-      if (scene || busy || displayBirth || !map.following) return false;
+    enterScene({ fromWorld = false } = {}) {
+      if (scene || busy || displayBirth || !session.world || !fromWorld && !map.following) return false;
       const view = map.viewContext();
       const running = Boolean(timer);
       map.freezeView(true);
