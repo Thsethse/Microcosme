@@ -15,11 +15,15 @@
 <body>
   <main>
     <header class="masthead">
-      <div>
-        <p class="eyebrow">Microcosme</p>
+      <div class="world-title">
         <h1>La Forêt des Sources</h1>
+        <p class="clock" id="clock">Chargement…</p>
       </div>
-      <p class="clock" id="clock">Chargement…</p>
+      <div class="controls" id="world-controls" hidden>
+        <button type="button" id="play">Reprendre</button>
+        <button type="button" id="speed" aria-pressed="false">Vitesse ×1</button>
+      </div>
+      <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="game-menu">Menu</button>
     </header>
     <div class="game" id="game" hidden>
       <section class="world" id="world" aria-label="Forêt des Sources">
@@ -29,29 +33,31 @@
           <div id="resource-targets" class="targets"></div>
           <div class="targets" id="targets"></div>
           <div id="map-lights" class="map-lights" aria-hidden="true"></div>
-          <p id="actor-signal" class="actor-signal" hidden></p>
-          <p id="ambient-alert" class="ambient-alert" hidden></p>
-          <div class="map-controls" aria-label="Zoom et cadrage">
-            <button type="button" id="zoom-out" aria-label="Éloigner">−</button>
-            <button type="button" id="zoom-in" aria-label="Rapprocher">+</button>
-            <button type="button" id="home">Vue d’ensemble</button>
-          </div>
-          <div class="map-actions">
-            <button type="button" id="edge">Lisière</button>
-            <button type="button" id="ford">Gué</button>
-            <canvas id="minimap" width="192" height="120" aria-hidden="true"></canvas>
+          <div id="actor-signal" class="actor-signal" hidden>
+            <div id="signal-result" hidden></div>
+            <div id="signal-action" hidden><span id="signal-execution"></span><progress id="signal-progress" aria-label="Progression de l’action" hidden></progress></div>
+            <div id="signal-intent" hidden></div>
           </div>
         </div>
-        <div class="controls" id="world-controls" hidden>
-          <button type="button" id="play">Reprendre</button>
-          <button type="button" id="speed" aria-pressed="false">Vitesse ×1</button>
-          <button type="button" id="fog" aria-pressed="true">Brouillard</button>
-          <button type="button" id="stop-follow" hidden>Quitter le suivi</button>
+        <p id="ambient-alert" class="ambient-alert" role="status" hidden></p>
+        <div class="map-controls" aria-label="Zoom et cadrage">
+          <button type="button" id="zoom-out" aria-label="Éloigner">−</button>
+          <button type="button" id="zoom-in" aria-label="Rapprocher">+</button>
+          <button type="button" id="home">Vue d’ensemble</button>
+        </div>
+        <div class="map-actions">
+          <button type="button" id="edge">Lisière</button>
+          <button type="button" id="ford">Gué</button>
+          <canvas id="minimap" width="192" height="120" aria-hidden="true"></canvas>
+        </div>
+        <div class="follow-controls">
           <span id="follow-state" role="status"></span>
+          <button type="button" id="inspect-follow" aria-controls="subject-panel" hidden>Inspection</button>
+          <button type="button" id="stop-follow" hidden>Quitter le suivi</button>
         </div>
         <p id="fog-key" class="fog-key" hidden></p>
         <section id="portrait-strip" class="portrait-strip" aria-label="Fondateurs" hidden>
-          <button type="button" id="toggle-roster" aria-controls="residents" aria-expanded="true">Réduire les portraits</button>
+          <button type="button" id="toggle-roster" aria-controls="residents" aria-expanded="true">Masquer les portraits</button>
           <div class="residents" id="residents"></div>
         </section>
       </section>
@@ -135,7 +141,8 @@
         <p id="extinction" role="status" hidden></p>
         <button type="button" id="skip-breath" hidden>Passer les lumières</button>
         <section id="subject-panel" hidden>
-          <h2 id="subject-name"></h2>
+          <div class="context-heading"><h2 id="subject-name"></h2>
+            <button type="button" id="close-subject">Fermer</button></div>
           <dl id="quick-facts"></dl>
           <div id="progress-box" hidden><label for="action-progress" id="progress-label"></label>
             <progress id="action-progress"></progress></div>
@@ -167,16 +174,19 @@
         <h2>Partie en pause</h2>
         <button type="button" id="continue-story">Revenir à la partie</button>
       </section>
-      <section class="storage" aria-label="Sauvegarde et réglages">
+      <section class="storage" id="game-menu" aria-label="Sauvegarde et réglages" hidden>
+        <div class="context-heading"><h2>Partie et réglages</h2><button type="button" id="close-menu">Fermer</button></div>
         <div class="controls">
+          <button type="button" id="contemplate" aria-pressed="false" hidden>Contempler</button>
+          <button type="button" id="fog" aria-pressed="true" hidden>Brouillard cognitif</button>
           <button type="button" id="save">Sauvegarder</button>
           <button type="button" id="leave-story">Quitter la partie</button>
           <button type="button" id="new-story">Nouvelle partie</button>
           <label class="saved-stories">Parties sauvegardées
             <select id="stories"><option value="">Choisir…</option></select>
           </label>
-          <button type="button" id="legacy-saves">Reprendre une copie R01</button>
-          <label id="legacy-label" hidden>Parties R01 <select id="legacy-list"></select></label>
+          <button type="button" id="legacy-saves">Copier une partie MP06-R01</button>
+          <label id="legacy-label" hidden>Parties MP06-R01 <select id="legacy-list"></select></label>
           <button type="button" id="export">Exporter une copie</button>
           <label class="file-label">Importer une copie<input type="file" id="import" accept=".json,application/json"></label>
         </div>
@@ -207,22 +217,26 @@
     <div class="person-layout">
       <div id="person-figure" class="person-figure">
         <div id="person-body" class="portrait"></div>
-        <button type="button" class="zone eyes" data-body-topic="sight" aria-label="Yeux et perception">Œil</button>
-        <button type="button" class="zone head" data-body-topic="knowledge">Tête</button>
-        <button type="button" class="zone torso" data-body-topic="reserves">Corps</button>
-        <button type="button" class="zone mobility" data-body-topic="movement">Mobilité</button>
+        <button type="button" class="zone eyes" data-body-topic="aptitudes" aria-label="Yeux et perception">Œil</button>
+        <button type="button" class="zone head" data-body-topic="savoir">Tête</button>
+        <button type="button" class="zone torso" data-body-topic="etat">Corps</button>
+        <button type="button" class="zone mobility" data-body-topic="aptitudes">Mobilité</button>
       </div>
       <section>
         <nav class="body-topics" aria-label="Rubriques de la fiche">
-          <button type="button" data-body-topic="reserves">Réserves</button>
-          <button type="button" data-body-topic="movement">Mobilité</button>
-          <button type="button" data-body-topic="sight">Perception</button>
-          <button type="button" data-body-topic="knowledge">Connaissances</button>
+          <button type="button" data-body-topic="etat" aria-controls="person-topic">État</button>
+          <button type="button" data-body-topic="aptitudes" aria-controls="person-topic">Aptitudes</button>
+          <button type="button" data-body-topic="savoir" aria-controls="person-topic">Savoir</button>
+          <button type="button" data-body-topic="vecu" aria-controls="person-topic">Vécu</button>
         </nav>
-        <h3 id="topic-title"></h3>
-        <dl id="topic-facts"></dl>
-        <details><summary>Comportement et décision</summary><dl id="person-cause"></dl></details>
-        <details><summary>Découvertes et effets appris</summary><ul id="person-knowledge"></ul></details>
+        <div id="person-topic">
+          <h3 id="topic-title"></h3>
+          <div id="person-reserves"></div>
+          <dl id="topic-facts"></dl>
+          <ul id="person-knowledge" hidden></ul>
+          <ol id="person-chronicle" hidden></ol>
+        </div>
+        <details id="person-tech"><summary>Comportement et décision</summary><dl id="person-cause"></dl><dl id="person-technical"></dl></details>
       </section>
     </div>
   </dialog>

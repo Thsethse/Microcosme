@@ -2,6 +2,8 @@ import * as territory from "../mp03-dev/territory.mjs";
 import { cellWalkingMinutes, P01 } from "./profile.mjs";
 import { neighbors, resources } from "./ecology.mjs";
 import { taskNeeds } from "./cognition.mjs";
+import { blockingCell, diagonalLength, legMinutes, walkingLeg } from "./mobility.mjs";
+import { chronicleLimit, experienceTypes } from "./experience.mjs";
 
 const object = (value) => value && Object.getPrototypeOf(value) === Object.prototype;
 export const exact = (value, fields) => object(value) && Object.keys(value).length === fields.length &&
@@ -24,7 +26,7 @@ const status = ["available", "unavailable"];
 const eventTypes = ["decision", "reservation", "outcome", "discovery", "revision", "harvest",
   "learning", "death", "portion-returned", "extinction", "remove-field", "terrain-revision"];
 
-export function validateAutonomy(state, base) {
+export function validateAutonomy(state, base, corrective = false) {
   requireValid(exact(state, ["version", "profile", "time", "startedAt", "rngState", "stock", "resources",
     "nextEvent", "events", "witnessEvent", "extinction", "actors"]) &&
     state.version === 1 && state.profile === P01.id, "version ou profil");
@@ -39,7 +41,7 @@ export function validateAutonomy(state, base) {
   const when = (at, low = started) => int(at, low, state.time);
   const eventId = (id) => int(id, 1, state.nextEvent - 1);
   const event = (value) => object(value) && eventId(value.id) && when(value.at) &&
-    eventTypes.includes(value.type) && (value.actor === null || ids.has(value.actor)) &&
+    (eventTypes.includes(value.type) || corrective && experienceTypes.includes(value.type)) && (value.actor === null || ids.has(value.actor)) &&
     (value.target === null || text(value.target)) && object(value.facts) &&
     (value.because === undefined || int(value.because, 1, value.id - 1));
 
@@ -92,6 +94,8 @@ export function validateAutonomy(state, base) {
     int(entry.count, 1) && when(entry.at) && int(entry.firstAt, started, entry.at) &&
     where(entry.source) && entry.origin === "experience-directe" &&
     eventId(entry.result) && eventId(entry.event) && entry.event > entry.result;
+  const distance = (entry, steps) => entry.distance === undefined || corrective &&
+    number(entry.distance, steps - 1e-10, steps * diagonalLength + 1e-10);
   const memory = (m, id) => exact(m, ["terrain", "visited", "places", "effects", "categories", "failures", "routes", "people"]) &&
     entries(m.terrain, (key, entry) => cellKey(key) &&
       (exact(entry, ["kind", "at", "feature"]) || exact(entry, ["kind", "at", "feature", "event"])) &&
@@ -111,8 +115,8 @@ export function validateAutonomy(state, base) {
       key === (resource(entry.source) ? state.resources[entry.source].type : "ground")) &&
     entries(m.failures, (key, entry) => (where(key) || key.startsWith("case:") && cellKey(key.slice(5))) &&
       exact(entry, ["at", "event", "outcome"]) && when(entry.at) && eventId(entry.event) && text(entry.outcome)) &&
-    entries(m.routes, (key, entry) => where(key) && exact(entry, ["from", "steps", "at", "event"]) &&
-      territory.passable(entry.from) && int(entry.steps, 1) && when(entry.at) && eventId(entry.event)) &&
+    entries(m.routes, (key, entry) => where(key) && exact(entry, ["from", "steps", "at", "event", ...(Object.hasOwn(entry ?? {}, "distance") ? ["distance"] : [])]) &&
+      territory.passable(entry.from) && int(entry.steps, 1) && distance(entry, entry.steps) && when(entry.at) && eventId(entry.event)) &&
     entries(m.people, (key, entry) => ids.has(key) && key !== id && exact(entry, ["firstAt", "at", "cell"]) &&
       when(entry.at) && int(entry.firstAt, started, entry.at) && territory.passable(entry.cell));
   const targetMatches = ({ task, target, cell }, person, historical) => {
@@ -124,9 +128,13 @@ export function validateAutonomy(state, base) {
   const phases = (action, intention, person, historical) => {
     if (action === null) return historical || intention.status === "chosen";
     if (!object(action)) return false;
-    if (action.phase === "move") return exact(action, ["phase", "elapsed", "next"]) &&
-      number(action.elapsed, 0, cellWalkingMinutes) && territory.passable(action.next) &&
-      (historical || neighbors(person.pos).includes(action.next));
+    if (action.phase === "move") {
+      if (!exact(action, ["phase", "elapsed", "next"]) || !territory.passable(action.next)) return false;
+      if (historical) return number(action.elapsed, 0, cellWalkingMinutes * (corrective ? diagonalLength : 1));
+      if (!corrective) return number(action.elapsed, 0, cellWalkingMinutes) && neighbors(person.pos).includes(action.next);
+      const leg = walkingLeg(person.pos, action.next);
+      return leg && blockingCell(leg) === undefined && number(action.elapsed, 0, legMinutes(person.pos, action.next));
+    }
     if (action.phase === "rest") return intention.task === "rest" &&
       exact(action, ["phase", "elapsed", "gained"]) && int(action.elapsed) && number(action.gained, 0, 100) &&
       (historical || person.pos === intention.cell);
@@ -144,25 +152,29 @@ export function validateAutonomy(state, base) {
     if (value === null) return true;
     const fields = ["task", "need", "target", "cell", "score", "evidence", "cause", "status",
       "at", "event", "from", "travelled", "action"];
+    if (Object.hasOwn(value, "distance")) fields.push("distance");
     if (historical) fields.push("outcome", "endedAt", "result");
     return exact(value, fields) && tasks.includes(value.task) && needs.includes(value.need) &&
       territory.passable(value.cell) && targetMatches(value, actor, historical) &&
       number(value.score, 0, 100) && object(value.evidence) && text(value.evidence.knowledge) &&
       text(value.cause) && when(value.at) && eventId(value.event) && territory.passable(value.from) &&
-      int(value.travelled) && phases(value.action, value, actor, historical) &&
+      int(value.travelled) && distance(value, value.travelled) && phases(value.action, value, actor, historical) &&
       (historical ? ["completed", "failed", "interrupted"].includes(value.status) && text(value.outcome) &&
         when(value.endedAt, value.at) && int(value.result, value.event + 1, state.nextEvent - 1)
         : ["chosen", "active"].includes(value.status));
   };
   requireValid(Array.isArray(state.actors) && state.actors.length === ids.size && state.actors.every((actor, i) => {
     if (!exact(actor, ["id", "pos", "body", "memory", "intention", "lastIntention", "portion", "death",
-      "nextDecision", "critical"]) || actor.id !== base.people[i].id || !territory.passable(actor.pos) ||
+      "nextDecision", "critical", ...(Object.hasOwn(actor ?? {}, "chronicle") ? ["chronicle"] : [])]) || actor.id !== base.people[i].id || !territory.passable(actor.pos) ||
       !exact(actor.body, [...reserves, "deprivation"]) ||
       !reserves.every((reserve) => number(actor.body[reserve], 0, 100)) ||
       !exact(actor.body.deprivation, causes) || !Object.values(actor.body.deprivation).every((n) => number(n)) ||
       !memory(actor.memory, actor.id) || !int(actor.nextDecision, started, state.time + P01.decisionMinutes) ||
       !["", "water", "food", "water,food"].includes(actor.critical)) return false;
-    const { death, portion, body } = actor;
+    const { death, portion, body, chronicle } = actor;
+    if (chronicle !== undefined && (!corrective || !Array.isArray(chronicle) || chronicle.length > chronicleLimit ||
+      !chronicle.every((entry, i) => event(entry) && agrees(entry) && entry.actor === actor.id &&
+        (i === 0 || chronicle[i - 1].id < entry.id && chronicle[i - 1].at <= entry.at)))) return false;
     if (body.health > 0 ? death !== null : !exact(death, ["at", "event", "causes"]) ||
         !when(death.at) || !eventId(death.event) || !Object.keys(death.causes ?? {}).length ||
         !entries(death.causes, (key, n) => causes.includes(key) && number(n, Number.MIN_VALUE) &&

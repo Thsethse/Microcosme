@@ -52,7 +52,7 @@ export function boot(genesis, options) {
 async function start(genesis, {
   database = "microcosme-mp04-r02", dateOf = legacyDate, speeds = [1, 4], stepMs = 600,
   saveEvery = 8, present, pose, paintGround, describe = legacyReadout,
-  createObservation, schedule, speedLabel = (speed) => "Vitesse ×" + speed,
+  createObservation, fullViewport, legacyCopiesForMenu = readLegacyCopies, schedule, speedLabel = (speed) => "Vitesse ×" + speed,
   copyConfirmation = "Ouvrir cette copie dans le sanctuaire R02 ? Les sauvegardes R01 sont conservées.",
 } = {}) {
   const { candidatePoints, finishRitual, getPlace, importStory, incarnate, incarnationCells,
@@ -105,7 +105,7 @@ async function start(genesis, {
   const map = await makeMap({
     canvas: $("forest"), minimap: $("minimap"), view: $("map"), targets: $("targets"),
     state, select, drawings, showActors: () => !displayBirth, paintOverlay, pose, paintResources: paintGround,
-    observation: Boolean(createObservation),
+    observation: Boolean(createObservation), fullViewport,
     pickCell(x, y) {
       const cell = index({ space: area.space, x, y });
       if (isLand()) choosePoint(cell);
@@ -652,7 +652,7 @@ async function start(genesis, {
   };
   $("legacy-saves").onclick = async () => {
     try {
-      legacyCopies = (await readLegacyCopies()).filter(({ raw }) => raw);
+      legacyCopies = (await legacyCopiesForMenu()).filter(({ raw }) => raw);
       $("legacy-list").replaceChildren(new Option("Choisir…", ""), ...legacyCopies.map(({ id, phase, place }) =>
         new Option(`${getPlace(place)?.name ?? "Forêt des Sources"} · ${phase === "genesis" ? "Genèse" : "Monde vivant"} · ${id.slice(0, 6)}`, id)));
       $("legacy-label").hidden = legacyCopies.length === 0;

@@ -15,6 +15,16 @@ module.exports = async function verifyMP06(browser, origin, prefix = "/Microcosm
   page.on("dialog", (d) => d.accept());
   const el = (id) => page.locator("#" + id);
   const click = (id) => el(id).click();
+  const menu = async (open) => {
+    if (await el("game-menu").isVisible() !== open) await click("menu-toggle");
+  };
+  const fits = () => page.waitForFunction(() => {
+    const rect = document.getElementById("map").getBoundingClientRect();
+    const canvas = document.getElementById("forest");
+    return document.documentElement.scrollWidth <= innerWidth && document.documentElement.scrollHeight <= innerHeight &&
+      rect.x === 0 && rect.y === 0 && rect.width === innerWidth && Math.abs(rect.height - innerHeight) <= 1 &&
+      Math.abs(canvas.width / canvas.height - rect.width / rect.height) < .003;
+  });
   const observe = () => page.evaluate(() => MicrocosmeMesures.observation());
   const current = () => page.evaluate(() => MicrocosmeMesures.snapshot());
   const ready = () => page.waitForFunction(() => window.MicrocosmeMesures);
@@ -30,8 +40,11 @@ module.exports = async function verifyMP06(browser, origin, prefix = "/Microcosm
     await page.goto(url);
     await ready();
     assert.equal(await page.locator(".platform").count(), 6);
+    await menu(true);
     await el("import").setInputFiles({ name: "mp05.json", mimeType: "application/json", buffer: Buffer.from(raw) });
-    await el("status").getByText("Copie restaurée en pause.").waitFor();
+    await page.waitForFunction(() => document.getElementById("status").textContent === "Copie restaurée en pause.");
+    await menu(false);
+    await fits();
     assert.equal(await current(), raw);
     assert.equal(await strip().count(), 6);
     assert.equal((await observe()).following, null);
@@ -44,10 +57,16 @@ module.exports = async function verifyMP06(browser, origin, prefix = "/Microcosm
     await strip().first().tap();
     assert.equal((await observe()).following, id);
     assert.match(await el("fog-key").textContent(), /Alix/);
+    await click("close-subject");
+    assert(await el("subject-panel").isHidden());
+    assert.equal((await observe()).following, id);
+    await click("inspect-follow");
+    await menu(true);
     await click("fog");
     assert(await el("knowledge-layer").isHidden());
     await click("fog");
     assert(await el("knowledge-layer").isVisible());
+    await menu(false);
     await click("edge");
     const berry = page.locator('#resource-targets [data-resource="arbuste-lisiere-1"]');
     await berry.tap();
@@ -81,8 +100,12 @@ module.exports = async function verifyMP06(browser, origin, prefix = "/Microcosm
     const beforeScene = await observe();
     await click("open-person");
     await el("person-scene").waitFor();
-    await page.locator('.body-topics [data-body-topic="sight"]').click();
+    await page.locator('.body-topics [data-body-topic="aptitudes"]').click();
     assert.match(await el("topic-facts").textContent(), /3 cases/);
+    await page.locator('.body-topics [data-body-topic="etat"]').click();
+    assert.equal(await el("person-reserves").locator("meter").count(), 4);
+    await page.locator('.body-topics [data-body-topic="vecu"]').click();
+    assert(await el("person-chronicle").isVisible());
     assert.equal(await current(), raw);
     await click("close-person");
     await el("person-scene").waitFor({ state: "hidden" });
@@ -93,12 +116,16 @@ module.exports = async function verifyMP06(browser, origin, prefix = "/Microcosm
     };
     const samples = () => page.evaluate(() => MicrocosmeMesures.samples);
     let speed = 1;
-    for (const planned of [1, 4]) {
-      if (speed !== planned) {
+    for (const planned of [1, 4, 10]) {
+      if (speed === 1 && planned === 4) {
         await click("speed");
         assert.match(await el("speed").textContent(), /×2/);
         await click("speed");
         speed = 4;
+      } else if (planned === 10) {
+        await click("speed");
+        assert.match(await el("speed").textContent(), /×10 · expérimental/);
+        speed = 10;
       }
       const before = (await samples()).pasSimulation?.length ?? 0;
       await click("play");
@@ -113,7 +140,7 @@ module.exports = async function verifyMP06(browser, origin, prefix = "/Microcosm
       await click("close-element");
       profiles[planned] = { images: stats(await frames),
         simulation: stats((await samples()).pasSimulation.slice(before)) };
-      if (planned === 1) await click("play");
+      if (planned !== 10) await click("play");
     }
     await click("open-person");
     await el("person-scene").waitFor();
@@ -123,8 +150,9 @@ module.exports = async function verifyMP06(browser, origin, prefix = "/Microcosm
     assert.equal((await observe()).running, false);
     await click("close-person");
     await page.waitForFunction(() => MicrocosmeMesures.observation().running);
-    assert.equal((await observe()).speed, 4);
+    assert.equal((await observe()).speed, 10);
     await click("play");
+    await menu(true);
     await click("save");
     await el("status").getByText("Partie sauvegardée.").waitFor();
     const saved = await current();
@@ -141,7 +169,8 @@ module.exports = async function verifyMP06(browser, origin, prefix = "/Microcosm
     profiles.restauration = (await samples()).restaurationInitiale;
     for (const viewport of [{ width: 820, height: 1180 }, { width: 390, height: 844 }]) {
       await page.setViewportSize(viewport);
-      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await page.waitForFunction(() => Math.abs(document.getElementById("map").getBoundingClientRect().height - innerHeight) <= 1);
+      await fits();
       await click("open-person");
       await el("person-scene").waitFor();
       assert(await page.evaluate(() => {
@@ -154,16 +183,18 @@ module.exports = async function verifyMP06(browser, origin, prefix = "/Microcosm
     await click("stop-follow");
     assert.equal((await observe()).following, null);
     assert.match(await el("fog-key").textContent(), /cumulées/);
-    await click("speed");
-    await click("speed");
+    await menu(true);
+    await click("contemplate");
+    assert(await el("portrait-strip").isHidden());
+    assert(await el("map").isVisible());
+    await menu(true);
+    await click("contemplate");
+    assert(await el("portrait-strip").isVisible());
+    for (let i = 0; i < 3; i++) await click("speed");
+    assert.match(await el("speed").textContent(), /×10 · expérimental/);
+    assert.equal((await observe()).speed, 10);
     await click("speed");
     assert.equal((await observe()).speed, 1);
-    await page.goto(url + "&essai-x10");
-    await ready();
-    assert.equal(await current(), saved);
-    for (let i = 0; i < 3; i++) await click("speed");
-    assert.match(await el("speed").textContent(), /×10 · essai QT06/);
-    assert.equal((await observe()).speed, 10);
     assert.deepEqual(errors, []);
     console.log(`${browser.browserType().name()} ${browser.version()} MP06 · E01–E05, pause, ressources, brouillard et reprise · images ms ${JSON.stringify(profiles)}`);
   } finally {

@@ -1,5 +1,7 @@
 import { area, homes, kind, position, resources } from "./territory.mjs";
 
+import { paintWithClearView } from "./occlusion.mjs";
+
 const { IslandCamera: Camera, IslandMotion: Motion, ForestRenderer, MicrocosmeGraphics: Art } = globalThis;
 const overlay = document.createElement("canvas");
 overlay.width = overlay.height = 32;
@@ -16,18 +18,20 @@ const woodPositions = new Map(resources.filter((r) => r.kind === "tree")
     return [p.x + ":" + p.y, r.id];
   }));
 
-export async function makeMap({ canvas, minimap, view, targets, state, select, drawings, paintOverlay, pickCell, showActors, pose = (person) => person.position, paintResources, observation = false }) {
+export async function makeMap({ canvas, minimap, view, targets, state, select, drawings, paintOverlay, pickCell, showActors, pose = (person) => person.position, paintResources, observation = false, fullViewport = false }) {
   const pawns = new Map();
   const ids = new Map();
   const motion = Motion.create();
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  let camera, selected, following;
+  let camera, selected, following, drawnTarget;
+  let clearedObjects = 0;
   let suspended = false;
   let frozen = false;
   let restored = false;
   let lastFrame;
-  const minZoom = 12 / area.height;
-  const maxZoom = 6;
+  let aspect = 4 / 3;
+  let minZoom = 12 / area.height;
+  let maxZoom = 6;
   const boundedZoom = (zoom) => Math.max(minZoom, Math.min(maxZoom, zoom));
   let request;
   let nextTime = 0;
@@ -35,17 +39,18 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
   const poses = () => showActors?.() === false ? [] : state().people.map((p) => ({ id: p.id, pos: pose(p) }));
   function overview() {
     // Match the V4 composition at close range and use a wider extent for both birthplaces.
-    return { x: 25, y: 17, width: 36, height: 27, zoom: 16 / 36 };
+    if (!fullViewport) return { x: 25, y: 17, width: 36, height: 27, zoom: 16 / 36 };
+    return Camera.center(area, 43, 31, 16 / Math.max(36, 20 * aspect), minZoom, maxZoom, aspect);
   }
   function center(x, y, zoom = 1.15) {
-    camera = Camera.center(area, x + .5, y + .5, boundedZoom(zoom), minZoom, maxZoom);
+    camera = Camera.center(area, x + .5, y + .5, boundedZoom(zoom), minZoom, maxZoom, aspect);
     queue();
   }
   function residentCamera(pos, zoom) {
     // At close range, frame the pawn's torso as well as its ground position.
     const scale = boundedZoom(zoom);
-    const lift = Math.max(0, (scale - 3) / 3) * 23 / 32;
-    return Camera.center(area, pos.x + .5, pos.y + .5 - lift, scale, minZoom, maxZoom);
+    const lift = fullViewport ? 2 / (scale * aspect) : Math.max(0, (scale - 3) / 3) * 23 / 32;
+    return Camera.center(area, pos.x + .5, pos.y + .5 - lift, scale, minZoom, maxZoom, aspect);
   }
   function paintGround(ctx) {
     for (const cell of [...homes, ...resources.filter((r) => r.kind === "field").map((r) => r.cell)]) {
@@ -60,6 +65,7 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
     const x = (actor.pos.x + .5) * 32;
     const y = (actor.pos.y + .5) * 32;
     const pawn = pawns.get(actor.id);
+    if (actor.id === following) drawnTarget = actor;
     ctx.fillStyle = current === actor.id ? "#fff0a8" : "#254f3bb0";
     ctx.beginPath();
     ctx.ellipse(x, y, 13, 4, 0, 0, 2 * Math.PI);
@@ -74,10 +80,13 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
     assetPath: "../v4-i1/assets/forest/",
     paintGround,
     paintPerson,
-    paintObject(_ctx, object, _type, paint) {
+    paintObject(ctx, object, type, paint) {
       const { x, y } = object.worldPosition;
       const wood = woodPositions.get(x + ":" + y);
-      if (object.source !== "world-feature" || !wood || state().stock[wood] > 0) paint();
+      if (object.source === "world-feature" && wood && state().stock[wood] <= 0) return;
+      if (fullViewport && drawnTarget && type !== "shadow") {
+        if (paintWithClearView(ctx, object, drawnTarget, paint)) clearedObjects++;
+      } else paint();
     },
   });
   async function loadActors() {
@@ -114,6 +123,8 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
       }
     }
     lastFrame = time;
+    drawnTarget = undefined;
+    clearedObjects = 0;
     renderer.render({ camera, kind: "local", poses: people, selected, time, reduced: reduce.matches });
     renderer.minimap(minimap, camera, people, "local");
     for (const p of people) {
@@ -160,7 +171,7 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
     return { x: (e.clientX - rect.left) / rect.width, y: (e.clientY - rect.top) / rect.height };
   }
   const midpoint = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
-  const distance = (a, b) => Math.hypot(a.x - b.x, (a.y - b.y) * .75);
+  const distance = (a, b) => Math.hypot(a.x - b.x, (a.y - b.y) / aspect);
   function rebase() {
     const [a, b] = pointers.values();
     if (!a) return;
@@ -191,13 +202,13 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
         const pos = motion.sample(following, performance.now()).pos;
         camera = residentCamera(pos, gesture.start.zoom * ratio);
       } else {
-        camera = Camera.pinch(area, gesture.start, gesture.anchor, mid, ratio, minZoom, maxZoom);
+        camera = Camera.pinch(area, gesture.start, gesture.anchor, mid, ratio, minZoom, maxZoom, aspect);
       }
     } else {
       gesture.dragging = true;
       if (observation && following) suspended = true;
       else detach();
-      camera = Camera.pan(area, gesture.start, mid.x - gesture.mid.x, mid.y - gesture.mid.y, minZoom, maxZoom);
+      camera = Camera.pan(area, gesture.start, mid.x - gesture.mid.x, mid.y - gesture.mid.y, minZoom, maxZoom, aspect);
     }
     queue();
   });
@@ -219,6 +230,21 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
     zoom(e.deltaY < 0 ? 1.12 : 1 / 1.12);
   }, { passive: false });
   camera = overview();
+  if (fullViewport) {
+    new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      if (!width || !height) return;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      aspect = canvas.width / canvas.height;
+      minZoom = Math.max(16 / area.width, 16 / (area.height * aspect));
+      maxZoom = Math.min(6, 16 / (3.4 * aspect));
+      const { x, y, width: oldWidth, height: oldHeight, zoom } = camera;
+      camera = following ? Camera.center(area, x + oldWidth / 2, y + oldHeight / 2, zoom, minZoom, maxZoom, aspect) : overview();
+      queue();
+    }).observe(view);
+  }
   await loadActors();
   return {
     sync, loadActors, zoom, repaint: queue,
@@ -263,7 +289,7 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
     },
     get following() { return following; },
     get camera() { return { ...camera }; },
-    stats: renderer.stats,
+    stats: () => ({ ...renderer.stats(), ...(fullViewport ? { clearedObjects } : {}) }),
     sampleFrames(duration, callback) {
       onFrame = callback;
       nextTime = performance.now() + duration;

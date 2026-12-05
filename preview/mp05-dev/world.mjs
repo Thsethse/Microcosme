@@ -5,6 +5,9 @@ import { capacity, clamp, regulate, satisfy, vitalCritical } from "./biology.mjs
 import { available, canReach, groundAt, initialResources, makeResource, renew } from "./ecology.mjs";
 import { choose, emptyMemory, forgetExpiredFailures, learn, perceive, taskNeeds } from "./cognition.mjs";
 
+import { blockingCell, legMinutes, nextStep, walkingLeg } from "./mobility.mjs";
+import { recordExperience, rememberMilestone } from "./experience.mjs";
+
 const { rng } = material.default ?? globalThis.MaterialWorld;
 const activeLimit = 120;
 
@@ -34,7 +37,7 @@ export function initialAutonomy(base, fresh) {
   };
 }
 
-export function openAutonomy(base, state, onEvent) {
+export function openAutonomy(base, state, onEvent, corrective = false) {
   const people = state.actors.map((actor, i) => {
     const { resident, name, origin } = base.people[i];
     return Object.defineProperties(actor, {
@@ -51,6 +54,7 @@ export function openAutonomy(base, state, onEvent) {
     get witnessEvent() { return state.witnessEvent ?? base.witnessEvent; },
   };
   const ordered = [...people].sort((a, b) => a.id.localeCompare(b.id));
+  const peopleById = new Map(people.map((person) => [person.id, person]));
   const sensed = new Map();
   let observations;
 
@@ -58,9 +62,12 @@ export function openAutonomy(base, state, onEvent) {
     const entry = { id: state.nextEvent++, at: state.time, ...data };
     state.events.push(entry);
     if (state.events.length > activeLimit) state.events.shift();
+    if (corrective && entry.actor) rememberMilestone(peopleById.get(entry.actor), entry);
     onEvent?.(structuredClone(entry));
     return entry;
   }
+
+  const observeEffect = corrective ? recordExperience : learn;
 
   function sourceOf(intention) {
     return intention.task === "rest" ? groundAt(intention.cell) : state.resources[intention.target];
@@ -89,13 +96,13 @@ export function openAutonomy(base, state, onEvent) {
     }
     if (status === "completed" && intention.target && intention.travelled > 0) {
       person.memory.routes[intention.target] = { from: intention.from, steps: intention.travelled,
-        at: state.time, event: entry.id };
+        at: state.time, event: entry.id, ...(corrective ? { distance: intention.distance ?? intention.travelled } : {}) };
     }
     if (rest?.gained > 0) {
       // Learn the observed recovery rate from real time spent resting.
       const { gained, elapsed } = rest;
       const actual = gained * 60 / elapsed;
-      learn(person, source, { energy: actual }, entry, emit);
+      observeEffect(person, source, { energy: actual }, entry, emit, person.body.energy === 100);
     }
     return entry;
   }
@@ -175,10 +182,13 @@ export function openAutonomy(base, state, onEvent) {
   function planMovement(person) {
     const { intention } = person;
     if (person.pos === intention.cell) return arrived(person);
-    const next = territory.next(person.pos, intention.cell, person.memory.terrain);
-    if (next === null || !territory.passable(next)) {
-      if (next !== null) person.memory.terrain[next] = { kind: "blocked", at: state.time, feature: "blocked" };
-      return finish(person, "failed", "Passage impraticable", { obstacle: next });
+    const plan = corrective ? nextStep : territory.next;
+    const next = plan(person.pos, intention.cell, person.memory.terrain);
+    const obstacle = next === null ? null : corrective ? blockingCell(walkingLeg(person.pos, next)) :
+      territory.passable(next) ? undefined : next;
+    if (obstacle !== undefined) {
+      if (obstacle !== null) person.memory.terrain[obstacle] = { kind: "blocked", at: state.time, feature: "blocked" };
+      return finish(person, "failed", "Passage impraticable", { obstacle });
     }
     intention.action = { phase: "move", next, elapsed: intention.action?.elapsed ?? 0 };
   }
@@ -195,7 +205,7 @@ export function openAutonomy(base, state, onEvent) {
     if (person.intention && !nextDecision && !immediate) return;
     forgetExpiredFailures(person.memory, state.time);
     person.nextDecision = state.time + P01.decisionMinutes;
-    const picked = choose(person, local, state.time, () => rng(state));
+    const picked = choose(person, local, state.time, () => rng(state), corrective);
     if (!picked) return;
     const previous = person.intention;
     const interrupted = previous ? finish(person, "interrupted",
@@ -204,7 +214,7 @@ export function openAutonomy(base, state, onEvent) {
       because: interrupted?.id, facts: { task: picked.task, need: picked.need, cell: picked.cell,
         score: picked.score, cause: picked.cause, evidence: picked.evidence } });
     person.intention = { ...picked, status: "chosen", at: state.time, event: entry.id, from: person.pos,
-      travelled: 0, action: null };
+      travelled: 0, action: null, ...(corrective ? { distance: 0 } : {}) };
   }
 
   function takePortion(person, source, action) {
@@ -232,7 +242,7 @@ export function openAutonomy(base, state, onEvent) {
     const outcome = finish(person, "completed", eating ? "Fruit consommé" : "Eau bue",
       { ...(eating ? { harvest: harvested } : {}), effect });
     const need = taskNeeds[intention.task];
-    learn(person, source, effect, outcome, emit, person.body[need] === 100);
+    observeEffect(person, source, effect, outcome, emit, person.body[need] === 100);
   }
 
   function act(person, ability, previous) {
@@ -247,15 +257,18 @@ export function openAutonomy(base, state, onEvent) {
     // A selected intention never inherits elapsed time from a superseded action.
     if (action !== previous) return;
     switch (action.phase) {
-      case "move":
+      case "move": {
+        const cost = corrective ? legMinutes(person.pos, action.next) : cellWalkingMinutes;
         action.elapsed += ability;
-        if (action.elapsed + 1e-10 < cellWalkingMinutes) return;
+        if (action.elapsed + 1e-10 < cost) return;
+        if (corrective) intention.distance = (intention.distance ?? intention.travelled) + cost / cellWalkingMinutes;
         person.pos = action.next;
         person.memory.visited[person.pos] = { at: state.time };
         intention.travelled++;
-        action.elapsed = Math.max(0, action.elapsed - cellWalkingMinutes);
+        action.elapsed = Math.max(0, action.elapsed - cost);
         planMovement(person);
         break;
+      }
       case "gather": {
         const source = sourceOf(intention);
         action.elapsed++;
@@ -324,6 +337,6 @@ export function displayPosition(person) {
   if (action?.phase !== "move") return person.position;
   const from = person.position;
   const to = territory.position(action.next);
-  const fraction = Math.min(1, action.elapsed / cellWalkingMinutes);
+  const fraction = Math.min(1, action.elapsed / legMinutes(person.pos, action.next));
   return { ...from, x: from.x + (to.x - from.x) * fraction, y: from.y + (to.y - from.y) * fraction };
 }

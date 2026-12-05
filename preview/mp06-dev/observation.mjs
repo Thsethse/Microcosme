@@ -2,7 +2,7 @@ import { area, position, places, resources as inherited } from "../mp03-dev/terr
 import { vitalCritical } from "../mp05-dev/biology.mjs";
 import { matters } from "../mp04-dev/genesis.mjs";
 import {
-  bodySummary, elementName, explain, individualResource, moment, objectiveResource,
+  bodySummary, chronicle, elementName, eventLabel, explain, individualResource, moment, objectiveResource,
   perception, precise, spatialKnowledge, worldElements,
 } from "./projection.mjs";
 
@@ -37,11 +37,35 @@ function entries(id, values) {
   }));
 }
 
-const topics = {
-  reserves: "Réserves et santé", movement: "Mobilité", sight: "Yeux et perception",
-  knowledge: "Connaissances individuelles",
-};
-const symbol = { critical: "!", event: "◆", intent: "›" };
+const topics = { etat: "Réserves et santé", aptitudes: "Mobilité et perception", savoir: "Ce qu’il connaît", vecu: "Chronique personnelle" };
+const icon = { eat: "◆", drink: "◉", rest: "☾", explore: "◇", wait: "⏸", move: "↗" };
+
+function write(id, text) {
+  const node = $(id);
+  if (node.textContent !== text) node.textContent = text;
+}
+
+function display(id, text) {
+  $(id).hidden = !text;
+  if (text) write(id, text);
+}
+
+function gauges(data) {
+  $("person-reserves").replaceChildren(...data.map(({ name, value, text }) => {
+    const row = document.createElement("div");
+    row.className = "reserve-row";
+    const label = document.createElement("strong");
+    label.textContent = name;
+    const description = document.createElement("span");
+    description.textContent = text;
+    const meter = document.createElement("meter");
+    meter.setAttribute("aria-label", name);
+    meter.max = 100;
+    meter.value = value;
+    row.append(label, description, meter);
+    return row;
+  }));
+}
 
 export function createObservation({ map, drawings, refresh, getSession, enterScene, exitScene }) {
   const layer = $("knowledge-layer");
@@ -55,18 +79,22 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
   let fog = true;
   let folded = false;
   let visible = false;
+  let subjectOpen = true;
+  let contemplating = false;
+  let badgeContent = false;
   let issue = "";
   let lastFog;
   let lastFrame;
   let lastView;
   let signal;
+  let lastResult;
   let scenePerson;
   let sceneSeen;
 
   const world = () => getSession().world;
   const actors = () => world()?.state.people ?? [];
   const followed = () => actors().find(({ id }) => id === map.following);
-  const preference = () => "microcosme-mp06-observation:" + getSession().story.id;
+  const preference = () => "microcosme-mp06-r02-observation:" + getSession().story.id;
 
   function storeFollow(id) {
     try {
@@ -79,16 +107,18 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
     activeElement = undefined;
     activeCell = undefined;
     issue = "";
+    subjectOpen = true;
+    setContemplation(false);
     storeFollow(id);
   }
 
   function followState() {
     const subject = followed();
     $("stop-follow").hidden = !subject;
+    $("inspect-follow").hidden = !subject || subjectOpen && !activeElement;
     const message = subject ? (map.suspended ? "Caméra libre · cible " : "Suivi de ") + subject.name : issue;
     if ($("follow-state").textContent !== message) $("follow-state").textContent = message;
-    if (subject) $("home").textContent = "Recentrer";
-    else $("home").textContent = "Vue d’ensemble";
+    write("home", subject ? "Recentrer" : "Vue d’ensemble");
   }
 
   function restored() {
@@ -96,6 +126,9 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
     activeCell = undefined;
     issue = "";
     lastFog = undefined;
+    subjectOpen = true;
+    setContemplation(false);
+    toggleMenu(false);
     lastView = undefined;
     for (const { button } of resourceButtons.values()) button.remove();
     resourceButtons.clear();
@@ -118,6 +151,7 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
     if (!visible || !world()) return;
     const [element] = worldElements(world().state, cell);
     if (!element) return;
+    setContemplation(false);
     activeCell = cell;
     activeElement = element.id;
     refresh();
@@ -161,7 +195,7 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
   }
 
   function subjectPanel(person, info) {
-    $("subject-name").textContent = person.name;
+    write("subject-name", person.name);
     rows("quick-facts", [["Intention", info.intention], ["Action", info.action],
       [person.intention ? "Motivation retenue" : "Dernière motivation connue", info.motive],
       ...(info.last ? [["Dernier résultat", info.last]] : []),
@@ -182,15 +216,16 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
     visible = view.visible;
     const current = world();
     const person = followed();
-    $("portrait-strip").hidden = !visible;
+    $("portrait-strip").hidden = !visible || contemplating;
+    $("contemplate").hidden = !visible;
     $("residents").hidden = !visible || folded;
-    $("fog-key").hidden = !visible || !fog;
-    $("fog-key").textContent = person ? "Découvertes de " + person.name +
-      " · clair : découvert · vert : dernier relevé actuel · voilé : inconnu" :
-      "Découvertes cumulées · clair : découvert · voilé : inconnu";
+    $("fog-key").hidden = !visible || !fog || contemplating;
+    write("fog-key", person ? "Découvertes de " + person.name +
+      " · clair : découvert · vert : perçu · voilé : inconnu" :
+      "Découvertes cumulées · clair : découvert · voilé : inconnu");
     $("fog").hidden = !visible;
     followState();
-    $("subject-panel").hidden = !visible || !person || Boolean(activeElement);
+    $("subject-panel").hidden = !visible || !person || !subjectOpen || Boolean(activeElement);
     $("element-panel").hidden = !visible || !activeElement;
     $("resource-targets").hidden = !visible;
     if (!visible) {
@@ -203,16 +238,17 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
     const seen = person && perception(current, person);
     setResourceTargets(state);
     const info = person && explain(person, current, autonomy.events);
-    signal = info?.signal;
+    signal = info;
+    updateSignal();
     if (activeElement) resourcePanel(person, seen, autonomy.events);
-    else if (person) subjectPanel(person, info);
-    const alert = state.people.find((actor) => actor !== person && !actor.death &&
-      vitalCritical(actor.body).length);
-    $("ambient-alert").hidden = !alert;
-    if (alert) {
-      const text = "! " + alert.name + (vitalCritical(alert.body).includes("water") ? " · soif critique" : " · faim critique");
-      if ($("ambient-alert").textContent !== text) $("ambient-alert").textContent = text;
-    }
+    else if (person && subjectOpen) subjectPanel(person, info);
+    const alerts = state.people.flatMap((actor) => {
+      if (actor.death) return state.time - actor.death.at <= 12 ? [`${actor.name} · décès`] : [];
+      if (actor === person) return [];
+      const critical = vitalCritical(actor.body).map((need) => need === "water" ? "soif" : "faim");
+      return critical.length ? [`${actor.name} · ${critical.join(" et ")} critique`] : [];
+    });
+    display("ambient-alert", alerts.length ? "! " + alerts.join(" · ") : "");
     const key = `${state.time}:${person?.id ?? ""}:${fog}`;
     if (fog && key !== lastFog) {
       lastFog = key;
@@ -263,13 +299,40 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
     const target = people.find(({ id }) => id === map.following);
     const badge = $("actor-signal");
     const point = target && project(target.pos, camera);
-    badge.hidden = !signal || !point || point.x < .05 || point.x > .95 || point.y < .16 || point.y > .99;
+    const head = point && point.y - 51 / (camera.height * 32);
+    badge.hidden = !badgeContent || !point || point.x < 0 || point.x > 1 || head < .1 || point.y > 1.07;
     if (!badge.hidden) {
-      badge.dataset.kind = signal.type;
-      const text = symbol[signal.type] + " " + signal.text;
-      if (badge.textContent !== text) badge.textContent = text;
-      locate(badge, { x: Math.max(.18, Math.min(.82, point.x)), y: point.y });
+      badge.style.left = `clamp(120px, ${point.x * 100}%, calc(100% - 120px))`;
+      badge.style.top = `${head * 100}%`;
     }
+  }
+
+  function updateSignal() {
+    if (!signal) { badgeContent = false; return; }
+    const critical = signal.signal?.type === "critical";
+    const action = !critical && signal.phase;
+    const intention = !critical && signal.family;
+    const result = critical ? { id: signal.signal.text, text: "! " + signal.signal.text } : signal.result;
+    const outcome = $("signal-result");
+    if (result && result.id !== lastResult) {
+      // Restart the entry animation only when a new fact arrives.
+      outcome.replaceChildren(document.createTextNode(result.text));
+      outcome.getAnimations().forEach((animation) => { animation.currentTime = 0; animation.play(); });
+    }
+    lastResult = result?.id;
+    outcome.hidden = !result;
+    outcome.dataset.critical = String(critical);
+    display("signal-intent", intention ? `${icon[signal.family]} ${signal.intention}` : "");
+    $("signal-action").hidden = !action;
+    $("signal-action").dataset.family = signal.family ?? "";
+    if (action) write("signal-execution", `${icon[signal.phase === "move" ? "move" : signal.family]} ${signal.action}`);
+    const progress = $("signal-progress");
+    progress.hidden = !action || !signal.progress;
+    if (!progress.hidden) {
+      progress.max = signal.progress.duration;
+      progress.value = signal.progress.elapsed;
+    }
+    badgeContent = Boolean(result || action || intention);
   }
 
   function showTopic(topic) {
@@ -279,21 +342,24 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
     const memory = person.memory;
     const { biology } = person.resident;
     const facts = {
-      reserves: [...data.reserves, ...(data.trend ? [["Tendance conditionnelle", data.trend]] : []),
-        ["Apparence · pigmentation", precise(biology.skin.pigmentation) + " (paramètre du modèle)"]],
-      movement: [["Capacité effective P01", Math.round(data.ability * 100) + " %"],
-        ["Calcul", "Facteur commun appliqué selon l’énergie et la santé"],
-        ["Position effective", `(${person.position.x}, ${person.position.y})`]],
-      sight: [["Portée théorique commune", `${data.reach} cases · obstacles pris en compte`],
-        ["Dernier relevé", sceneSeen ? `${moment(sceneSeen.at)} · ${sceneSeen.cells.length} cases relevées` : "Indisponible"],
-        ["Apparence · largeur des yeux", precise(biology.face.eyes.width) + " (paramètre du modèle)"],
-        ["Acuité visuelle individuelle", "Non simulée"]],
-      knowledge: [["Cases découvertes", Object.keys(memory.terrain).length],
-        ["Lieux d’intérêt mémorisés", Object.keys(memory.places).length],
-        ["Effets appris par expérience", Object.keys(memory.effects).length]],
+      etat: data.trend ? [["Activité", data.trend]] : [],
+      aptitudes: [["Mobilité actuelle", data.ability === 1 ? "Pleine capacité" : data.ability === 0 ? "Aucune" : "Réduite par l’état physique"],
+        ["Portée commune", `${data.reach} cases · les obstacles limitent la vue`],
+        ["Dernier relevé", sceneSeen ? `${moment(sceneSeen.at)} · ${sceneSeen.cells.length} cases relevées` : "Indisponible"]],
+      savoir: [["Cases découvertes", Object.keys(memory.terrain).length],
+        ["Lieux d’intérêt mémorisés", Object.keys(memory.places).length]],
+      vecu: [],
     };
-    $("topic-title").textContent = topics[topic];
+    $("person-reserves").hidden = topic !== "etat";
+    if (topic === "etat") gauges(data.gauges);
+    $("person-knowledge").hidden = topic !== "savoir";
+    $("person-chronicle").hidden = topic !== "vecu";
+    write("topic-title", topics[topic]);
     rows("topic-facts", facts[topic]);
+    rows("person-technical", [...data.reserves, ["Capacité effective", `${Math.round(data.ability * 100)} %`],
+      ["Pigmentation du modèle", precise(biology.skin.pigmentation)],
+      ["Largeur des yeux du modèle", precise(biology.face.eyes.width)],
+      ["Acuité visuelle individuelle", "Non simulée"]]);
     for (const button of modal.querySelectorAll("[data-body-topic]")) {
       button.setAttribute("aria-pressed", String(button.dataset.bodyTopic === topic));
     }
@@ -312,19 +378,56 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
     $("person-body").replaceChildren(drawings.draw(person.resident, "pawn"));
     rows("person-cause", [["Intention", info.intention], ["Action", info.action], ["Motivation", info.motive],
       ...info.causal, ["Identité persistante", person.id]]);
-    const { places: known, effects } = person.memory;
+    const { places: known, effects, categories } = person.memory;
+    const nameOf = (id) => id.startsWith("sol:") ? "Sol de repos" : current.state.resources[id] ?
+      elementName(current.state.resources[id]) : "Lieu d’expérience";
+    const transitions = current.autonomy.events.filter((event) => event.actor === person.id &&
+      ["experiment", "confirmation"].includes(event.type)).slice(-4).reverse();
     entries("person-knowledge", [
       ...Object.entries(known).map(([id, entry]) => `${elementName({ ...entry, id })} · ${moment(entry.at)} · observation`),
       ...Object.values(effects).slice(-12).map((entry) =>
-        `Effet appris · ${precise(entry.estimate)} · ${moment(entry.at)} · résultat nº ${entry.result}`),
+        `Expérience directe · ${moment(entry.at)} · ${nameOf(entry.source)}`),
+      ...(categories.ground ? ["Le repos lui permet de reprendre des forces."] : []),
+      ...transitions.map((event) => `${moment(event.at)} · ${eventLabel(event)}`),
     ]);
-    showTopic("reserves");
+    const history = chronicle(person, current.autonomy.events);
+    entries("person-chronicle", history.length ? history.map(({ at, title, detail }) =>
+      [moment(at), detail || title].join(" · ")) : ["Aucune expérience significative conservée dans cette chronique."]);
+    showTopic("etat");
     modal.showModal();
   };
   $("close-person").onclick = () => modal.close();
   modal.addEventListener("close", () => { scenePerson = undefined; exitScene(); });
   for (const button of modal.querySelectorAll("[data-body-topic]")) button.onclick = () => showTopic(button.dataset.bodyTopic);
 
+  function setContemplation(value) {
+    contemplating = value;
+    $("world").classList.toggle("contemplating", value);
+    $("contemplate").setAttribute("aria-pressed", String(value));
+    write("contemplate", value ? "Revenir aux commandes" : "Contempler");
+  }
+  $("contemplate").onclick = () => {
+    if (!contemplating) {
+      map.select(null, false);
+      storeFollow(null);
+      activeCell = undefined;
+      activeElement = undefined;
+    }
+    setContemplation(!contemplating);
+    toggleMenu(false);
+    refresh();
+  };
+  function toggleMenu(open) {
+    $("game-menu").hidden = !open;
+    $("menu-toggle").setAttribute("aria-expanded", String(open));
+  }
+  $("menu-toggle").onclick = () => toggleMenu($("game-menu").hidden);
+  $("close-menu").onclick = () => { toggleMenu(false); $("menu-toggle").focus(); };
+  $("game-menu").addEventListener("keydown", (event) => {
+    if (event.key === "Escape") $("close-menu").click();
+  });
+  $("close-subject").onclick = () => { subjectOpen = false; refresh(); $("inspect-follow").focus(); };
+  $("inspect-follow").onclick = () => { subjectOpen = true; activeCell = undefined; activeElement = undefined; refresh(); };
   $("stop-follow").onclick = () => {
     map.select(null, false);
     storeFollow(null);
@@ -341,7 +444,7 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
     folded = !folded;
     const button = event.currentTarget;
     button.setAttribute("aria-expanded", String(!folded));
-    button.textContent = folded ? "Afficher les portraits" : "Réduire les portraits";
+    button.textContent = folded ? "Afficher les portraits" : "Masquer les portraits";
     refresh();
   };
 

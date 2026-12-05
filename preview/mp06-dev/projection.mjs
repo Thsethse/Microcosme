@@ -15,6 +15,15 @@ export const precise = (value) => value.toLocaleString("fr-FR", { maximumFractio
 export const daylightPhase = (hour) => hour < 6 || hour >= 21 ? "Nuit" :
   hour < 8 ? "Aube" : hour < 18 ? "Jour" : "Crépuscule";
 
+export function lightAt(minute) {
+  const hour = minute % P01.minutesPerDay / 60;
+  const transition = (phase) => {
+    const t = Math.max(0, Math.min(1, phase));
+    return t * t * (3 - 2 * t);
+  };
+  return transition((hour - 6) / 2) * transition((21 - hour) / 3);
+}
+
 export function perception(world, person) {
   const seen = world.observe(person.id);
   if (!seen) return null;
@@ -121,12 +130,38 @@ const meaningful = (event) => ["learning", "discovery", "revision", "terrain-rev
   event.type === "outcome" && !(event.facts.status === "completed" &&
     ["explore", "wait"].includes(event.facts.task));
 
-function eventLabel(event) {
+export function eventLabel(event) {
   if (event.type === "outcome") return event.facts.outcome;
+  if (event.type === "harvest") return "Fruit cueilli";
+  if (event.type === "decision") return "Une expérience guide sa décision";
+  if (event.type === "experiment") return "Première expérience directe";
+  if (event.type === "confirmation") return "Effet déjà connu confirmé";
   if (event.type === "learning") return `Effet appris · ${needLabels[event.facts.need].toLowerCase()}`;
   if (event.type === "discovery") return "Ressource découverte";
   if (event.type === "death") return "Décès par privation";
   return "Observation révisée";
+}
+
+function resultText(event) {
+  if (event.type === "harvest") return "Un fruit cueilli";
+  const { task, status, effect } = event.facts;
+  if (task === "rest" && effect?.energy > 0) return `A repris des forces (+${precise(effect.energy)})`;
+  if (status === "failed") return event.facts.outcome;
+  if (status === "interrupted") return "A interrompu son action";
+  if (task === "drink" && effect?.water > 0) return `A étanché sa soif (+${precise(effect.water)})`;
+  if (task === "eat" && effect?.food > 0) return `A mangé un fruit (+${precise(effect.food)})`;
+  return event.facts.outcome;
+}
+
+export function chronicle(person, events) {
+  const lines = person.chronicle ?? [];
+  return lines.slice().reverse().map((event) => ({
+    id: event.id, title: eventLabel(event), at: event.at,
+    detail: event.type === "discovery" ? elementName({ id: event.target, type: event.facts.type }) :
+      event.type === "decision" ? intentionTitle(event.facts) :
+      event.type === "outcome" ? resultText(event) : undefined,
+    original: event.because && events.find((entry) => entry.id === event.because)?.at,
+  }));
 }
 
 export function explain(person, world, events) {
@@ -151,7 +186,7 @@ export function explain(person, world, events) {
       (evidence.status === "incertain" ? " · disponibilité incertaine" : "") +
       (evidence.observed ? ` · observation nº ${evidence.observed}` : "")]);
     if (evidence.effect) {
-      const learned = events.find((e) => e.id === evidence.effect && e.type === "learning" && e.actor === person.id);
+      const learned = events.find((e) => e.id === evidence.effect && ["learning", "confirmation"].includes(e.type) && e.actor === person.id);
       causal.push(["Expérience réutilisée", `Nº ${evidence.effect} · ${evidence.effectKind} · estimation ${precise(evidence.estimate)}` +
         (learned ? ` · ${moment(learned.at)}, issue du résultat nº ${learned.because}` : " · détail ancien indisponible")]);
     } else causal.push(["Expérience réutilisée", "Aucun effet appris référencé dans cette décision"]);
@@ -173,23 +208,34 @@ export function explain(person, world, events) {
   const motive = current ? `${needLabels[current.need]}${current.need !== "curiosity" && current.evidence.degree ?
     " · " + current.evidence.degree : ""} à ${moment(current.at)}${current.cause === "privation-critique" ? " · priorité vitale" : ""}` : "Cause non disponible";
   const intention = intentionTitle(choice);
+  const outcome = events.findLast((event) => event.actor === person.id &&
+    (event.type === "harvest" || event.type === "outcome" &&
+      !["explore", "wait"].includes(event.facts.task) &&
+      (event.facts.status !== "interrupted" || event.facts.effect?.energy > 0)));
+  const result = outcome && world.state.time - outcome.at <= O01.fadeMinutes ?
+    { id: outcome.id, text: resultText(outcome) } : null;
   const latest = recent[0];
   const transient = latest && world.state.time - latest.at <= O01.fadeMinutes ? latest.title : null;
   const signal = person.death ? { type: "critical", text: labels.dead } : critical.length ?
     { type: "critical", text: `${critical.join(", ")} · critique` } : transient ?
       { type: "event", text: transient } : choice ? { type: "intent", text: intention } : null;
-  return { intention, action, motive, causal, progress, recent, signal, last: person.lastIntention?.outcome ?? null,
+  return { intention, action, motive, causal, progress, recent, signal, result, phase, family: choice?.task, last: person.lastIntention?.outcome ?? null,
     ...(phase === "rest" ? { restElapsed: elapsed } : {}) };
 }
 
 export function bodySummary(person) {
   const { body, intention } = person;
   const phase = intention?.action?.phase;
-  const trend = !person.death && phase === "rest" && body.energy < 100 ?
-    `+${P01.resources.ground.effectsPerHour.energy} points d’énergie / h tant que le repos continue` : null;
+  const trend = !person.death && phase === "rest" && body.energy < 100 ? "Reprend des forces tant que le repos se poursuit." : null;
   return {
     reserves: P01.needs.map((key) => [key === "energy" ? "Énergie" : needLabels[key], `${precise(body[key])} / 100 · ${degree(body[key])}`])
       .concat([["Santé", `${precise(body.health)} / 100`]]),
+    gauges: P01.needs.map((key) => ({ name: key === "energy" ? "Énergie" : needLabels[key], value: body[key],
+      text: ({ satisfait: "Bonne réserve", léger: "Besoin léger", significatif: "Besoin marqué",
+        pressant: "Besoin pressant", critique: "Besoin critique" })[degree(body[key])] }))
+      .concat({ name: "Santé", value: body.health,
+        text: person.death ? "Décédé" : body.health === 100 ? "En bonne santé" :
+          body.health < P01.thresholds.at(-1) ? "État critique" : "Santé fragilisée" }),
     ability: capacity(body),
     reach: P01.sightWalkingMinutes / cellWalkingMinutes,
     trend,
