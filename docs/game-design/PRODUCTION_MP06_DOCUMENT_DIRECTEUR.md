@@ -375,3 +375,7 @@ Contrôle ciblé : contrat 113 exigences, matrice 113 lignes ; P01 préservé, O
 
 ## MP06-PUBLICATION-01 — préparation
 [Contrat de réalisation](PRODUCTION_MP06-PUBLICATION-01_CONTRAT.md). PR103 SHA 1c2af2254519a50f89fce576ef2a2a79514c7eaf, CI373 réussie, draft non fusionnée. Préparation uniquement ; infrastructure existante à identifier, activation et recette non réalisées. PPLE-01 applicable.
+
+
+## Retour physique MP06-R01 et registre permanent
+Principe validé par le porteur : observations illimitées, planification déléguée, aucun abandon sans accord. [Registre permanent](REGISTRE_PERMANENT_OBSERVATIONS.md) : OBS01–15 et quatre acquis. R02.01–05 planifiés, solutions à arbitrer. MP06 non validé définitivement.
