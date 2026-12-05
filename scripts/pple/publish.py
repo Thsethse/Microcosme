@@ -164,17 +164,21 @@ def collect_files(revision, entry):
     return collector().collect(revision, entry, read_blob=read_blob, strict=True)
 
 
-def build(release, output, *, manifest_fields=None, prepare_files=None):
+def launcher(entry):
+    startup = "./" + entry.removesuffix("index.html")
+    return ('<!doctype html>\n<html lang="fr"><meta charset="utf-8"><title>Microcosme</title>'
+            f'<meta http-equiv="refresh" content="0;url={startup}">'
+            f'<a href="{startup}">Ouvrir Microcosme</a>\n').encode()
+
+
+def build(release, output, *, manifest_fields=None, prepare_files=None, compression=ZIP_DEFLATED):
     revision = release["sha"]
     files, references = collect_files(revision, release["entry"])
     if prepare_files:
         prepare_files(files, references)
     require("index.html" not in files and "version.json" not in files, "Collision avec le lanceur ou le manifeste.")
     require(len(files) <= FILE_LIMIT and sum(map(len, files.values())) <= LIMIT, "Paquet trop volumineux.")
-    startup = "./" + release["entry"].removesuffix("index.html")
-    files["index.html"] = ('<!doctype html>\n<html lang="fr"><meta charset="utf-8"><title>Microcosme</title>'
-                           f'<meta http-equiv="refresh" content="0;url={startup}">'
-                           f'<a href="{startup}">Ouvrir Microcosme</a>\n').encode()
+    files["index.html"] = launcher(release["entry"])
     manifest = {
         "schema": "microcosme.pple.v1", "version": release["version"], "pr": release["pr"],
         "sourceCommit": revision, "sourceEntry": release["entry"],
@@ -186,10 +190,10 @@ def build(release, output, *, manifest_fields=None, prepare_files=None):
     require(len(files) == len({name.casefold() for name in files}), "Collision entre chemins statiques.")
     files["version.json"] = (json.dumps(manifest, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode()
     output.parent.mkdir(parents=True, exist_ok=True)
-    with ZipFile(output, "w", compression=ZIP_DEFLATED) as archive:
+    with ZipFile(output, "w", compression=compression) as archive:
         for path, data in sorted(files.items()):
             item = ZipInfo(path)
-            item.compress_type = ZIP_DEFLATED
+            item.compress_type = compression
             item.external_attr = 0o100644 << 16
             archive.writestr(item, data)
     return manifest

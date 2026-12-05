@@ -12,7 +12,7 @@ import sys
 import time
 from urllib.parse import quote
 from urllib.request import urlopen
-from zipfile import BadZipFile
+from zipfile import BadZipFile, ZIP_STORED
 
 import publish as pple
 
@@ -27,10 +27,21 @@ LEGACY = {
     "pr": 106, "sha": "5c1f12c6ce7ab2647e0f536cea832ac7d474eacc",
     "version": "mp06-r02", "entry": "preview/mp06-dev/index.html", "run": 47459260330,
 }
-LEGACY_BLOCK = (
-    "PR 106 : les copies jouables MP03 et BIO liées depuis l’entrée partagent les "
-    "sauvegardes historiques. Un arbitrage explicite est requis avant archivage ou déploiement."
-)
+EMBEDDED_STORAGE = "mp06-embedded-r02"
+EMBEDDED_SOURCE_INVENTORY = "426928940bbb874c293fea804877658fc51591a74eb981d4494922329670a093"
+MP03_KEY = "microcosme-mp03-r01"
+BIO_KEY = "microcosme.bio-maquillage-01.compositions"
+EMBEDDED_FILES = {
+    "preview/mp03-r02/saves.mjs":
+        ("681d14d378438bed4e5c44463d10d510828e5e6d5c92b54686b022ea3584c51c", "mp03",
+         MP03_KEY, "Base IndexedDB et verrou Web Locks dérivé du nom de la base."),
+    "preview/bio-socle-02-r01/atelier-3a8c725f830abf21.js":
+        ("3a8c725f830abf21af56fe0e001bed23dbae8514b6f5139956eb29fcd1e86d23", "bio",
+         BIO_KEY, "Bibliothèque des compositions de l’atelier BIO incluse dans le paquet."),
+    "preview/bio-socle-02-r01/atelier-6d1c9e65da52b558.js":
+        ("6d1c9e65da52b558c9d33edc94c14556b4722cb945eb8b94a1090b8cae758a41", "bio",
+         BIO_KEY, "Bibliothèque des compositions localStorage de l’entrée jouable BIO."),
+}
 
 
 def api(path, *args, data=None, raw=False):
@@ -128,8 +139,6 @@ def admission(run, trust, *, requested=None):
     pple.authorize(run, jobs, pr, release)
     entry = regular_blob(sha, release["entry"])
     pple.require(bool(entry.strip()), "Entrée statique vide.")
-    if legacy:
-        raise ValueError(LEGACY_BLOCK)
     return {"mode": "preview", **release, "run": run["id"], "attempt": run["run_attempt"]}
 
 
@@ -160,31 +169,95 @@ def isolate(files, references):
     references[name] = []
 
 
+def is_embedded_release(release):
+    # La correction n’est autorisée que pour le quadruplet et le run contractuels.
+    if release["sha"] != LEGACY["sha"] and release["run"] != LEGACY["run"]:
+        return False
+    pple.require(all(release[key] == value for key, value in LEGACY.items()),
+                 "Identité de la correction MP06-R02 différente de l’autorisation.")
+    return True
+
+
+def embedded_inventory(files):
+    return pple.digest(json_bytes({name: pple.digest(data) for name, data in files.items()}))
+
+
+def embedded_transformations(files, *, validate=False):
+    inventory = {name: data for name, data in files.items() if name not in {"index.html", "version.json"}}
+    records = []
+    for path, (original, copy, key, reason) in sorted(EMBEDDED_FILES.items()):
+        namespace = f"pple02:pr{LEGACY['pr']}:{LEGACY['sha']}:{copy}:"
+        isolated = namespace + key
+        old, new = f'"{key}"'.encode(), f'"{isolated}"'.encode()
+        data = inventory[path]
+        if validate:
+            pple.require(data.count(new) == 1, f"Identifiant isolé inattendu · {path}")
+            before, after = data.replace(new, old), data
+            inventory[path] = before
+        else:
+            pple.require(data.count(old) == 1, f"Identifiant source inattendu · {path}")
+            before, after = data, data.replace(old, new)
+        pple.require(pple.digest(before) == original, f"Blob source inattendu · {path}")
+        records.append({"path": path, "beforeSha256": original, "afterSha256": pple.digest(after),
+                        "originalKey": key, "isolatedKey": isolated, "reason": reason})
+        if not validate:
+            files[path] = after
+    pple.require(embedded_inventory(inventory) == EMBEDDED_SOURCE_INVENTORY,
+                 "Le paquet MP06-R02 contient des fichiers modifiés, absents ou ajoutés hors autorisation.")
+    return records
+
+
 def build(release, path):
-    return pple.build(release, path, prepare_files=isolate, manifest_fields={
-        "schema": SCHEMA, "ci": {"run": release["run"], "attempt": release["attempt"]}, "storage": STORAGE,
-    })
+    fields = {"schema": SCHEMA, "ci": {"run": release["run"], "attempt": release["attempt"]}, "storage": STORAGE}
+    if not is_embedded_release(release):
+        return pple.build(release, path, prepare_files=isolate, manifest_fields=fields)
+
+    def adapt(files, _references):
+        fields["transformations"] = embedded_transformations(files)
+
+    fields["storage"] = EMBEDDED_STORAGE
+    # Une représentation sans compression garantit les mêmes octets du ZIP
+    # entre machines, indépendamment de la version de zlib.
+    return pple.build(release, path, prepare_files=adapt, manifest_fields=fields, compression=ZIP_STORED)
 
 
 def bundle(path):
     files = pple.read_bundle(path)
     manifest = json.loads(files["version.json"])
-    pple.require(manifest["schema"] == SCHEMA and manifest["storage"] == STORAGE and
-                 manifest["ci"].keys() == {"run", "attempt"}, "Format d’archive PPLE-02 invalide.")
+    pple.require(manifest["schema"] == SCHEMA and manifest["ci"].keys() == {"run", "attempt"},
+                 "Format d’archive PPLE-02 invalide.")
     for key in ("run", "attempt"):
         pple.number(manifest["ci"][key])
     release = pple.approval({
         "pr": manifest["pr"], "sha": manifest["sourceCommit"],
         "version": manifest["version"], "entry": manifest["sourceEntry"],
     })
-    pple.require(manifest["directory"] == pple.destination(release) and
-                 {release["entry"], "index.html", "pple-storage.js"} <= files.keys(), "Entrée ou destination invalide.")
+    embedded = is_embedded_release({**release, "run": manifest["ci"]["run"]})
+    required = {release["entry"], "index.html"}
+    if embedded:
+        pple.require(manifest["storage"] == EMBEDDED_STORAGE and files["index.html"] == pple.launcher(release["entry"]) and
+                     manifest.get("transformations") == embedded_transformations(files, validate=True),
+                     "Traçabilité des transformations MP06-R02 invalide.")
+    else:
+        pple.require(manifest["storage"] == STORAGE and "transformations" not in manifest,
+                     "Convention de stockage PPLE-02 invalide.")
+        required.add("pple-storage.js")
+    pple.require(manifest["directory"] == pple.destination(release) and required <= files.keys(),
+                 "Entrée ou destination invalide.")
     expected = [{"path": name, "bytes": len(data), "sha256": pple.digest(data)}
                 for name, data in sorted(files.items()) if name != "version.json"]
     pple.require(manifest["files"] == expected and
                  all(name in files and all(dep in files for dep in refs)
                      for name, refs in manifest["references"].items()), "Archive ou dépendance altérée.")
     return manifest, files
+
+
+def archive_manifest(path, manifest, public_manifest):
+    if manifest["storage"] == EMBEDDED_STORAGE:
+        # L’empreinte porte sur les octets du ZIP complet. La copie du manifeste
+        # dans le ZIP ne peut pas contenir le condensat de sa propre archive.
+        return json_bytes({**manifest, "packageSha256": pple.digest(path.read_bytes())})
+    return public_manifest
 
 
 def release_tag(pr, sha):
@@ -260,7 +333,7 @@ def archive(release, path, releases):
         manifest, files = bundle(path)
         pple.require(manifest["pr"] == release["pr"] and manifest["sourceCommit"] == release["sha"] and
                      manifest["version"] == release["version"] and manifest["sourceEntry"] == release["entry"] and
-                     read_asset(present["version.json"], 2 * 1024 * 1024) == files["version.json"],
+                     read_asset(present["version.json"], 2 * 1024 * 1024) == archive_manifest(path, manifest, files["version.json"]),
                      "Archive différente sous la même identité Releases.")
         return
     manifest_path = path.with_name("version.json")
@@ -270,7 +343,7 @@ def archive(release, path, releases):
         prior = json.loads(read_asset(present["version.json"], 2 * 1024 * 1024))
         release = {**release, **{key: pple.number(prior["ci"][key]) for key in ("run", "attempt")}}
     generated = build(release, path)
-    manifest_path.write_bytes(json_bytes(generated))
+    manifest_path.write_bytes(archive_manifest(path, generated, json_bytes(generated)))
     for name, file in (("version.json", manifest_path), ("bundle.zip", path)):
         if name in present:
             existing = read_asset(present[name], pple.LIMIT + 2 * 1024 * 1024)
@@ -391,7 +464,7 @@ def download_archives(items, work):
         path.write_bytes(read_asset(present["bundle.zip"], pple.LIMIT + 2 * 1024 * 1024))
         manifest, files = bundle(path)
         manifest_asset = present["version.json"]
-        expected = files["version.json"]
+        expected = archive_manifest(path, manifest, files["version.json"])
         digest_matches = manifest_asset["digest"] == "sha256:" + pple.digest(expected) if manifest_asset.get("digest") else (
             read_asset(manifest_asset, 2 * 1024 * 1024) == expected
         )
@@ -426,6 +499,19 @@ def verify(receipt):
     pple.output(directory=evidence["directory"], entry=evidence["entry"])
 
 
+def preflight(plan, work):
+    path = work / "preflight.zip"
+    build(plan, path)
+    manifest, files = bundle(path)
+    if manifest["storage"] == EMBEDDED_STORAGE:
+        (work / "version.json").write_bytes(archive_manifest(path, manifest, files["version.json"]))
+    for name, data in files.items():
+        target = work / "preflight" / manifest["directory"] / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+    return manifest
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=["plan", "assemble", "verify"])
@@ -448,13 +534,7 @@ def main():
                          requested=requested) if args.run is not None else {"mode": "rebuild"}
         plan_path.write_bytes(json_bytes(plan))
         if plan["mode"] == "preview":
-            path = args.work / "preflight.zip"
-            build(plan, path)
-            manifest, files = bundle(path)
-            for name, data in files.items():
-                target = args.work / "preflight" / manifest["directory"] / name
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_bytes(data)
+            manifest = preflight(plan, args.work)
             pple.output(mode="preview", directory=manifest["directory"], entry=manifest["sourceEntry"])
         else:
             pple.output(mode=plan["mode"])
