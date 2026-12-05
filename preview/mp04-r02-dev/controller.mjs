@@ -53,7 +53,7 @@ async function start(genesis, {
   database = "microcosme-mp04-r02", dateOf = legacyDate, speeds = [1, 4], stepMs = 600,
   saveEvery = 8, present, pose, paintGround, paintLighting, describe = legacyReadout,
   createObservation, fullViewport, legacyCopiesForMenu = readLegacyCopies, schedule, speedPreference, speedLabel = (speed) => "Vitesse ×" + speed,
-  modelage,
+  modelage, storage,
   copyConfirmation = "Ouvrir cette copie dans le sanctuaire R02 ? Les sauvegardes R01 sont conservées.",
 } = {}) {
   const { candidatePoints, finishRitual, getPlace, importStory, incarnate, incarnationCells,
@@ -92,7 +92,7 @@ async function start(genesis, {
   let leaving = false;
   const opening = performance.now();
   try {
-    saves = await connectSaves({ name: database, decode: restore });
+    saves = await connectSaves({ name: database, decode: restore, ...storage });
     const result = await saves.load(saves.activeId);
     session = result?.session;
     status.textContent = result?.message || saves.message;

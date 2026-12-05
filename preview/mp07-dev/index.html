@@ -2,6 +2,11 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
+  <script>
+    // PPLE wraps these objects before the head. Keep those same JS objects
+    // alive while WebKit loads the styles, modules and map resources.
+    const storageAPIs = { factory: window.indexedDB, locks: navigator.locks };
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#e6eadc">
   <title>La Forêt des Sources · Microcosme</title>

@@ -76,10 +76,14 @@ module.exports = async function verifyMP07(browser, origin, prefix = "/Microcosm
     await el("menu-toggle").tap();
     await el("save").tap();
     await page.waitForFunction(() => document.getElementById("status").textContent === "Partie sauvegardée.");
-    await page.reload();
-    await ready();
-    assert.equal(await current(), raw);
-    assert.match(await el("clock").textContent(), /Pause/);
+    for (let reload = 1; reload <= 3; reload++) {
+      await page.reload();
+      await ready();
+      const restored = await current();
+      assert.equal(JSON.parse(restored).base.id, session.story.id, "Partie active au rechargement " + reload);
+      assert.equal(restored, raw);
+      assert.match(await el("clock").textContent(), /Pause/);
+    }
     await page.setViewportSize({ width: 820, height: 1180 });
     assert.equal(await el("map").evaluate((map) => Math.round(map.getBoundingClientRect().width)), 820);
     assert.deepEqual(errors, []);

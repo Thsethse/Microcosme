@@ -7,7 +7,8 @@ import * as story from "./story.mjs";
 
 bootObservation(story, {
   database: "microcosme-mp07-r01",
-  legacyCopiesForMenu: () => readLegacyCopies("microcosme-mp06-r02", story.importStory),
+  storage: storageAPIs,
+  legacyCopiesForMenu: () => readLegacyCopies("microcosme-mp06-r02", story.importStory, storageAPIs.factory),
   speedPreference: "microcosme-mp07-speed",
   copyConfirmation: "Ouvrir cette copie dans MP07 ?",
   createObservation: (context) => createObservation(context, socialObservation),

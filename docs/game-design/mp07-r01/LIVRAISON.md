@@ -36,6 +36,7 @@ Sur la graine 1984, la proposition nº 1115, la réponse nº 1122 et l'exécutio
 
 ## Contrôles et limites
 
+- Le contrôle prolongé de la première preview a reproduit une alternance entre la base préfixée par PPLE et une base vide hors préfixe lors du rechargement WebKit. MP07 conserve les objets IndexedDB et Web Locks installés avant le chargement du monde et les transmet au lecteur des sauvegardes. La recette de navigateur vérifie plusieurs rechargements consécutifs. Le workflow et le script PPLE sur main restent identiques.
 - `npm test` couvre les suites MP01–MP06 et les huit groupes MP07. `npm run test:browser` exerce Chromium et WebKit Linux. Les tests de parcours MP07 vérifient le sanctuaire, l'inspection d'un échange attesté, le suivi tactile, le zoom, les rubriques et la restauration en pause. Le contrôle mécanique de transfert utilise une fixture déclarée après un véritable prélèvement.
 - `node tests/mp07-replay.mjs` produit E01. Trois graines fixées, six fondateurs à la Lisière et sept jours sans intervention. Le script journalise les événements uniquement pendant la mesure, conserve des exemples causaux et vérifie le rejeu complet après un instantané en coordination. Les temps sont des mesures Node Linux par pas de simulation.
 - Les demandes explicites d'indication, le partage et le report doivent être distingués entre possibilités mécaniques et émergence constatée dans les trois courses. Les mesures d'usage, de plaisir et de performance physique restent à recueillir.
