@@ -1,0 +1,12 @@
+# Mission intégrée Codex MP08-R01
+Statut : préparée, non lancée.
+Mission MP08-R01 — Histoires émergentes. Raisonnement High. Dépôt Thsethse/Microcosme. Base technique main 22af17525c901b3408215feaab5fbf54c116a81e ; vérifier avant travail, signaler divergence. Lire les documents MP08 finalisés sur docs/mp08, les contrats MP02/05/06/07, GD04/05 applicables et PPLE-02. Réaliser une mission intégrée sur branche de travail et PR, sans fusion. Respecter les 146 décisions et la matrice. Examiner intégration existante ; instrumenter faits, identités, facteurs au choix ; conserver sélectivement patrimoine et références ; journal commun, trois profondeurs, fiche et journal intime par portraits, histoires individuelles/relationnelles/collectives, navigation sémantique et causes attestées. Préserver M1–M6, autorité unique, autonomie, mémoire distincte, persistance, pause/caméra/suivi, ×10 expérimental. Aucune invention de faits, dialogues, émotions ou causalité ; aucun nouveau système émotionnel, conversationnel, institutionnel, quête, aspiration, refonte générale. Si changement comportemental substantiel nécessaire, arrêter et demander arbitrage. Tester conformité détaillée, non-régression, stockage et performance, plusieurs graines autonomes ; distinguer PT/PE/PH, fixtures non émergence. Documenter limites et preuves manquantes ; ne pas prétendre avoir testé iPad physique. Publier automatiquement via PPLE-02 après CI, préserver previews historiques, ne pas modifier la chaîne. Première ligne de livraison : URL complète vérifiée de la preview MP08-R01 ; si publication échoue, indiquer explicitement blocage sans URL inventée. Fournir PR, SHA exact, CI/publication, tests, matrice renseignée, preuves autonomes, limites, recette iPad. Aucune fusion. Attendre validation porteur.
+## Documents
+- [PRODUCTION_MP08_CONTRAT_MAITRE_R01.md](PRODUCTION_MP08_CONTRAT_MAITRE_R01.md)
+- [PRODUCTION_MP08_PROFIL_P01.md](PRODUCTION_MP08_PROFIL_P01.md)
+- [PRODUCTION_MP08_MATRICE_CONFORMITE.md](PRODUCTION_MP08_MATRICE_CONFORMITE.md)
+- [REGISTRE_PERMANENT_OBSERVATIONS_MP08_COMPLEMENT.md](REGISTRE_PERMANENT_OBSERVATIONS_MP08_COMPLEMENT.md)
+- [PRODUCTION_MP08_RECETTE_IPAD.md](PRODUCTION_MP08_RECETTE_IPAD.md)
+- [PRODUCTION_MP08_MISSION_CODEX_R01.md](PRODUCTION_MP08_MISSION_CODEX_R01.md)
+- [PRODUCTION_MP08.07-R01_CONSOLIDATION.md](PRODUCTION_MP08.07-R01_CONSOLIDATION.md)
+- [PRODUCTION_MP08_ORIENTATIONS_MIGRATION.md](PRODUCTION_MP08_ORIENTATIONS_MIGRATION.md)
