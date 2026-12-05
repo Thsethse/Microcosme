@@ -1,4 +1,4 @@
-# PPLE-02.03 — Contrat minimal proposé (à valider)
+# PPLE-02.03 — Contrat minimal validé
 C01 — Admission automatique : PR interne ouverte vers main, SHA courant exact, run pull_request du workflow Non-régression de confiance réussi, étapes requises réussies ; vérifier aussi intégrité de la définition CI par rapport à la référence de confiance, refuser forks et ambiguïtés. Déclaration version/entrée statique dans la livraison, validée comme donnée, sans autorisation JSON administrative.
 C02 — Deux workflows : CI existante sans droits d'écriture ; publication issue de main sur workflow_run et reprise manuelle run ID/PR/SHA. Ne jamais exécuter code candidat avec privilèges ; lire blobs statiques avec outillage de confiance. Contrôler chemins, liens, tailles, collisions, empreintes. Permissions minimales par job. Pas de secrets personnalisés.
 C03 — Archive Releases dédiée aux previews, distincte des releases fonctionnelles, ZIP et manifeste PR/SHA complet/run/attempt/entrée/empreintes. Identité par PR et SHA complet. Jamais écraser un paquet différent ; relance idempotente. Conserver références sources si nécessaires à reconstruction. Pas de commit preview sur main.
@@ -12,3 +12,21 @@ RT01 : arbre Git candidat non tronqué 180679592 octets (pas taille site), packa
 RT02 : permissions natives identifiées, paramètres Pages/environnement non lisibles par connecteur ; rulesets retourné vide, ne prouve pas absence de protections. Configuration effective à confirmer.
 RT03 : play.mjs MP05 et MP06 utilisent noms fixes microcosme-mp05-r01 et microcosme-mp06-r02 ; saves.mjs MP04 utilise IndexedDB et Web Locks. Isolation par SHA non démontrée. Recette obligatoire.
 RT04 : PR106 ouverte interne, run exact réussi, événement pull_request et chemin tests.yml confirmés. Reprise à démontrer.
+
+## Retour original PPLE-02.03-R01
+
+C01 — Validé
+
+C02 — Validé
+
+C03 — Validé
+
+C04 — Validé
+
+C05 — Validé
+
+C06 — Validé
+
+C07 — Validé
+
+Remarques : Aucune
