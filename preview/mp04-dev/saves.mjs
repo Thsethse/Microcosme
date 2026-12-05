@@ -200,9 +200,9 @@ export async function connectSaves({ name = databaseName, decode = restore } = {
 }
 
 // The R02 import menu reads the legacy store without taking its writer lock.
-export function readLegacyCopies() {
+export function readLegacyCopies(name = databaseName, decode = restore) {
   return new Promise((resolve, reject) => {
-    const open = indexedDB.open(databaseName, 1);
+    const open = indexedDB.open(name, 1);
     open.onupgradeneeded = () => open.transaction.abort();
     open.onerror = () => open.error?.name === "AbortError" ? resolve([]) : reject(open.error);
     open.onsuccess = async () => {
@@ -219,7 +219,7 @@ export function readLegacyCopies() {
             for (const raw of [copy.raw, copy.backup]) {
               if (!raw) continue;
               try {
-                const { story } = restore(raw);
+                const { story } = decode(raw);
                 if (story.id === record.id && story.phase === record.phase) return { ...record, raw };
               } catch { /* Leave the legacy store untouched. */ }
             }

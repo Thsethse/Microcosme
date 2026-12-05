@@ -1,5 +1,7 @@
 import { area, homes, kind, position, resources } from "./territory.mjs";
 
+import { paintWithClearView } from "./occlusion.mjs";
+
 const { IslandCamera: Camera, IslandMotion: Motion, ForestRenderer, MicrocosmeGraphics: Art } = globalThis;
 const overlay = document.createElement("canvas");
 overlay.width = overlay.height = 32;
@@ -16,14 +18,21 @@ const woodPositions = new Map(resources.filter((r) => r.kind === "tree")
     return [p.x + ":" + p.y, r.id];
   }));
 
-export async function makeMap({ canvas, minimap, view, targets, state, select, drawings, paintOverlay, pickCell, showActors, pose = (person) => person.position, paintResources }) {
+export async function makeMap({ canvas, minimap, view, targets, state, select, drawings, paintOverlay, pickCell, showActors, pose = (person) => person.position, paintResources, paintLighting, observation = false, fullViewport = false }) {
+  const lightingContext = paintLighting && canvas.getContext("2d");
   const pawns = new Map();
   const ids = new Map();
   const motion = Motion.create();
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  let camera, selected, following;
-  const minZoom = 12 / area.height;
-  const maxZoom = 6;
+  let camera, selected, following, drawnTarget;
+  let clearedObjects = 0;
+  let suspended = false;
+  let frozen = false;
+  let restored = false;
+  let lastFrame;
+  let aspect = 4 / 3;
+  let minZoom = 12 / area.height;
+  let maxZoom = 6;
   const boundedZoom = (zoom) => Math.max(minZoom, Math.min(maxZoom, zoom));
   let request;
   let nextTime = 0;
@@ -31,17 +40,19 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
   const poses = () => showActors?.() === false ? [] : state().people.map((p) => ({ id: p.id, pos: pose(p) }));
   function overview() {
     // Match the V4 composition at close range and use a wider extent for both birthplaces.
-    return { x: 25, y: 17, width: 36, height: 27, zoom: 16 / 36 };
+    if (!fullViewport) return { x: 25, y: 17, width: 36, height: 27, zoom: 16 / 36 };
+    return Camera.center(area, 43, 31, 16 / Math.max(36, 20 * aspect), minZoom, maxZoom, aspect);
   }
   function center(x, y, zoom = 1.15) {
-    camera = Camera.center(area, x + .5, y + .5, boundedZoom(zoom), minZoom, maxZoom);
+    camera = Camera.center(area, x + .5, y + .5, boundedZoom(zoom), minZoom, maxZoom, aspect);
     queue();
   }
   function residentCamera(pos, zoom) {
     // At close range, frame the pawn's torso as well as its ground position.
     const scale = boundedZoom(zoom);
-    const lift = Math.max(0, (scale - 3) / 3) * 23 / 32;
-    return Camera.center(area, pos.x + .5, pos.y + .5 - lift, scale, minZoom, maxZoom);
+    const lift = fullViewport ? (view.clientWidth <= 630 ? -1 : 2) / (scale * aspect) :
+      Math.max(0, (scale - 3) / 3) * 23 / 32;
+    return Camera.center(area, pos.x + .5, pos.y + .5 - lift, scale, minZoom, maxZoom, aspect);
   }
   function paintGround(ctx) {
     for (const cell of [...homes, ...resources.filter((r) => r.kind === "field").map((r) => r.cell)]) {
@@ -56,6 +67,7 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
     const x = (actor.pos.x + .5) * 32;
     const y = (actor.pos.y + .5) * 32;
     const pawn = pawns.get(actor.id);
+    if (actor.id === following) drawnTarget = actor;
     ctx.fillStyle = current === actor.id ? "#fff0a8" : "#254f3bb0";
     ctx.beginPath();
     ctx.ellipse(x, y, 13, 4, 0, 0, 2 * Math.PI);
@@ -70,10 +82,13 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
     assetPath: "../v4-i1/assets/forest/",
     paintGround,
     paintPerson,
-    paintObject(_ctx, object, _type, paint) {
+    paintObject(ctx, object, type, paint) {
       const { x, y } = object.worldPosition;
       const wood = woodPositions.get(x + ":" + y);
-      if (object.source !== "world-feature" || !wood || state().stock[wood] > 0) paint();
+      if (object.source === "world-feature" && wood && state().stock[wood] <= 0) return;
+      if (fullViewport && drawnTarget && type !== "shadow") {
+        if (paintWithClearView(ctx, object, drawnTarget, paint)) clearedObjects++;
+      } else paint();
     },
   });
   async function loadActors() {
@@ -85,7 +100,7 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
       button.type = "button";
       button.className = "target";
       button.dataset.resident = p.id;
-      button.setAttribute("aria-label", "Inspecter " + p.name);
+      button.setAttribute("aria-label", (observation ? "Suivre " : "Inspecter ") + p.name);
       button.addEventListener("click", () => select(p.id, false));
       ids.set(p.id, button);
       targets.append(button);
@@ -99,11 +114,21 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
   function draw(time) {
     request = undefined;
     const people = poses().map((p) => ({ ...p, pos: motion.sample(p.id, time)?.pos ?? p.pos }));
-    if (following) {
+    if (following && !suspended && !frozen && !restored) {
       const p = people.find((p) => p.id === following);
-      camera = residentCamera(p.pos, camera.zoom);
+      if (p) {
+        const next = residentCamera(p.pos, camera.zoom);
+        if (observation && !reduce.matches && motion.active(time) && lastFrame !== undefined) {
+          const point = Motion.damp(camera, next, time - lastFrame);
+          camera = { ...next, x: point.x, y: point.y };
+        } else camera = next;
+      }
     }
+    lastFrame = time;
+    drawnTarget = undefined;
+    clearedObjects = 0;
     renderer.render({ camera, kind: "local", poses: people, selected, time, reduced: reduce.matches });
+    if (lightingContext) paintLighting(lightingContext, state());
     renderer.minimap(minimap, camera, people, "local");
     for (const p of people) {
       const button = ids.get(p.id);
@@ -115,21 +140,25 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
       button.style.top = `${100 * y}%`;
     }
     if (showActors?.() === false) for (const button of ids.values()) button.hidden = true;
-    paintOverlay?.(camera);
+    paintOverlay?.(camera, people);
     onFrame?.(time);
     if (motion.active(time) || time < nextTime) queue();
   }
   function sync(snap = false) {
+    if (!snap && !frozen) restored = false;
     motion.sync(poses(), performance.now(), snap || reduce.matches);
     queue();
   }
   reduce.addEventListener("change", () => sync(reduce.matches));
   function detach() {
     following = null;
+    suspended = false;
+    restored = false;
   }
   function zoom(factor) {
+    restored = false;
     const zoom = camera.zoom * factor;
-    if (following) {
+    if (following && !suspended) {
       camera = residentCamera(motion.sample(following, performance.now()).pos, zoom);
       queue();
     } else {
@@ -145,7 +174,7 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
     return { x: (e.clientX - rect.left) / rect.width, y: (e.clientY - rect.top) / rect.height };
   }
   const midpoint = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
-  const distance = (a, b) => Math.hypot(a.x - b.x, (a.y - b.y) * .75);
+  const distance = (a, b) => Math.hypot(a.x - b.x, (a.y - b.y) / aspect);
   function rebase() {
     const [a, b] = pointers.values();
     if (!a) return;
@@ -168,19 +197,21 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
     const mid = b ? midpoint(a, b) : a;
     if (b ? gesture.span === 0 : !gesture.dragging && distance(mid, gesture.mid) < .01) return;
     suppressClick = true;
+    restored = false;
     if (e.isTrusted && !view.hasPointerCapture(e.pointerId)) view.setPointerCapture(e.pointerId);
     if (b) {
       const ratio = distance(a, b) / gesture.span;
-      if (following) {
+      if (following && !suspended) {
         const pos = motion.sample(following, performance.now()).pos;
         camera = residentCamera(pos, gesture.start.zoom * ratio);
       } else {
-        camera = Camera.pinch(area, gesture.start, gesture.anchor, mid, ratio, minZoom, maxZoom);
+        camera = Camera.pinch(area, gesture.start, gesture.anchor, mid, ratio, minZoom, maxZoom, aspect);
       }
     } else {
       gesture.dragging = true;
-      detach();
-      camera = Camera.pan(area, gesture.start, mid.x - gesture.mid.x, mid.y - gesture.mid.y, minZoom, maxZoom);
+      if (observation && following) suspended = true;
+      else detach();
+      camera = Camera.pan(area, gesture.start, mid.x - gesture.mid.x, mid.y - gesture.mid.y, minZoom, maxZoom, aspect);
     }
     queue();
   });
@@ -202,15 +233,36 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
     zoom(e.deltaY < 0 ? 1.12 : 1 / 1.12);
   }, { passive: false });
   camera = overview();
+  if (fullViewport) {
+    new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      if (!width || !height) return;
+      // World art is rasterized before compositing. Bound its backing store separately
+      // from the native-resolution HUD and keep the viewport's aspect ratio.
+      const dpr = Math.min(2, window.devicePixelRatio || 1, Math.sqrt(960_000 / (width * height)));
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      aspect = canvas.width / canvas.height;
+      minZoom = Math.max(16 / area.width, 16 / (area.height * aspect));
+      maxZoom = Math.min(6, 16 / (3.4 * aspect));
+      const { x, y, width: oldWidth, height: oldHeight, zoom } = camera;
+      camera = following ? Camera.center(area, x + oldWidth / 2, y + oldHeight / 2, boundedZoom(zoom), minZoom, maxZoom, aspect) : overview();
+      queue();
+    }).observe(view);
+  }
   await loadActors();
   return {
-    sync, loadActors, zoom,
+    sync, loadActors, zoom, repaint: queue,
     setStepDuration(duration) {
       motion.retime(duration, performance.now());
       queue();
     },
-    reset() { following = null; camera = overview(); queue(); },
-    center(x, y) { detach(); center(x, y); },
+    reset() { detach(); camera = overview(); queue(); },
+    center(x, y) {
+      if (observation && following) suspended = true;
+      else detach();
+      center(x, y);
+    },
     select(id, bringIntoView) {
       selected = id;
       if (following && following !== id) detach();
@@ -220,10 +272,29 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
       }
       queue();
     },
-    follow(id) { following = id; queue(); },
+    follow(id, recenter = false) {
+      following = id;
+      suspended = false;
+      restored = false;
+      if (id && recenter) {
+        const person = state().people.find((p) => p.id === id);
+        if (person) camera = residentCamera(motion.sample(id, performance.now())?.pos ?? pose(person), camera.zoom);
+      }
+      queue();
+    },
+    get suspended() { return suspended; },
+    viewContext() { return { camera: { ...camera }, selected, following, suspended }; },
+    freezeView(value) { frozen = value; },
+    restoreView(context) {
+      ({ camera, selected, following, suspended } = context);
+      // Hold the captured camera until simulation or a new gesture advances it.
+      frozen = false;
+      restored = true;
+      queue();
+    },
     get following() { return following; },
     get camera() { return { ...camera }; },
-    stats: renderer.stats,
+    stats: () => ({ ...renderer.stats(), ...(fullViewport ? { clearedObjects } : {}) }),
     sampleFrames(duration, callback) {
       onFrame = callback;
       nextTime = performance.now() + duration;
