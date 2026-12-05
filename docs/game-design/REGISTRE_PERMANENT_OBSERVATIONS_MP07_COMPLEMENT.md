@@ -12,3 +12,6 @@ Statut : ouvert, cause indéterminée, diagnostic ciblé proposé avant clôture
 ## MP07-OBS03 — Appropriation (OBS04/05/11/12)
 C’est un bon début mais on verra plus tard pour faire un vrai chantier d’appropriation et de compréhension des habitant. Pour moi c’est trop tôt, chaque nouveau chantier nous permet d’avancer vers ça, on y est pas encore et je pense que c’est normal.
 Statut : report proposé, CR02/03/04/06/07 à 1/3 ; aucune résolution ni abandon. MP08 contribue ; chantier dédié à arbitrer ultérieurement.
+
+## Décision de clôture
+D03 option A acceptée explicitement ; MP07-OBS02 reste ouverte, reprise si récidive. MP07-OBS01/03 et observations historiques restent suivies, aucune clôture implicite.
