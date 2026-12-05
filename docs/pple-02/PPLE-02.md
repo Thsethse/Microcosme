@@ -1,0 +1,27 @@
+# PPLE-02 — Document directeur
+
+Ouverture : 2026-12-05. Chantier transversal indépendant de MP06. Objectif : URL jouable Safari iPad après CI, sans administration récurrente. Publication ≠ validation fonctionnelle ; fusion uniquement sur autorisation explicite.
+
+## Arbitrages PPLE-02.01-R01
+| Réf. | Décision | État |
+|---|---|---|
+| A01 | Publication automatique des PR internes éligibles après CI réussie, sans autorisation individuelle ; fusion distincte | Validé |
+| A02 | Aucun ajout des nouvelles previews à main | Validé |
+| A03 | PR, SHA exact, CI et URL immuable | Validé |
+| A04 | Préserver les previews existantes et leurs URL sans migration destructive | Validé |
+| A05 | Distinguer disponibilité immédiate, conservation documentaire et archivage jouable des jalons | Validé |
+| A06 | Aucun abonnement supplémentaire ni facturation variable non maîtrisée ; arbitrage distinct avant paiement | Validé |
+| A07 | PR internes éligibles, séparation des permissions, aucun code non fiable exécuté avec secrets ou droits privilégiés | Validé |
+| A08 | Comparer GitHub Pages natif et Cloudflare Pages sans présumer du maintien de PPLE-01 | Validé |
+
+Remarques originales du porteur : « Aucune ».
+
+## Progression
+- 02.01 : diagnostic initial et principes validés ([diagnostic](PPLE-02.01-DIAGNOSTIC.md)).
+- 02.02 : comparaison finale et choix en attente.
+- 02.03 : contrat minimal et mission unique.
+- 02.04 : implémentation et recette après autorisation distincte, PR #106 comme premier cas.
+- 02.05 : clôture et retour MP06.
+
+## Restrictions
+Autorisation actuelle : documentation et étude uniquement. Aucun développement, modification infrastructure, fusion, publication ou lancement Codex.
