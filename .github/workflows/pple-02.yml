@@ -1,0 +1,177 @@
+name: PPLE-02 · Publication native
+
+on:
+  workflow_run:
+    workflows: [Non-régression]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Run CI réussi à reprendre (vide pour reconstruire main)
+        type: string
+      pr:
+        description: Numéro de la PR
+        type: string
+      source_sha:
+        description: SHA candidat complet
+        type: string
+
+permissions: {}
+concurrency:
+  group: microcosme-pple-pages
+  queue: max
+
+jobs:
+  plan:
+    if: github.repository == 'Thsethse/Microcosme' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+      pages: read
+    outputs:
+      mode: ${{ steps.plan.outputs.mode }}
+      plan_id: ${{ steps.plan-upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+      - name: Vérifier la provenance et le basculement
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CI_RUN: ${{ github.event.workflow_run.id || inputs.run_id }}
+          REQUEST_PR: ${{ inputs.pr }}
+          REQUEST_SHA: ${{ inputs.source_sha }}
+          TRUST: ${{ github.workflow_sha }}
+        run: |
+          args=()
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && -n "$CI_RUN$REQUEST_PR$REQUEST_SHA" ]]; then
+            [[ -n "$CI_RUN" && -n "$REQUEST_PR" && -n "$REQUEST_SHA" ]]
+          fi
+          if [[ -n "$CI_RUN" ]]; then args+=(--run "$CI_RUN"); fi
+          if [[ -n "$REQUEST_PR" ]]; then args+=(--pr "$REQUEST_PR" --sha "$REQUEST_SHA"); fi
+          python3 scripts/pple/publish_v2.py plan --trust "$TRUST" --work "$RUNNER_TEMP/pple" "${args[@]}"
+      - name: Tester le paquet sans droits d’écriture
+        if: steps.plan.outputs.mode == 'preview'
+        env:
+          DIRECTORY: ${{ steps.plan.outputs.directory }}
+          ENTRY: ${{ steps.plan.outputs.entry }}
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pple-tools" --no-save --ignore-scripts playwright@1.62.1
+          "$RUNNER_TEMP/pple-tools/node_modules/.bin/playwright" install --with-deps chromium webkit
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/pple/preflight" &
+          server=$!
+          trap 'kill "$server"' EXIT
+          url="http://127.0.0.1:8765/$DIRECTORY/"
+          curl --silent --fail --retry 5 --retry-connrefused "${url}version.json" >/dev/null
+          NODE_PATH="$RUNNER_TEMP/pple-tools/node_modules" node scripts/pple/smoke.cjs "$url" "$ENTRY" body
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        id: plan-upload
+        if: steps.plan.outputs.mode == 'preview' || steps.plan.outputs.mode == 'rebuild'
+        with:
+          name: pple02-plan-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pple/plan.json
+          retention-days: 7
+
+  assemble:
+    needs: plan
+    if: needs.plan.outputs.mode == 'preview' || needs.plan.outputs.mode == 'rebuild'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+      pull-requests: read
+      pages: read
+    outputs:
+      size: ${{ steps.build.outputs.size }}
+      main: ${{ steps.build.outputs.main }}
+      site_artifact: github-pages-${{ github.run_attempt }}
+      receipt_id: ${{ steps.receipt.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          artifact-ids: ${{ needs.plan.outputs.plan_id }}
+          path: ${{ runner.temp }}/pple
+      - name: Archiver et reconstruire le site
+        id: build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRUST: ${{ github.workflow_sha }}
+        run: python3 scripts/pple/publish_v2.py assemble --trust "$TRUST" --work "$RUNNER_TEMP/pple"
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          name: github-pages-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pple/site
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        id: receipt
+        with:
+          name: pple02-receipt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pple/receipt.json
+          retention-days: 7
+
+  deploy:
+    needs: assemble
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        id: pages
+        with:
+          artifact_name: ${{ needs.assemble.outputs.site_artifact }}
+
+  verify:
+    needs: [assemble, deploy]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          artifact-ids: ${{ needs.assemble.outputs.receipt_id }}
+          path: ${{ runner.temp }}/pple
+      - name: Vérifier les fichiers publics
+        id: public
+        run: python3 scripts/pple/publish_v2.py verify --work "$RUNNER_TEMP/pple"
+      - name: Vérifier le démarrage public
+        if: steps.public.outputs.directory != ''
+        env:
+          DIRECTORY: ${{ steps.public.outputs.directory }}
+          ENTRY: ${{ steps.public.outputs.entry }}
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pple-tools" --no-save --ignore-scripts playwright@1.62.1
+          "$RUNNER_TEMP/pple-tools/node_modules/.bin/playwright" install --with-deps chromium webkit
+          NODE_PATH="$RUNNER_TEMP/pple-tools/node_modules" node scripts/pple/smoke.cjs \
+            "https://thsethse.github.io/Microcosme/$DIRECTORY/" "$ENTRY" body
+      - name: Restituer la publication vérifiée
+        env:
+          DIRECTORY: ${{ steps.public.outputs.directory }}
+          ENTRY: ${{ steps.public.outputs.entry }}
+          SIZE: ${{ needs.assemble.outputs.size }}
+          MAIN: ${{ needs.assemble.outputs.main }}
+        run: |
+          {
+            echo '## Publication PPLE-02 vérifiée'
+            printf 'Site issu de `%s` · %s octets décompressés\n\n' "$MAIN" "$SIZE"
+            plan="$RUNNER_TEMP/pple/receipt.json"
+            if [[ "$(jq -r '.plan.mode' "$plan")" == preview ]]; then
+              jq -r '"\(.plan.version) · PR #\(.plan.pr) · SHA \(.plan.sha) · CI \(.plan.run), tentative \(.plan.attempt), réussie"' "$plan"
+              printf '\n[Ouvrir pour la recette Safari iPad](https://thsethse.github.io/Microcosme/%s/%s)\n\n' "$DIRECTORY" "${ENTRY%index.html}"
+              echo 'Recette Safari iPad physique à effectuer.'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -8,7 +8,7 @@ const { chromium, webkit } = require("playwright");
   for (const browserType of [chromium, webkit]) {
     const browser = await browserType.launch();
     try {
-      const page = await browser.newPage({ viewport: { width: 1180, height: 820 }, hasTouch: true });
+      const page = await browser.newPage({ viewport: { width: 1180, height: 820 }, hasTouch: true, ...(process.argv[4] ? { serviceWorkers: "block" } : {}) });
       const errors = [];
       await page.route("**/*", (route) => {
         const url = new URL(route.request().url());
@@ -22,7 +22,7 @@ const { chromium, webkit } = require("playwright");
       });
       await page.goto(base.href);
       await page.waitForURL(entry.href);
-      await page.locator("#game").waitFor({ state: "visible", timeout: 20000 });
+      await page.locator(process.argv[4] || "#game").waitFor({ state: "visible", timeout: 20000 });
       await page.waitForLoadState("networkidle");
       assert.deepEqual(errors, []);
       console.log(`${browserType.name()} ${browser.version()} · entrée et dépendances jouables`);

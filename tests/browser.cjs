@@ -44,6 +44,7 @@ const path = require("node:path");
         options.executablePath = process.env.CHROMIUM_PATH;
       const browser = await type.launch(options);
       try {
+        await require("./pple-storage-browser.cjs")(browser);
         const page = await browser.newPage({
           viewport: { width: 820, height: 1180 },
           hasTouch: true,
