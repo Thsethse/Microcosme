@@ -52,6 +52,7 @@ export function boot(genesis, options) {
 async function start(genesis, {
   database = "microcosme-mp04-r02", dateOf = legacyDate, speeds = [1, 4], stepMs = 600,
   saveEvery = 8, present, pose, paintGround, describe = legacyReadout,
+  createObservation, schedule, speedLabel = (speed) => "Vitesse ×" + speed,
   copyConfirmation = "Ouvrir cette copie dans le sanctuaire R02 ? Les sauvegardes R01 sont conservées.",
 } = {}) {
   const { candidatePoints, finishRitual, getPlace, importStory, incarnate, incarnationCells,
@@ -60,7 +61,10 @@ async function start(genesis, {
   let saves;
   let session;
   let selected = null;
+  let observation;
+  let scene;
   let timer;
+  let timing;
   let manifestation;
   let ritualTimer;
   let ritualStart;
@@ -101,7 +105,34 @@ async function start(genesis, {
   const map = await makeMap({
     canvas: $("forest"), minimap: $("minimap"), view: $("map"), targets: $("targets"),
     state, select, drawings, showActors: () => !displayBirth, paintOverlay, pose, paintResources: paintGround,
-    pickCell(x, y) { if (isLand()) choosePoint(index({ space: area.space, x, y })); },
+    observation: Boolean(createObservation),
+    pickCell(x, y) {
+      const cell = index({ space: area.space, x, y });
+      if (isLand()) choosePoint(cell);
+      else if (!busy && !displayBirth && session.world) observation?.pick(cell);
+    },
+  });
+  observation = createObservation?.({
+    map, drawings, refresh,
+    getSession: () => session,
+    enterScene() {
+      if (scene || busy || displayBirth || !map.following) return false;
+      const view = map.viewContext();
+      const running = Boolean(timer);
+      map.freezeView(true);
+      scene = { view, running, speed };
+      scene.remaining = pause();
+      return true;
+    },
+    exitScene() {
+      if (!scene) return;
+      const previous = scene;
+      scene = undefined;
+      speed = previous.speed;
+      map.restoreView(previous.view);
+      if (previous.running) run(previous.remaining);
+      else refresh();
+    },
   });
   const residents = new Map();
   const founders = sanctuaryView({
@@ -113,7 +144,8 @@ async function start(genesis, {
     return session.story.stage === "terrestrial" && !ritualTimer;
   }
 
-  function paintOverlay(camera) {
+  function paintOverlay(camera, people) {
+    observation?.paint(camera, people);
     for (const [i, marker] of markers.entries()) {
       if (displayCells[i] === undefined) { marker.hidden = true; continue; }
       const { x, y } = position(displayCells[i]);
@@ -191,14 +223,22 @@ async function start(genesis, {
       button.onclick = () => select(p.id, true);
       roster.append(button);
       residents.set(p.id, button);
-      const thumb = await svgImage(drawings.draw(p.resident, "thumbnail"));
+      const thumb = await svgImage(drawings.draw(p.resident, observation ? "portrait" : "thumbnail"));
       thumb.alt = "";
       button.prepend(thumb);
     }));
   }
 
   function select(id, bringIntoView) {
-    if (busy || displayBirth) return;
+    if (busy || displayBirth || scene) return;
+    if (observation) {
+      selected = id;
+      map.select(id, false);
+      map.follow(id, true);
+      observation.followed(id);
+      refresh();
+      return;
+    }
     if (selected !== id) {
       const begin = performance.now();
       const person = state().people.find((p) => p.id === id);
@@ -213,6 +253,7 @@ async function start(genesis, {
   }
 
   function showFollow() {
+    if (observation) { observation.followState(); return; }
     follow.textContent = map.following ? "Arrêter le suivi" : "Suivre";
     follow.setAttribute("aria-pressed", String(Boolean(map.following)));
   }
@@ -244,7 +285,7 @@ async function start(genesis, {
       manifestation ? "Reprendre après le souffle" : "Reprendre";
     play.disabled = busy || !living;
     $("speed").disabled = busy || Boolean(manifestation);
-    $("speed").textContent = "Vitesse ×" + speed;
+    $("speed").textContent = speedLabel(speed);
     $("speed").setAttribute("aria-pressed", String(speed !== 1));
     $("skip-breath").hidden = !manifestation;
     roster.hidden = displayBirth;
@@ -271,7 +312,11 @@ async function start(genesis, {
       pointSelect.disabled = busy;
       for (const button of document.querySelectorAll("[data-place]")) button.disabled = busy;
     }
-    for (const [id, button] of residents) button.setAttribute("aria-pressed", String(selected === id));
+    for (const [id, button] of residents) button.setAttribute("aria-pressed", String((observation ? map.following : selected) === id));
+    if (observation) {
+      observation.refresh({ visible: !exited && living && !displayBirth, running: Boolean(timer) });
+      return;
+    }
     profile.hidden = selected === null;
     if (!selected) return;
 
@@ -315,29 +360,42 @@ async function start(genesis, {
     }
   }
 
-  function tick() {
-    const begin = performance.now();
-    session.world.step();
-    duration("pasSimulation", begin);
-    changes++;
-    ticks++;
+  function tick(count = 1) {
+    const previous = ticks;
+    for (let i = 0; i < count; i++) {
+      const begin = performance.now();
+      session.world.step();
+      duration("pasSimulation", begin);
+    }
+    changes += count;
+    ticks += count;
     map.sync();
     refresh();
-    if (ticks % saveEvery === 0 && !writeWarning) void persist();
+    if (Math.floor(previous / saveEvery) !== Math.floor(ticks / saveEvery) && !writeWarning) void persist();
   }
 
   function pause() {
-    if (timer) clearInterval(timer);
+    let remaining;
+    if (timer) {
+      if (schedule) {
+        remaining = timer();
+        timing = { remaining, speed };
+      }
+      else clearInterval(timer);
+    }
     timer = undefined;
-    map.sync(true);
+    map.sync(!scene);
     refresh();
+    return remaining;
   }
 
-  function run() {
-    if (timer || !session.world || leaving || document.hidden) return;
+  function run(remaining) {
+    if (timer || scene || !session.world || leaving || document.hidden) return;
     const interval = stepMs / speed;
     map.setStepDuration(interval);
-    timer = setInterval(tick, interval);
+    const phase = remaining ?? (timing && timing.remaining * timing.speed / speed);
+    timing = undefined;
+    timer = schedule ? schedule(interval, tick, phase) : setInterval(tick, interval);
     refresh();
   }
 
@@ -362,9 +420,10 @@ async function start(genesis, {
     changes = saved = ticks = 0;
     writeWarning = false;
     speed = 1;
+    timing = undefined;
     selected = null;
-    portrait.replaceChildren();
-    portrait.removeAttribute("data-resident");
+    portrait?.replaceChildren();
+    portrait?.removeAttribute("data-resident");
     map.reset();
     map.select(null);
     drawings.clear();
@@ -377,6 +436,7 @@ async function start(genesis, {
     const event = session.story.event;
     $("founding-event").textContent = event ? `Premier souffle · ${dateOf(event)} · ${place.name}` : "";
     await Promise.all([loadRoster(), map.loadActors()]);
+    observation?.restored();
     if (isLand()) landReadout();
     refreshCatalog();
     refresh();
@@ -487,16 +547,20 @@ async function start(genesis, {
     } else run();
   };
   $("speed").onclick = () => {
+    const running = Boolean(timer);
+    if (running) pause();
     speed = speeds[(speeds.indexOf(speed) + 1) % speeds.length];
-    if (timer) {
-      pause();
-      run();
-    } else refresh();
+    if (running) run();
+    else refresh();
   };
   $("skip-breath").onclick = () => endManifestation();
   $("zoom-out").onclick = () => { map.zoom(.78); showFollow(); };
   $("zoom-in").onclick = () => { map.zoom(1.28); showFollow(); };
-  $("home").onclick = () => { map.reset(); showFollow(); };
+  $("home").onclick = () => {
+    if (observation && map.following) map.follow(map.following, true);
+    else map.reset();
+    showFollow();
+  };
   for (const [button, id] of [["edge", "lisiere"], ["ford", "gue"]]) {
     $(button).onclick = () => {
       const { x, y } = position(places.find((place) => place.id === id).cells[0]);
@@ -516,7 +580,7 @@ async function start(genesis, {
     refresh();
     void persist();
   };
-  follow.onclick = () => {
+  if (follow) follow.onclick = () => {
     map.follow(map.following ? null : selected);
     showFollow();
   };
@@ -626,6 +690,7 @@ async function start(genesis, {
       samples,
       snapshot: () => snapshot(session),
       camera: () => map.camera,
+      ...(observation ? { observation: () => ({ ...map.viewContext(), speed, running: Boolean(timer) }) } : {}),
       resources: () => ({ ...map.stats(), drawings: drawings.stats(),
         dom: document.querySelectorAll("*").length, heap: performance.memory?.usedJSHeapSize ?? null }),
       frames(ms) {

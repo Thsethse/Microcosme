@@ -16,12 +16,16 @@ const woodPositions = new Map(resources.filter((r) => r.kind === "tree")
     return [p.x + ":" + p.y, r.id];
   }));
 
-export async function makeMap({ canvas, minimap, view, targets, state, select, drawings, paintOverlay, pickCell, showActors, pose = (person) => person.position, paintResources }) {
+export async function makeMap({ canvas, minimap, view, targets, state, select, drawings, paintOverlay, pickCell, showActors, pose = (person) => person.position, paintResources, observation = false }) {
   const pawns = new Map();
   const ids = new Map();
   const motion = Motion.create();
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   let camera, selected, following;
+  let suspended = false;
+  let frozen = false;
+  let restored = false;
+  let lastFrame;
   const minZoom = 12 / area.height;
   const maxZoom = 6;
   const boundedZoom = (zoom) => Math.max(minZoom, Math.min(maxZoom, zoom));
@@ -85,7 +89,7 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
       button.type = "button";
       button.className = "target";
       button.dataset.resident = p.id;
-      button.setAttribute("aria-label", "Inspecter " + p.name);
+      button.setAttribute("aria-label", (observation ? "Suivre " : "Inspecter ") + p.name);
       button.addEventListener("click", () => select(p.id, false));
       ids.set(p.id, button);
       targets.append(button);
@@ -99,10 +103,17 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
   function draw(time) {
     request = undefined;
     const people = poses().map((p) => ({ ...p, pos: motion.sample(p.id, time)?.pos ?? p.pos }));
-    if (following) {
+    if (following && !suspended && !frozen && !restored) {
       const p = people.find((p) => p.id === following);
-      camera = residentCamera(p.pos, camera.zoom);
+      if (p) {
+        const next = residentCamera(p.pos, camera.zoom);
+        if (observation && !reduce.matches && motion.active(time) && lastFrame !== undefined) {
+          const point = Motion.damp(camera, next, time - lastFrame);
+          camera = { ...next, x: point.x, y: point.y };
+        } else camera = next;
+      }
     }
+    lastFrame = time;
     renderer.render({ camera, kind: "local", poses: people, selected, time, reduced: reduce.matches });
     renderer.minimap(minimap, camera, people, "local");
     for (const p of people) {
@@ -115,21 +126,25 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
       button.style.top = `${100 * y}%`;
     }
     if (showActors?.() === false) for (const button of ids.values()) button.hidden = true;
-    paintOverlay?.(camera);
+    paintOverlay?.(camera, people);
     onFrame?.(time);
     if (motion.active(time) || time < nextTime) queue();
   }
   function sync(snap = false) {
+    if (!snap && !frozen) restored = false;
     motion.sync(poses(), performance.now(), snap || reduce.matches);
     queue();
   }
   reduce.addEventListener("change", () => sync(reduce.matches));
   function detach() {
     following = null;
+    suspended = false;
+    restored = false;
   }
   function zoom(factor) {
+    restored = false;
     const zoom = camera.zoom * factor;
-    if (following) {
+    if (following && !suspended) {
       camera = residentCamera(motion.sample(following, performance.now()).pos, zoom);
       queue();
     } else {
@@ -168,10 +183,11 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
     const mid = b ? midpoint(a, b) : a;
     if (b ? gesture.span === 0 : !gesture.dragging && distance(mid, gesture.mid) < .01) return;
     suppressClick = true;
+    restored = false;
     if (e.isTrusted && !view.hasPointerCapture(e.pointerId)) view.setPointerCapture(e.pointerId);
     if (b) {
       const ratio = distance(a, b) / gesture.span;
-      if (following) {
+      if (following && !suspended) {
         const pos = motion.sample(following, performance.now()).pos;
         camera = residentCamera(pos, gesture.start.zoom * ratio);
       } else {
@@ -179,7 +195,8 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
       }
     } else {
       gesture.dragging = true;
-      detach();
+      if (observation && following) suspended = true;
+      else detach();
       camera = Camera.pan(area, gesture.start, mid.x - gesture.mid.x, mid.y - gesture.mid.y, minZoom, maxZoom);
     }
     queue();
@@ -204,13 +221,17 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
   camera = overview();
   await loadActors();
   return {
-    sync, loadActors, zoom,
+    sync, loadActors, zoom, repaint: queue,
     setStepDuration(duration) {
       motion.retime(duration, performance.now());
       queue();
     },
-    reset() { following = null; camera = overview(); queue(); },
-    center(x, y) { detach(); center(x, y); },
+    reset() { detach(); camera = overview(); queue(); },
+    center(x, y) {
+      if (observation && following) suspended = true;
+      else detach();
+      center(x, y);
+    },
     select(id, bringIntoView) {
       selected = id;
       if (following && following !== id) detach();
@@ -220,7 +241,26 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
       }
       queue();
     },
-    follow(id) { following = id; queue(); },
+    follow(id, recenter = false) {
+      following = id;
+      suspended = false;
+      restored = false;
+      if (id && recenter) {
+        const person = state().people.find((p) => p.id === id);
+        if (person) camera = residentCamera(motion.sample(id, performance.now())?.pos ?? pose(person), camera.zoom);
+      }
+      queue();
+    },
+    get suspended() { return suspended; },
+    viewContext() { return { camera: { ...camera }, selected, following, suspended }; },
+    freezeView(value) { frozen = value; },
+    restoreView(context) {
+      ({ camera, selected, following, suspended } = context);
+      // Hold the captured camera until simulation or a new gesture advances it.
+      frozen = false;
+      restored = true;
+      queue();
+    },
     get following() { return following; },
     get camera() { return { ...camera }; },
     stats: renderer.stats,
