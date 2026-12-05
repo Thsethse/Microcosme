@@ -18,10 +18,20 @@ Remarques originales du porteur : « Aucune ».
 
 ## Progression
 - 02.01 : diagnostic initial et principes validés ([diagnostic](PPLE-02.01-DIAGNOSTIC.md)).
-- 02.02 : comparaison finale et choix en attente.
+- 02.02 : architecture validée ([décisions](PPLE-02.02-ARCHITECTURE.md)).
 - 02.03 : contrat minimal et mission unique.
 - 02.04 : implémentation et recette après autorisation distincte, PR #106 comme premier cas.
 - 02.05 : clôture et retour MP06.
 
 ## Restrictions
 Autorisation actuelle : documentation et étude uniquement. Aucun développement, modification infrastructure, fusion, publication ou lancement Codex.
+
+## PPLE-02.02-R01 — Décisions validées
+B01 — Validé : GitHub Pages natif.
+B02 — Validé : archives GitHub Releases.
+B03 — Validé : CI et workflow de confiance, permissions minimales, retrait PPLE-01 après validation.
+B04 — Validé : URL immuable par livraison et manifeste PR/SHA/CI.
+B05 — Validé : conservation initiale, seuils 500/700/800 Mo décompressés, aucune suppression historique automatique.
+B06 — Validé : isolation des sauvegardes Safari.
+B07 — Validé : migration non destructive, PR #106 sans fusion ni modification fonctionnelle.
+Remarques originales : Aucune.
