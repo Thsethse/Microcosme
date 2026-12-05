@@ -7,6 +7,8 @@ module.exports = async function verifyMP08(browser, origin, prefix = "/Microcosm
   advance(session.world, 4800);
   const subject = session.world.state.people.find((person) => person.social.memories.length > 0);
   assert(subject);
+  const learned = session.history.journal().find(({ type }) => type === "learning");
+  assert(learned);
   const raw = snapshot(session);
   const context = await browser.newContext({ viewport: { width: 1180, height: 820 }, hasTouch: true, deviceScaleFactor: 2 });
   const page = await context.newPage();
@@ -80,8 +82,9 @@ module.exports = async function verifyMP08(browser, origin, prefix = "/Microcosm
     await el("history-toggle").tap();
     await el("history-scope").selectOption("");
     await el("history-importance").selectOption("");
+    await el("history-person").selectOption(learned.actor);
     const learning = el("history-list").getByRole("button", { name: /apprend l’effet d’un lieu/ }).first();
-    for (let n = 0; n < 8 && !(await learning.count()); n++) await el("history-more").tap();
+    while (!(await learning.count()) && await el("history-more").isVisible()) await el("history-more").tap();
     await learning.tap();
     await el("history-detail").getByRole("button", { name: "Approfondir", exact: true }).tap();
     await el("history-detail").getByRole("button", { name: /^cause directe/ }).first().tap();
