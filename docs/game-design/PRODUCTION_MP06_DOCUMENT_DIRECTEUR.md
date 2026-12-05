@@ -492,3 +492,6 @@ Validation C01–C08 intégrale ; remarques : aucune.
 - [PRODUCTION_MP06_R02_RECETTE_IPAD.md](PRODUCTION_MP06_R02_RECETTE_IPAD.md)
 - [PRODUCTION_MP06_R02_MISSION_CODEX.md](PRODUCTION_MP06_R02_MISSION_CODEX.md)
 Mission prête à transmettre, preuves non exécutées, publication séparée. OBS07/10 ouvertes. Aucun développement ni fusion.
+
+## Retour physique MP06-R02
+[Retour original et bilan](PRODUCTION_MP06_R02_RETOUR_RECETTE.md). 15/18 correctifs, 10/12 historiques réussis ; CR02–04 chacun 1/3. Non clôturé. R13 correctif échoué ; R16/R17 non testés. PPLE-02 opérationnel selon porteur, non rouvert. Suite à arbitrer.
