@@ -38,7 +38,7 @@ function entries(id, values) {
 }
 
 const topics = { etat: "Réserves et santé", aptitudes: "Mobilité et perception", savoir: "Ce qu’il connaît", vecu: "Chronique personnelle" };
-const icon = { eat: "◆", drink: "◉", rest: "☾", explore: "◇", wait: "⏸", move: "↗" };
+const icon = { eat: "◆", drink: "◉", rest: "Ⅱ", explore: "◇", wait: "…", move: "↗" };
 
 function write(id, text) {
   const node = $(id);

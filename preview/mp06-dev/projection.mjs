@@ -157,8 +157,8 @@ export function chronicle(person) {
   const lines = person.chronicle ?? [];
   return lines.slice().reverse().map((event) => ({
     id: event.id, title: eventLabel(event), at: event.at,
-    detail: event.type === "discovery" ? elementName({ id: event.target, type: event.facts.type }) :
-      event.type === "decision" ? intentionTitle(event.facts) :
+    detail: event.type === "discovery" ? `A découvert · ${elementName({ id: event.target, type: event.facts.type })}` :
+      event.type === "decision" ? `${eventLabel(event)} · ${intentionTitle(event.facts)}` :
       event.type === "outcome" ? resultText(event) : undefined,
   }));
 }

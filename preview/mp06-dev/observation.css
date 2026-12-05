@@ -119,10 +119,11 @@ main {
 #world, #map { position: absolute; inset: 0; }
 #map { border: 0; border-radius: 0; aspect-ratio: auto; }
 #world::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
-  background: linear-gradient(transparent 62%, #101a1730 90%, #101a1766);
+  content: ""; position: absolute; inset: auto 0 0; height: 150px; pointer-events: none; z-index: 1;
+  background: linear-gradient(transparent, #101a1766);
 }
-#forest, #minimap { filter: brightness(var(--world-light, 1)) saturate(var(--world-saturation, 1)); }
+#forest { filter: none; }
+#minimap { filter: brightness(var(--world-light, 1)); }
 .ambient-alert { top: calc(var(--safe-top) + var(--hud-height)); left: var(--safe-start); z-index: 2; }
 .map-controls, .map-actions, .follow-controls, .portrait-strip, .fog-key { z-index: 2; }
 .map-controls { top: auto; right: var(--safe-end); bottom: calc(var(--safe-bottom) + 60px); }

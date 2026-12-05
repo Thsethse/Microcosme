@@ -18,7 +18,8 @@ const woodPositions = new Map(resources.filter((r) => r.kind === "tree")
     return [p.x + ":" + p.y, r.id];
   }));
 
-export async function makeMap({ canvas, minimap, view, targets, state, select, drawings, paintOverlay, pickCell, showActors, pose = (person) => person.position, paintResources, observation = false, fullViewport = false }) {
+export async function makeMap({ canvas, minimap, view, targets, state, select, drawings, paintOverlay, pickCell, showActors, pose = (person) => person.position, paintResources, paintLighting, observation = false, fullViewport = false }) {
+  const lightingContext = paintLighting && canvas.getContext("2d");
   const pawns = new Map();
   const ids = new Map();
   const motion = Motion.create();
@@ -127,6 +128,7 @@ export async function makeMap({ canvas, minimap, view, targets, state, select, d
     drawnTarget = undefined;
     clearedObjects = 0;
     renderer.render({ camera, kind: "local", poses: people, selected, time, reduced: reduce.matches });
+    if (lightingContext) paintLighting(lightingContext, state());
     renderer.minimap(minimap, camera, people, "local");
     for (const p of people) {
       const button = ids.get(p.id);

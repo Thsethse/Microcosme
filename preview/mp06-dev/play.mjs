@@ -8,6 +8,8 @@ import { O01 } from "./profile.mjs";
 import { daylightPhase, lightAt, moment } from "./projection.mjs";
 import { createObservation } from "./observation.mjs";
 
+const light = (state) => lightAt((state.hour ?? 12) * 60 + (state.minute ?? 0));
+
 boot(story, {
   database: "microcosme-mp06-r02",
   fullViewport: true,
@@ -19,10 +21,17 @@ boot(story, {
   present(state, living) {
     present(state, living);
     const world = document.getElementById("world");
-    const light = lightAt((state.hour ?? 12) * 60 + (state.minute ?? 0));
-    world.style.setProperty("--world-light", (.64 + .36 * light).toFixed(4));
-    world.style.setProperty("--world-saturation", (.64 + .36 * light).toFixed(4));
+    world.style.setProperty("--world-light", (.64 + .36 * light(state)).toFixed(4));
     document.getElementById("field-tools").hidden = !living;
+  },
+  paintLighting(ctx, state) {
+    const shade = .36 * (1 - light(state));
+    if (shade === 0) return;
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = `rgba(20, 32, 54, ${shade})`;
+    ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+    ctx.restore();
   },
   pose: displayPosition, paintGround, createObservation,
   copyConfirmation: "Ouvrir cette copie dans MP06 ? La partie d’origine reste disponible dans son édition.",
