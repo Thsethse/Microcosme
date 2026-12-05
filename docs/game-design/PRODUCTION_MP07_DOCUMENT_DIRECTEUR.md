@@ -380,3 +380,8 @@ D04 — Accepter sous réserve explicite les cinq CR à 1/3, conserver observati
 D05 — Préserver registre et réserves héritées, aucune clôture implicite ; vérifier PR #109, SHA, CI, PPLE-02 et preuves existantes de conformité sans audit exhaustif.
 D06 — Préparer clôture documentaire seulement si contrôles satisfaisants et D03 traité ; fusion et migration définitive nécessitent autorisation distincte.
 Statut : arbitrages en attente, aucune fusion, aucun développement ni lancement Codex.
+
+
+## Arbitrages de clôture et diagnostic ciblé
+[Retour original, contrôles et diagnostic](PRODUCTION_MP07_DIAGNOSTIC_CLOTURE_R01.md)
+D01/D02/D04/D05/D06 validés ; D03 à revoir. Remarque originale : D03, je ne veux pas passer trop de temps là dessus non plus. CI #386 et quatre jobs PPLE-02 #8 réussis ; PR #109 ouverte fusionnable. Protections vitales présentes, cause individuelle non établie, réserve MP07-OBS02 ouverte. Limites E01 : partage/report/demande indication non émergents, réemploi direct transmission contrôlé seulement. Clôture et migration suspendues jusqu'à arbitrage explicite. Aucun développement, fusion ni Codex.
