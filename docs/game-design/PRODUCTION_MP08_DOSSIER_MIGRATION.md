@@ -11,3 +11,7 @@ MP08 — Histoires émergentes : journal sélectif, trois niveaux d'omniscience,
 Autorisation conditionnelle du porteur appliquée. PR #109 fusionnée avec tête validée f7069f2c48c81817fde0555a56aa748696f8162f ; SHA technique main 22af17525c901b3408215feaab5fbf54c116a81e. CI post-fusion #387 (47573868576) et PPLE-02 #9 (47574212758) terminées avec succès, retrouvées par SHA, événements push et workflow_run respectivement. Aucun nouvel audit, développement ou lancement Codex. Toutes réserves et observations du bilan conservées, D03 option A acceptée ; aucune résolution implicite. MP07 définitivement clôturé ; migration MP08 autorisée pour cadrage seulement. Documents de clôture sur docs/mp07, distincts de main.
 
 [Clôture définitive MP07](PRODUCTION_MP07_CLOTURE_DEFINITIVE.md)
+
+
+## MP08-REC-01 — Retour qualitatif du 6 décembre 2026
+[Analyse, registre cumulatif, conformité ciblée et dossier de retour](PRODUCTION_MP08_REC01_ANALYSE.md). 11 captures, 71 observations, 20 hypothèses non validées, D01–D06 validés sans remarque. EC01–07 à examiner dans MP08 ; TR01–06 et OF01–13 conservés sans calendrier ni solution imposés. Recette initiale consignée dans le dossier, contrôles techniques PR110/PPLE-02 restant à compléter. Aucune levée des réserves antérieures, aucune modification des 146 arbitrages, aucune mission corrective ni fusion autorisée. Les orientations nouvelles restent recueillies jusqu'au cadrage pertinent.
