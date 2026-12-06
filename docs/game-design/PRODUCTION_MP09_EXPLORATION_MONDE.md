@@ -101,3 +101,18 @@ Partie finie, victoire et défaite possibles ; extinction des habitants = défai
 ## Proposition REV-01 — Recentrage ludique
 
 Suite à la demande « Continue », proposition de consolidation en quatre étapes : REV-01.01 identité ludique ; REV-01.02 confrontation ciblée des acquis ; REV-01.03 première partie jouable complète ; REV-01.04 réorganisation de production. Proposition non arbitrée : quatre piliers ludiques connaître, influencer, investir, préserver. Objectif : incarnation par fragments, défaite par extinction, monde fonctionnel généré, autonomie des habitants, puissance non consommable et opposition planétaire. Préserver la vision cible et différer le contenu non indispensable. Ce cadrage exploratoire ne remplace pas GD04/GD05, ne clôture pas MP09 et n'autorise aucun développement ni changement de feuille de route.
+
+## REV-01.01 — Validation du porteur
+
+Retour original :
+
+Retour REV-01.01 :
+A01 — Validé
+A02 — Validé
+A03 — Validé
+A04 — Validé
+A05 — Validé
+A06 — Validé
+Remarques : Aucune
+
+Décisions validées : A01 stratégie indirecte fondée sur simulation de vie ; A02 incarnation par fragments et défaite par extinction ; A03 connaître, influencer, investir, préserver ; A04 autonomie non négociable ; A05 priorité à une première partie complète et ludique de périmètre réduit ; A06 conservation de la vision cible et réorganisation après confrontation technique. REV-01.01 validée sans réserve. REV-01.02 : confrontation ciblée des acquis, sans audit exhaustif. MP09 demeure suspendu ; aucune modification effective de feuille de route, aucun développement ni lancement Codex.
