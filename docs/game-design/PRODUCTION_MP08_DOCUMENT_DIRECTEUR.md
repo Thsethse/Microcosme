@@ -282,3 +282,18 @@ Dernier retour du porteur retenu comme référence officielle ; 9/9. Aucun déve
 - [PRODUCTION_MP08_R02_RECETTE_COMPARATIVE.md](PRODUCTION_MP08_R02_RECETTE_COMPARATIVE.md)
 - [PRODUCTION_MP08_R02_MISSION_CODEX.md](PRODUCTION_MP08_R02_MISSION_CODEX.md)
 Contrôles R01 : PR110 SHA conforme, CI390 et quatre jobs PPLE-02 réussis ; limites dans rapport. 146 arbitrages initiaux inchangés. Mission préparée, non lancée. Préserver REC-01, registre et migration, toutes réserves ; examen transversal après recette sans changement de feuille de route.
+
+## MP08-CLOTURE-R01 — Validation porteur
+Retour MP08-CLOTURE-R01 :
+D01 — Validé
+D02 — Validé
+D03 — Validé
+D04 — Validé
+D05 — Validé
+D06 — Validé
+D07 — A
+Remarques : Je préfère qu’on enrichisse le jeu. On verra après 
+D01 recette R02 validée telle que transmise ; D02 acquis et trois réussites reconnus ; D03 réserves RC03/06/08 acceptées ; D04 limites expérientielles et appréciations complémentaires acceptées ; D05 pas de R03 ; D06 clôture documentaire avec réserves ; D07 A poursuivre MP09 directement, chantier transversal reporté sans abandon ni échéance imposée. A08 R02.00 satisfait par examen et choix explicite. Aucun changement de feuille de route.
+PR #110 ouverte, non fusionnée, mergeable=true lors du contrôle ; tête 684623cb44eb57184890ac9f964ffd46444f73a2 identique à URL testée, base 22af17525c901b3408215feaab5fbf54c116a81e. CI #391 https://github.com/Thsethse/Microcosme/actions/runs/47669808431 completed/success ; SHA, PPLE, npm test, Chromium/WebKit réussis. PPLE-02 #13 https://github.com/Thsethse/Microcosme/actions/runs/47670277950 completed/success ; plan, assemble, deploy, verify réussis ; logs verify confirment répertoire exact R02 ; déclaration pple-preview.json version mp08-r02, entry preview/mp08-dev/index.html, storage isolated-v1. Description PR encore R01 : actualisation requise avant fusion. Pas de réexécution des tests, pas de relecture indépendante du manifeste public, ni vérification exhaustive des preuves de non-régression ou anciennes previews.
+RC03 navigation et RC06 histoire collective partiels, RC08 sauvegarde/reprise non observé ; CR03–06 tous 1/3, seuil final >=2/3 chacun non atteint, sans compensation ; perceptibilité et ergonomie 1/3 contre 2/3 R01, plaisir 1/3 stable, fluidité 2/3 première appréciation. Individualité 0→1 ; aucune régression technique démontrée par ces scores. R01 R06–09 partiels, R12 non observé conservés historiquement. MP05 R05/R08, MP06 compréhension/ergonomie, MP07 R06 influence historique (R10 MP08 OK sans exemple détaillé), décès inexpliqué près nourriture connue à réexaminer si récidive, limites émergence, QT06 physique non quantifié, T02, WebKit, ×10 expérimental, remobilisation information reçue et caractère déterminant non démontrés, conservation J30 1600 faits et 355–454 liens source absente selon graine : aucune levée implicite. Préserver REC-01 71 observations, 20 hypothèses non démontrées, EC01–07, TR01–06, OF01–13, six décisions, registre historique et compléments.
+[Recette R02](PRODUCTION_MP08_RECETTE_PHYSIQUE_COMPTE_RENDU_R02.md) · [Clôture documentaire](PRODUCTION_MP08_CLOTURE_DOCUMENTAIRE.md). Statut : préparée, fusion non autorisée.
