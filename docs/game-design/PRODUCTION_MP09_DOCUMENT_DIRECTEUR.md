@@ -166,3 +166,24 @@ Remarques : J’aimerais vraiment un système de sauvegarde et chargement foncti
 
 Décisions : territoire local continu généré, catalogue fonctionnel réduit et rendu vectoriel ; A03 B eau et nourriture améliorables selon capacité/régénération/effets ; premier fragment débloque une possibilité qualitative, second incarnation ; balises, rêves, signes, bénédictions ; A06 B inventaire fonctionnel des aptitudes/savoirs/savoir-faire/traits nécessaires et génération automatique ; A07 B consultation et relance de génération des six fondateurs avant partie ; transmission autonome utile à survie/exploration/intentions ; contreparties actives et une famille d'épreuves après premier fragment ; interface centrée monde/décisions, lisibilité avant/pendant/après ; sauvegarde complète et chargement intégrés par emplacement manuel depuis l'application (interprétation du terme éditeur à confirmer si distinct) ; périmètre différé : planète complète, descendance, civilisation étendue, panthéon, éditeurs complets, écosystèmes antagonistes complexes, titans, gameplay post-incarnation ; recette iPad compréhension/intention/stratégie/individualité/conséquences/tension/satisfaction/rejouabilité, échelle 0–3 sans seuil global fixé ; gel du périmètre, nouvelles idées classées indispensable/corrective/enrichissement. Nombre de slots, confirmation écrasement, export/import restent propositions non arbitrées. Quantités et équilibrage à éprouver, réserves antérieures conservées.
 REV-01.03.07 validée 15/15. REV-01.03 clôturée en conception. REV-01.04 ouverte pour proposition de réorganisation soumise à validation distincte. MP09 suspendu ; aucune modification technique, fusion, mission Codex ni modification normative GD04/GD05.
+
+## REV-01.04 — Validation de la proposition de réorganisation
+Retour original :
+Retour REV-01.04 :
+A01 — Validé
+A02 — Option B
+A03 — Validé
+A04 — Option A
+A05 — Validé
+A06 — Validé
+A07 — Option B
+A08 — Validé
+A09 — Validé
+A10 — Validé
+A11 — Validé
+A12 — Validé
+A13 — Validé
+Remarques : Aucune
+
+Décisions : priorité partie complète ; feuille opérationnelle distincte, historique GD04/GD05 conservé ; six jalons J01 monde habitable (territoire vectoriel généré, six fondateurs, autonomie, interface, sauvegarde), J02 devenir un dieu (foi, économie, évolutions eau/nourriture), J03 guider les habitants (aptitudes, balises, rêves, signes, transmission), J04 affronter le monde (fragments, déblocages, contreparties, épreuve), J05 partie complète (incarnation, extinction, abandon, bilan, rejouabilité), J06 envie de rejouer (équilibrage, ergonomie, corrections). Adaptation progressive du socle MP08, remplacement ciblé seulement si incompatibilité démontrée. Sauvegarde dès J01 et extension à chaque jalon, slots manuels, confirmation écrasement, export/import de secours, sans cloud. Inventaire fonctionnel des habitants à partir des actions réelles. Missions intégrées, raisonnement Codex adapté (Medium correction, High intégration, Extra High si architecture complexe, Low/Medium valeurs). Chaîne PR/CI/PPLE-02/recette physique/validation/fusion autorisée/clôture. Classer problèmes bloquants, réserves acceptables explicitement, enrichissements différés. MP09 suspendu jusqu'à adoption formelle de la feuille opérationnelle, redistribution ultérieure sans prétendre MP09 réalisé. Préparation ciblée du contrat maître J01, High prévisionnel, sans audit exhaustif.
+REV-01.04 validée 13/13 ; arbitrages REV-01 achevés (103, plus validation confrontation ciblée). Réserves techniques et vision cible conservées. Proposition de réorganisation validée ; adoption documentaire opérationnelle distincte à autoriser explicitement conformément au protocole. Aucun développement, lancement Codex, fusion ni modification GD04/GD05.
