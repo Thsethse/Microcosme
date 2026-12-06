@@ -25,3 +25,15 @@ Planète → conditions climatiques → composition géologique → revêtement 
 Expression originale : « Non,on joue sur un monde généré. Pas besoin de génèse. »
 
 Décision explicite : monde initial généré, aucune simulation de genèse planétaire requise. L'évolution dynamique en jeu reste distincte. Paramètres et modalités de génération non arbitrés.
+
+## Exploration 04 — Progression divine par les éléments
+
+### Expression originale du porteur
+
+Alors on ne peut personnaliser le monde au moment de sa création. Mais le dieu peut l’enrichir en ajoutant et modifiant des choses avec ses pouvoirs divins. Enfin… si,un jour je veux pouvoir jouer au jeu, il va falloir revoir les ambitions à la baisse. Peut être que le dieu peut plutôt cliquer sur un élément et le faire évoluer. Par exemple accroître les bienfait énergétique d’une source, d’un lac, ou favoriser la production de poisson dans une zone aquatique? En fait chaque élément peut et(e modifié par le dieux comme si c’était des bâtiments d’un jeu de stratégie, avec des ressources à débloquer, des pré requis et des évolutions. Il ya un coût planétaire à prendre en compte. Lorsque le dieu évolue un élément la terre réagit. Le dieux modifie l’environnement avec les ressources sacrées que doivent trouver les habitants ( des traces du divins). Se faisant, le dieux peut modifier, bénir et autre action divine des éléments. Source d’eau, arbre, roche, animal,que sais-je
+
+### Décision explicite
+Pas de personnalisation du monde à sa création par le joueur.
+
+### Orientation exploratoire, non arbitrée
+Réduire le périmètre pour atteindre un jeu jouable ; progression divine contextualisée sur les éléments existants, analogue aux améliorations de stratégie ; prérequis, ressources sacrées découvertes par les habitants, coût planétaire et réaction du monde. Distinguer coût divin et conséquence planétaire ; préserver autonomie et absence de foi automatique. Modalités d'acquisition, évolutions, réversibilité et éventuelle création directe ouvertes. Confrontation GD04/GD05 et MP09/MP10 nécessaire avant modification normative.
