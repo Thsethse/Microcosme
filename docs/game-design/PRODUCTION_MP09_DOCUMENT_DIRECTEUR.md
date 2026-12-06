@@ -143,3 +143,26 @@ Remarques : Une remarque sur les habitants. Je,regrette un peu de ne pas pouvoir
 Décisions : A01 B incarnation déclenchée librement après récupération des deux fragments ; A02 au moins un survivant, aucun autre seuil ; A03 manifestation finale sans avatar contrôlable ; A04 B observation libre après victoire acquise, sans nouvelles mécaniques ; A05 extinction seule défaite automatique ; A06 mort définitive sans remplacement, conséquences réelles ; A07 causalité des décès compréhensible, réserve décès inexpliqué maintenue ; A08 A aucun secours artificiel ni défaite anticipée, abandon possible, génération réalisable ; A09 B cible indicative 45–90 minutes réelles, à éprouver, sans limite imposée ; A10 pause et maîtrise vitesse ; A11 A six fondateurs sans reproduction dans première version, durée de vie cohérente ; A12 bilan factuel minimal ; A13 A panthéon différé ; A14 nouvelles parties avec territoire généré et nouveaux fondateurs, sans progression permanente obligatoire.
 Observation ouverte du porteur : composition des habitants, choix ou génération automatique des aptitudes, savoir-faire et savoir-être, inventaire des besoins réels et usages. Proposition non arbitrée : partir des actions effectives et distinguer aptitudes, savoirs, savoir-faire, savoir-être, réceptivité divine ; aucun catalogue chiffré ni éditeur ajouté automatiquement. Préserver la vision cible et les réserves précédentes.
 REV-01.03.06 validée 14/14. REV-01.03.07 ouverte pour consolidation soumise à arbitrage. MP09 suspendu ; aucune modification technique, fusion, mission Codex ni changement de feuille de route.
+
+## REV-01.03.07 — Validation du périmètre jouable
+Retour original :
+Retour REV-01.03.07 :
+A01 — Validé
+A02 — Validé
+A03 — Option B
+A04 — Validé
+A05 — Validé
+A06 — Option B
+A07 — Option B
+A08 — Validé
+A09 — Validé
+A10 — Validé
+A11 — Validé
+A12 — Validé
+A13 — Validé
+A14 — Validé
+A15 — Validé
+Remarques : J’aimerais vraiment un système de sauvegarde et chargement fonctionnel et bien intégré. Pour,sauvegarder je,Save dans un slot. Et quand j’ouvre l’éditeur,je peux charger le slot.
+
+Décisions : territoire local continu généré, catalogue fonctionnel réduit et rendu vectoriel ; A03 B eau et nourriture améliorables selon capacité/régénération/effets ; premier fragment débloque une possibilité qualitative, second incarnation ; balises, rêves, signes, bénédictions ; A06 B inventaire fonctionnel des aptitudes/savoirs/savoir-faire/traits nécessaires et génération automatique ; A07 B consultation et relance de génération des six fondateurs avant partie ; transmission autonome utile à survie/exploration/intentions ; contreparties actives et une famille d'épreuves après premier fragment ; interface centrée monde/décisions, lisibilité avant/pendant/après ; sauvegarde complète et chargement intégrés par emplacement manuel depuis l'application (interprétation du terme éditeur à confirmer si distinct) ; périmètre différé : planète complète, descendance, civilisation étendue, panthéon, éditeurs complets, écosystèmes antagonistes complexes, titans, gameplay post-incarnation ; recette iPad compréhension/intention/stratégie/individualité/conséquences/tension/satisfaction/rejouabilité, échelle 0–3 sans seuil global fixé ; gel du périmètre, nouvelles idées classées indispensable/corrective/enrichissement. Nombre de slots, confirmation écrasement, export/import restent propositions non arbitrées. Quantités et équilibrage à éprouver, réserves antérieures conservées.
+REV-01.03.07 validée 15/15. REV-01.03 clôturée en conception. REV-01.04 ouverte pour proposition de réorganisation soumise à validation distincte. MP09 suspendu ; aucune modification technique, fusion, mission Codex ni modification normative GD04/GD05.
