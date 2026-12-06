@@ -4,7 +4,7 @@ import { advance, draft, founderIDs } from "./mp05-fixture.mjs";
 import { incarnate as legacyIncarnate, snapshot as legacySnapshot } from "../preview/mp07-dev/story.mjs";
 import { incarnate, restore, snapshot } from "../preview/mp08-dev/story.mjs";
 import { families, limits, references } from "../preview/mp08-dev/history.mjs";
-import { eventPlace, perspective } from "../preview/mp08-dev/projection.mjs";
+import { consequencesOf, eventPlace, eventStage, motive, perspective, titleOf, transformations } from "../preview/mp08-dev/projection.mjs";
 
 const rawEvent = ({ importance, critical, acquisitions, choice, group, ...event }) => JSON.parse(JSON.stringify(event));
 
@@ -112,4 +112,37 @@ test("MP08 · décès et premier souffle conservés au-delà de la fenêtre réc
   assert(saved.history.get("premier-souffle").facts.participants.includes(person.id));
   assert.equal(entry.importance, "marquant");
   assert(references(entry).every(({ kind }) => kind !== "cause directe"));
+});
+
+test("MP08-R02 · intention, proposition, conséquences et perspectives gardent leurs propres preuves", () => {
+  const session = incarnate(draft({ seed: 1984 }), founderIDs());
+  const { world, history } = session;
+  advance(world, 4800);
+  const facts = history.events();
+  const decision = facts.find(({ type, facts }) => type === "decision" && facts.evidence?.social?.kind === "company");
+  assert.equal(eventStage(decision), "Intention");
+  assert.match(titleOf(decision, world), /choisit de/);
+  assert(motive(decision));
+  assert.deepEqual(consequencesOf(decision, world), []);
+
+  const request = facts.find(({ type, facts }) => type === "social-request" && facts.kind === "help");
+  assert.equal(eventStage(request), "Tentative");
+  assert.match(titleOf(request, world), /propose d’accompagner/);
+  assert.deepEqual(consequencesOf(request, world), []);
+
+  const failed = facts.find(({ type, facts }) => type === "social-result" && facts.status === "failed" && !facts.effect && !facts.roles.beneficiary);
+  assert.equal(eventStage(failed), "Échec");
+  assert(!consequencesOf(failed, world).some((line) => /atteint|reçoit/.test(line)));
+  const help = facts.find(({ type, facts }) => type === "social-result" && facts.effect?.type === "accès");
+  assert(consequencesOf(help, world).some((line) => /a atteint/.test(line)));
+  assert(!consequencesOf(help, world).some((line) => /a bu|a mangé/.test(line)));
+
+  const raw = snapshot(session);
+  const selection = { scope: "collectif" };
+  const journal = perspective(history.journal(), selection, world);
+  const moments = transformations(journal, world, selection);
+  assert(moments.length > 0 && moments.length <= 4);
+  assert(moments.every(({ entry }) => journal.includes(entry)));
+  assert.deepEqual(transformations([], world, selection), []);
+  assert.equal(snapshot(session), raw);
 });

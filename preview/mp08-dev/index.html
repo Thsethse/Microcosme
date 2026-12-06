@@ -9,7 +9,6 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#e6eadc">
-  <link rel="stylesheet" href="./history.css">
   <title>La Forêt des Sources · Microcosme</title>
   <link rel="stylesheet" href="../v4-i1/forest.css">
   <link rel="stylesheet" href="../mp03-dev/play.css">
@@ -18,6 +17,7 @@
   <link rel="stylesheet" href="../mp05-dev/autonomy.css">
   <link rel="stylesheet" href="../mp06-dev/observation.css">
   <link rel="stylesheet" href="../mp07-dev/social.css">
+  <link rel="stylesheet" href="./history.css">
 </head>
 <body>
   <main>
@@ -150,6 +150,7 @@
         </div>
       </section>
       <aside class="inspection" id="observation" aria-label="Inspection" hidden>
+        <button type="button" id="consultation-return" hidden>Revenir à la consultation</button>
         <p id="founding-event"></p>
         <p id="extinction" role="status" hidden></p>
         <button type="button" id="skip-breath" hidden>Passer les lumières</button>
@@ -252,17 +253,18 @@
   </main>
   <dialog id="person-scene" aria-labelledby="person-title">
     <div class="scene-heading">
-      <div><p id="person-time" class="eyebrow"></p><h2 id="person-title"></h2><p id="person-origin"></p></div>
-      <button type="button" id="close-person" autofocus>Retour au monde</button>
+      <div><p id="person-time" class="eyebrow"></p><h2 id="person-title" tabindex="-1"></h2><p id="person-origin"></p></div>
+      <div class="history-depths">
+        <button type="button" id="person-back" hidden>Retour à la consultation précédente</button>
+        <button type="button" id="close-person" autofocus>Retour au monde</button>
+      </div>
     </div>
+    <p id="person-present"></p>
     <p id="person-alerts" class="scene-alert" hidden></p>
     <div class="person-layout">
       <div id="person-figure" class="person-figure">
         <div id="person-body" class="portrait"></div>
-        <button type="button" class="zone eyes" data-body-topic="aptitudes" aria-label="Yeux et perception">Œil</button>
-        <button type="button" class="zone head" data-body-topic="savoir">Tête</button>
-        <button type="button" class="zone torso" data-body-topic="etat">Corps</button>
-        <button type="button" class="zone mobility" data-body-topic="aptitudes">Mobilité</button>
+
       </div>
       <section>
         <nav class="body-topics" aria-label="Rubriques de la fiche">
@@ -276,9 +278,11 @@
         <div id="person-topic">
           <h3 id="topic-title"></h3>
           <div id="person-reserves"></div>
-          <dl id="topic-facts"></dl>
-          <div id="person-knowledge" hidden></div>
           <div id="person-social" hidden></div>
+          <details id="person-metrics"><summary>Repères et mesures</summary>
+            <dl id="topic-facts"></dl>
+            <div id="person-knowledge" hidden></div>
+          </details>
           <ol id="person-chronicle" hidden></ol>
         </div>
         <details id="person-values"><summary>Valeurs des réserves et de la santé</summary><dl id="person-technical"></dl></details>
@@ -288,7 +292,7 @@
   </dialog>
   <dialog id="history-detail" aria-labelledby="history-detail-title">
     <header class="scene-heading">
-      <div><p id="history-detail-time" class="eyebrow"></p><h2 id="history-detail-title"></h2></div>
+      <div><p id="history-detail-time" class="eyebrow"></p><h2 id="history-detail-title" tabindex="-1"></h2></div>
       <button type="button" id="history-detail-close" autofocus>Fermer le détail</button>
     </header>
     <div class="history-depths" aria-label="Profondeur de consultation">
@@ -296,7 +300,7 @@
       <button type="button" data-depth="comprendre">Comprendre</button>
       <button type="button" data-depth="approfondir">Approfondir</button>
     </div>
-    <button type="button" id="history-detail-back" hidden>Revenir au fait précédent</button>
+    <button type="button" id="history-detail-back" hidden>Revenir à la consultation précédente</button>
     <div id="history-detail-body"></div>
   </dialog>
   <script src="../../graphics.js"></script>

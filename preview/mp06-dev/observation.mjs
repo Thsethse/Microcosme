@@ -171,6 +171,12 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
     refresh();
   }
 
+  function restoreInspection({ cell, element }) {
+    activeCell = cell;
+    activeElement = element;
+    refresh();
+  }
+
   function setResourceTargets(state) {
     const all = [...Object.values(state.resources), ...inherited];
     const present = new Set(all.map(({ cell }) => cell));
@@ -562,7 +568,10 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
     return extension?.explain(person, current, info) ?? info;
   }
   $("close-person").onclick = () => modal.close();
-  modal.addEventListener("close", () => { scenePerson = undefined; exitScene(); });
+  modal.addEventListener("close", () => {
+    if (!modal.open) scenePerson = undefined;
+    exitScene();
+  });
   for (const button of modal.querySelectorAll("[data-body-topic]")) button.onclick = () => showTopic(button.dataset.bodyTopic);
 
   function setContemplation(value) {
@@ -599,7 +608,7 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
     storeFollow(null);
     refresh();
   };
-  $("close-element").onclick = () => { activeCell = undefined; activeElement = undefined; refresh(); };
+  $("close-element").onclick = () => restoreInspection({});
   $("element-id").onchange = (event) => { activeElement = event.target.value; refresh(); };
   $("fog").onclick = () => {
     fog = !fog;
@@ -614,5 +623,6 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
     refresh();
   };
 
-  return { pick, paint, openPerson, followState, restored, followed: followedNow, refresh: refreshObservation };
+  return { pick, paint, openPerson, followState, restored, followed: followedNow, refresh: refreshObservation,
+    inspection: () => ({ cell: activeCell, element: activeElement }), restoreInspection };
 }

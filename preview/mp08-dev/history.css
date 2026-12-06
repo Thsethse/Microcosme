@@ -71,3 +71,39 @@
 .history-profile section + section { margin-block-start: 1.1rem; }
 .history-profile ul, #history-detail ul { padding-inline-start: 1.3rem; }
 .history-profile li + li, #history-detail li + li { margin-block-start: .35rem; }
+
+#history-summary h4, #history-detail-body h4, .history-profile h4 {
+  margin-block: .8rem .35rem;
+}
+#history-detail-body p, .history-profile p { margin-block: .35rem .65rem; }
+#history-detail-body section, .history-profile section section { margin-block: .8rem; }
+#history-panel, #person-scene, #history-detail { overscroll-behavior: contain; }
+#person-scene, #history-detail { overflow-wrap: anywhere; }
+#history-detail > .scene-heading, #person-scene > .scene-heading {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: inherit;
+  padding-block: .35rem;
+}
+#history-detail > .scene-heading > div, #person-scene > .scene-heading > div { min-width: 0; }
+#person-present { font-size: 1rem; margin-block: .35rem .8rem; }
+#person-scene .body-topics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.25rem, 1fr));
+  margin-block-end: 1rem;
+}
+#person-scene button[aria-pressed="true"] { color: #233020; background: #d7e6c6; }
+#person-scene .person-figure { position: sticky; inset-block-start: 5rem; }
+#person-scene .history-entry small, #person-scene .history-people small { color: inherit; }
+#person-scene .personal-memories { list-style: none; padding: 0; }
+#person-metrics:not([hidden]) { display: block; }
+#consultation-return { margin-block-end: .5rem; }
+.history-profile li button, #history-detail li button { text-align: start; }
+
+@media (max-width: 700px) {
+  #person-scene .person-layout { grid-template-columns: minmax(0, 1fr); }
+  #person-scene .person-figure { position: static; }
+  #person-scene #person-body { height: min(230px, 33dvh); min-height: 0; }
+  #history-panel { width: min(100% - var(--safe-start) - var(--safe-end), 29rem); }
+}

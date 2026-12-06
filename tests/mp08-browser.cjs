@@ -7,7 +7,8 @@ module.exports = async function verifyMP08(browser, origin, prefix = "/Microcosm
   advance(session.world, 4800);
   const subject = session.world.state.people.find((person) => person.social.memories.length > 0);
   assert(subject);
-  const learned = session.history.journal().find(({ type }) => type === "learning");
+  const learned = session.history.journal().find(({ type, actor, target }) =>
+    type === "learning" && session.world.state.people.find(({ id }) => id === actor).memory.effects[target]);
   assert(learned);
   const raw = snapshot(session);
   const context = await browser.newContext({ viewport: { width: 1180, height: 820 }, hasTouch: true, deviceScaleFactor: 2 });
@@ -36,10 +37,17 @@ module.exports = async function verifyMP08(browser, origin, prefix = "/Microcosm
     assert.match(await el("history-heading").textContent(), /Journal de la Forêt/);
     await el("history-scope").selectOption("collectif");
     assert.match(await el("history-summary").textContent(), /Histoire collective/);
+    assert.match(await el("history-summary").textContent(), /Ce qui a changé/);
     await el("history-importance").selectOption("marquant");
     const start = el("history-list").getByRole("button", { name: /Premier souffle/ });
     await start.tap();
     assert.equal(await el("history-detail").locator("svg").count(), 6);
+    await el("history-detail").locator(".history-people button").first().tap();
+    assert(await el("person-scene").isVisible());
+    assert.match(await el("person-social").textContent(), /Dispositions/);
+    assert.equal((await observe()).running, false);
+    await el("person-back").tap();
+    assert.match(await el("history-detail-title").textContent(), /Premier souffle/);
     for (const label of ["Comprendre", "Approfondir", "Observer"]) {
       const control = el("history-detail").getByRole("button", { name: label, exact: true });
       await control.tap();
@@ -51,6 +59,8 @@ module.exports = async function verifyMP08(browser, origin, prefix = "/Microcosm
     assert.equal(await current(), raw);
 
     await el("open-person").tap();
+    assert(await el("person-reserves").locator("meter").count() > 0);
+    assert((await el("person-present").textContent()).length > 0);
     for (const topic of ["aptitudes", "etat", "intentions", "savoir", "vecu", "relations"]) {
       await page.locator(`.body-topics [data-body-topic="${topic}"]`).tap();
       assert.equal(await page.locator(`.body-topics [data-body-topic="${topic}"]`).getAttribute("aria-pressed"), "true");
@@ -59,8 +69,12 @@ module.exports = async function verifyMP08(browser, origin, prefix = "/Microcosm
     assert.match(await el("person-social").textContent(), new RegExp("Souvenirs conservés par " + subject.name));
     assert(await el("person-social").locator(".history-people svg").count() > 0);
     await el("person-social").locator(".history-people button").nth(1).tap();
+    const peerLabel = await el("person-social").locator(".history-people button[aria-pressed=true]").textContent();
     await el("person-social").getByRole("button", { name: /^Voir le vécu de/ }).tap();
     assert.notEqual(await el("person-title").textContent(), subject.name);
+    await el("person-back").tap();
+    assert.equal(await el("person-title").textContent(), subject.name);
+    assert.equal(await el("person-social").locator(".history-people button[aria-pressed=true]").textContent(), peerLabel);
     await el("close-person").tap();
     assert.deepEqual(await observe(), before);
     assert.equal(await current(), raw);
@@ -86,13 +100,35 @@ module.exports = async function verifyMP08(browser, origin, prefix = "/Microcosm
     const learning = el("history-list").getByRole("button", { name: /apprend l’effet d’un lieu/ }).first();
     while (!(await learning.count()) && await el("history-more").isVisible()) await el("history-more").tap();
     await learning.tap();
+    const title = await el("history-detail-title").textContent();
+    assert.match(await el("history-detail-body").textContent(), /Ce qui s’est produit/);
+    const knowledge = el("history-detail").getByRole("button", { name: /^Savoir de/ });
+    await knowledge.tap();
+    assert.match(await el("person-social").textContent(), /Lieux connus et origine des savoirs/);
+    assert.match(await page.evaluate(() => document.activeElement.id), /^knowledge-/);
+    await el("person-back").tap();
+    assert.equal(await el("history-detail-title").textContent(), title);
     await el("history-detail").getByRole("button", { name: "Approfondir", exact: true }).tap();
     await el("history-detail").getByRole("button", { name: /^cause directe/ }).first().tap();
     await el("history-detail-back").tap();
     await el("history-detail").getByRole("button", { name: "Observer", exact: true }).tap();
+    const beforeMap = await observe();
     await el("history-detail").getByRole("button", { name: /^Sur la carte/ }).tap();
     await el("element-panel").waitFor({ state: "visible" });
     assert.equal(await el("history-panel").isVisible(), false);
+    await el("consultation-return").tap();
+    assert.equal(await el("history-detail-title").textContent(), title);
+    await el("history-detail-close").tap();
+    assert.equal(await el("history-person").inputValue(), learned.actor);
+    assert.deepEqual(await observe(), beforeMap);
+    await el("play").tap();
+    assert((await observe()).running);
+    await learning.tap();
+    assert.equal((await observe()).running, false);
+    await el("history-detail-close").tap();
+    assert((await observe()).running);
+    assert.equal((await observe()).speed, beforeMap.speed);
+    await el("play").tap();
     assert.deepEqual(errors, []);
     console.log(browser.browserType().name() + ": MP08 journal, profondeurs, portraits, vécu, pause et reprise OK");
   } finally { await context.close(); }
