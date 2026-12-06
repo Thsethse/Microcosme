@@ -58,3 +58,21 @@ Décisions : monde constitué sans personnalisation initiale ni genèse planéta
 ## REV-01.03.02 — Validation économie divine
 Retour original : « Je valide les arbitrages avec une remarque. Quelque chose d’intéressant pour la source d’eau par exemple , c’est qu’elle dispose d’un nombre limité de rations.donc en terme de capacité du point d’eau on peut augmenter le nombre de rations, la vitesse à laquelle elle régénère sa ressource ou les effet quand bue. Ce qui signifie que cette source nous apporte de la puissance à chaque fois qu’un habitant qui l’utilise y remarque la présence du divin. Mais lorsqu’elle est à sec, les habitants vont devoir trouver un autre point d’eau, et donc on gagnera moins avec la source, à moins de bien choisir ses améliorations. »
 A01–A10 validés, A05 option A et A08 option B conformément aux recommandations et au retour de validation : pool non consommable, disponible/investi/gelé, progression proportionnelle par cycles, réallocation libre, progression interrompue conservée, maintien gelé, prières spontanées, gain lors de reconnaissance significative, réponse facultative, offrandes/temples/cérémonies différés. Exigence source : stock fini en rations, capacité, régénération et effets à la consommation améliorables distinctement ; gain conditionné à usage réel et reconnaissance divine, aucune production passive ; épuisement oblige à chercher une alternative. REV-01.03.03 ouverte ; valeurs, coûts, branches et modalités de désactivation restent à arbitrer. MP09 suspendu ; aucune modification technique ou normative de feuille de route.
+
+## REV-01.03.03 — Validation évolutions environnementales
+Retour original :
+Retour REV-01.03.03 :
+A01 — Validé
+A02 — Validé
+A03 — Validé
+A04 — Validé
+A05 — Validé
+A06 — Validé
+A07 — Validé
+A08 — Validé
+A09 — Option A
+A10 — Validé
+A11 — Validé
+Remarques : Aucune
+
+Décisions : structure fonctionnelle commune ; stock fini et renouvellement naturel ; évolutions distinctes capacité/régénération/effets ; arbre par famille ; cumul possible ; fragments débloquent évolutions supérieures ; puissance gelée par effet actif ; gain conditionné à usage et reconnaissance ; A09 A désactivation immédiate, évolution acquise réactivable sans nouvelle progression ; représentation vectorielle des états ; contreparties planétaires. Traitement des stocks excédentaires, coûts, valeurs et contreparties précises restent ouverts. REV-01.03.04 ouverte : influence, balises et habitants. MP09 suspendu ; aucun développement, Codex, fusion ni changement de feuille de route.
