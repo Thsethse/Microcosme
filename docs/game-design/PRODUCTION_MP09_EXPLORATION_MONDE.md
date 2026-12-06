@@ -97,3 +97,7 @@ Je pense que oui, c’est un jeu qui doit avoir un début, une fin. On peut perd
 
 ### Décision explicite et pistes
 Partie finie, victoire et défaite possibles ; extinction des habitants = défaite et perte d'emprise. Panthéon interparties envisagé : sauvegarde à tout moment d'habitants favoris, réutilisation comme fondateurs avec leurs constituantes, potentiel limité par le contexte civilisationnel, importance de la descendance et des transmissions, capacité limitée. La formulation finale comporte une ambiguïté sur les limites exactes : nombre sauvegardable par partie et/ou nombre importable au départ, à clarifier avec le porteur. Âge, mémoire, relations, connaissances, identité de copie, conditions d'import et équilibre restent ouverts. Aucune modification normative ni production.
+
+## Proposition REV-01 — Recentrage ludique
+
+Suite à la demande « Continue », proposition de consolidation en quatre étapes : REV-01.01 identité ludique ; REV-01.02 confrontation ciblée des acquis ; REV-01.03 première partie jouable complète ; REV-01.04 réorganisation de production. Proposition non arbitrée : quatre piliers ludiques connaître, influencer, investir, préserver. Objectif : incarnation par fragments, défaite par extinction, monde fonctionnel généré, autonomie des habitants, puissance non consommable et opposition planétaire. Préserver la vision cible et différer le contenu non indispensable. Ce cadrage exploratoire ne remplace pas GD04/GD05, ne clôture pas MP09 et n'autorise aucun développement ni changement de feuille de route.
