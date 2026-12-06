@@ -33,3 +33,7 @@ J’ai un doute, avant cette étape j’aimerais peut être concevoir l’édite
 ## Recentrage REV-01 — suivi
 REV-01.01 : A01–A06 validés sans réserve, registre commit 4610d89f6d62d20f5563aaa96e807a595e3f82d9.
 REV-01.02 : confrontation ciblée livrée, rapport [PRODUCTION_REV-01.02_CONFRONTATION_CIBLEE.md](PRODUCTION_REV-01.02_CONFRONTATION_CIBLEE.md), commit 12a48a95860fec1b738c9033106e1da972c46ddc, relecture conforme. Préparation REV-01.03 incluse, hypothèses non arbitrées. Aucune exécution de tests, modification technique, fusion, mission Codex ou modification GD04/GD05. MP09 demeure suspendu.
+
+## REV-01.02 — Validation et ouverture REV-01.03
+Retour original du porteur : « Je valide la confrontation ciblée REV-01.02 et ses limites. Ouvre REV-01.03. Concevons ensemble la première partie réellement jouable de Microcosme, du point de vue du joueur, avec un périmètre réduit et des arbitrages progressifs. Aucun développement, lancement Codex ni changement de feuille de route. »
+REV-01.02 validée avec limites et réserves conservées. REV-01.03 ouverte. Découpage proposé, non encore arbitré : .01 début et territoire ; .02 prières et économie ; .03 transformations ; .04 influence et balises ; .05 fragments et opposition ; .06 victoire/défaite et expérience ; .07 consolidation. MP09 suspendu, aucune modification normative GD04/GD05.
