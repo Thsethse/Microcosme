@@ -95,3 +95,23 @@ A12 — Validé
 Remarques : Aucune
 
 Décisions : bénédiction/balise/manifestation distinctes ; informations objectives ; découvertes complémentaires possibles ; investissement cyclique ; balise persistante tant que puissance gelée ; foi distincte obéissance ; réceptivité individuelle ; priorité vitale et autonomie ; rêves et signes ; transmission sociale possible non automatique ; résultats explicables sans pourcentage exact ; orientation vers balise, ressource ou fragment. Faisabilité et contenu minimal à consolider. REV-01.03.05 ouverte : fragments et opposition planétaire. MP09 suspendu ; aucun développement, Codex, fusion ni changement de feuille de route.
+
+## REV-01.03.05 — Validation fragments et opposition
+Retour original :
+Retour REV-01.03.05 :
+A01 — Validé
+A02 — Validé
+A03 — Validé
+A04 — Validé
+A05 — Option A
+A06 — Validé
+A07 — Validé
+A08 — Option A
+A09 — Option B
+A10 — Validé
+A11 — Option C
+A12 — Validé
+A13 — Validé
+Remarques : Pour A11 tout dépend de la nature de l’épreuve. Imaginons une tempête, il;n’y a pas vraiment mk
+
+Décisions : deux fragments distincts, ordre libre, accessibilité garantie, perception et interaction autonomes, récupération sur place, déblocages qualitatifs, contreparties actives connues avant activation, indicateur qualitatif de pression, épreuve après premier fragment, A11 C jusqu'à résolution, compensation écologique avancée différée, contreparties non annulatrices. Remarque A11 manifestement tronquée ; interprétation proposée à confirmer : condition de fin propre à la nature de l'épreuve, naturelle ou liée aux actions, sans imposer une résolution active. REV-01.03.06 préparée, précision A11 attendue. MP09 suspendu ; aucun développement, Codex, fusion ni changement de feuille de route.
