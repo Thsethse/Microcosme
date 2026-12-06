@@ -37,3 +37,20 @@ REV-01.02 : confrontation ciblée livrée, rapport [PRODUCTION_REV-01.02_CONFRON
 ## REV-01.02 — Validation et ouverture REV-01.03
 Retour original du porteur : « Je valide la confrontation ciblée REV-01.02 et ses limites. Ouvre REV-01.03. Concevons ensemble la première partie réellement jouable de Microcosme, du point de vue du joueur, avec un périmètre réduit et des arbitrages progressifs. Aucun développement, lancement Codex ni changement de feuille de route. »
 REV-01.02 validée avec limites et réserves conservées. REV-01.03 ouverte. Découpage proposé, non encore arbitré : .01 début et territoire ; .02 prières et économie ; .03 transformations ; .04 influence et balises ; .05 fragments et opposition ; .06 victoire/défaite et expérience ; .07 consolidation. MP09 suspendu, aucune modification normative GD04/GD05.
+
+## REV-01.03.01 — Validation début de partie
+Retour original :
+
+Retour REV-01.03.01 :
+A01 — Validé
+A02 — Validé
+A03 — Validé
+A04 — Validé
+A05 — Validé
+A06 — Validé
+A07 — Validé
+A08 — Option B
+A09 — Validé
+Remarques : Le seul truc. Que je veux c’est un environnement vectoriel et non pixel.
+
+Décisions : monde constitué sans personnalisation initiale ni genèse planétaire ; sanctuaire et six fondateurs ; foi initiale forte sans suppression autonomie ; deux fragments localisés par dieu ; difficultés qualitativement distinctes ; source potable accessible ; catalogue réduit fonctionnel ; génération locale encadrée B sous réserve faisabilité ; liberté stratégique sans tutoriel imposé. Exigence explicite : environnement vectoriel et non pixel. Distinction proposée entre grille logique et rendu ; choix technique et performances à éprouver, aucune refonte autorisée. REV-01.03.02 ouverte pour conception des prières et économie divine. MP09 suspendu, aucun développement ni changement de feuille de route.
