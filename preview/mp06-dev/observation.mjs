@@ -159,14 +159,21 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
     }
   }
 
-  function pick(cell) {
+  function pick(cell, id) {
     if (!visible || !world()) return;
-    const [element] = worldElements(world().state, cell);
+    const elements = worldElements(world().state, cell);
+    const element = elements.find((entry) => entry.id === id) ?? elements[0];
     if (!element) return;
     setContemplation(false);
     closeAlerts();
     activeCell = cell;
     activeElement = element.id;
+    refresh();
+  }
+
+  function restoreInspection({ cell, element }) {
+    activeCell = cell;
+    activeElement = element;
     refresh();
   }
 
@@ -404,9 +411,9 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
     $("person-reserves").hidden = topic !== "etat";
     if (topic === "etat") gauges(data.gauges);
     $("person-knowledge").hidden = topic !== "savoir";
-    $("person-chronicle").hidden = topic !== "vecu";
-    write("topic-title", topics[topic]);
-    rows("topic-facts", facts[topic]);
+    $("person-chronicle").hidden = topic !== "vecu" || Boolean(extension?.customChronicle);
+    write("topic-title", extension?.topics?.[topic] ?? topics[topic]);
+    rows("topic-facts", facts[topic] ?? []);
     $("person-values").hidden = topic !== "etat";
     rows("person-technical", data.reserves);
     extension?.topic(topic, person, world());
@@ -532,9 +539,8 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
     }
   };
 
-  $("open-person").onclick = () => {
-    const person = followed();
-    if (!person || !enterScene()) return;
+  function openPerson(person = followed(), topic = "etat") {
+    if (!person || !modal.open && !enterScene({ fromWorld: Boolean(extension?.openFromWorld) })) return false;
     scenePerson = person;
     const current = world();
     sceneSeen = perception(current, person);
@@ -552,15 +558,20 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
     const history = chronicle(person);
     entries("person-chronicle", history.length ? history.map(({ at, title, detail }) =>
       [moment(at), detail || title].join(" · ")) : ["Aucune expérience significative conservée dans cette chronique."]);
-    showTopic("etat");
-    modal.showModal();
-  };
+    showTopic(topic);
+    if (!modal.open) modal.showModal();
+    return true;
+  }
+  $("open-person").onclick = () => openPerson();
   function read(person, current) {
     const info = explain(person, current, current.autonomy.events);
     return extension?.explain(person, current, info) ?? info;
   }
   $("close-person").onclick = () => modal.close();
-  modal.addEventListener("close", () => { scenePerson = undefined; exitScene(); });
+  modal.addEventListener("close", () => {
+    if (!modal.open) scenePerson = undefined;
+    exitScene();
+  });
   for (const button of modal.querySelectorAll("[data-body-topic]")) button.onclick = () => showTopic(button.dataset.bodyTopic);
 
   function setContemplation(value) {
@@ -597,7 +608,7 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
     storeFollow(null);
     refresh();
   };
-  $("close-element").onclick = () => { activeCell = undefined; activeElement = undefined; refresh(); };
+  $("close-element").onclick = () => restoreInspection({});
   $("element-id").onchange = (event) => { activeElement = event.target.value; refresh(); };
   $("fog").onclick = () => {
     fog = !fog;
@@ -612,5 +623,6 @@ export function createObservation({ map, drawings, refresh, getSession, enterSce
     refresh();
   };
 
-  return { pick, paint, followState, restored, followed: followedNow, refresh: refreshObservation };
+  return { pick, paint, openPerson, followState, restored, followed: followedNow, refresh: refreshObservation,
+    inspection: () => ({ cell: activeCell, element: activeElement }), restoreInspection };
 }

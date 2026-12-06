@@ -33,12 +33,14 @@ export function makeResource({ id, type, cell: at, properties = {} }, now) {
 
 export const initialResources = (now) => Object.fromEntries(resources.map((source) => [source.id, makeResource(source, now)]));
 
-export function renew(resources, at) {
+export function renew(resources, at, observe) {
   for (const source of Object.values(resources)) {
     if (source.nextRenewal === null || source.nextRenewal > at) continue;
     const { renewalMinutes, renewalAmount, maxStock } = source.rule;
     const cycles = 1 + Math.floor((at - source.nextRenewal) / renewalMinutes);
+    const previous = source.stock;
     source.stock = Math.min(maxStock, source.stock + cycles * renewalAmount);
+    if (previous === 0 && source.stock > 0) observe?.(source, at);
     source.nextRenewal += cycles * renewalMinutes;
   }
 }

@@ -16,7 +16,7 @@ function manifestation(person) {
   return null;
 }
 
-export function createSocial({ state, people, peopleById, emit, finish, planMovement }) {
+export function createSocial({ state, people, peopleById, emit, finish, planMovement, history }) {
   const running = state.social.episodes;
   const local = new Map(people.map(({ id }) => [id, Object.create(null)]));
   const personAt = (id) => peopleById.get(id);
@@ -30,7 +30,7 @@ export function createSocial({ state, people, peopleById, emit, finish, planMove
     for (const other of people) {
       if (other === person || !visible.has(other.pos)) continue;
       seen[other.id] = { cell: other.pos, dead: Boolean(other.death), manifest: other.death ? null : manifestation(other) };
-      if (!other.death) recognize(person, other, state.time, emit);
+      if (!other.death) recognize(person, other, state.time, emit, history?.acquired);
       else {
         const identity = person.social.identities[other.id];
         if (identity && identity.deathSeen === null) {
@@ -105,11 +105,11 @@ export function createSocial({ state, people, peopleById, emit, finish, planMove
     });
     if (engages(initiator, episode.id) || initiator.social.identities[recipient.id]) {
       experience(initiator, recipient.id, episode, event,
-        beneficiary === initiator.id && episode.response === "accepted" ? "bénéficiaire" : "initiateur", state.time);
+        beneficiary === initiator.id && episode.response === "accepted" ? "bénéficiaire" : "initiateur", state.time, history?.acquired);
     }
     if (episode.response !== null || near(initiator, recipient)) {
       experience(recipient, initiator.id, episode, event,
-        beneficiary === recipient.id && ["help", "share"].includes(episode.kind) ? "bénéficiaire" : "destinataire", state.time);
+        beneficiary === recipient.id && ["help", "share"].includes(episode.kind) ? "bénéficiaire" : "destinataire", state.time, history?.acquired);
     }
     for (const witness of people) {
       if (witness === initiator || witness === recipient || witness.death) continue;
@@ -293,7 +293,7 @@ export function createSocial({ state, people, peopleById, emit, finish, planMove
     }
     const harvest = event.facts.harvest;
     if (harvest) delete state.social.custody[harvest];
-    learnPreference(person, intention, event);
+    learnPreference(person, intention, event, history?.acquired);
   }
 
   function departed(person) {

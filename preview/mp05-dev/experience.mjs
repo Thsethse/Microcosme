@@ -20,7 +20,7 @@ export function rememberMilestone(actor, event) {
   if (chronicle.length > chronicleLimit) chronicle.shift();
 }
 
-export function recordExperience(person, source, effect, result, emit, saturated) {
+export function recordExperience(person, source, effect, result, emit, saturated, acquired) {
   const need = taskNeeds[source.rule.task];
   const observed = effect[need];
   if (!(observed > 0)) return;
@@ -39,11 +39,17 @@ export function recordExperience(person, source, effect, result, emit, saturated
     firstAt: prior?.firstAt ?? result.at, at: result.at, source: id,
     origin: "experience-directe", result: result.id, event: experience.id });
   if (type !== "ground") {
-    if (changed || !instance) effects[id] = knowledge(instance);
+    if (changed || !instance) {
+      effects[id] = knowledge(instance);
+      acquired?.(experience, person, "effect", id, instance?.event, instance?.estimate, estimate, !instance && saturated && basis?.estimate > observed ? basis.event : null);
+    }
     else instance.count++;
   }
   const updatesCategory = !category || (saturated ? observed > category.estimate + 1e-8 :
     Math.abs(observed - category.estimate) > 1e-8);
-  if (changed && updatesCategory) categories[type] = knowledge(category);
+  if (changed && updatesCategory) {
+    categories[type] = knowledge(category);
+    acquired?.(experience, person, "category", type, category?.event, category?.estimate, estimate, saturated && basis?.estimate > observed ? basis.event : null);
+  }
   else if (category) category.count++;
 }

@@ -34,16 +34,16 @@ function initialize(autonomy, seed, modelage) {
   return autonomy;
 }
 
-function living(base, autonomy, onEvent) {
-  const world = openAutonomy(base.world, autonomy, onEvent, true, createSocial);
+function living(base, autonomy, onEvent, history) {
+  const world = openAutonomy(base.world, autonomy, onEvent, true, createSocial, history);
   return { base, world, story: { ...base, schema, world: world.state } };
 }
 
-export function incarnate(draft, allocate, onEvent) {
+export function incarnate(draft, allocate, onEvent, history) {
   const { base, modelage } = draftOf(draft);
   const { story } = mp04.incarnate(base, allocate);
   const state = initialize(initialAutonomy(story.world, true), base.rngState, modelage);
-  return living(story, state, onEvent);
+  return living(story, state, onEvent, history);
 }
 
 export function snapshot(session) {
@@ -52,7 +52,7 @@ export function snapshot(session) {
   return JSON.stringify({ schema, base, autonomy: null, modelage });
 }
 
-export function restore(raw, onEvent) {
+export function restore(raw, onEvent, history) {
   const data = JSON.parse(raw);
   socialValidation.requireSocial(exact(data, ["schema", "base", "autonomy", "modelage"]) && data.schema === schema,
     "version de partie");
@@ -64,7 +64,7 @@ export function restore(raw, onEvent) {
     return draftSession(base.story, data.modelage);
   }
   socialValidation.requireSocial(data.modelage === null, "modelage terminé");
-  return living(base.story, validateAutonomy(data.autonomy, base.world.state, true, socialValidation), onEvent);
+  return living(base.story, validateAutonomy(data.autonomy, base.world.state, true, socialValidation), onEvent, history);
 }
 
 export function importStory(raw) {

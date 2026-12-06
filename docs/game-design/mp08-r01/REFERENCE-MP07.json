@@ -1,0 +1,22 @@
+{
+  "base": "22af17525c901b3408215feaab5fbf54c116a81e",
+  "days": 7,
+  "simulationSha256": [
+    {
+      "seed": 17,
+      "sha256": "a56b328416a0e81df0504dd4c3b4bb33e2894b38ebbde43c9b6d484a3e3da262"
+    },
+    {
+      "seed": 1984,
+      "sha256": "e3b2d2eea9c80d34151e724d3ae0be613a5bd52c7b68df238596498b770159e4"
+    },
+    {
+      "seed": 91,
+      "sha256": "30bd1046b80d05718e22b21dcc6f8894926f5716c53d5afb145e7254b7c14179"
+    },
+    {
+      "seed": 531,
+      "sha256": "ff95695e4d5c6c0ce1fbed2febedd63536006cf93d9d4cab35585213b0518680"
+    }
+  ]
+}

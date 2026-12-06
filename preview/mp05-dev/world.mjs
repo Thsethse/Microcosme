@@ -37,7 +37,7 @@ export function initialAutonomy(base, fresh) {
   };
 }
 
-export function openAutonomy(base, state, onEvent, corrective = false, createExtension) {
+export function openAutonomy(base, state, onEvent, corrective = false, createExtension, history) {
   const people = state.actors.map((actor, i) => {
     const { resident, name, origin } = base.people[i];
     return Object.defineProperties(actor, {
@@ -57,7 +57,7 @@ export function openAutonomy(base, state, onEvent, corrective = false, createExt
   const peopleById = new Map(people.map((person) => [person.id, person]));
   const sensed = new Map();
   let observations;
-  const extension = createExtension?.({ state, people: ordered, peopleById, emit, finish, planMovement });
+  const extension = createExtension?.({ state, people: ordered, peopleById, emit, finish, planMovement, history });
 
   function emit(data) {
     const entry = { id: state.nextEvent++, at: state.time, ...data };
@@ -103,7 +103,7 @@ export function openAutonomy(base, state, onEvent, corrective = false, createExt
       // Learn the observed recovery rate from real time spent resting.
       const { gained, elapsed } = rest;
       const actual = gained * 60 / elapsed;
-      observeEffect(person, source, { energy: actual }, entry, emit, person.body.energy === 100);
+      observeEffect(person, source, { energy: actual }, entry, emit, person.body.energy === 100, history?.acquired);
     }
     extension?.finished(person, intention, entry);
     return entry;
@@ -199,6 +199,7 @@ export function openAutonomy(base, state, onEvent, corrective = false, createExt
 
   function select(person, local) {
     const urgency = vitalCritical(person.body).join(",");
+    if (history && urgency !== person.critical) history.critical(person, urgency, state.time);
     const nextDecision = person.nextDecision <= state.time;
     const old = person.intention;
     const noticed = old?.target && local.has(old.target) && !person.portion &&
@@ -209,7 +210,7 @@ export function openAutonomy(base, state, onEvent, corrective = false, createExt
     if (person.intention && !nextDecision && !immediate) return;
     forgetExpiredFailures(person.memory, state.time);
     person.nextDecision = state.time + P01.decisionMinutes;
-    const picked = choose(person, local, state.time, () => rng(state), corrective, extension);
+    const picked = choose(person, local, state.time, () => rng(state), corrective, extension, history?.choice);
     if (!picked) return;
     const previous = person.intention;
     const interrupted = previous ? finish(person, "interrupted",
@@ -247,7 +248,7 @@ export function openAutonomy(base, state, onEvent, corrective = false, createExt
     const outcome = finish(person, "completed", eating ? "Fruit consommé" : "Eau bue",
       { ...(eating ? { harvest: harvested } : {}), effect });
     const need = taskNeeds[intention.task];
-    observeEffect(person, source, effect, outcome, emit, person.body[need] === 100);
+    observeEffect(person, source, effect, outcome, emit, person.body[need] === 100, history?.acquired);
   }
 
   function act(person, ability, previous) {
@@ -293,7 +294,7 @@ export function openAutonomy(base, state, onEvent, corrective = false, createExt
 
   function step() {
     state.time++;
-    renew(state.resources, state.time);
+    renew(state.resources, state.time, history?.renewal);
     const living = ordered.filter((person) => !person.death);
     const previous = new Map();
     const abilities = new Map();
