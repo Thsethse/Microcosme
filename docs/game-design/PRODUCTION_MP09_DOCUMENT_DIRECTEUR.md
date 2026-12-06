@@ -76,3 +76,22 @@ A11 — Validé
 Remarques : Aucune
 
 Décisions : structure fonctionnelle commune ; stock fini et renouvellement naturel ; évolutions distinctes capacité/régénération/effets ; arbre par famille ; cumul possible ; fragments débloquent évolutions supérieures ; puissance gelée par effet actif ; gain conditionné à usage et reconnaissance ; A09 A désactivation immédiate, évolution acquise réactivable sans nouvelle progression ; représentation vectorielle des états ; contreparties planétaires. Traitement des stocks excédentaires, coûts, valeurs et contreparties précises restent ouverts. REV-01.03.04 ouverte : influence, balises et habitants. MP09 suspendu ; aucun développement, Codex, fusion ni changement de feuille de route.
+
+## REV-01.03.04 — Validation influence divine
+Retour original :
+Retour REV-01.03.04 :
+A01 — Validé
+A02 — Validé
+A03 — Validé
+A04 — Validé
+A05 — Option A
+A06 — Validé
+A07 — Validé
+A08 — Validé
+A09 — Option B
+A10 — Option B
+A11 — Validé
+A12 — Validé
+Remarques : Aucune
+
+Décisions : bénédiction/balise/manifestation distinctes ; informations objectives ; découvertes complémentaires possibles ; investissement cyclique ; balise persistante tant que puissance gelée ; foi distincte obéissance ; réceptivité individuelle ; priorité vitale et autonomie ; rêves et signes ; transmission sociale possible non automatique ; résultats explicables sans pourcentage exact ; orientation vers balise, ressource ou fragment. Faisabilité et contenu minimal à consolider. REV-01.03.05 ouverte : fragments et opposition planétaire. MP09 suspendu ; aucun développement, Codex, fusion ni changement de feuille de route.
