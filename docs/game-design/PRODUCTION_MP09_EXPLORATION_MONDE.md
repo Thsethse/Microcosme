@@ -88,3 +88,12 @@ La nature a à disposition initialement un équilibre de ressource native. Lorsq
 
 ### Synthèse exploratoire non arbitrée
 Équilibre natif perturbé par les interventions, y compris les balises ; première piste de compensation par ressources opposées et émergence d'espèces ; deuxième piste de contreparties liées aux améliorations maintenues ; troisième piste de défis croissants déclenchés par récupération des fragments, climax avant incarnation. La combinaison des trois niveaux est une proposition de l'assistant, non validée. À explorer : prévisibilité, réversibilité, proportionnalité, prévention des spirales punitives, capacité de réponse des habitants, nature de la volonté planétaire, conditions de défaite, périmètre minimal. Les nombres et exemples ne sont pas des paramètres validés. Aucune modification normative ni production.
+
+## Exploration 11 — Défaite et panthéon interparties
+
+### Expression originale du porteur
+
+Je pense que oui, c’est un jeu qui doit avoir un début, une fin. On peut perdre. Si on a plus d’ouvrier on a perdu, on a plus d’emprise sur le monde. Le seul truc que j’aimerais faire c’est pouvoir sauvegarder dans un panthéon nos habitants coup de cœurs et les utiliser dans d’autres parties, pour débuter un nouveau monde avec toutes leurs constituantes. Mais un habitant d’un âge civilisationnel avancé ne pourrait peut être pas utiliser son plein potentiel au début. D’où l’importance de la descendance et des transmissions. Ont pourrait le faire à tout moment du jeu mais être limité avec le nombre d’habitant à ok a et dans le panthéon.
+
+### Décision explicite et pistes
+Partie finie, victoire et défaite possibles ; extinction des habitants = défaite et perte d'emprise. Panthéon interparties envisagé : sauvegarde à tout moment d'habitants favoris, réutilisation comme fondateurs avec leurs constituantes, potentiel limité par le contexte civilisationnel, importance de la descendance et des transmissions, capacité limitée. La formulation finale comporte une ambiguïté sur les limites exactes : nombre sauvegardable par partie et/ou nombre importable au départ, à clarifier avec le porteur. Âge, mémoire, relations, connaissances, identité de copie, conditions d'import et équilibre restent ouverts. Aucune modification normative ni production.
