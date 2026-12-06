@@ -15,3 +15,17 @@ Autorisation conditionnelle du porteur appliquée. PR #109 fusionnée avec tête
 
 ## MP08-REC-01 — Retour qualitatif du 6 décembre 2026
 [Analyse, registre cumulatif, conformité ciblée et dossier de retour](PRODUCTION_MP08_REC01_ANALYSE.md). 11 captures, 71 observations, 20 hypothèses non validées, D01–D06 validés sans remarque. EC01–07 à examiner dans MP08 ; TR01–06 et OF01–13 conservés sans calendrier ni solution imposés. Recette initiale consignée dans le dossier, contrôles techniques PR110/PPLE-02 restant à compléter. Aucune levée des réserves antérieures, aucune modification des 146 arbitrages, aucune mission corrective ni fusion autorisée. Les orientations nouvelles restent recueillies jusqu'au cadrage pertinent.
+
+## Préparation migration MP09 — D07 A
+Retour MP08-CLOTURE-R01 :
+D01 — Validé
+D02 — Validé
+D03 — Validé
+D04 — Validé
+D05 — Validé
+D06 — Validé
+D07 — A
+Remarques : Je préfère qu’on enrichisse le jeu. On verra après 
+MP09 — T04 : contrat d'intervention et premier pouvoir eau sous réserve faisabilité (GD-05.05-R01_PRODUCTION.md). Effet réel prévisible, perception et conséquences observables, pas de foi automatique. MP10 économie initiale distincte. Lire GD04/GD05 pertinents et contrats MP02/05/06/07/08, clôture MP08, recette R02, registre et REC-01. Préserver M1–M6, autonomie, autorité unique, identités, temps, persistance, authenticité historique, distinction savoir agent/regard divin, continuité du regard. Vérifier seulement prérequis, cadrer et soumettre arbitrages avant réalisation. High pressenti selon GD05, à confirmer à la mission. PPLE-02 automatique, URL complète vérifiée première ligne. Aucun nouveau moteur ou chantier transversal implicitement autorisé. Migration effective seulement après fusion autorisée et contrôles post-fusion réussis ; SHA main final et SHA documentaire définitif à renseigner alors.
+RC03 navigation et RC06 histoire collective partiels, RC08 sauvegarde/reprise non observé ; CR03–06 tous 1/3, seuil final >=2/3 chacun non atteint, sans compensation ; perceptibilité et ergonomie 1/3 contre 2/3 R01, plaisir 1/3 stable, fluidité 2/3 première appréciation. Individualité 0→1 ; aucune régression technique démontrée par ces scores. R01 R06–09 partiels, R12 non observé conservés historiquement. MP05 R05/R08, MP06 compréhension/ergonomie, MP07 R06 influence historique (R10 MP08 OK sans exemple détaillé), décès inexpliqué près nourriture connue à réexaminer si récidive, limites émergence, QT06 physique non quantifié, T02, WebKit, ×10 expérimental, remobilisation information reçue et caractère déterminant non démontrés, conservation J30 1600 faits et 355–454 liens source absente selon graine : aucune levée implicite. Préserver REC-01 71 observations, 20 hypothèses non démontrées, EC01–07, TR01–06, OF01–13, six décisions, registre historique et compléments.
+[Clôture documentaire](PRODUCTION_MP08_CLOTURE_DOCUMENTAIRE.md) · [Recette R02](PRODUCTION_MP08_RECETTE_PHYSIQUE_COMPTE_RENDU_R02.md)
