@@ -20,3 +20,6 @@ A11 dit de na pas inventer de conversations. Le monde est muet. Mais pourquoi qu
 ## Héritage
 Conserver intégralement registre docs/mp06 à 1911b8c96889b344e663ee11a9807ad6ff21dd40 et complément MP07 à be6b6d60bb67f311450d2561eea37837e38dc1cc. MP05 R05/R08, MP06 compréhension/ergonomie, MP07 R06 non observé physiquement, décès inexpliqué près de nourriture connue (réexaminer si récurrence), limites émergence, ×10 expérimental, QT06 physique non quantifié, WebKit/T02 : aucune levée implicite.
 Aucun ordre de réalisation futur décidé.
+
+## MP08-REC-01 — Retour qualitatif du 6 décembre 2026
+[Analyse, registre cumulatif, conformité ciblée et dossier de retour](PRODUCTION_MP08_REC01_ANALYSE.md). 11 captures, 71 observations, 20 hypothèses non validées, D01–D06 validés sans remarque. EC01–07 à examiner dans MP08 ; TR01–06 et OF01–13 conservés sans calendrier ni solution imposés. Recette initiale consignée dans le dossier, contrôles techniques PR110/PPLE-02 restant à compléter. Aucune levée des réserves antérieures, aucune modification des 146 arbitrages, aucune mission corrective ni fusion autorisée. Les orientations nouvelles restent recueillies jusqu'au cadrage pertinent.
