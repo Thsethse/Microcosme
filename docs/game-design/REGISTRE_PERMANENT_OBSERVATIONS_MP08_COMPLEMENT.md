@@ -23,3 +23,16 @@ Aucun ordre de réalisation futur décidé.
 
 ## MP08-REC-01 — Retour qualitatif du 6 décembre 2026
 [Analyse, registre cumulatif, conformité ciblée et dossier de retour](PRODUCTION_MP08_REC01_ANALYSE.md). 11 captures, 71 observations, 20 hypothèses non validées, D01–D06 validés sans remarque. EC01–07 à examiner dans MP08 ; TR01–06 et OF01–13 conservés sans calendrier ni solution imposés. Recette initiale consignée dans le dossier, contrôles techniques PR110/PPLE-02 restant à compléter. Aucune levée des réserves antérieures, aucune modification des 146 arbitrages, aucune mission corrective ni fusion autorisée. Les orientations nouvelles restent recueillies jusqu'au cadrage pertinent.
+
+## MP08-R02 — Observations et réserves acceptées
+MP08-R02-OBS01 : visages dans relations très appréciés, préserver reconnaissance et incarnation. OBS02 : progression visible des actions efficace, préserver temporalité. OBS03 : habitants marchant ensemble à plusieurs reprises par envie de compagnie selon observation porteur ; motivation exacte non vérifiée indépendamment, ne pas inventer causalité. Appréciation : meilleure direction, prend vie petit à petit. Conserver verbatim dans recette.
+RC03 navigation et RC06 histoire collective partiels, RC08 sauvegarde/reprise non observé ; CR03–06 tous 1/3, seuil final >=2/3 chacun non atteint, sans compensation ; perceptibilité et ergonomie 1/3 contre 2/3 R01, plaisir 1/3 stable, fluidité 2/3 première appréciation. Individualité 0→1 ; aucune régression technique démontrée par ces scores. R01 R06–09 partiels, R12 non observé conservés historiquement. MP05 R05/R08, MP06 compréhension/ergonomie, MP07 R06 influence historique (R10 MP08 OK sans exemple détaillé), décès inexpliqué près nourriture connue à réexaminer si récidive, limites émergence, QT06 physique non quantifié, T02, WebKit, ×10 expérimental, remobilisation information reçue et caractère déterminant non démontrés, conservation J30 1600 faits et 355–454 liens source absente selon graine : aucune levée implicite. Préserver REC-01 71 observations, 20 hypothèses non démontrées, EC01–07, TR01–06, OF01–13, six décisions, registre historique et compléments.
+Retour MP08-CLOTURE-R01 :
+D01 — Validé
+D02 — Validé
+D03 — Validé
+D04 — Validé
+D05 — Validé
+D06 — Validé
+D07 — A
+Remarques : Je préfère qu’on enrichisse le jeu. On verra après 
