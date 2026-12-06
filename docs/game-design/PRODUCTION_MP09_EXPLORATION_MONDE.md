@@ -55,3 +55,9 @@ Il ya une relation qui,me plaît, c’est que le dieu veut utiliser les pions po
 
 ### Synthèse exploratoire non arbitrée
 Stratégie indirecte : divergence des intérêts et temporalités ; influence adaptée aux individus et à leurs relations, signes/rêves/visions/révélations, interprétation autonome, foi comme facteur de priorité sans contrôle absolu, besoins propres et mortalité. Choix entre recherche de fragments, développement matériel et sécurité, développement religieux et puissance. Protection contre les risques du monde. À explorer : lisibilité de la chaîne intention-perception-interprétation-décision-action, coût et fréquence des signes, persistance des intentions, transmission, prévention du micromanagement et des boucles dominantes. Aucune modification normative ni production.
+
+## Exploration 07 — Localisation des fragments
+
+Expression originale : « Je dirais A, les objectifs doivent être évident pour le joueur, d’autant que pour y arriver le chemin va être sinueux. La difficulté est vraiment la pas dans localiser les orbes. »
+
+Décision explicite : option A, le dieu connaît la localisation des fragments. Le défi porte sur leur récupération par les habitants, non leur localisation par le joueur. Les modalités de représentation, la connaissance du territoire environnant et la transmission aux habitants restent ouvertes. Aucune modification de feuille de route.
