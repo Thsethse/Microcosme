@@ -119,3 +119,27 @@ Décisions : deux fragments distincts, ordre libre, accessibilité garantie, per
 ## REV-01.03.05 — Confirmation A11 et point de reprise
 Retour original : « Ou! En valide ce que tu viens de dire. Je crois que le chat fatigue un peu . »
 A11 confirmé : condition de fin adaptée à la nature de chaque épreuve, résolution naturelle ou par actions ; une tempête peut être traversée en préservant les habitants jusqu'à dissipation. REV-01.03.01 à .05 entièrement validées. Reprise recommandée dans un nouveau chat à REV-01.03.06 victoire, défaite et expérience complète, puis .07 consolidation et REV-01.04 réorganisation à arbitrer. Conserver toutes décisions et réserves, notamment environnement vectoriel, génération locale encadrée, puissance non consommable, stock fini, évolutions réactivables, rêves/signes et transmission, deux fragments et opposition. Aucun développement, Codex, fusion ni changement de feuille de route ; MP09 suspendu.
+
+## REV-01.03.06 — Validation victoire, défaite et expérience complète
+Retour original :
+
+Retour REV-01.03.06 :
+A01 — Option B
+A02 — Validé
+A03 — Validé
+A04 — Option B
+A05 — Validé
+A06 — Validé
+A07 — Validé
+A08 — Option A
+A09 — Option B
+A10 — Validé
+A11 — Option A
+A12 — Validé
+A13 — Option A
+A14 — Validé
+Remarques : Une remarque sur les habitants. Je,regrette un peu de ne pas pouvoir leurs choisir des aptitudes, des savoir faire ou savoir être lors de la création. Il aurait été intéressant de faire la liste de ce qui peut composer un habitant comme des skills, les choisir ou les,générer automatiquement. Mais commencer à identifier les besoins réels en skills des habitants et leurs utilisation. Simple remarque
+
+Décisions : A01 B incarnation déclenchée librement après récupération des deux fragments ; A02 au moins un survivant, aucun autre seuil ; A03 manifestation finale sans avatar contrôlable ; A04 B observation libre après victoire acquise, sans nouvelles mécaniques ; A05 extinction seule défaite automatique ; A06 mort définitive sans remplacement, conséquences réelles ; A07 causalité des décès compréhensible, réserve décès inexpliqué maintenue ; A08 A aucun secours artificiel ni défaite anticipée, abandon possible, génération réalisable ; A09 B cible indicative 45–90 minutes réelles, à éprouver, sans limite imposée ; A10 pause et maîtrise vitesse ; A11 A six fondateurs sans reproduction dans première version, durée de vie cohérente ; A12 bilan factuel minimal ; A13 A panthéon différé ; A14 nouvelles parties avec territoire généré et nouveaux fondateurs, sans progression permanente obligatoire.
+Observation ouverte du porteur : composition des habitants, choix ou génération automatique des aptitudes, savoir-faire et savoir-être, inventaire des besoins réels et usages. Proposition non arbitrée : partir des actions effectives et distinguer aptitudes, savoirs, savoir-faire, savoir-être, réceptivité divine ; aucun catalogue chiffré ni éditeur ajouté automatiquement. Préserver la vision cible et les réserves précédentes.
+REV-01.03.06 validée 14/14. REV-01.03.07 ouverte pour consolidation soumise à arbitrage. MP09 suspendu ; aucune modification technique, fusion, mission Codex ni changement de feuille de route.
