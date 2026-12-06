@@ -19,3 +19,9 @@ Alors, le monde est une planisphére. Vu comme les villageois avancent dedans, j
 ### Pistes de discussion non arbitrées
 
 Planète → conditions climatiques → composition géologique → revêtement → éléments visibles. Rétroactions possibles. Distinguer matière, forme du terrain, état et représentation ; altitude et relief pourraient agir transversalement. Granularité géologique fonctionnelle plutôt qu'exhaustivité chimique. Indices perceptibles distincts de la réalité cachée. Taille, topologie, profondeur et modalités de simulation ouvertes.
+
+## Exploration 03 — Origine du monde
+
+Expression originale : « Non,on joue sur un monde généré. Pas besoin de génèse. »
+
+Décision explicite : monde initial généré, aucune simulation de genèse planétaire requise. L'évolution dynamique en jeu reste distincte. Paramètres et modalités de génération non arbitrés.
