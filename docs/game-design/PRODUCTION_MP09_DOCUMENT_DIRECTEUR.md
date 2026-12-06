@@ -1,0 +1,31 @@
+# MP09 — Document directeur
+
+# MP09.00-R01 — Cadrage validé, orientation à discuter
+
+Base technique : ba82e9b582c30e1d278561ebe28494f8038428b9. Base documentaire : d09f928baf49e736de1d179e360fdc2317c2d98a.
+
+A01 — Validé — Finalité : intention personnelle, transformation réelle, observation des conséquences.
+A02 — A — A : contrat générique minimal puis premier pouvoir.
+A03 — Validé — Quatre degrés : directe, stratégique, influence, émergence.
+A04 — Validé — Autorité unique de simulation ; interface exprime intention.
+A05 — Validé — Eau sous réserve de faisabilité ; forme non arrêtée.
+A06 — Validé — Autonomie : aucune action, connaissance, motivation ou réaction imposée.
+A07 — Validé — Prévisibilité de l'effet direct et conditions ; conséquences indirectes incertaines.
+A08 — A — A : pouvoir expérimental sans économie, contraintes physiques et fonctionnelles ; MP10 distinct.
+A09 — Validé — Aucune foi, gratitude ou reconnaissance automatique.
+A10 — A — A : accès contextualisé dans le monde.
+A11 — Validé — Manifestation perceptible au joueur, sans perception automatique des habitants.
+A12 — Validé — Patrimoine historique, origine objective et perspectives distinctes.
+A13 — Validé — Abstention libre, aucune détresse artificielle.
+A14 — Validé — Préserver intégralement acquis, réserves et REC-01.
+A15 — Validé — Preuves technique, fonctionnelle et ludique distinctes ; REC04/CR07 selon périmètre.
+A16 — Validé — Étapes 00–07, protocole permanent, mission intégrée et High prévisionnels, autorisations distinctes.
+
+## Remarque originale du porteur
+J’ai un doute, avant cette étape j’aimerais peut être concevoir l’éditeur graphique du décors. Mais il faut qu’on en parle. Voir même construire l’environnement avant les pouvoirs divins. Les pouvoirs divin me semble le dernier truc à construire pour véritablement s’appuyer sur ce qui fonctionne déjà tout seul. Finalement je l’aurais fais plus tard, une fois que les habitants et le monde interagissent déjà bien.
+
+## Statut
+16/16 validés. Question stratégique ouverte : éventuelle priorité à l'éditeur de décor, au monde et aux interactions habitants/environnement avant les pouvoirs. Aucun changement de feuille de route décidé. Progression MP09.01 suspendue pour discussion (proposition de conduite de l'assistant, non arbitrage du porteur). Aucun développement, fusion ou Codex. Lecture intégrale de certains documents MP08 non attestée ; contrats MP05/06 à compléter avant spécifications.
+
+## Étapes proposées validées
+00 cadrage ; 01 contrat universel ; 02 eau ; 03 intégration monde ; 04 habitants ; 05 expérience joueur ; 06 causalité ; 07 consolidation. Ordre de réalisation global à discuter, sans modification normative.
