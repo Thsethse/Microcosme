@@ -29,3 +29,7 @@ J’ai un doute, avant cette étape j’aimerais peut être concevoir l’édite
 
 ## Étapes proposées validées
 00 cadrage ; 01 contrat universel ; 02 eau ; 03 intégration monde ; 04 habitants ; 05 expérience joueur ; 06 causalité ; 07 consolidation. Ordre de réalisation global à discuter, sans modification normative.
+
+## Recentrage REV-01 — suivi
+REV-01.01 : A01–A06 validés sans réserve, registre commit 4610d89f6d62d20f5563aaa96e807a595e3f82d9.
+REV-01.02 : confrontation ciblée livrée, rapport [PRODUCTION_REV-01.02_CONFRONTATION_CIBLEE.md](PRODUCTION_REV-01.02_CONFRONTATION_CIBLEE.md), commit 12a48a95860fec1b738c9033106e1da972c46ddc, relecture conforme. Préparation REV-01.03 incluse, hypothèses non arbitrées. Aucune exécution de tests, modification technique, fusion, mission Codex ou modification GD04/GD05. MP09 demeure suspendu.
