@@ -46,3 +46,17 @@ A05 fiche : pause pendant consultation, synthèse identité/état/action puis d�
 A06 sauvegardes : A trois slots manuels (recommandé), B catalogue extensible ; confirmation écrasement, chargement, export/import, restauration complète ; éventuelle reprise automatique distincte des slots, non substitutive.
 A07 continuité ergonomique : aucune donnée fictive, aucune cause inventée, aucune commande divine anticipée ; mêmes conventions tactiles et retour explicite, recette physique iPad.
 Aucun développement, lancement Codex, audit exhaustif ni fusion. High prévisionnel.
+
+## J01.03 — Validation
+Retour original :
+> Retour J01.03 :
+> A01 — Validé
+> A02 — Validé
+> A03 — Validé
+> A04 — Validé
+> A05 — Validé
+> A06 — Option A
+> A07 — Validé
+> Remarques : Aucune
+
+Sept arbitrages adoptés, trois slots manuels. Total J01 : 14 arbitrages adoptés (1+6+7). J01.04 ouvert pour synthèse contractuelle, recette et mission intégrée soumises à validation. Aucune autorisation de lancement Codex ou fusion.
