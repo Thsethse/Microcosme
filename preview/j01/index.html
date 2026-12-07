@@ -2,6 +2,10 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
+  <script>
+    // Keep the factory patched by PPLE-02 alive while the game modules load.
+    const j01StorageFactory = window.indexedDB;
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#172720">
   <title>Microcosme — Un monde habitable</title>

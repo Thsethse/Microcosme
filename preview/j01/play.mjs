@@ -445,7 +445,7 @@ el("import-file").addEventListener("change", async (event) => {
 const loading = el("home").querySelector('[data-act="load"]');
 loading.disabled = true;
 try {
-  saves = await connectSlots({ name: "microcosme-j01", keys, decode: restore });
+  saves = await connectSlots({ name: "microcosme-j01", keys, decode: restore, factory: j01StorageFactory });
   refreshResume();
   loading.disabled = false;
 } catch {

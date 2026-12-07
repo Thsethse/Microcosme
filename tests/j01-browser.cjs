@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 
-module.exports = async function verifyJ01(browser, origin) {
+module.exports = async function verifyJ01(browser, appRoot) {
   const page = await browser.newPage({ viewport: { width: 820, height: 1180 },
     hasTouch: true, isMobile: true, acceptDownloads: true, reducedMotion: "reduce" });
   page.setDefaultTimeout(10000);
@@ -29,7 +29,9 @@ module.exports = async function verifyJ01(browser, origin) {
     await visible(page.locator("#home"));
   };
   try {
-    await page.goto(origin + "/Microcosme/preview/j01/");
+    await page.goto(appRoot + "/preview/j01/");
+    const isolated = () => page.evaluate(() => Object.hasOwn(indexedDB, "open"));
+    assert.equal(await isolated(), true);
     assert.equal(await page.getByRole("button", { name: "Reprendre" }).count(), 0);
     await click("Charger une partie");
     assert.equal(await page.locator(".slot").count(), 3);
@@ -84,8 +86,10 @@ module.exports = async function verifyJ01(browser, origin) {
       const cdp = await page.context().newCDPSession(page);
       const cx = box.x + box.width / 2;
       const cy = box.y + box.height / 2;
-      const pawnGap = () => page.locator(".pawn").evaluateAll((pawns) =>
-        Math.abs(Number.parseFloat(pawns[0].style.left) - Number.parseFloat(pawns[1].style.left)));
+      const pawnGap = () => page.locator(".pawn").evaluateAll((pawns) => {
+        const positions = pawns.map(({ style }) => Number.parseFloat(style.left));
+        return Math.max(...positions) - Math.min(...positions);
+      });
       const originalGap = await pawnGap();
       const pinch = (type, distance) => cdp.send("Input.dispatchTouchEvent", { type,
         touchPoints: type === "touchEnd" ? [] : [
@@ -95,8 +99,8 @@ module.exports = async function verifyJ01(browser, origin) {
       await pinch("touchMove", 118);
       await pinch("touchEnd");
       await page.waitForFunction((gap) => {
-        const [first, second] = document.querySelectorAll(".pawn");
-        return Math.abs(Number.parseFloat(first.style.left) - Number.parseFloat(second.style.left)) > gap * 1.15;
+        const positions = Array.from(document.querySelectorAll(".pawn"), ({ style }) => Number.parseFloat(style.left));
+        return Math.max(...positions) - Math.min(...positions) > gap * 1.15;
       }, originalGap);
       await cdp.detach();
     }
@@ -104,16 +108,34 @@ module.exports = async function verifyJ01(browser, origin) {
     assert.equal(await page.locator("#portraits").isVisible(), false);
     await click("Afficher les portraits");
 
-    const pawn = page.locator(".pawn").first();
+    const hit = async () => {
+      const match = await page.waitForFunction(() => {
+        for (const pawn of document.querySelectorAll(".pawn")) {
+          if (pawn.hidden) continue;
+          const { x, y, width, height } = pawn.getBoundingClientRect();
+          if (document.elementFromPoint(x + width / 2, y + height / 2)?.closest(".pawn") === pawn) {
+            return pawn.dataset.actor;
+          }
+        }
+        return null;
+      });
+      return page.locator(`.pawn[data-actor="${await match.jsonValue()}"]`);
+    };
+    const pawn = await hit();
     const beforeDrag = await pawn.boundingBox();
+    const actor = await pawn.getAttribute("data-actor");
     await page.mouse.move(beforeDrag.x + beforeDrag.width / 2, beforeDrag.y + beforeDrag.height / 2);
     await page.mouse.down();
     await page.mouse.move(beforeDrag.x + beforeDrag.width / 2 + 60, beforeDrag.y + beforeDrag.height / 2, { steps: 4 });
     await page.mouse.up();
     assert.equal(await page.locator("#selection").isVisible(), false);
-    await page.waitForFunction((x) => document.querySelector(".pawn").getBoundingClientRect().x > x + 20, beforeDrag.x);
-    await pawn.tap();
+    await page.waitForFunction(({ x, actor }) =>
+      document.querySelector(`.pawn[data-actor="${actor}"]`).getBoundingClientRect().x > x + 20,
+    { x: beforeDrag.x, actor });
+    const tapped = await hit();
+    await tapped.tap();
     await visible(page.locator("#selection"));
+    assert.equal(await tapped.getAttribute("aria-pressed"), "true");
     assert.match(await page.locator("#perspective").textContent(), /^Vue de /);
     await click("Désélectionner");
     await page.locator(".portrait").nth(4).tap();
@@ -165,8 +187,10 @@ module.exports = async function verifyJ01(browser, origin) {
     assert.deepEqual(final[0], first[0]);
     assert.equal(final[1].revision, 2);
 
+    await page.locator("#dialog").waitFor({ state: "hidden" });
     const now = await currentTime();
     await page.reload();
+    assert.equal(await isolated(), true);
     await click("Reprendre");
     await visible(page.locator("#world"));
     assert.equal(await currentTime(), now);
