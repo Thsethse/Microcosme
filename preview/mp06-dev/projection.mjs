@@ -40,7 +40,7 @@ export function forestLighting(minute) {
 export function perception(world, person) {
   const seen = world.observe(person.id);
   if (!seen) return null;
-  return { ...seen, cells: [...visibleCells(seen.cell)], current: seen.at === world.state.time && !person.death };
+  return { ...seen, cells: [...(world.visibleCells?.(seen.cell) ?? visibleCells(seen.cell))], current: seen.at === world.state.time && !person.death };
 }
 
 export function spatialKnowledge(people, followed) {
@@ -248,7 +248,7 @@ export function explain(person, world, events) {
   const critical = [...P01.needs, "health"].filter((key) => person.body[key] < P01.thresholds.at(-1))
     .map((key) => key === "energy" ? "Énergie" : needLabels[key] ?? "Santé");
   const motive = current?.evidence?.knowledge === "aucune option connue" ?
-    `Aucune option connue pour ${needLabels[current.need].toLowerCase()} à ${moment(current.at)}` : current ? `${needLabels[current.need]}${current.need !== "curiosity" && current.evidence.degree ?
+    `Aucune option connue pour ${(needLabels[current.need] ?? "ce besoin").toLowerCase()} à ${moment(current.at)}` : current ? `${needLabels[current.need]}${current.need !== "curiosity" && current.evidence.degree ?
     " · " + current.evidence.degree : ""} à ${moment(current.at)}${current.cause === "privation-critique" ? " · priorité vitale" : ""}` : "Cause non disponible";
   const intention = intentionTitle(choice);
   const outcome = events.findLast((event) => event.actor === person.id &&

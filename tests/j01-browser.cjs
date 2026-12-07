@@ -1,0 +1,204 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs/promises");
+
+module.exports = async function verifyJ01(browser, origin) {
+  const page = await browser.newPage({ viewport: { width: 820, height: 1180 },
+    hasTouch: true, isMobile: true, acceptDownloads: true, reducedMotion: "reduce" });
+  page.setDefaultTimeout(10000);
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  const click = (name) => page.getByRole("button", { name, exact: true }).click();
+  const visible = (locator) => locator.waitFor({ state: "visible" });
+  const title = () => page.locator("#dialog-title").textContent();
+  const currentTime = () => page.locator("#time").textContent();
+  const snapshots = () => page.evaluate(() => new Promise((resolve, reject) => {
+    const open = indexedDB.open("microcosme-j01");
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const db = open.result;
+      const request = db.transaction("snapshots").objectStore("snapshots").getAll();
+      request.onerror = () => reject(request.error);
+      request.onsuccess = () => { db.close(); resolve(request.result); };
+    };
+  }));
+  const leave = async () => {
+    await click("Menu de la partie");
+    await click("Retour à l’accueil");
+    const quit = page.getByRole("button", { name: "Quitter", exact: true });
+    if (await quit.isVisible()) await quit.click();
+    await visible(page.locator("#home"));
+  };
+  try {
+    await page.goto(origin + "/Microcosme/preview/j01/");
+    assert.equal(await page.getByRole("button", { name: "Reprendre" }).count(), 0);
+    await click("Charger une partie");
+    assert.equal(await page.locator(".slot").count(), 3);
+    await click("Retour à l’accueil");
+    await click("Nouvelle partie");
+    const cards = page.locator(".founder");
+    await visible(cards.first());
+    assert.equal(await cards.count(), 6);
+    const original = await cards.allTextContents();
+    for (let index = 0; index < 6; index++) {
+      await cards.nth(index).click();
+      assert.equal(await title(), original[index]);
+      await page.getByText("Traits", { exact: true }).click();
+      assert.ok(await page.getByText(/^Curiosité · /).isVisible());
+      await click("Revenir au groupe");
+    }
+    await cards.nth(1).click();
+    await click("Régénérer ce fondateur");
+    await click("Revenir au groupe");
+    const partial = await cards.allTextContents();
+    partial.forEach((name, index) => index === 1 ? assert.notEqual(name, original[index]) : assert.equal(name, original[index]));
+    await click("Régénérer le groupe");
+    const rerolled = await cards.allTextContents();
+    assert.ok(rerolled.every((name, index) => name !== partial[index]));
+    await click("Confirmer le groupe");
+    await visible(page.getByRole("heading", { name: "Le premier souffle" }));
+    await click("Donner le premier souffle");
+    await visible(page.locator("#world"));
+    assert.equal(await page.locator(".pawn").count(), 6);
+    assert.deepEqual(await page.locator(".portrait .name").allTextContents(), rerolled);
+    await click("Mettre en pause");
+
+    const canvas = page.locator("#map");
+    const box = await canvas.boundingBox();
+    const scale = Math.max(12, Math.min(box.width / 21, box.height / 15));
+    let found = false;
+    for (const [dx, dy] of [[-1, -1], [1, 1], [-1, 1], [1, -1]]) {
+      await page.touchscreen.tap(box.x + box.width / 2 + dx * scale, box.y + box.height / 2 + dy * scale);
+      if ((await page.locator("#inspection-title").textContent()) === "Source d’eau potable") {
+        found = true;
+        break;
+      }
+    }
+    assert.ok(found, "source à portée du sanctuaire");
+    await visible(page.getByText(/portion\(s\) d’eau/));
+    await click("Fermer l’inspection");
+    await canvas.focus();
+    await page.keyboard.press("ArrowRight");
+    await click("Zoom avant");
+    await click("Zoom arrière");
+    await click("Réduire les portraits");
+    assert.equal(await page.locator("#portraits").isVisible(), false);
+    await click("Afficher les portraits");
+
+    await page.locator(".pawn").first().tap();
+    await visible(page.locator("#selection"));
+    assert.match(await page.locator("#perspective").textContent(), /^Vue de /);
+    await click("Désélectionner");
+    await page.locator(".portrait").nth(4).tap();
+    assert.equal(await page.locator("#selected-name").textContent(), rerolled[4]);
+    await click("Fiche");
+    await visible(page.getByText("Savoir-faire", { exact: true }));
+    assert.equal(await page.locator("meter").count(), 4);
+    assert.equal(await page.locator("#pause").getAttribute("aria-pressed"), "true");
+    const pausedAt = await currentTime();
+    await page.waitForTimeout(580);
+    assert.equal(await currentTime(), pausedAt);
+    await click("Fermer");
+    assert.equal(await page.locator("#pause").getAttribute("aria-pressed"), "true");
+    await page.locator("#speed").selectOption("10");
+    await click("Relancer le temps");
+    await page.waitForFunction((previous) => document.querySelector("#time").textContent !== previous, pausedAt);
+    await click("Fiche");
+    const stoppedAt = await currentTime();
+    await page.waitForTimeout(260);
+    assert.equal(await currentTime(), stoppedAt);
+    await click("Fermer");
+    await page.waitForFunction((previous) => document.querySelector("#time").textContent !== previous, stoppedAt);
+    await click("Mettre en pause");
+    assert.deepEqual(await page.evaluate(() => [scrollX, scrollY]), [0, 0]);
+
+    await click("Menu de la partie");
+    await click("Sauvegarder");
+    await click("Enregistrer emplacement 1");
+    await visible(page.getByText("Partie enregistrée dans l’emplacement 1."));
+    const first = await snapshots();
+    assert.equal(first.length, 1);
+    await click("Menu de la partie");
+    await click("Sauvegarder");
+    await click("Enregistrer emplacement 1");
+    await visible(page.getByText("Remplacer l’emplacement 1 ?"));
+    await click("Annuler");
+    assert.deepEqual(await snapshots(), first);
+    await click("Enregistrer emplacement 2");
+    await visible(page.getByText("Partie enregistrée dans l’emplacement 2."));
+    const second = await snapshots();
+    assert.equal(second.length, 2);
+    assert.deepEqual(second[0], first[0]);
+    await click("Menu de la partie");
+    await click("Sauvegarder");
+    await click("Enregistrer emplacement 2");
+    await click("Écraser la sauvegarde");
+    await visible(page.getByText("Partie enregistrée dans l’emplacement 2."));
+    const final = await snapshots();
+    assert.deepEqual(final[0], first[0]);
+    assert.equal(final[1].revision, 2);
+
+    const now = await currentTime();
+    await page.reload();
+    await click("Reprendre");
+    await visible(page.locator("#world"));
+    assert.equal(await currentTime(), now);
+    assert.equal(await page.locator("#pause").getAttribute("aria-pressed"), "true");
+    assert.equal(await page.locator("#speed").inputValue(), "10");
+    assert.deepEqual(await page.locator(".portrait .name").allTextContents(), rerolled);
+    await leave();
+
+    await click("Charger une partie");
+    const downloadPromise = page.waitForEvent("download");
+    await click("Exporter emplacement 1");
+    const download = await downloadPromise;
+    const exported = await fs.readFile(await download.path(), "utf8");
+    assert.equal(exported, first[0].raw);
+    await click("Charger emplacement 1");
+    await visible(page.locator("#world"));
+    await leave();
+    const file = page.locator("#import-file");
+    await file.setInputFiles({ name: "invalide.json", mimeType: "application/json", buffer: Buffer.from('{"schema":"faux"}') });
+    await visible(page.getByText(/Import impossible/));
+    assert.deepEqual(await snapshots(), final);
+    await file.setInputFiles({ name: "partie.json", mimeType: "application/json", buffer: Buffer.from(exported) });
+    await visible(page.locator("#world"));
+    assert.deepEqual(await page.locator(".portrait .name").allTextContents(), rerolled);
+    assert.deepEqual(await snapshots(), final);
+    await leave();
+
+    const conflicts = await page.evaluate(async () => {
+      const [{ connectSlots }, { restore }] = await Promise.all([
+        import("../mp04-dev/saves.mjs"), import("./story.mjs"),
+      ]);
+      const initial = await new Promise((resolve) => {
+        const open = indexedDB.open("microcosme-j01");
+        open.onsuccess = () => {
+          const db = open.result;
+          const request = db.transaction("snapshots").objectStore("snapshots").get("1");
+          request.onsuccess = () => { db.close(); resolve(request.result.raw); };
+        };
+      });
+      const args = { name: "microcosme-j01-test-concurrence", keys: ["1", "2", "3"], decode: restore };
+      const a = await connectSlots(args);
+      const b = await connectSlots(args);
+      const results = await Promise.allSettled([a.save("1", initial, 0), b.save("1", initial, 0)]);
+      const put = IDBObjectStore.prototype.put;
+      let aborted;
+      try {
+        IDBObjectStore.prototype.put = function () { this.transaction.abort(); };
+        aborted = await Promise.allSettled([a.save("3", initial, 0)]);
+      } finally {
+        IDBObjectStore.prototype.put = put;
+      }
+      const reopened = await connectSlots(args);
+      return { status: results.map(({ status }) => status).sort(), intact: reopened.raw("1") === initial,
+        other: reopened.raw("2"), interrupted: aborted[0].status, emptyAfterAbort: reopened.raw("3") === null };
+    });
+    assert.deepEqual(conflicts, { status: ["fulfilled", "rejected"], intact: true, other: null,
+      interrupted: "rejected", emptyAfterAbort: true });
+    assert.deepEqual(errors, []);
+    console.log(`${browser.browserType().name()} · J01 accueil, six fondateurs, rituel, carte tactile, suivi, fiche, temps, trois slots, concurrence, export/import OK`);
+  } finally {
+    await page.close();
+  }
+};

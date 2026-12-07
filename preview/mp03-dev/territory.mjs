@@ -79,7 +79,8 @@ export function next(from, to, known) {
 }
 
 // Traverse actual connected terrain from the original MP03 starting cells.
-export function birthCells(place, count, origin = null) {
+export function birthCells(place, count, origin = null, domain = { places, passable }) {
+  const { places, passable } = domain;
   if (!places.includes(place) || !place.cells.every(passable)) return [];
   const [first] = place.cells;
   const known = Array.from({ length: size }, (_, i) => passable(i) ? undefined : { kind: "blocked" });

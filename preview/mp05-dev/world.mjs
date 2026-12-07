@@ -2,7 +2,7 @@ import * as territory from "../mp03-dev/territory.mjs";
 import * as material from "../v1/material-world.js";
 import { cellWalkingMinutes, P01 } from "./profile.mjs";
 import { capacity, clamp, regulate, satisfy, vitalCritical } from "./biology.mjs";
-import { available, canReach, groundAt, initialResources, makeResource, renew } from "./ecology.mjs";
+import { available, canReach, groundAt, initialResources, makeResource, renew, visibleCells } from "./ecology.mjs";
 import { choose, emptyMemory, forgetExpiredFailures, learn, perceive, taskNeeds } from "./cognition.mjs";
 
 import { blockingCell, legMinutes, nextStep, walkingLeg } from "./mobility.mjs";
@@ -11,11 +11,11 @@ import { recordExperience, rememberMilestone } from "./experience.mjs";
 const { rng } = material.default ?? globalThis.MaterialWorld;
 const activeLimit = 120;
 
-export function initialAutonomy(base, fresh) {
+export function initialAutonomy(base, fresh, domain = territory) {
   const time = ((base.day - 1) * 24 + base.hour) * 60;
   return {
     version: 1, profile: P01.id, time, startedAt: time, rngState: base.rngState,
-    stock: { ...base.stock }, resources: initialResources(time),
+    stock: { ...base.stock }, resources: initialResources(time, domain.sites, domain.passable),
     nextEvent: 1, events: [], witnessEvent: null, extinction: null,
     actors: base.people.map((person) => {
       const memory = emptyMemory();
@@ -37,7 +37,8 @@ export function initialAutonomy(base, fresh) {
   };
 }
 
-export function openAutonomy(base, state, onEvent, corrective = false, createExtension, history) {
+export function openAutonomy(base, state, onEvent, corrective = false, createExtension, history, domain = territory) {
+  const { passable } = domain;
   const people = state.actors.map((actor, i) => {
     const { resident, name, origin } = base.people[i];
     return Object.defineProperties(actor, {
@@ -57,7 +58,7 @@ export function openAutonomy(base, state, onEvent, corrective = false, createExt
   const peopleById = new Map(people.map((person) => [person.id, person]));
   const sensed = new Map();
   let observations;
-  const extension = createExtension?.({ state, people: ordered, peopleById, emit, finish, planMovement, history });
+  const extension = createExtension?.({ state, people: ordered, peopleById, emit, finish, planMovement, history, passable });
 
   function emit(data) {
     const entry = { id: state.nextEvent++, at: state.time, ...data };
@@ -71,7 +72,7 @@ export function openAutonomy(base, state, onEvent, corrective = false, createExt
   const observeEffect = corrective ? recordExperience : learn;
 
   function sourceOf(intention) {
-    return intention.task === "rest" ? groundAt(intention.cell) : state.resources[intention.target];
+    return intention.task === "rest" ? groundAt(intention.cell, passable) : state.resources[intention.target];
   }
 
   function release(person, intention) {
@@ -119,7 +120,7 @@ export function openAutonomy(base, state, onEvent, corrective = false, createExt
     } else {
       place = "fruit-depose:" + held.harvest;
       state.resources[place] = makeResource({ id: place, type: source.type, cell: person.pos,
-        properties: { ...source.rule, initialStock: 1, maxStock: 1, renewalMinutes: 0, renewalAmount: 0 } }, state.time);
+        properties: { ...source.rule, initialStock: 1, maxStock: 1, renewalMinutes: 0, renewalAmount: 0 } }, state.time, passable);
     }
     person.portion = null;
     emit({ type: "portion-returned", actor: person.id, target: place,
@@ -146,7 +147,7 @@ export function openAutonomy(base, state, onEvent, corrective = false, createExt
     const action = intention?.action;
     const ability = capacity(person.body);
     const phase = action?.phase;
-    const ground = phase === "rest" ? groundAt(person.pos) : null;
+    const ground = phase === "rest" ? groundAt(person.pos, passable) : null;
     const activity = phase === "move" ? "travel" : phase === "gather" ? "gather" : phase === "rest" ? "rest" : "idle";
     const gained = regulate(person.body, activity, ground?.rule.effectsPerHour);
     if (phase === "rest") {
@@ -169,17 +170,18 @@ export function openAutonomy(base, state, onEvent, corrective = false, createExt
     }
     const source = sourceOf(intention);
     const held = intention.task === "eat" ? person.portion : null;
-    if (!held && !canReach(source, person.pos)) {
+    if (!held && !canReach(source, person.pos, passable)) {
       finish(person, "failed", "Lieu d’interaction inaccessible");
       return;
     }
     if (intention.task === "rest") intention.action = { phase: "rest", elapsed: 0, gained: 0 };
-    else if (intention.task === "drink" || held) intention.action = { phase: "consume", elapsed: 0 };
+    else if (held || source.rule.mode === "flow") intention.action = { phase: "consume", elapsed: 0 };
     else if (available(source)) {
       const reservation = emit({ type: "reservation", actor: person.id, target: source.id,
         because: intention.event, facts: { cell: source.cell } });
       source.reservations[person.id] = reservation.id;
-      intention.action = { phase: "gather", elapsed: 0, reservation: reservation.id };
+      const phase = intention.task === "drink" ? "consume" : "gather";
+      intention.action = { phase, elapsed: 0, reservation: reservation.id };
     } else finish(person, "failed", "Portion indisponible", { contested: source.stock > 0 });
   }
 
@@ -188,8 +190,8 @@ export function openAutonomy(base, state, onEvent, corrective = false, createExt
     if (person.pos === intention.cell) return arrived(person);
     const plan = corrective ? nextStep : territory.next;
     const next = plan(person.pos, intention.cell, person.memory.terrain);
-    const obstacle = next === null ? null : corrective ? blockingCell(walkingLeg(person.pos, next)) :
-      territory.passable(next) ? undefined : next;
+    const obstacle = next === null ? null : corrective ? blockingCell(walkingLeg(person.pos, next), passable) :
+      passable(next) ? undefined : next;
     if (obstacle !== undefined) {
       if (obstacle !== null) person.memory.terrain[obstacle] = { kind: "blocked", at: state.time, feature: "blocked" };
       return finish(person, "failed", "Passage impraticable", { obstacle });
@@ -210,7 +212,7 @@ export function openAutonomy(base, state, onEvent, corrective = false, createExt
     if (person.intention && !nextDecision && !immediate) return;
     forgetExpiredFailures(person.memory, state.time);
     person.nextDecision = state.time + P01.decisionMinutes;
-    const picked = choose(person, local, state.time, () => rng(state), corrective, extension, history?.choice);
+    const picked = choose(person, local, state.time, () => rng(state), corrective, extension, history?.choice, passable);
     if (!picked) return;
     const previous = person.intention;
     const interrupted = previous ? finish(person, "interrupted",
@@ -224,7 +226,7 @@ export function openAutonomy(base, state, onEvent, corrective = false, createExt
   }
 
   function takePortion(person, source, action) {
-    if (!canReach(source, person.pos) || source.reservations[person.id] !== action.reservation || source.stock < 1) {
+    if (!canReach(source, person.pos, passable) || source.reservations[person.id] !== action.reservation || source.stock < 1) {
       return finish(person, "failed", "Prélèvement impossible");
     }
     delete source.reservations[person.id];
@@ -239,8 +241,15 @@ export function openAutonomy(base, state, onEvent, corrective = false, createExt
   function consume(person, source) {
     const intention = person.intention;
     const eating = intention.task === "eat";
-    if (eating ? person.portion?.source !== source?.id : !canReach(source, person.pos)) {
+    if (eating ? person.portion?.source !== source?.id : !canReach(source, person.pos, passable)) {
       return finish(person, "failed", "Portion ou accès invalide");
+    }
+    if (!eating && source.rule.mode === "stock") {
+      const { reservation } = intention.action;
+      if (source.reservations[person.id] !== reservation || source.stock < 1) {
+        return finish(person, "failed", "Portion d’eau indisponible");
+      }
+      source.stock--;
     }
     const harvested = person.portion?.harvest;
     if (eating) person.portion = null;
@@ -304,7 +313,7 @@ export function openAutonomy(base, state, onEvent, corrective = false, createExt
     }
     for (const person of living) {
       if (!person.death && (state.time % P01.perceptionMinutes === 0 || !sensed.has(person))) {
-        const local = perceive(person, result, emit, extension?.perceive);
+        const local = perceive(person, result, emit, extension?.perceive, domain);
         sensed.set(person, local);
         observations?.set(person.id, { at: state.time, cell: person.pos, local });
       }
@@ -323,7 +332,8 @@ export function openAutonomy(base, state, onEvent, corrective = false, createExt
   }
 
   function removeField() {
-    const { id, cell } = territory.witness;
+    if (!domain.witness) return 0;
+    const { id, cell } = domain.witness;
     const amount = state.stock[id];
     if (!amount) return 0;
     state.stock[id] = 0;
@@ -334,6 +344,7 @@ export function openAutonomy(base, state, onEvent, corrective = false, createExt
 
   return {
     state: result, autonomy: state, step, removeField,
+    visibleCells(from) { return visibleCells(from, passable); },
     observe(id) {
       observations ??= new Map();
       const entry = observations.get(id);

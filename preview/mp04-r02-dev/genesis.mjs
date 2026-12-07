@@ -23,9 +23,10 @@ export const allReady = (story) => story.founders?.length === legacy.founderCoun
 export const canValidate = legacy.ready;
 
 const points = new Map();
-export function candidatePoints(placeId) {
-  const place = legacy.getPlace(placeId);
+export function candidatePoints(placeId, domain = territory) {
+  const place = legacy.getPlace(placeId, domain);
   if (!place) return [];
+  if (domain !== territory) return place.cells;
   if (points.has(placeId)) return points.get(placeId);
   // The domain is the immediate vicinity of the three MP03 starting cells.
   const available = Array.from({ length: territory.size }, (_, i) => i).filter((cell) => {
@@ -40,28 +41,28 @@ export function candidatePoints(placeId) {
   return available;
 }
 
-export function incarnationCells(place, anchor) {
-  if (!candidatePoints(place).includes(anchor)) return [];
-  return territory.birthCells(legacy.getPlace(place), legacy.founderCount, anchor);
+export function incarnationCells(place, anchor, domain = territory) {
+  if (!candidatePoints(place, domain).includes(anchor)) return [];
+  return territory.birthCells(legacy.getPlace(place, domain), legacy.founderCount, anchor, domain);
 }
 
 function legacyFounder({ name, matter, appearance, alternate }) {
   return { name, matter, appearance, alternate };
 }
 
-export function finishRitual(draft) {
+export function finishRitual(draft, domain = territory) {
   requireValid(draft?.stage === "sanctuary" && allReady(draft), "Prépare six fondateurs avant le rituel.");
-  return restore(JSON.stringify({ ...draft, stage: "terrestrial" }));
+  return restore(JSON.stringify({ ...draft, stage: "terrestrial" }), domain);
 }
 
-export function incarnate(draft, allocate) {
+export function incarnate(draft, allocate, domain = territory) {
   requireValid(draft?.stage === "terrestrial" && allReady(draft), "Le rituel doit précéder l’incarnation.");
-  const { story } = restore(JSON.stringify(draft));
-  requireValid(incarnationCells(story.place, story.anchor).length === legacy.founderCount, "Choisis un point d’incarnation praticable.");
+  const { story } = restore(JSON.stringify(draft), domain);
+  requireValid(incarnationCells(story.place, story.anchor, domain).length === legacy.founderCount, "Choisis un point d’incarnation praticable.");
   const { stage, anchor, ...base } = story;
   const old = { ...base, schema: oldSchema, founders: base.founders.map(legacyFounder) };
-  const born = legacy.firstBreath(old, allocate, () => incarnationCells(story.place, anchor));
-  return restore(JSON.stringify({ ...born.story, schema, anchor }));
+  const born = legacy.firstBreath(old, allocate, () => incarnationCells(story.place, anchor, domain), domain);
+  return restore(JSON.stringify({ ...born.story, schema, anchor }), domain);
 }
 
 function validateExtra(founder) {
@@ -75,25 +76,25 @@ function validateExtra(founder) {
   return { ...legacyFounder(founder), appearance, alternate };
 }
 
-export function restore(raw) {
+export function restore(raw, domain = territory) {
   const data = JSON.parse(raw);
-  if (data?.schema === oldSchema) return legacy.restore(raw);
+  if (data?.schema === oldSchema) return legacy.restore(raw, undefined, domain);
   requireValid(data?.schema === schema, "Version de partie inconnue.");
   if (data.phase === "living") {
     const { anchor, ...base } = data;
-    const cells = incarnationCells(data.event?.place, anchor);
+    const cells = incarnationCells(data.event?.place, anchor, domain);
     requireValid(cells.length === legacy.founderCount, "Référence de point d’incarnation invalide.");
-    const { world } = legacy.restore(JSON.stringify({ ...base, schema: oldSchema }), () => cells);
+    const { world } = legacy.restore(JSON.stringify({ ...base, schema: oldSchema }), () => cells, domain);
     return { story: { ...data, world: world.state }, world };
   }
   const { stage, anchor, ...base } = data;
   requireValid(["sanctuary", "terrestrial"].includes(stage) &&
-    (anchor === null || incarnationCells(data.place, anchor).length === legacy.founderCount) &&
+    (anchor === null || incarnationCells(data.place, anchor, domain).length === legacy.founderCount) &&
     Array.isArray(base.founders) && (stage !== "terrestrial" || allReady(data)), "Étape de genèse invalide.");
   const undo = base.founders.map((founder) => founder === null ? null : validateExtra(founder) ?? null);
   const old = { ...base, schema: oldSchema, founders: base.founders.map((f) => f === null ? null : legacyFounder(f)) };
-  legacy.restore(JSON.stringify(old));
-  if (undo.some(Boolean)) legacy.restore(JSON.stringify({ ...old, founders: undo }));
+  legacy.restore(JSON.stringify(old), undefined, domain);
+  if (undo.some(Boolean)) legacy.restore(JSON.stringify({ ...old, founders: undo }), undefined, domain);
   return { story: data, world: null };
 }
 

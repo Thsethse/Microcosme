@@ -21,9 +21,9 @@ function draftOf({ modelage, ...base }) {
   return { base, modelage: modelage ?? edits() };
 }
 
-export function finishRitual(draft) {
+export function finishRitual(draft, domain) {
   const { base, modelage } = draftOf(draft);
-  return draftSession(mp04.finishRitual(base).story, modelage);
+  return draftSession(mp04.finishRitual(base, domain).story, modelage);
 }
 
 function initialize(autonomy, seed, modelage) {
@@ -34,16 +34,16 @@ function initialize(autonomy, seed, modelage) {
   return autonomy;
 }
 
-function living(base, autonomy, onEvent, history) {
-  const world = openAutonomy(base.world, autonomy, onEvent, true, createSocial, history);
+function living(base, autonomy, onEvent, history, domain) {
+  const world = openAutonomy(base.world, autonomy, onEvent, true, createSocial, history, domain);
   return { base, world, story: { ...base, schema, world: world.state } };
 }
 
-export function incarnate(draft, allocate, onEvent, history) {
+export function incarnate(draft, allocate, onEvent, history, domain) {
   const { base, modelage } = draftOf(draft);
-  const { story } = mp04.incarnate(base, allocate);
-  const state = initialize(initialAutonomy(story.world, true), base.rngState, modelage);
-  return living(story, state, onEvent, history);
+  const { story } = mp04.incarnate(base, allocate, domain);
+  const state = initialize(initialAutonomy(story.world, true, domain), base.rngState, modelage);
+  return living(story, state, onEvent, history, domain);
 }
 
 export function snapshot(session) {
@@ -52,11 +52,11 @@ export function snapshot(session) {
   return JSON.stringify({ schema, base, autonomy: null, modelage });
 }
 
-export function restore(raw, onEvent, history) {
+export function restore(raw, onEvent, history, domain) {
   const data = JSON.parse(raw);
   socialValidation.requireSocial(exact(data, ["schema", "base", "autonomy", "modelage"]) && data.schema === schema,
     "version de partie");
-  const base = mp04.restore(JSON.stringify(data.base));
+  const base = mp04.restore(JSON.stringify(data.base), domain);
   if (!base.world) {
     socialValidation.requireSocial(data.autonomy === null && Array.isArray(data.modelage) &&
       data.modelage.length === base.story.founders.length && data.modelage.every((value) =>
@@ -64,7 +64,7 @@ export function restore(raw, onEvent, history) {
     return draftSession(base.story, data.modelage);
   }
   socialValidation.requireSocial(data.modelage === null, "modelage terminé");
-  return living(base.story, validateAutonomy(data.autonomy, base.world.state, true, socialValidation), onEvent, history);
+  return living(base.story, validateAutonomy(data.autonomy, base.world.state, true, socialValidation, domain), onEvent, history, domain);
 }
 
 export function importStory(raw) {

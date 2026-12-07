@@ -16,6 +16,9 @@ const int = (value, min = 0, max = Number.MAX_SAFE_INTEGER) =>
 const number = (value, min = 0, max = Number.MAX_SAFE_INTEGER) =>
   Number.isFinite(value) && value >= min && value <= max;
 const text = (value) => typeof value === "string" && value.length <= 2048;
+const sameRule = (rule, defaults) => Object.keys(defaults).every((key) => key === "effects" ?
+  exact(rule.effects, Object.keys(defaults.effects)) &&
+    Object.entries(defaults.effects).every(([need, gain]) => rule.effects[need] === gain) : rule[key] === defaults[key]);
 const entries = (value, predicate) => object(value) && Object.entries(value).every(([key, data]) => predicate(key, data));
 const reserves = ["water", "food", "energy", "health"];
 const causes = ["water", "food"];
@@ -26,16 +29,17 @@ const status = ["available", "unavailable"];
 const eventTypes = ["decision", "reservation", "outcome", "discovery", "revision", "harvest",
   "learning", "death", "portion-returned", "extinction", "remove-field", "terrain-revision"];
 
-export function validateAutonomy(state, base, corrective = false, extension) {
+export function validateAutonomy(state, base, corrective = false, extension, domain = territory) {
+  const { passable, witness: field } = domain;
   requireValid(exact(state, ["version", "profile", "time", "startedAt", "rngState", "stock", "resources",
     "nextEvent", "events", "witnessEvent", "extinction", "actors", ...(extension ? ["social"] : [])]) &&
     state.version === 1 && state.profile === P01.id, "version ou profil");
   const started = ((base.day - 1) * 24 + base.hour) * 60;
   requireValid(state.startedAt === started && int(state.time, started) &&
     int(state.rngState, 1, 0xffffffff) && int(state.nextEvent, 1), "chronologie ou hasard");
-  requireValid(exact(state.stock, territory.resources.map(({ id }) => id)) &&
-    territory.resources.every(({ id }) => int(state.stock[id], 0, base.stock[id])) &&
-    territory.resources.every(({ id }) => id === territory.witness.id || state.stock[id] === base.stock[id]),
+  requireValid(exact(state.stock, domain.resources.map(({ id }) => id)) &&
+    domain.resources.every(({ id }) => int(state.stock[id], 0, base.stock[id])) &&
+    domain.resources.every(({ id }) => id === field?.id || state.stock[id] === base.stock[id]),
   "stock hérité");
   const ids = new Set(base.people.map(({ id }) => id));
   const when = (at, low = started) => int(at, low, state.time);
@@ -53,31 +57,31 @@ export function validateAutonomy(state, base, corrective = false, extension) {
   const agrees = (value) => value.id < state.nextEvent - state.events.length ||
     JSON.stringify(state.events.find(({ id }) => id === value.id)) === JSON.stringify(value);
   const witness = state.witnessEvent;
-  requireValid(witness === null ? state.stock[territory.witness.id] === base.stock[territory.witness.id] :
+  requireValid(!field ? witness === null : witness === null ? state.stock[field.id] === base.stock[field.id] :
     event(witness) && agrees(witness) && witness.type === "remove-field" && witness.actor === null &&
-    witness.target === territory.witness.id && witness.facts.cell === territory.witness.cell &&
-    witness.facts.amount === base.stock[territory.witness.id] && witness.facts.amount > 0 &&
-    state.stock[territory.witness.id] === 0, "témoin hérité");
+    witness.target === field?.id && witness.facts.cell === field.cell &&
+    witness.facts.amount === base.stock[field?.id] && witness.facts.amount > 0 &&
+    state.stock[field?.id] === 0, "témoin hérité");
 
-  const expected = new Map(resources.map((source) => [source.id, source]));
+  const expected = new Map((domain.sites ?? resources).map((source) => [source.id, source]));
   const held = new Set();
   requireValid(entries(state.resources, (id, value) => {
     const site = expected.get(id);
     const dropped = /^fruit-depose:([1-9][0-9]*)$/.exec(id);
     if (!exact(value, ["id", "type", "cell", "rule", "stock", "reservations", "nextRenewal"]) ||
-        id !== value.id || !territory.passable(value.cell) ||
+        id !== value.id || !passable(value.cell) ||
         (site ? site.cell !== value.cell || site.type !== value.type :
           !dropped || !eventId(Number(dropped[1])) || value.type !== "shrub")) return false;
     const { rule } = value;
-    const defaults = P01.resources[value.type];
+    const defaults = { ...P01.resources[value.type], ...site?.properties };
     const validRule = exact(rule, Object.keys(defaults)) && rule.mode === defaults.mode &&
       rule.task === defaults.task && int(rule.duration, 1) &&
       entries(rule.effects, (key, effect) => P01.needs.includes(key) && number(effect, 0, 100)) &&
       number(rule.effects[taskNeeds[rule.task]], Number.MIN_VALUE, 100);
-    if (!validRule) return false;
+    if (!validRule || (domain.sites && site && !sameRule(rule, defaults))) return false;
     if (rule.mode === "flow") return value.stock === null && value.nextRenewal === null && exact(value.reservations, []);
     if (!int(rule.maxStock, 1) || !int(rule.initialStock, 0, rule.maxStock) ||
-        !int(rule.gather, 1) || !int(rule.renewalMinutes) || !int(rule.renewalAmount) ||
+        (rule.task === "eat" && !int(rule.gather, 1)) || !int(rule.renewalMinutes) || !int(rule.renewalAmount) ||
         !int(value.stock, 0, rule.maxStock) ||
         !entries(value.reservations, (actor, ref) => ids.has(actor) && eventId(ref)) ||
         Object.keys(value.reservations).length > value.stock) return false;
@@ -87,7 +91,7 @@ export function validateAutonomy(state, base, corrective = false, extension) {
   }) && [...expected.keys()].every((id) => Object.hasOwn(state.resources, id)), "ressources et réservations");
 
   const resource = (id) => typeof id === "string" && Object.hasOwn(state.resources, id);
-  const ground = (id) => typeof id === "string" && /^sol:[0-9]+$/.test(id) && territory.passable(Number(id.slice(4)));
+  const ground = (id) => typeof id === "string" && /^sol:[0-9]+$/.test(id) && passable(Number(id.slice(4)));
   const where = (id) => resource(id) || ground(id);
   const milestone = (entry, id) => {
     if (!event(entry) || !agrees(entry) || entry.actor !== id) return false;
@@ -98,7 +102,7 @@ export function validateAutonomy(state, base, corrective = false, extension) {
       case "decision": return tasks.includes(facts.task) && needs.includes(facts.need) && eventId(facts.evidence?.effect);
       case "outcome": return tasks.includes(facts.task) && text(facts.outcome) &&
         (facts.status === "failed" || facts.status === "completed" && !["explore", "wait"].includes(facts.task));
-      case "terrain-revision": return target === territory.witness.id;
+      case "terrain-revision": return Boolean(field) && target === field.id;
       case "death": return target === null;
       default: return false;
     }
@@ -115,9 +119,10 @@ export function validateAutonomy(state, base, corrective = false, extension) {
     entries(m.terrain, (key, entry) => cellKey(key) &&
       (exact(entry, ["kind", "at", "feature"]) || exact(entry, ["kind", "at", "feature", "event"])) &&
       ["field", "tree", "home", "grass", "blocked"].includes(entry.feature) &&
-      entry.kind === (entry.feature === "blocked" ? "blocked" : "land") && when(entry.at, 0) &&
+      entry.kind === (entry.feature === "blocked" ? "blocked" : "land") &&
+      (!domain.sites || entry.feature === domain.kind(null, Number(key))) && when(entry.at, 0) &&
       (entry.event === undefined || eventId(entry.event))) &&
-    entries(m.visited, (key, entry) => cellKey(key) && territory.passable(Number(key)) &&
+    entries(m.visited, (key, entry) => cellKey(key) && passable(Number(key)) &&
       exact(entry, ["at"]) && when(entry.at)) &&
     entries(m.places, (key, entry) => resource(key) &&
       exact(entry, ["cell", "type", "task", "status", "firstAt", "at", "event", "discovered"]) &&
@@ -131,9 +136,9 @@ export function validateAutonomy(state, base, corrective = false, extension) {
     entries(m.failures, (key, entry) => (where(key) || key.startsWith("case:") && cellKey(key.slice(5))) &&
       exact(entry, ["at", "event", "outcome"]) && when(entry.at) && eventId(entry.event) && text(entry.outcome)) &&
     entries(m.routes, (key, entry) => where(key) && exact(entry, ["from", "steps", "at", "event", ...(Object.hasOwn(entry ?? {}, "distance") ? ["distance"] : [])]) &&
-      territory.passable(entry.from) && int(entry.steps, 1) && distance(entry, entry.steps) && when(entry.at) && eventId(entry.event)) &&
+      passable(entry.from) && int(entry.steps, 1) && distance(entry, entry.steps) && when(entry.at) && eventId(entry.event)) &&
     entries(m.people, (key, entry) => ids.has(key) && key !== id && exact(entry, ["firstAt", "at", "cell"]) &&
-      when(entry.at) && int(entry.firstAt, started, entry.at) && territory.passable(entry.cell));
+      when(entry.at) && int(entry.firstAt, started, entry.at) && passable(entry.cell));
   const targetMatches = ({ task, target, cell }, person, historical) => {
     if (task === "rest") return target === "sol:" + cell;
     if (task === "explore" || task === "wait") return target === null;
@@ -145,11 +150,11 @@ export function validateAutonomy(state, base, corrective = false, extension) {
     if (action === null) return historical || intention.status === "chosen";
     if (!object(action)) return false;
     if (action.phase === "move") {
-      if (!exact(action, ["phase", "elapsed", "next"]) || !territory.passable(action.next)) return false;
+      if (!exact(action, ["phase", "elapsed", "next"]) || !passable(action.next)) return false;
       if (historical) return number(action.elapsed, 0, cellWalkingMinutes * (corrective ? diagonalLength : 1));
       if (!corrective) return number(action.elapsed, 0, cellWalkingMinutes) && neighbors(person.pos).includes(action.next);
       const leg = walkingLeg(person.pos, action.next);
-      return leg && blockingCell(leg) === undefined && number(action.elapsed, 0, legMinutes(person.pos, action.next));
+      return leg && blockingCell(leg, passable) === undefined && number(action.elapsed, 0, legMinutes(person.pos, action.next));
     }
     if (action.phase === "rest") return intention.task === "rest" &&
       exact(action, ["phase", "elapsed", "gained"]) && int(action.elapsed) && number(action.gained, 0, 100) &&
@@ -162,9 +167,13 @@ export function validateAutonomy(state, base, corrective = false, extension) {
       exact(action, ["phase", "elapsed", "reservation"]) && number(action.elapsed, 0, source.rule.gather) &&
       eventId(action.reservation) && (historical || (person.pos === source.cell && !person.portion &&
         source.reservations[person.id] === action.reservation && action.elapsed < source.rule.gather));
-    return action.phase === "consume" && exact(action, ["phase", "elapsed"]) &&
-      int(action.elapsed, 0, source.rule.duration) && (historical || action.elapsed < source.rule.duration &&
-        (intention.task === "drink" ? person.pos === source.cell : person.portion?.source === source.id));
+    const drink = intention.task === "drink";
+    const reserved = drink && source.rule.mode === "stock";
+    return action.phase === "consume" && exact(action, ["phase", "elapsed", ...(reserved ? ["reservation"] : [])]) &&
+      (!reserved || eventId(action.reservation)) && int(action.elapsed, 0, source.rule.duration) &&
+      (historical || action.elapsed < source.rule.duration &&
+        (drink ? person.pos === source.cell && (!reserved || source.reservations[person.id] === action.reservation) :
+          person.portion?.source === source.id));
   };
   const intention = (value, actor, historical) => {
     if (value === null) return true;
@@ -174,11 +183,11 @@ export function validateAutonomy(state, base, corrective = false, extension) {
     const social = extension && value.task === "social";
     if (social) fields.push("socialEpisode");
     if (historical) fields.push("outcome", "endedAt", "result");
-    return exact(value, fields) && (social ? value.need === "company" && extension.intention(value, actor, eventId) :
+    return exact(value, fields) && (social ? value.need === "company" && extension.intention(value, actor, eventId, passable) :
       tasks.includes(value.task) && needs.includes(value.need)) &&
-      territory.passable(value.cell) && targetMatches(value, actor, historical) &&
+      passable(value.cell) && targetMatches(value, actor, historical) &&
       number(value.score, 0, 100) && object(value.evidence) && text(value.evidence.knowledge) &&
-      text(value.cause) && when(value.at) && eventId(value.event) && territory.passable(value.from) &&
+      text(value.cause) && when(value.at) && eventId(value.event) && passable(value.from) &&
       int(value.travelled) && distance(value, value.travelled) && phases(value.action, value, actor, historical) &&
       (historical ? ["completed", "failed", "interrupted"].includes(value.status) && text(value.outcome) &&
         when(value.endedAt, value.at) && int(value.result, value.event + 1, state.nextEvent - 1)
@@ -187,7 +196,7 @@ export function validateAutonomy(state, base, corrective = false, extension) {
   requireValid(Array.isArray(state.actors) && state.actors.length === ids.size && state.actors.every((actor, i) => {
     if (!exact(actor, ["id", "pos", "body", "memory", "intention", "lastIntention", "portion", "death",
       "nextDecision", "critical", ...(Object.hasOwn(actor ?? {}, "chronicle") ? ["chronicle"] : []),
-      ...(extension ? ["social"] : [])]) || actor.id !== base.people[i].id || !territory.passable(actor.pos) ||
+      ...(extension ? ["social"] : [])]) || actor.id !== base.people[i].id || !passable(actor.pos) ||
       !exact(actor.body, [...reserves, "deprivation"]) ||
       !reserves.every((reserve) => number(actor.body[reserve], 0, 100)) ||
       !exact(actor.body.deprivation, causes) || !Object.values(actor.body.deprivation).every((n) => number(n)) ||
@@ -219,13 +228,14 @@ export function validateAutonomy(state, base, corrective = false, extension) {
   requireValid(Object.values(state.resources).every(({ id, reservations }) =>
     Object.entries(reservations).every(([actorId, reservation]) => {
       const current = state.actors.find((actor) => actor.id === actorId)?.intention;
-      return current?.target === id && current.action?.phase === "gather" && current.action.reservation === reservation;
+      return current?.target === id && current.action?.reservation === reservation &&
+        (current.action.phase === "gather" || current.task === "drink" && current.action.phase === "consume");
     })), "réservation orpheline");
   const extinct = state.actors.every(({ death }) => death);
   const end = state.extinction;
   requireValid(extinct ? event(end) && agrees(end) && end.type === "extinction" && end.actor === null &&
     Array.isArray(end.facts.deaths) && end.facts.deaths.length === ids.size &&
     state.actors.every((actor, i) => actor.death.event === end.facts.deaths[i]) : end === null, "extinction");
-  extension?.validate(state, base, { ids, when, eventId, resource });
+  extension?.validate(state, base, { ids, when, eventId, resource, passable });
   return state;
 }

@@ -233,3 +233,64 @@ export function readLegacyCopies(name = databaseName, decode = restore, factory 
     };
   });
 }
+
+// A fixed set of manual slots shares the same IndexedDB transaction guarantees
+// as the story catalogue. Its separate database never touches earlier editions.
+export async function connectSlots({ name, keys, decode, factory = window.indexedDB }) {
+  const db = await openDatabase(name, factory);
+  const records = db.transaction(snapshotStore).objectStore(snapshotStore);
+  const saved = await Promise.all(keys.map((key) => read(records.get(key))));
+  const slots = new Map(keys.map((key, index) => [key, saved[index]]));
+  db.onversionchange = () => db.close();
+
+  function requireSlot(key) {
+    if (!slots.has(key)) throw new Error("Emplacement inconnu.");
+  }
+
+  return {
+    entries() {
+      return keys.map((key) => {
+        const record = slots.get(key);
+        if (!record) return { key, revision: 0 };
+        try {
+          const session = decode(record.raw);
+          return { key, revision: record.revision, savedAt: record.savedAt, time: session.world.state.time };
+        } catch {
+          return { key, revision: record.revision, damaged: true };
+        }
+      });
+    },
+    raw(key) {
+      requireSlot(key);
+      return slots.get(key)?.raw ?? null;
+    },
+    async save(key, raw, expected) {
+      requireSlot(key);
+      decode(raw);
+      const entry = { raw, revision: expected + 1, savedAt: Date.now() };
+      await new Promise((resolve, reject) => {
+        const transaction = db.transaction(snapshotStore, "readwrite", { durability: "strict" });
+        const store = transaction.objectStore(snapshotStore);
+        const request = store.get(key);
+        let failure;
+        request.onsuccess = () => {
+          const existing = request.result;
+          try {
+            if ((existing?.revision ?? 0) !== expected) {
+              slots.set(key, existing);
+              throw new Error("Cet emplacement a changé dans un autre onglet. Vérifiez son contenu avant de réessayer.");
+            }
+            if (existing) decode(existing.raw);
+            store.put(entry, key);
+          } catch (error) {
+            failure = error;
+            transaction.abort();
+          }
+        };
+        transaction.oncomplete = resolve;
+        transaction.onabort = () => reject(failure ?? transaction.error ?? new Error("Écriture interrompue."));
+      });
+      slots.set(key, entry);
+    },
+  };
+}
