@@ -274,9 +274,13 @@ export function createMap({ canvas, layer, drawings, onPick, onSelect }) {
   function request() {
     if (active && !frame) frame = requestAnimationFrame(paint);
   }
+  function setZoomLevel(value) {
+    zoom = bounds(value, .52, 2.55);
+    layer.style.setProperty("--map-zoom", zoom);
+  }
   function setZoom(value, point = { x: canvas.clientWidth / 2, y: canvas.clientHeight / 2 }) {
     const focus = worldPoint(point);
-    zoom = bounds(value, .52, 2.55);
+    setZoomLevel(value);
     pin(focus, point);
     request();
   }
@@ -307,6 +311,7 @@ export function createMap({ canvas, layer, drawings, onPick, onSelect }) {
       ctx.fillStyle = `rgba(${light.color.join(",")},${light.opacity})`;
       ctx.fillRect(0, 0, W, H);
     }
+    const margin = 44 * Math.max(1, zoom);
     for (const [id, actor] of actors) {
       const p = pose(actor, now);
       const point = project(p, scale);
@@ -330,7 +335,7 @@ export function createMap({ canvas, layer, drawings, onPick, onSelect }) {
       }
       actor.button.style.left = point.x + "px";
       actor.button.style.top = point.y + "px";
-      actor.button.hidden = point.x < -44 || point.x > width + 44 || point.y < -44 || point.y > height + 44;
+      actor.button.hidden = point.x < -margin || point.x > width + margin || point.y < -margin || point.y > height + margin;
     }
     ctx.restore();
     if (now < changeAt + duration) request();
@@ -365,7 +370,7 @@ export function createMap({ canvas, layer, drawings, onPick, onSelect }) {
     mapBitmap = woodland(terrain);
     const { sanctuary } = terrain.data;
     center = { x: sanctuary % W + .5, y: Math.floor(sanctuary / W) + .5 };
-    zoom = 1;
+    setZoomLevel(1);
     selected = null;
     tracking = false;
     actors.clear();
@@ -422,7 +427,7 @@ export function createMap({ canvas, layer, drawings, onPick, onSelect }) {
     dragged = true;
     tracking = false;
     const anchor = worldPoint(origin);
-    if (point.distance && origin.distance) zoom = bounds(zoom * point.distance / origin.distance, .52, 2.55);
+    if (point.distance && origin.distance) setZoomLevel(zoom * point.distance / origin.distance);
     pin(anchor, point);
     origin = point;
     request();

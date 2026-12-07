@@ -115,10 +115,19 @@ h1 em { font-weight: 400; color: var(--gold); }
 #map { position: absolute; inset: 0; touch-action: none; }
 .inhabitants { position: absolute; inset: 0; pointer-events: none; }
 .pawn {
-  position: absolute; pointer-events: auto; transform: translate(-50%, -68%);
+  position: absolute; pointer-events: auto;
+  transform-origin: 50% 68%;
+  transform: translate(-50%, -68%) scale(var(--map-zoom, 1));
   border: 0; box-shadow: none; background: none; border-radius: 50%;
   width: 44px; height: 44px; padding: 0; min-height: 0;
   display: grid; place-items: center; color: #e3cb98; touch-action: none;
+}
+/* Keep a 44px touch target when the visible pawn is zoomed out. */
+.pawn::before {
+  content: ""; position: absolute; top: 50%; left: 50%; border-radius: inherit;
+  width: max(100%, calc(44px / var(--map-zoom, 1)));
+  height: max(100%, calc(44px / var(--map-zoom, 1)));
+  transform: translate(-50%, -50%);
 }
 .pawn:hover { background: #f5e1a424; }
 .pawn svg { width: 32px; height: 40px; filter: drop-shadow(1px 2px 2px #17291a); }

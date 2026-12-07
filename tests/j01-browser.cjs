@@ -80,8 +80,48 @@ module.exports = async function verifyJ01(browser, appRoot) {
     await click("Fermer l’inspection");
     await canvas.focus();
     await page.keyboard.press("ArrowRight");
+    await page.evaluate(() => {
+      const context = document.getElementById("map").getContext("2d");
+      const ellipse = context.ellipse;
+      context.ellipse = function (x, y, rx, ry, ...args) {
+        if (this.strokeStyle === "#f4d28d") {
+          const transform = this.getTransform();
+          const scale = this.canvas.width / this.canvas.clientWidth;
+          this.canvas.followHalo = { x: (transform.a * x + transform.e) / scale,
+            y: (transform.d * y + transform.f) / scale, width: 2 * rx * transform.a / scale };
+        }
+        return ellipse.call(this, x, y, rx, ry, ...args);
+      };
+    });
+    await page.locator(".portrait").first().tap();
+    const geometry = () => page.evaluate(async () => {
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const map = document.getElementById("map");
+      const pawn = document.querySelector('.pawn[aria-pressed="true"]');
+      const target = pawn.getBoundingClientRect();
+      const visual = pawn.querySelector("svg").getBoundingClientRect();
+      const origin = map.getBoundingClientRect();
+      return { visual: visual.height, target: target.width,
+        x: target.left + target.width / 2 - origin.left,
+        y: target.top + target.height * .68 - origin.top, halo: map.followHalo };
+    });
+    const normal = await geometry();
     await click("Zoom avant");
+    const closer = await geometry();
     await click("Zoom arrière");
+    await click("Zoom arrière");
+    const farther = await geometry();
+    for (const [view, ratio] of [[closer, 1.23], [farther, 1 / 1.23]]) {
+      for (const measure of ["visual", "target"]) {
+        assert.ok(Math.abs(view[measure] / normal[measure] - ratio) < .02, measure);
+      }
+      assert.ok(Math.abs(view.halo.width / normal.halo.width - ratio) < .02);
+      assert.ok(Math.abs(view.x - normal.x) < 1 && Math.abs(view.y - normal.y) < 1);
+      assert.ok(Math.abs(view.halo.x - view.x) < 1);
+      assert.ok(Math.abs((view.halo.y - view.y) - .15 * scale * ratio) < 1);
+    }
+    await click("Zoom avant");
+    await click("Désélectionner");
     if (browser.browserType().name() === "chromium") {
       const cdp = await page.context().newCDPSession(page);
       const cx = box.x + box.width / 2;
@@ -91,6 +131,7 @@ module.exports = async function verifyJ01(browser, appRoot) {
         return Math.max(...positions) - Math.min(...positions);
       });
       const originalGap = await pawnGap();
+      const originalHeight = (await page.locator(".pawn svg").first().boundingBox()).height;
       const pinch = (type, distance) => cdp.send("Input.dispatchTouchEvent", { type,
         touchPoints: type === "touchEnd" ? [] : [
           { x: cx - distance, y: cy + 180, id: 1 }, { x: cx + distance, y: cy + 180, id: 2 },
@@ -102,6 +143,8 @@ module.exports = async function verifyJ01(browser, appRoot) {
         const positions = Array.from(document.querySelectorAll(".pawn"), ({ style }) => Number.parseFloat(style.left));
         return Math.max(...positions) - Math.min(...positions) > gap * 1.15;
       }, originalGap);
+      const height = (await page.locator(".pawn svg").first().boundingBox()).height;
+      assert.ok(Math.abs(height / originalHeight - 118 / 80) < .02);
       await cdp.detach();
     }
     await click("Réduire les portraits");
