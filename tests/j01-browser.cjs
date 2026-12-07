@@ -80,11 +80,39 @@ module.exports = async function verifyJ01(browser, origin) {
     await page.keyboard.press("ArrowRight");
     await click("Zoom avant");
     await click("Zoom arrière");
+    if (browser.browserType().name() === "chromium") {
+      const cdp = await page.context().newCDPSession(page);
+      const cx = box.x + box.width / 2;
+      const cy = box.y + box.height / 2;
+      const pawnGap = () => page.locator(".pawn").evaluateAll((pawns) =>
+        Math.abs(Number.parseFloat(pawns[0].style.left) - Number.parseFloat(pawns[1].style.left)));
+      const originalGap = await pawnGap();
+      const pinch = (type, distance) => cdp.send("Input.dispatchTouchEvent", { type,
+        touchPoints: type === "touchEnd" ? [] : [
+          { x: cx - distance, y: cy + 180, id: 1 }, { x: cx + distance, y: cy + 180, id: 2 },
+        ] });
+      await pinch("touchStart", 80);
+      await pinch("touchMove", 118);
+      await pinch("touchEnd");
+      await page.waitForFunction((gap) => {
+        const [first, second] = document.querySelectorAll(".pawn");
+        return Math.abs(Number.parseFloat(first.style.left) - Number.parseFloat(second.style.left)) > gap * 1.15;
+      }, originalGap);
+      await cdp.detach();
+    }
     await click("Réduire les portraits");
     assert.equal(await page.locator("#portraits").isVisible(), false);
     await click("Afficher les portraits");
 
-    await page.locator(".pawn").first().tap();
+    const pawn = page.locator(".pawn").first();
+    const beforeDrag = await pawn.boundingBox();
+    await page.mouse.move(beforeDrag.x + beforeDrag.width / 2, beforeDrag.y + beforeDrag.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(beforeDrag.x + beforeDrag.width / 2 + 60, beforeDrag.y + beforeDrag.height / 2, { steps: 4 });
+    await page.mouse.up();
+    assert.equal(await page.locator("#selection").isVisible(), false);
+    await page.waitForFunction((x) => document.querySelector(".pawn").getBoundingClientRect().x > x + 20, beforeDrag.x);
+    await pawn.tap();
     await visible(page.locator("#selection"));
     assert.match(await page.locator("#perspective").textContent(), /^Vue de /);
     await click("Désélectionner");

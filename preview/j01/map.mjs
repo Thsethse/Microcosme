@@ -239,6 +239,8 @@ export function createMap({ canvas, layer, drawings, onPick, onSelect }) {
   let world, terrain, mapBitmap, center, frame, selected, focused, size, active = false;
   let zoom = 1;
   let tracking = false;
+  const surface = canvas.parentElement;
+  let pressActor;
   let changeAt = 0;
   let duration = 0;
   const actors = new Map();
@@ -373,8 +375,11 @@ export function createMap({ canvas, layer, drawings, onPick, onSelect }) {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "pawn";
+      button.dataset.actor = person.id;
       button.append(drawings.draw(person.resident, "pawn"));
-      button.addEventListener("click", () => onSelect(person.id));
+      button.addEventListener("click", (event) => {
+        if (event.detail === 0) onSelect(person.id);
+      });
       layer.append(button);
       const spot = relative(person);
       actors.set(person.id, { button, from: spot, to: spot });
@@ -397,15 +402,19 @@ export function createMap({ canvas, layer, drawings, onPick, onSelect }) {
     return second ? { x: (first.x + second.x) / 2, y: (first.y + second.y) / 2,
       distance: Math.hypot(first.x - second.x, first.y - second.y) } : first;
   }
-  canvas.addEventListener("pointerdown", (event) => {
-    if (event.button !== 0 || pointers.size >= 2) return;
-    if (!pointers.size) dragged = false;
+  surface.addEventListener("pointerdown", (event) => {
+    const pawn = event.target.closest(".pawn");
+    if (event.button !== 0 || pointers.size >= 2 || (event.target !== canvas && !pawn)) return;
+    if (!pointers.size) {
+      dragged = false;
+      pressActor = pawn?.dataset.actor;
+    }
     pointers.set(event.pointerId, coordinates(event));
-    canvas.setPointerCapture(event.pointerId);
+    surface.setPointerCapture(event.pointerId);
     origin = gesture();
     if (pointers.size === 2) dragged = true;
   });
-  canvas.addEventListener("pointermove", (event) => {
+  surface.addEventListener("pointermove", (event) => {
     if (!pointers.has(event.pointerId)) return;
     pointers.set(event.pointerId, coordinates(event));
     const point = gesture();
@@ -421,14 +430,17 @@ export function createMap({ canvas, layer, drawings, onPick, onSelect }) {
   function release(event) {
     if (!pointers.delete(event.pointerId)) return;
     if (!pointers.size && !dragged && event.type === "pointerup") {
-      const point = worldPoint(coordinates(event));
-      const x = Math.floor(point.x);
-      const y = Math.floor(point.y);
-      onPick(x < 0 || x >= W || y < 0 || y >= H ? null : x + y * W);
+      if (pressActor) onSelect(pressActor);
+      else {
+        const point = worldPoint(coordinates(event));
+        const x = Math.floor(point.x);
+        const y = Math.floor(point.y);
+        onPick(x < 0 || x >= W || y < 0 || y >= H ? null : x + y * W);
+      }
     }
     origin = pointers.size ? gesture() : null;
   }
-  for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) canvas.addEventListener(type, release);
+  for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) surface.addEventListener(type, release);
   canvas.addEventListener("wheel", (event) => {
     event.preventDefault();
     tracking = false;
