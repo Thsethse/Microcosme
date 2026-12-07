@@ -33,3 +33,16 @@ A04 : A relance globale des six ; B relance individuelle et globale avant dépar
 A05 : distinguer aptitudes, savoirs, savoir-faire, traits et état courant ; réutiliser les mécanismes effectifs, génération automatique, aucun catalogue exhaustif ni caractéristique sans usage.
 A06 : A socle vital commun et individualité par traits existants, savoirs et expériences (recommandé) ; B ajouter dès J01 des variations individuelles d'efficacité sur actions vitales, seulement si usage et viabilité démontrés.
 Aucune décision nouvelle adoptée. High prévisionnel. Aucun développement, audit exhaustif, Codex ni fusion.
+
+## J01.02 — Validation
+Retour original du porteur : « Validé ».
+Interprétation : adoption des six recommandations du tableau de synthèse : A01 B, A02 validé, A03 validé, A04 B, A05 validé, A06 A. Aucune remarque supplémentaire exprimée. Réserves et seuils techniques ouverts conservés.
+## J01.03 — Expérience de jeu : propositions non adoptées
+A01 accueil : nouvelle partie, charger, importer ; reprendre accessible si sauvegarde disponible.
+A02 genèse : six portraits, consultation, relance individuelle/globale, confirmation départ ; aucune personnalisation du territoire.
+A03 monde : vue locale plein espace utile, vectoriel, caméra tactile, zoom, aucun scroll de page involontaire ; HUD réduit, pause et vitesses existantes dont x10 expérimental.
+A04 observation : toucher habitant ou portrait pour suivre, halo, barre portraits réductible, action et raison lisibles, feedback réel ; toucher décor pour inspection contextuelle ; brouillard semi-opaque selon suivi/union existants.
+A05 fiche : pause pendant consultation, synthèse identité/état/action puis détails à la demande (savoirs, traits, relations, histoire), retour au monde et état de pause antérieur.
+A06 sauvegardes : A trois slots manuels (recommandé), B catalogue extensible ; confirmation écrasement, chargement, export/import, restauration complète ; éventuelle reprise automatique distincte des slots, non substitutive.
+A07 continuité ergonomique : aucune donnée fictive, aucune cause inventée, aucune commande divine anticipée ; mêmes conventions tactiles et retour explicite, recette physique iPad.
+Aucun développement, lancement Codex, audit exhaustif ni fusion. High prévisionnel.
