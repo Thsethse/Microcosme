@@ -213,11 +213,13 @@ module.exports = async function verifyMP06(browser, origin, prefix = "/Microcosm
     await click("close-person");
     await page.waitForFunction(() => MicrocosmeMesures.observation().running);
     assert.equal((await observe()).speed, 10);
-    await click("play");
+    await el("play").getByText("Mettre en pause", { exact: true }).click();
+    assert.equal((await observe()).running, false);
     await menu(true);
+    const saved = await current();
     await click("save");
     await el("status").getByText("Partie sauvegardée.").waitFor();
-    const saved = await current();
+    assert.equal(await current(), saved);
     profiles.stockage = stats((await samples()).validationÉcriture);
     profiles.octets = Buffer.byteLength(saved);
     const objects = await page.evaluate(() => MicrocosmeMesures.resources());
@@ -291,14 +293,25 @@ module.exports = async function verifyMP06(browser, origin, prefix = "/Microcosm
     assert.match(await el("signal-execution").textContent(), /Boire/);
     assert.equal(await el("signal-progress").evaluate((gauge) => gauge.max), 5);
     assert.equal(await el("signal-progress").evaluate((gauge) => gauge.value), 0);
+    // The following tick can already start another drink while the first
+    // result remains visible. Observe the completion at its own clock tick.
+    const { O01 } = await import("../preview/mp06-dev/profile.mjs");
+    const now = Date.now();
+    await page.clock.install({ time: now });
+    await page.clock.pauseAt(now + 1000);
     await click("play");
-    await page.waitForFunction(() => document.getElementById("signal-progress").value > 0);
-    await el("signal-result").getByText(/A bu de l’eau/).waitFor();
+    await page.clock.runFor(O01.stepMs);
+    assert.equal(await el("signal-progress").evaluate((gauge) => gauge.value), 1);
+    await page.clock.runFor(4 * O01.stepMs);
+    assert.match(await el("signal-result").textContent(), /A bu de l’eau/);
+    assert(await el("signal-result").isVisible());
     assert(await el("signal-progress").isHidden());
     await click("play");
-    await page.waitForTimeout(1000);
+    await page.clock.runFor(1000);
     assert(await el("signal-result").isVisible());
-    await el("signal-result").waitFor({ state: "hidden", timeout: 6000 });
+    await page.clock.runFor(O01.notificationMs - 1000);
+    assert(await el("signal-result").isHidden());
+    await page.clock.resume();
 
     const lightAtHour = async (hour, phase) => {
       const session = initial();
