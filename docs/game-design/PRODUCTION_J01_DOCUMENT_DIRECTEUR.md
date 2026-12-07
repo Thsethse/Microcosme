@@ -60,3 +60,21 @@ Retour original :
 > Remarques : Aucune
 
 Sept arbitrages adoptés, trois slots manuels. Total J01 : 14 arbitrages adoptés (1+6+7). J01.04 ouvert pour synthèse contractuelle, recette et mission intégrée soumises à validation. Aucune autorisation de lancement Codex ou fusion.
+
+## J01.04 — Adoption et clôture du cadrage
+Retour original :
+> Je valide J01.04, le contrat maître, l’organisation de la mission intégrée, les invariants techniques, la recette fonctionnelle, les critères qualitatifs et le niveau de raisonnement High.
+>
+> Je t’autorise à formaliser le contrat maître J01, le dossier de recette et le prompt définitif de production Codex dans GitHub.
+>
+> Conserve l’intégralité des arbitrages et des réserves précédentes. Relis chaque document après écriture conformément au protocole permanent.
+>
+> Fournis-moi ensuite le prompt complet à transmettre à Codex.
+>
+> Aucun nouvel audit exhaustif, développement, lancement Codex ni fusion.
+
+Livrables adoptés, chacun relu à son commit avec égalité exacte :
+- PRODUCTION_J01_CONTRAT_MAITRE.md : cb02b4c63fdd135385a3a0dfac8c8a18eb5a6f05
+- PRODUCTION_J01_RECETTE.md : 84813b50c9532efa8e004a3aca646231c29467f8
+- PRODUCTION_J01_MISSION_CODEX.md : a48f23e4baba81da60b4e4fb504c7783b1f8cfb7
+Cadrage clos, production non lancée. 14 arbitrages conservés ; aucune réserve levée. High adopté. Attente transmission humaine à Codex. Aucun audit exhaustif, développement, lancement Codex ni fusion.
