@@ -192,16 +192,26 @@ module.exports = async function verifyJ01(browser, appRoot) {
     assert.equal(await currentTime(), pausedAt);
     await click("Fermer");
     assert.equal(await page.locator("#pause").getAttribute("aria-pressed"), "true");
+    const wallTime = Date.now();
+    await page.clock.install({ time: wallTime });
+    await page.clock.pauseAt(wallTime + 1000);
     await page.locator("#speed").selectOption("10");
     await click("Relancer le temps");
-    await page.waitForFunction((previous) => document.querySelector("#time").textContent !== previous, pausedAt);
+    await page.clock.runFor(100);
+    assert.notEqual(await currentTime(), pausedAt);
     await click("Fiche");
+    await page.locator("#dialog").waitFor({ state: "visible" });
     const stoppedAt = await currentTime();
-    await page.waitForTimeout(260);
+    await page.clock.runFor(260);
     assert.equal(await currentTime(), stoppedAt);
     await click("Fermer");
-    await page.waitForFunction((previous) => document.querySelector("#time").textContent !== previous, stoppedAt);
+    await page.locator("#dialog").waitFor({ state: "hidden" });
+    await page.clock.runFor(100);
+    assert.notEqual(await currentTime(), stoppedAt);
     await click("Mettre en pause");
+    assert.equal(await page.locator("#pause").getAttribute("aria-pressed"), "true");
+    const now = await currentTime();
+    await page.clock.resume();
     assert.deepEqual(await page.evaluate(() => [scrollX, scrollY]), [0, 0]);
 
     await click("Menu de la partie");
@@ -231,7 +241,7 @@ module.exports = async function verifyJ01(browser, appRoot) {
     assert.equal(final[1].revision, 2);
 
     await page.locator("#dialog").waitFor({ state: "hidden" });
-    const now = await currentTime();
+    assert.equal(await currentTime(), now);
     await page.reload();
     assert.equal(await isolated(), true);
     await click("Reprendre");
