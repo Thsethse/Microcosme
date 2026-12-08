@@ -1,5 +1,5 @@
 import { exact, requireValid } from "../mp05-dev/validation.mjs";
-import { cycle, power } from "./economy.mjs";
+import { cycle } from "./economy.mjs";
 import { openPrayers, isDifficulty, prayerDelay, prayerNeeds, prayerThreshold, satisfied } from "./prayers.mjs";
 import { createLedger, same } from "./ledger.mjs";
 
@@ -10,21 +10,22 @@ const gauge = (value) => Number.isFinite(value) && value >= 0 && value <= 100;
 const requireDivine = (valid, part) => requireValid(valid, "J02 · " + part);
 
 function initialize(state, domain) {
-  const ledger = createLedger(domain, state.startedAt);
+  const ledger = createLedger(domain, state.startedAt, domain.guidance?.projects);
   ledger.bind(state.resources);
   ledgers.set(state, ledger);
   state.divine = { projects: ledger.projects, recognitions: ledger.recognitions, prayers: [], audit: [] };
 }
 
-function open(state, emit, history) {
+function open(state, emit, history, domain) {
   const ledger = ledgers.get(state);
   const { divine } = state;
   const prayers = openPrayers(state, emit);
+  const domainAccount = (engine, entry) => domain.guidance.account(engine, entry, domain);
   const append = (entry) => divine.audit.push({ at: state.time, ...entry });
 
   return {
     controls: {
-      power: () => power(divine),
+      power: ledger.balance,
       projects: () => divine.projects,
       natural: (id) => ledger.natural[id],
       faith: (id) => Math.min(100, 80 + 2 * divine.recognitions.filter(({ actor }) => actor === id).length),
@@ -39,6 +40,10 @@ function open(state, emit, history) {
         append(entry);
         return true;
       },
+    },
+    account(entry) {
+      domainAccount(ledger, entry);
+      append(entry);
     },
     advance() {
       ledger.advance(state.time, history?.renewal);
@@ -116,7 +121,7 @@ function validate(state, domain, checks) {
     "état divin");
   requireDivine(Array.isArray(state.actors) && state.resources && typeof state.resources === "object",
     "habitants ou ressources");
-  const ledger = createLedger(domain, state.startedAt);
+  const ledger = createLedger(domain, state.startedAt, domain.guidance?.projects);
   const recent = new Map(state.events.map((event) => [event.id, event]));
   const recorded = new Set();
   let time = state.startedAt;
@@ -139,9 +144,16 @@ function validate(state, domain, checks) {
       time = entry.at;
       commandsStarted = false;
     }
+    if (entry.kind === "guidance") {
+      requireDivine(domain.guidance && domain.guidance.validateAccount(ledger, entry, domain, state, checks),
+        "registre J03");
+      domain.guidance.account(ledger, entry, domain);
+      continue;
+    }
     if (entry.kind === "command") {
       requireDivine(exact(entry, ["at", "kind", "key", "action", "amount"]) &&
-        typeof entry.key === "string" && (!state.extinction || entry.at < state.extinction.at) && ledger.command(entry),
+        typeof entry.key === "string" && (!state.extinction || entry.at < state.extinction.at) &&
+        (!domain.guidance || domain.guidance.validCommand(ledger, entry, domain)) && ledger.command(entry),
       "allocation ou maintien");
       commandsStarted = true;
       continue;
@@ -194,6 +206,7 @@ function validate(state, domain, checks) {
   requireDivine(holdings.length === ledger.portions.size && holdings.every(({ harvest, source }) =>
     ledger.portions.get(harvest)?.source === source), "portions en cours");
   validatePrayers(divine.prayers, state, checks, recent);
+  domain.guidance?.validate(state, domain, checks, ledger);
   state.divine.projects = ledger.projects;
   state.divine.recognitions = ledger.recognitions;
   ledgers.set(state, ledger);

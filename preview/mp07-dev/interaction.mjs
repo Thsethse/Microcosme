@@ -15,7 +15,7 @@ function manifestation(person) {
   return null;
 }
 
-export function createSocial({ state, people, peopleById, emit, finish, planMovement, history, passable }) {
+export function createSocial({ state, people, peopleById, emit, finish, planMovement, history, passable, guidance }) {
   const near = (a, b) => distance(a.pos, b.pos) <= 1 && visibleCells(a.pos, passable).has(b.pos);
   const running = state.social.episodes;
   const local = new Map(people.map(({ id }) => [id, Object.create(null)]));
@@ -49,6 +49,7 @@ export function createSocial({ state, people, peopleById, emit, finish, planMove
   }
 
   function candidates(person, time) {
+    if (guidance?.isSleeping(state, person)) return [];
     const active = person.intention;
     if (active?.task === "social") {
       const current = ownEpisode(person);
@@ -66,7 +67,12 @@ export function createSocial({ state, people, peopleById, emit, finish, planMove
         motive: "répondre à une sollicitation", episode: episode.id,
         benefit: episode.kind === "share" ? "food" : episode.content.need ?? null, ...answer }, "response"));
     }
-    for (const option of approaches(person, local.get(person.id), time)) {
+    const nearby = local.get(person.id);
+    const offers = approaches(person, nearby, time);
+    for (const option of guidance?.exchanges(state, person, nearby) ?? []) {
+      if (!offers.some(({ kind, peer }) => kind === "communication" && peer === option.peer)) offers.push(option);
+    }
+    for (const option of offers) {
       if (pairEpisode(person.id, option.peer)) continue;
       const former = person.social.encounters[option.peer]?.[option.kind];
       if (former && time - former.at < P01S.retry) continue;
@@ -131,7 +137,7 @@ export function createSocial({ state, people, peopleById, emit, finish, planMove
     const intention = person.intention;
     const { kind, peer, motive, destination, observed, resource, need } = intention.evidence.social;
     const other = personAt(peer);
-    if (!other || other.death || !near(person, other) || pairEpisode(person.id, peer)) {
+    if (!other || guidance?.isSleeping(state, other) || other.death || !near(person, other) || pairEpisode(person.id, peer)) {
       return finish(person, "failed", "Personne indisponible au lieu d’approche");
     }
     const content = { ...(destination !== undefined ? { destination } : {}),
@@ -211,7 +217,10 @@ export function createSocial({ state, people, peopleById, emit, finish, planMove
     if (elapsed < cost) return;
     if (!near(sender, receiver)) return close(episode, "interrupted", "Les participants se sont éloignés");
     let effect = null;
-    if (kind === "communication") effect = transmit(sender, receiver, episode.content, episode);
+    if (kind === "communication") {
+      effect = transmit(sender, receiver, episode.content, episode) ??
+        guidance?.exchange(state, sender, receiver, episode, emit) ?? null;
+    }
     if (kind === "solicitation") effect = transmit(receiver, sender, episode.answer, episode);
     if (kind === "share") {
       if (!sender.portion || receiver.portion) return close(episode, "failed", "La portion ne peut plus être remise");

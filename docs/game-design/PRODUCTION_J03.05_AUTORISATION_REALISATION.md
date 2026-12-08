@@ -1,0 +1,4 @@
+# J03.05 — Autorisation de réalisation
+Le porteur valide explicitement J03.04, contrat maître, recette, mission intégrée et paramètres expérimentaux ajustables sans équilibrage approfondi. Autorise réalisation Codex High, PR dédiée, rapport, tests et PPLE-02 ; aucune fusion avant recette physique et autorisation explicite.
+Références vérifiées directement : main 249d271c49c66ac723f12e18d13081fa50684f10 ; docs/j03 cc58c058ed92e3d9c7c4f277884d30b6af3bb412 ; contrat, recette et mission présents. Les 24 arbitrages, E01–E08 et réserves demeurent normatifs.
+Statut : autorisé, non lancé. Aucun outil de lancement Codex disponible dans cette conversation ; recherche de plugin sans action de lancement pertinente. Aucun développement, branche de réalisation, PR, test ni fusion effectué. Reprendre via Codex avec mission au SHA documentaire vérifié ; ne pas confondre autorisation et exécution.

@@ -35,7 +35,7 @@ export const level = (value) => Math.max(0, Math.min(100, value));
 export const quality = (value) => ["très faible", "faible", "modérée", "marquée", "très marquée"]
   [Math.min(4, Math.floor(value / 20))];
 
-function reproducible(seed) {
+export function reproducible(seed) {
   let state = 2166136261;
   for (const char of String(seed)) state = Math.imul(state ^ char.codePointAt(0), 16777619);
   return () => {
@@ -46,17 +46,20 @@ function reproducible(seed) {
   };
 }
 
-export function dispositions(seed, slot) {
+export function disposition(key) {
   const { mean, deviation } = P01S.normal;
-  return Object.fromEntries(Object.keys(traits).map((trait) => {
-    const random = reproducible(JSON.stringify(["P01-S", seed, slot, trait]));
-    let sample;
-    do {
-      const normal = Math.sqrt(-2 * Math.log(1 - random())) * Math.cos(2 * Math.PI * random());
-      sample = Math.round(mean + deviation * normal);
-    } while (sample < 0 || sample > 100);
-    return [trait, sample];
-  }));
+  const random = reproducible(JSON.stringify(key));
+  let sample;
+  do {
+    const normal = Math.sqrt(-2 * Math.log(1 - random())) * Math.cos(2 * Math.PI * random());
+    sample = Math.round(mean + deviation * normal);
+  } while (sample < 0 || sample > 100);
+  return sample;
+}
+
+export function dispositions(seed, slot) {
+  return Object.fromEntries(Object.keys(traits).map((trait) =>
+    [trait, disposition(["P01-S", seed, slot, trait])]));
 }
 
 export const validDispositions = (value) => value && typeof value === "object" &&

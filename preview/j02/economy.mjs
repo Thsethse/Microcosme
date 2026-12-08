@@ -7,27 +7,29 @@ export const branches = Object.freeze({
   effect: Object.freeze({ label: "Effet", work: 50, upkeep: 20, spring: 60, shrub: 30 }),
 });
 
+export const blankProject = () => ({ allocation: 0, progress: 0, pending: 0, active: false });
+
 export function projectsFor(sites) {
   return Object.fromEntries(sites.flatMap(({ id }) =>
-    Object.keys(branches).map((branch) => [id + "/" + branch, { allocation: 0, progress: 0, pending: 0, active: false }])));
+    Object.keys(branches).map((branch) => [id + "/" + branch, blankProject()])));
 }
 
-export function power({ projects, recognitions }) {
+export function power({ projects, recognitions, reservations }, definitions = branches) {
   const total = 100 + recognitions.length;
   let invested = 0;
-  let held = 0;
+  let held = reservations ? [...reservations.values()].reduce((sum, amount) => sum + amount, 0) : 0;
   for (const [id, project] of Object.entries(projects)) {
     invested += project.allocation;
-    if (project.active) held += branches[id.split("/")[1]].upkeep;
+    if (project.active) held += definitions[id.split("/")[1]].upkeep;
   }
   return { total, invested, held, available: total - invested - held };
 }
 
-export function credit(projects, from, to) {
+export function credit(projects, from, to, definitions = branches) {
   const boundary = to - to % cycle;
   for (const [id, project] of Object.entries(projects)) {
     if (boundary > from) {
-      const work = branches[id.split("/")[1]].work * cycle;
+      const work = definitions[id.split("/")[1]].work * cycle;
       project.progress = Math.min(work, project.progress + project.pending + project.allocation * (boundary - from));
       project.pending = 0;
       if (project.progress === work) project.allocation = 0;
@@ -36,14 +38,14 @@ export function credit(projects, from, to) {
   }
 }
 
-export function applyCommand(divine, key, action, amount) {
+export function applyCommand(divine, key, action, amount, definitions = branches) {
   if (!Object.hasOwn(divine.projects, key)) throw new Error("Évolution inconnue.");
   const project = divine.projects[key];
-  const { work, upkeep } = branches[key.split("/")[1]];
+  const { work, upkeep } = definitions[key.split("/")[1]];
   const acquired = project.progress === work * cycle;
   if (action === "allocate") {
     if (acquired || !Number.isSafeInteger(amount) || amount < 0 ||
-        amount > power(divine).available + project.allocation) throw new Error("Allocation impossible.");
+        amount > power(divine, definitions).available + project.allocation) throw new Error("Allocation impossible.");
     if (amount === project.allocation) return false;
     project.allocation = amount;
   } else {
@@ -52,19 +54,19 @@ export function applyCommand(divine, key, action, amount) {
     }
     const active = action === "activate";
     if (active === project.active) return false;
-    if (active && power(divine).available < upkeep) throw new Error("Puissance disponible insuffisante.");
+    if (active && power(divine, definitions).available < upkeep) throw new Error("Puissance disponible insuffisante.");
     project.active = active;
   }
   return true;
 }
 
-export function effectiveRule(source, natural, projects) {
+export function effectiveRule(source, natural, projects, regenMultiplier = 1) {
   const active = (branch) => projects[source.id + "/" + branch]?.active;
   const need = source.type === "spring" ? "water" : "food";
   return {
     ...natural,
     maxStock: active("capacity") ? branches.capacity[source.type] : natural.maxStock,
-    renewalAmount: active("renewal") ? branches.renewal[source.type] : natural.renewalAmount,
+    renewalAmount: active("renewal") ? branches.renewal[source.type] * regenMultiplier : natural.renewalAmount,
     effects: { [need]: active("effect") ? branches.effect[source.type] : natural.effects[need] },
   };
 }

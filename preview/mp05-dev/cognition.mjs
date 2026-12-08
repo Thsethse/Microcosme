@@ -83,7 +83,7 @@ export function learn(person, source, effect, result, emit, saturated = false) {
   update(person.memory.categories, source.type);
 }
 
-function frontier(person, time) {
+function frontier(person, time, exploratory) {
   const { pos, memory } = person;
   const queue = [pos];
   const steps = new Int16Array(size).fill(-1);
@@ -93,13 +93,15 @@ function frontier(person, time) {
   for (let cursor = 0; cursor < queue.length; cursor++) {
     const cell = queue[cursor];
     const distance = steps[cell];
-    if (distance > 8) break;
+    if (distance > (exploratory ? 24 : 8)) break;
     const exits = neighbors(cell);
     const unknown = exits.filter((n) => !memory.terrain[n]);
     const visits = memory.visited[cell];
-    if (cell !== pos && !memory.failures["case:" + cell]) {
+    if (cell !== pos && !memory.failures["case:" + cell] && (!exploratory || unknown.length || !visits)) {
       // Prefer nearby frontier cells, then places seldom visited by this actor.
-      const value = 5 * unknown.length - distance * .8 - (visits ? 4 : 0) -
+      const value = 5 * unknown.length - distance * (exploratory ? .35 : .8) -
+        (exploratory ? 1.8 * (Math.abs(cell % territory.W - exploratory.anchor % territory.W) +
+          Math.abs(Math.floor(cell / territory.W) - Math.floor(exploratory.anchor / territory.W))) : 0) - (visits ? (exploratory ? 12 : 4) : 0) -
         (visits ? Math.max(0, 3 - (time - visits.at) / 30) : 0);
       if (value > best) { best = value; options = []; }
       if (value === best) options.push({ cell, distance, unknown: unknown.length });
@@ -146,10 +148,10 @@ function resourceCandidate(person, { id, cell, task, type, firstAt, event, disco
   return candidate;
 }
 
-export function candidates(person, local, time, corrective = false, extension, traces, passage) {
+export function candidates(person, local, time, corrective = false, extension, traces, passage, guidance) {
   const { pos, body, memory, portion } = person;
   const ground = groundAt(pos, passage);
-  const critical = vitalCritical(body);
+  const critical = guidance?.critical(person) ?? vitalCritical(body);
   const list = [];
   for (const [id, source] of Object.entries(memory.places)) {
     if (source.task === "eat" && portion) continue;
@@ -171,12 +173,14 @@ export function candidates(person, local, time, corrective = false, extension, t
     }
     return item;
   });
+  guidance?.resources(person, local, usable, (item) => resourceCandidate(person, item, local, corrective, traces));
   const search = (critical.length ? critical : P01.needs)
     .filter((need) => !usable.some((item) => item.need === need))
     .sort((a, b) => body[a] - body[b])[0];
-  const explorationNeed = (search && body[search] < P01.thresholds[0]) ? search : "curiosity";
-  const urgency = explorationNeed === "curiosity" ? .43 : (100 - body[explorationNeed]) / 100;
-  for (const route of frontier(person, time)) {
+  const explorationNeed = guidance?.search(person, usable, search) ??
+    ((search && body[search] < P01.thresholds[0]) ? search : "curiosity");
+  const urgency = explorationNeed === "curiosity" ? .43 : guidance?.searchUrgency(person, explorationNeed) ?? (100 - body[explorationNeed]) / 100;
+  for (const route of frontier(person, time, guidance?.exploration(person, explorationNeed))) {
     const efficacy = route.unknown ? .75 : .5;
     const feasibility = 1;
     const ease = 1 / (1 + route.distance / 4);
@@ -188,20 +192,21 @@ export function candidates(person, local, time, corrective = false, extension, t
   const eligible = critical.length ? usable.filter((item) => critical.includes(item.need)) : usable;
   if (!critical.length && extension) eligible.push(...extension.candidates(person, time));
   extension?.adjust(person, eligible);
-  return eligible.length ? eligible : [{ task: "wait", need: search ?? critical[0] ?? "curiosity",
+  const permitted = guidance?.candidates(person, eligible, critical) ?? eligible;
+  return permitted.length ? permitted : [{ task: "wait", need: search ?? critical[0] ?? "curiosity",
     target: null, cell: pos, score: 0, evidence: { knowledge: "aucune option connue" } }];
 }
 
 const same = (left, right) => left?.task === right.task && left?.target === right.target &&
-  left.cell === right.cell && left.evidence?.social?.key === right.evidence?.social?.key;
+  left.cell === right.cell && left.evidence?.guide === right.evidence?.guide && Boolean(left.evidence?.sleep) === Boolean(right.evidence?.sleep) && left.evidence?.social?.key === right.evidence?.social?.key;
 
 export function choose(person, local, time, random, corrective = false, extension, observeChoice, passage,
-    keepCriticalRoutes = false) {
+    keepCriticalRoutes = false, guidance) {
   const traces = observeChoice && new WeakMap();
-  const list = candidates(person, local, time, corrective, extension, traces, passage);
+  const list = candidates(person, local, time, corrective, extension, traces, passage, guidance);
   const active = person.intention;
-  const critical = vitalCritical(person.body);
-  const goalValid = active && (!critical.length || critical.includes(active.need));
+  const critical = guidance?.critical(person) ?? vitalCritical(person.body);
+  const goalValid = active && (!critical.length || critical.includes(active.need)) && (guidance?.canContinue(person, active) ?? true);
   // An exploration leg remains a valid choice after its frontier has moved.
   if (goalValid && active.task === "explore" && active.cell !== person.pos &&
       !list.some((item) => same(active, item))) {

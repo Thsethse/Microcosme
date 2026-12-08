@@ -7,9 +7,9 @@ import { prayerThreshold } from "./prayers.mjs";
 
 const el = (id) => document.getElementById(id);
 const siteName = (site) => resourceName(site) + (site.id.startsWith("fruit-depose:") ? "" : " " + site.id.split("-")[1]);
-const duration = (minutes) => minutes >= 60 ? `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, "0")}` : `${minutes} min`;
+export const duration = (minutes) => minutes >= 60 ? `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, "0")}` : `${minutes} min`;
 const decimal = (n) => n.toLocaleString("fr-FR", { maximumFractionDigits: 2 });
-const describePower = ({ available, invested, held }) => `${available} disponibles · ${invested} investis · ${held} gelés`;
+export const describePower = ({ available, invested, held }) => `${available} disponibles · ${invested} investis · ${held} gelés`;
 let lastRecognition;
 
 export function reset() {
@@ -19,6 +19,8 @@ export function reset() {
 
 function recognitionText(world, proof) {
   const who = world.state.people.find(({ id }) => id === proof.actor);
+  if (proof.type === "recovery") return `${who.name} · +${decimal(proof.extra)} énergie grâce au repos amélioré · +1 puissance`;
+  if (proof.type === "discovery") return `${who.name} · propriété confirmée après une indication · +1 puissance`;
   const resource = world.state.resources[proof.source];
   const causes = proof.ration.causes.map((branch) => branches[branch].label.toLowerCase());
   const reasons = [];
@@ -53,7 +55,7 @@ export function inspection(cell, { territory }) {
   return site ? [button("Évolutions", "evolutions", "evolution-link", site.id)] : [];
 }
 
-function resourceStats(site, natural, now) {
+export function resourceStats(site, natural, now) {
   const current = site.rule;
   const need = site.type === "spring" ? "water" : "food";
   const free = site.stock - Object.keys(site.reservations).length;
@@ -70,13 +72,13 @@ function resourceStats(site, natural, now) {
   return stats;
 }
 
-function projectCard(divine, key, spec, type) {
+export function projectCard(divine, key, spec, type, description) {
   const { progress, pending, allocation, active } = divine.projects()[key];
   const acquired = progress === spec.work * cycle;
   const card = node("section", undefined, "evolution");
   const title = node("h3", spec.label);
-  const value = spec === branches.renewal ? `+${spec[type]} par renouvellement` :
-    spec === branches.effect ? `+${spec[type]} par portion` : `${spec[type]} portions`;
+  const value = description ?? (spec === branches.renewal ? `+${spec[type]} par renouvellement` :
+    spec === branches.effect ? `+${spec[type]} par portion` : `${spec[type]} portions`);
   card.append(title, node("p", `${value} · ${spec.work} travail · ${spec.upkeep} maintien`));
   if (acquired) {
     card.append(node("strong", active ? "Active" : "Acquise"), button(active ? "Désactiver" : "Activer",

@@ -11,6 +11,8 @@ const familiesByType = {
   experiment: ["cognitive"], learning: ["cognitive"], confirmation: ["cognitive"],
   recognition: ["sociale", "relationnelle"], "social-introduction": ["sociale", "cognitive"],
   "social-transmission": ["sociale", "cognitive"], "social-transfer": ["sociale"],
+  "property-discovered": ["cognitive"], "property-transmitted": ["sociale", "cognitive"],
+  "sleep-start": ["biologique"], "rest-created": ["environnementale"],
   "social-result": ["sociale"], "social-request": ["sociale"], "social-response": ["sociale"],
 };
 
@@ -20,7 +22,7 @@ export function participants(event, ids) {
 }
 
 export function families({ type, facts, acquisitions = [] }) {
-  if (type === "divine-recognition") return ["environnementale"];
+  if (type === "divine-recognition" || type === "guidance-recognition") return ["environnementale"];
   if (type === "harvest" && facts.stock === 0) return ["comportementale", "environnementale"];
   return [...new Set([...(familiesByType[type] ?? ["comportementale"]),
     ...(acquisitions.some(({ kind }) => ["trust", "affinity", "attachment"].includes(kind)) ? ["relationnelle"] : [])])];
@@ -71,7 +73,10 @@ export function references(event) {
   if (eventRef(choice?.request)) links.push({ kind: "sollicitation entendue", id: choice.request });
   if (eventRef(facts.social)) links.push({ kind: "résultat social", id: facts.social });
   if (eventRef(facts.effect?.event)) links.push({ kind: "effet attesté", id: facts.effect.event });
-  if (eventRef(facts.observed)) links.push({ kind: "observation à la source", id: facts.observed });
+  if (type === "social-transmission" && eventRef(facts.observed)) links.push({ kind: "observation à la source", id: facts.observed });
+  if (type === "property-transmitted" && eventRef(facts.origin)) links.push({ kind: "propriété observée", id: facts.origin });
+  if (type === "guidance-recognition" && eventRef(facts.cause)) links.push({ kind: "intervention causale", id: facts.cause });
+  if (type === "guidance-recognition" && eventRef(facts.followed)) links.push({ kind: "intention suivie", id: facts.followed });
   if (eventRef(facts.resolution)) links.push({ kind: "résolution du besoin", id: facts.resolution });
   if (eventRef(facts.harvest)) links.push({ kind: "portion prélevée", id: facts.harvest });
   if (eventRef(facts.portion)) links.push({ kind: "portion prélevée", id: facts.portion });
@@ -92,7 +97,8 @@ function classify(event) {
     (kind === "trust" && Math.abs(after - before) >= 5) ||
     (kind === "attachment" && before < 12 && after >= 12))) return "marquant";
   if (["discovery", "learning", "recognition", "social-transmission", "social-transfer",
-    "terrain-revision", "remove-field", "renewal", "recovery"].includes(type)) return "significatif";
+    "terrain-revision", "remove-field", "renewal", "recovery", "rest-created", "property-discovered",
+    "property-transmitted", "guidance-attempt", "guidance-recognition"].includes(type)) return "significatif";
   if (acquisitions.some(({ before, after, kind }) => before !== after && (kind === "effect" || kind === "category"))) return "significatif";
   if (type === "decision" && choice?.factors.some(({ event, kind }) =>
     event && kind !== "observation") &&

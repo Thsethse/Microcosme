@@ -131,7 +131,7 @@ export async function play({ edition, story, storageFactory, divine }) {
     if (open.some(Boolean) && panel.contains(document.activeElement)) return;
     const { title, content } = inspectionOf(inspected, session, selectedPerson());
     el("inspection-title").textContent = title;
-    panel.replaceChildren(...content, ...(divine?.inspection(inspected, session) ?? []));
+    panel.replaceChildren(...content, ...(divine?.inspection(inspected, session, selectedPerson()) ?? []));
     panel.querySelectorAll("details").forEach((item, index) => { item.open = Boolean(open[index]); });
   }
 
@@ -215,7 +215,7 @@ export async function play({ edition, story, storageFactory, divine }) {
     // Clear land is a dismissal target. An unswitched second tap can still
     // inspect its condition when no inhabitant or resource is selected.
     const tile = session.territory.data.tiles[cell];
-    if (!source && "gcf".includes(tile) && (selected || inspected !== null)) return select(null);
+    if (!source && !session.world.guidance?.objects().some((object) => object.cell === cell) && "gcf".includes(tile) && (selected || inspected !== null)) return select(null);
     inspected = cell;
     el("inspection-copy").replaceChildren();
     el("inspection").hidden = false;

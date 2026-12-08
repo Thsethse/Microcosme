@@ -32,7 +32,7 @@ const eventTypes = ["decision", "reservation", "outcome", "discovery", "revision
 export function validateAutonomy(state, base, corrective = false, extension, domain = territory) {
   const { passable, witness: field, mechanics } = domain;
   requireValid(exact(state, ["version", "profile", "time", "startedAt", "rngState", "stock", "resources",
-    "nextEvent", "events", "witnessEvent", "extinction", "actors", ...(extension ? ["social"] : []), ...(mechanics ? ["divine"] : [])]) &&
+    "nextEvent", "events", "witnessEvent", "extinction", "actors", ...(extension ? ["social"] : []), ...(mechanics ? ["divine"] : []), ...(domain.guidance ? ["guidance"] : [])]) &&
     state.version === 1 && state.profile === P01.id, "version ou profil");
   const started = ((base.day - 1) * 24 + base.hour) * 60;
   requireValid(state.startedAt === started && int(state.time, started) &&
@@ -46,7 +46,7 @@ export function validateAutonomy(state, base, corrective = false, extension, dom
   const eventId = (id) => int(id, 1, state.nextEvent - 1);
   const event = (value) => object(value) && eventId(value.id) && when(value.at) &&
     (eventTypes.includes(value.type) || corrective && experienceTypes.includes(value.type) ||
-      extension?.eventTypes.includes(value.type) || mechanics?.eventTypes.includes(value.type)) && (value.actor === null || ids.has(value.actor)) &&
+      extension?.eventTypes.includes(value.type) || mechanics?.eventTypes.includes(value.type) || domain.guidance?.eventTypes.includes(value.type)) && (value.actor === null || ids.has(value.actor)) &&
     (value.target === null || text(value.target)) && object(value.facts) &&
     (value.because === undefined || int(value.because, 1, value.id - 1));
 
@@ -237,6 +237,6 @@ export function validateAutonomy(state, base, corrective = false, extension, dom
   requireValid(extinct ? event(end) && agrees(end) && end.type === "extinction" && end.actor === null &&
     Array.isArray(end.facts.deaths) && end.facts.deaths.length === ids.size &&
     state.actors.every((actor, i) => actor.death.event === end.facts.deaths[i]) : end === null, "extinction");
-  extension?.validate(state, base, { ids, when, eventId, resource, passable });
+  extension?.validate(state, base, { ids, when, eventId, resource, passable, guidance: domain.guidance });
   return state;
 }
