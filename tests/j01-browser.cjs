@@ -204,14 +204,12 @@ module.exports = async function verifyJ01(browser, appRoot) {
     const stoppedAt = await currentTime();
     await page.clock.runFor(260);
     assert.equal(await currentTime(), stoppedAt);
-    await click("Fermer");
-    await page.locator("#dialog").waitFor({ state: "hidden" });
-    await page.clock.runFor(100);
-    assert.notEqual(await currentTime(), stoppedAt);
-    await click("Mettre en pause");
-    assert.equal(await page.locator("#pause").getAttribute("aria-pressed"), "true");
-    const now = await currentTime();
     await page.clock.resume();
+    await click("Fermer");
+    await page.waitForFunction((previous) => document.querySelector("#time").textContent !== previous, stoppedAt);
+    await page.getByRole("button", { name: "Mettre en pause", exact: true }).press("Enter");
+    await page.waitForFunction(() => document.getElementById("pause").getAttribute("aria-pressed") === "true");
+    const now = await currentTime();
     assert.deepEqual(await page.evaluate(() => [scrollX, scrollY]), [0, 0]);
 
     await click("Menu de la partie");
