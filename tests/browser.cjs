@@ -12,10 +12,11 @@ const path = require("node:path");
   const verifyMP05 = require("./mp05-browser.cjs");
   const verifyMP06 = require("./mp06-browser.cjs");
   const j01Package = "/preview/pple/j01-pr999-" + "1".repeat(40);
+  const j02Package = "/preview/pple/j02-pr998-" + "2".repeat(40);
   const server = http.createServer((req, res) => {
     const pathname = new URL(req.url, "http://localhost").pathname.replace(/^\/Microcosme/, "");
-    const packaged = pathname.startsWith(j01Package + "/");
-    const requestPath = packaged ? pathname.slice(j01Package.length) : pathname;
+    const packaged = [j01Package, j02Package].find((candidate) => pathname.startsWith(candidate + "/"));
+    const requestPath = packaged ? pathname.slice(packaged.length) : pathname;
     const name = requestPath.endsWith("/") ? requestPath.slice(1) + "index.html" : requestPath.slice(1);
     if (packaged && name === "pple-storage.js") {
       res.setHeader("Content-Type", "text/javascript");
@@ -42,7 +43,7 @@ const path = require("node:path");
       return;
     }
     res.setHeader("Content-Type", type);
-    if (packaged && name === "preview/j01/index.html") {
+    if (packaged && /^preview\/j0[12]\/index.html$/.test(name)) {
       const entry = fs.readFileSync(candidate, "utf8");
       return res.end(entry.replace("<!doctype html>", '<!doctype html>\n<script src="../../pple-storage.js"></script>'));
     }
@@ -231,6 +232,7 @@ const path = require("node:path");
         await verifyMP05(browser, "http://127.0.0.1:" + server.address().port);
         await verifyMP06(browser, "http://127.0.0.1:" + server.address().port);
         await require("./j01-browser.cjs")(browser, "http://127.0.0.1:" + server.address().port + "/Microcosme" + j01Package);
+        await require("./j02-browser.cjs")(browser, "http://127.0.0.1:" + server.address().port + "/Microcosme" + j02Package);
         await require("./mp07-browser.cjs")(browser, "http://127.0.0.1:" + server.address().port);
         await require("./mp08-browser.cjs")(browser, "http://127.0.0.1:" + server.address().port);
         console.log(

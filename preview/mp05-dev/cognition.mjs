@@ -195,7 +195,8 @@ export function candidates(person, local, time, corrective = false, extension, t
 const same = (left, right) => left?.task === right.task && left?.target === right.target &&
   left.cell === right.cell && left.evidence?.social?.key === right.evidence?.social?.key;
 
-export function choose(person, local, time, random, corrective = false, extension, observeChoice, passage) {
+export function choose(person, local, time, random, corrective = false, extension, observeChoice, passage,
+    keepCriticalRoutes = false) {
   const traces = observeChoice && new WeakMap();
   const list = candidates(person, local, time, corrective, extension, traces, passage);
   const active = person.intention;
@@ -216,6 +217,12 @@ export function choose(person, local, time, random, corrective = false, extensio
   const maximum = Math.max(...list.map(rank));
   const tied = list.filter((item) => Math.abs(rank(item) - maximum) < 1e-10);
   if (goalValid && tied.some((item) => same(active, item))) return null;
+  // Seeing a known alternative on the way can reverse the ranking at every
+  // junction. Keep a viable critical route for the same need until arrival,
+  // a factual loss of access, or a competing vital need changes the choice.
+  if (keepCriticalRoutes && goalValid && critical.includes(active.need) &&
+      active.action?.phase === "move" && ["eat", "drink"].includes(active.task) &&
+      list.some((item) => same(active, item)) && tied.every((item) => item.task === active.task)) return null;
   const picked = tied.length > 1 ? tied[Math.floor(random() * tied.length)] : tied[0];
   observeChoice?.(person, picked, traces.get(picked));
   return { ...picked, cause: critical.length ? "privation-critique" : picked.evidence.social ? picked.evidence.social.motive :

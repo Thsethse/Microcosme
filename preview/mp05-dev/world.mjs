@@ -13,7 +13,7 @@ const activeLimit = 120;
 
 export function initialAutonomy(base, fresh, domain = territory) {
   const time = ((base.day - 1) * 24 + base.hour) * 60;
-  return {
+  const state = {
     version: 1, profile: P01.id, time, startedAt: time, rngState: base.rngState,
     stock: { ...base.stock }, resources: initialResources(time, domain.sites, domain.passable),
     nextEvent: 1, events: [], witnessEvent: null, extinction: null,
@@ -35,6 +35,8 @@ export function initialAutonomy(base, fresh, domain = territory) {
         lastIntention: null, portion: null, death: null, nextDecision: time, critical: "" };
     }),
   };
+  domain.mechanics?.initialize(state, domain);
+  return state;
 }
 
 export function openAutonomy(base, state, onEvent, corrective = false, createExtension, history, domain = territory) {
@@ -59,6 +61,8 @@ export function openAutonomy(base, state, onEvent, corrective = false, createExt
   const sensed = new Map();
   let observations;
   const extension = createExtension?.({ state, people: ordered, peopleById, emit, finish, planMovement, history, passable });
+
+  const mechanics = domain.mechanics?.open(state, emit, history);
 
   function emit(data) {
     const entry = { id: state.nextEvent++, at: state.time, ...data };
@@ -107,6 +111,7 @@ export function openAutonomy(base, state, onEvent, corrective = false, createExt
       observeEffect(person, source, { energy: actual }, entry, emit, person.body.energy === 100, history?.acquired);
     }
     extension?.finished(person, intention, entry);
+    mechanics?.finished(person, entry);
     return entry;
   }
 
@@ -123,8 +128,9 @@ export function openAutonomy(base, state, onEvent, corrective = false, createExt
         properties: { ...source.rule, initialStock: 1, maxStock: 1, renewalMinutes: 0, renewalAmount: 0 } }, state.time, passable);
     }
     person.portion = null;
-    emit({ type: "portion-returned", actor: person.id, target: place,
+    const returned = emit({ type: "portion-returned", actor: person.id, target: place,
       because: death.id, facts: { harvest: held.harvest, original: source.id } });
+    mechanics?.returned(held, returned);
   }
 
   function die(person) {
@@ -212,7 +218,8 @@ export function openAutonomy(base, state, onEvent, corrective = false, createExt
     if (person.intention && !nextDecision && !immediate) return;
     forgetExpiredFailures(person.memory, state.time);
     person.nextDecision = state.time + P01.decisionMinutes;
-    const picked = choose(person, local, state.time, () => rng(state), corrective, extension, history?.choice, passable);
+    const picked = choose(person, local, state.time, () => rng(state), corrective, extension, history?.choice, passable,
+      domain.mechanics?.keepCriticalRoutes);
     if (!picked) return;
     const previous = person.intention;
     const interrupted = previous ? finish(person, "interrupted",
@@ -234,6 +241,7 @@ export function openAutonomy(base, state, onEvent, corrective = false, createExt
     const harvested = emit({ type: "harvest", actor: person.id, target: source.id,
       because: action.reservation, facts: { amount: 1, cell: person.pos, stock: source.stock } });
     person.portion = { source: source.id, harvest: harvested.id, at: state.time };
+    mechanics?.harvested(harvested);
     delete person.memory.failures[source.id];
     person.intention.action = { phase: "consume", elapsed: 0 };
   }
@@ -251,12 +259,14 @@ export function openAutonomy(base, state, onEvent, corrective = false, createExt
       }
       source.stock--;
     }
-    const harvested = person.portion?.harvest;
+    const harvested = eating ? person.portion.harvest : undefined;
     if (eating) person.portion = null;
-    const effect = satisfy(person.body, source.rule.effects);
+    const need = taskNeeds[intention.task];
+    const before = person.body[need];
+    const effect = satisfy(person.body, mechanics?.effects(source, harvested) ?? source.rule.effects);
     const outcome = finish(person, "completed", eating ? "Fruit consommé" : "Eau bue",
       { ...(eating ? { harvest: harvested } : {}), effect });
-    const need = taskNeeds[intention.task];
+    mechanics?.consumed(outcome, before, need);
     observeEffect(person, source, effect, outcome, emit, person.body[need] === 100, history?.acquired);
   }
 
@@ -303,7 +313,8 @@ export function openAutonomy(base, state, onEvent, corrective = false, createExt
 
   function step() {
     state.time++;
-    renew(state.resources, state.time, history?.renewal);
+    if (mechanics) mechanics.advance();
+    else renew(state.resources, state.time, history?.renewal);
     const living = ordered.filter((person) => !person.death);
     const previous = new Map();
     const abilities = new Map();
@@ -329,6 +340,7 @@ export function openAutonomy(base, state, onEvent, corrective = false, createExt
       const person = ordered[(i + offset) % ordered.length];
       if (!person.death) act(person, abilities.get(person), previous.get(person));
     }
+    mechanics?.settle();
   }
 
   function removeField() {
@@ -343,7 +355,7 @@ export function openAutonomy(base, state, onEvent, corrective = false, createExt
   }
 
   return {
-    state: result, autonomy: state, step, removeField,
+    state: result, autonomy: state, step, removeField, ...(mechanics ? { divine: mechanics.controls } : {}),
     visibleCells(from) { return visibleCells(from, passable); },
     observe(id) {
       observations ??= new Map();
