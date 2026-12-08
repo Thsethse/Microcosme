@@ -12,6 +12,7 @@ export async function play({ edition, story, storageFactory, divine }) {
   const art = el("landing-art");
   const dialog = el("dialog");
   const dialogBody = el("dialog-body");
+  const inspectionActions = el("inspection-actions");
   const drawings = createDrawingCache();
   const dateFormat = new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium", timeStyle: "short" });
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -129,10 +130,21 @@ export async function play({ edition, story, storageFactory, divine }) {
     const panel = el("inspection-copy");
     const open = Array.from(panel.querySelectorAll("details"), (item) => item.open);
     if (open.some(Boolean) && panel.contains(document.activeElement)) return;
-    const { title, content } = inspectionOf(inspected, session, selectedPerson());
+    const person = selectedPerson();
+    const { title, content } = inspectionOf(inspected, session, person);
+    const extra = divine?.inspection(inspected, session, person) ?? [];
     el("inspection-title").textContent = title;
-    panel.replaceChildren(...content, ...(divine?.inspection(inspected, session) ?? []));
+    panel.replaceChildren(...content, ...(inspectionActions ? [] : extra));
     panel.querySelectorAll("details").forEach((item, index) => { item.open = Boolean(open[index]); });
+    if (inspectionActions) {
+      // Keep inspection buttons attached while the simulation refreshes the readout.
+      for (const [index, item] of extra.entries()) {
+        const previous = inspectionActions.children[index];
+        if (!previous) inspectionActions.append(item);
+        else if (!previous.isEqualNode(item)) previous.replaceWith(item);
+      }
+      while (inspectionActions.children.length > extra.length) inspectionActions.lastElementChild.remove();
+    }
   }
 
   const actionMarks = { drink: "≈", eat: "●", rest: "◒", social: "↔" };
@@ -215,7 +227,7 @@ export async function play({ edition, story, storageFactory, divine }) {
     // Clear land is a dismissal target. An unswitched second tap can still
     // inspect its condition when no inhabitant or resource is selected.
     const tile = session.territory.data.tiles[cell];
-    if (!source && "gcf".includes(tile) && (selected || inspected !== null)) return select(null);
+    if (!source && !session.world.guidance?.objects().some((object) => object.cell === cell) && "gcf".includes(tile) && (selected || inspected !== null)) return select(null);
     inspected = cell;
     el("inspection-copy").replaceChildren();
     el("inspection").hidden = false;

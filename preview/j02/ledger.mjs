@@ -1,23 +1,29 @@
 import { clamp } from "../mp05-dev/biology.mjs";
 import { initialResources, makeResource, renew } from "../mp05-dev/ecology.mjs";
 import { P01 } from "../mp05-dev/profile.mjs";
-import { applyCommand, credit, effectiveRule, projectsFor } from "./economy.mjs";
+import { applyCommand, branches, credit, cycle, effectiveRule, power, projectsFor, renewalKey } from "./economy.mjs";
 
 export const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
 
-export function createLedger(domain, startedAt) {
+export function createLedger(domain, startedAt, additionalBranches) {
   let sources = initialResources(startedAt, domain.sites, domain.passable);
   const natural = Object.fromEntries(Object.values(sources).map(({ id, rule }) => [id, rule]));
   const projects = projectsFor(domain.sites);
   const recognitions = [];
   const portions = new Map();
+  const reservations = new Map();
+  const { production } = domain;
+  const definitions = production ? { ...branches, ...additionalBranches, renewal: production.project } :
+    additionalBranches ? { ...branches, ...additionalBranches } : branches;
+  const accounting = { projects, recognitions, reservations };
+  const balance = () => power(accounting, definitions);
   const stocks = new Map(Object.values(sources).map(({ id, stock }) => [id,
     Array.from({ length: stock }, () => ({ at: startedAt, source: id, causes: [] }))]));
   let time = startedAt;
   let lastConsumption = 0;
 
   function advance(at, observe) {
-    credit(projects, time - startedAt, at - startedAt);
+    credit(projects, time - startedAt, at - startedAt, definitions);
     time = at;
     renew(sources, time, observe, (source, cycles) => {
       const base = natural[source.id];
@@ -38,9 +44,14 @@ export function createLedger(domain, startedAt) {
   }
 
   function command({ key, action, amount }) {
-    if (!applyCommand({ projects, recognitions }, key, action, amount)) return false;
-    const source = sources[key.split("/")[0]];
-    source.rule = effectiveRule(source, natural[source.id], projects);
+    const [id, branch, number] = key.split("/");
+    const level = Number(number);
+    const canStart = production && action === "allocate" && branch === "renewal" && Object.hasOwn(natural, id) &&
+      Number.isSafeInteger(level) && level > 1 && key === renewalKey(id, level) &&
+      projects[renewalKey(id, level - 1)]?.progress === production.project.work * cycle;
+    if (!applyCommand(accounting, key, action, amount, definitions, canStart)) return false;
+    const source = sources[id];
+    if (source) source.rule = effectiveRule(source, natural[id], projects, production);
     return true;
   }
 
@@ -112,6 +123,6 @@ export function createLedger(domain, startedAt) {
   return {
     get sources() { return sources; },
     bind(actual) { sources = actual; },
-    natural, projects, recognitions, portions, advance, command, harvest, effects, returned, consume,
+    natural, projects, recognitions, portions, advance, command, harvest, effects, returned, consume, reservations, balance,
   };
 }

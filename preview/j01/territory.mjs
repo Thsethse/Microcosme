@@ -36,29 +36,42 @@ const j01 = Object.freeze({ version: 1, name: "J01", count: 8, distribution: fal
 const j02 = Object.freeze({ version: 2, name: "J02", count: 4, distribution: true,
   shrub: Object.freeze({ initialStock: 12, maxStock: 12, renewalAmount: 2 }) });
 
+const guidanceProfile = (parameters) => ({ ...j02, version: 3, name: "J03", guidance: parameters });
+
+export const openGuidedTerritory = (data, mechanics, guidance, parameters) =>
+  open(data, guidanceProfile(parameters), mechanics, guidance);
+export const generateGuidedTerritory = (seed, mechanics, guidance, parameters, makeCandidate = candidate) =>
+  generate(seed, makeCandidate, guidanceProfile(parameters), mechanics, guidance);
+
 export const openTerritory = (data) => open(data, j01);
 export const openDivineTerritory = (data, mechanics) => open(data, j02, mechanics);
 
-function open(data, profile, mechanics) {
+function open(data, profile, mechanics, guidance) {
   if (!data || Object.keys(data).length !== 5 || data.version !== profile.version || !validSeed(data.seed) ||
       !inside(data.sanctuary) || typeof data.tiles !== "string" || data.tiles.length !== size ||
       ![...data.tiles].every((tile) => tileKinds.includes(tile)) || data.tiles[data.sanctuary] !== "o" ||
       data.tiles.indexOf("o") !== data.tiles.lastIndexOf("o") || !Array.isArray(data.locations) ||
-      data.locations.length !== profile.count || !data.locations.every(inside) ||
-      new Set([data.sanctuary, ...data.locations]).size !== profile.count + 1) {
+      data.locations.length !== profile.count + (guidance ? 2 : 0) || !data.locations.every(inside) ||
+      new Set([data.sanctuary, ...data.locations]).size !== data.locations.length + 1) {
     throw new InvalidTerritory(`Territoire ${profile.name} invalide.`);
   }
   const { sanctuary, tiles } = data;
   const passable = (cell) => inside(cell) && traversable.includes(tiles[cell]);
-  const sites = data.locations.map((cell, index) => {
+  const sites = data.locations.slice(0, profile.count).map((cell, index) => {
     const spring = index < 2;
     return Object.freeze({ cell, id: spring ? "source-" + (index + 1) : "arbuste-" + (index - 1),
-      type: spring ? "spring" : "shrub", properties: spring ? basin : profile.shrub });
+      type: spring ? "spring" : "shrub", properties: guidance ? Object.freeze({ ...(spring ? basin : profile.shrub),
+        renewalMinutes: profile.guidance.production.minutes, renewalAmount: profile.guidance.production.natural }) :
+        spring ? basin : profile.shrub });
   });
+  const trees = guidance && Object.freeze(data.locations.slice(profile.count).map((cell, index) =>
+    Object.freeze({ id: "arbre-" + (index + 1), type: "tree", cell })));
   const place = Object.freeze({ id: "sanctuaire", name: "Sanctuaire", cells: Object.freeze([sanctuary]) });
   const domain = Object.freeze({
     id: profile.name.toLowerCase() + "-foret-des-sources", data: Object.freeze({ ...data, locations: Object.freeze([...data.locations]) }),
     W, H, size, position, next, passable, ...(mechanics ? { mechanics } : {}), places: Object.freeze([place]),
+    ...(guidance ? { guidance, trees, production: profile.guidance.production,
+      openingRadius: profile.guidance.openingRadius } : {}),
     resources: Object.freeze([]), stockInitial: () => ({}), sites: Object.freeze(sites),
     kind: (_, cell) => !passable(cell) ? "blocked" : cell === sanctuary ? "home" : "grass",
   });
@@ -87,12 +100,20 @@ export function viability(domain) {
   if (starters.length !== founderCount || !sites.every(({ cell }) => passable(cell))) return false;
   const connected = distances(sanctuary, passable);
   if ([...tiles].some((tile, cell) => traversable.includes(tile) && connected[cell] < 0)) return false;
+  if (domain.trees && !domain.trees.every(({ cell }) => tiles[cell] === "t" &&
+      neighbors(cell).some((near) => connected[near] >= 0 && visibleCells(near, passable).has(cell)))) return false;
   const resources = Object.values(initialResources(0, sites, passable));
   return ["water", "food"].every((need, index) => {
     const supplies = resources.filter(({ rule }) => rule.effects[need]);
     const maxLoss = maxRate(need, index);
+    // R02 checks access to the initial reserve here. Daily output no longer covers
+    // the former steady-state threshold. Survival is measured in the trajectories.
+    if (domain.guidance) {
+      return supplies.some(({ cell, rule, stock }) => connected[cell] <= domain.openingRadius && stock >= founderCount &&
+        starters.every((start) => (distances(start, passable)[cell] * cellWalkingMinutes / P01.capacity.at(-1) +
+          (rule.gather ?? 0) + rule.duration) * maxLoss <= P01.initial[need] - P01.thresholds[0]));
+    }
     const cycle = Math.max(...supplies.map(({ rule }) => rule.renewalMinutes));
-    // Keep an accessible opening reserve and check production over a complete refill cycle.
     const opening = supplies.filter(({ cell }) => starters.some((start) => visibleCells(start, passable).has(cell)));
     const portions = Math.ceil(cycle * maxLoss / supplies[0].rule.effects[need]);
     const initial = opening.reduce((total, { stock }) => total + stock, 0);
@@ -138,6 +159,15 @@ function candidate(seed, roll, profile) {
     if (traversable.includes(tile) && reach[cell] < 0) tiles[cell] = "r";
   });
 
+  if (profile.guidance) {
+    const land = [...reach.keys()].filter((cell) => reach[cell] > 0);
+    const trees = [...reach.keys()].filter((cell) => tiles[cell] === "t" &&
+      neighbors(cell).some((neighbor) => reach[neighbor] >= 0));
+    const pick = (cells) => cells.splice(Math.floor(roll() * cells.length), 1)[0];
+    const locations = [...Array.from({ length: profile.count }, () => pick(land)), pick(trees), pick(trees)];
+    return { version: profile.version, seed, sanctuary, tiles: tiles.join(""), locations };
+  }
+
   // Alternate a spring and a bush across each clear approach. More distant
   // bushes give exploration an opportunity to reveal further food.
   const close = profile.distribution ?
@@ -157,13 +187,13 @@ export const generateTerritory = (seed = randomSeed(), makeCandidate = candidate
 export const generateDivineTerritory = (seed = randomSeed(), mechanics, makeCandidate = candidate) =>
   generate(seed, makeCandidate, j02, mechanics);
 
-function generate(seed, makeCandidate, profile, mechanics) {
+function generate(seed, makeCandidate, profile, mechanics, guidance) {
   if (!validSeed(seed)) throw new Error("Graine de territoire invalide.");
   const roll = random(seed);
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
     const data = makeCandidate(seed, roll, profile);
     try {
-      return open(data, profile, mechanics);
+      return open(data, profile, mechanics, guidance);
     } catch (error) {
       if (!(error instanceof InvalidTerritory)) throw error;
     }

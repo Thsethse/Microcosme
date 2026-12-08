@@ -69,6 +69,9 @@ export function currentAction(person, world) {
     const { detail } = criticalNotice(person);
     return { action: "Décédé", motive: detail, causal: [], signal: { type: "critical" } };
   }
+  const sleep = world.autonomy.guidance?.people[person.id].sleep;
+  if (sleep) return { action: "Dort", motive: sleep.place ? "Sommeil sur un lieu de repos" : "Repos de secours",
+    family: "rest", causal: [] };
   const biological = explain(person, world, events);
   const info = explainSocial(person, world, biological);
   if (!person.intention && info.family !== "social") {
@@ -139,8 +142,7 @@ export function personProfile(person, session, drawings) {
   return [overview, gauges(summary),
     ...(info.causal.length ? [detail("Détails de la décision", pairs(info.causal))] : []),
     detail("Aptitudes", aptitudes(summary.ability, summary.reach)),
-    detail("Savoirs", knowledgeOf(person, world)),
-    detail("Savoir-faire", practiceOf(person)),
+    ...(!world.guidance ? [detail("Savoirs", knowledgeOf(person, world)), detail("Savoir-faire", practiceOf(person))] : []),
     detail("Traits", traitList(person.social.traits)),
     detail("Relations", relationsOf(person)),
     detail("Histoire personnelle", list(events.map((event) =>

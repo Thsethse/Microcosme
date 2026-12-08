@@ -48,6 +48,16 @@ function attach(session, history) {
     if (amount) history.settle(world);
     return amount;
   };
+  if (world.guidance) {
+    for (const [controls, key] of [[world.divine, "command"], [world.guidance, "create"], [world.guidance, "cancel"]]) {
+      const action = controls[key];
+      controls[key] = (...args) => {
+        const result = action(...args);
+        if (result) history.settle(world);
+        return result;
+      };
+    }
+  }
   return { ...session, history };
 }
 

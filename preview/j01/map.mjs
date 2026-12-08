@@ -314,6 +314,33 @@ export function createMap({ canvas, layer, drawings, onPick, onSelect }) {
     const evolved = projects && new Set(Object.keys(projects).filter((key) => projects[key].active)
       .map((key) => key.split("/")[0]));
     for (const source of Object.values(world.state.resources)) resourceMark(ctx, source, evolved?.has(source.id));
+    if (world.guidance) {
+      for (const object of world.guidance.objects()) {
+        if (!["tree", "rest"].includes(object.type) || object.active === false) continue;
+        const x = object.cell % W + .5;
+        const y = Math.floor(object.cell / W) + .5;
+        ctx.beginPath();
+        ctx.ellipse(x, y, .43, .30, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = object.type === "tree" ? "#b6df94" : "#b9d1fc";
+        ctx.lineWidth = Math.max(.07, 1.5 / scale);
+        ctx.stroke();
+        if (object.type === "rest") {
+          ctx.fillStyle = "#b9d1fc99";
+          ctx.fill();
+        }
+      }
+      for (const beacon of world.guidance.beacons()) {
+        if (!evolved.has(beacon.key)) continue;
+        const site = world.guidance.objects().find((object) => object.id === beacon.target);
+        const x = site.cell % W + .5;
+        const y = Math.floor(site.cell / W) + .5;
+        ctx.fillStyle = "#f4d28d";
+        ctx.fillRect(x - .08, y - .67, .16, .43);
+        ctx.beginPath();
+        ctx.arc(x, y - .67, .18, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
     ctx.fillStyle = "#111d245c";
     ctx.fill(fog);
     const light = forestLighting(world.state.hour * 60 + world.state.minute);

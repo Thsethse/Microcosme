@@ -1,0 +1,27 @@
+.guidance-options {
+  display: grid;
+  gap: .75rem;
+  margin-block: 1rem;
+}
+.guidance-options label {
+  display: grid;
+  gap: .3rem;
+}
+.guidance-options select {
+  max-width: 100%;
+  min-height: 44px;
+  color: inherit;
+  background: #24352e;
+  padding-inline: .5rem;
+}
+.guidance-options button, .object-actions button {
+  min-height: 44px;
+}
+.object-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+@media (max-width: 540px) {
+  .divine-bar { flex-wrap: wrap; }
+}

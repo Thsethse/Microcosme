@@ -37,7 +37,7 @@ export function holder(state, actor, portion) {
   return changed.owner === actor.id && changed.source === portion.source && changed.at === portion.at;
 }
 
-export function validate(state, base, { ids, when, eventId, resource, passable = legacyPassable }) {
+export function validate(state, base, { ids, when, eventId, resource, passable = legacyPassable, guidance }) {
   const { social } = state;
   requireSocial(exact(social, ["profile", "episodes", "custody"]) && social.profile === P01S.id &&
     object(social.episodes) && object(social.custody), "profil et format de la vie sociale");
@@ -62,6 +62,7 @@ export function validate(state, base, { ids, when, eventId, resource, passable =
   function validEffect(effect) {
     if (effect === null) return true;
     if (!object(effect)) return false;
+    if (guidance && effect.type === "propriété") return exact(effect, ["type", "event"]) && eventMatches(effect.event, "property-transmitted");
     if (effect.type === "compagnie") return exact(effect, ["type", "minutes"]) && integer(effect.minutes, durationMin);
     if (effect.type === "trajet") return exact(effect, ["type", "steps"]) && integer(effect.steps, 1);
     if (!ids.has(effect.beneficiary) || !needs.includes(effect.need) || !resource(effect.resource)) return false;

@@ -125,6 +125,13 @@ export function titleOf(event, world) {
       `${name} cueille un fruit · ${place()}`;
     case "prayer": return `${name} prie · ${needWords(facts.need)}`;
     case "prayer-closed": return `${name} · prière clôturée · ${needWords(facts.need)}`;
+    case "rest-created": return `${name} crée un lieu de repos en dormant`;
+    case "sleep-start": return `${name} s’endort`;
+    case "sleep-end": return `${name} se réveille · ${facts.reason}`;
+    case "property-discovered": return `${name} confirme une propriété · ${place()}`;
+    case "property-transmitted": return `${name} reçoit une information d’un habitant · ${place()}`;
+    case "guidance-attempt": return `${name} · ${facts.accepted ? "Indication reçue" : "Manifestation non interprétée"}`;
+    case "guidance-recognition": return `${name} reconnaît un bénéfice · +1 puissance`;
     case "divine-recognition": return `${name} reconnaît une intervention · ${place()} · +1 puissance`;
     case "recognition": return `${name} repère ${peer()} pour la première fois`;
     case "social-introduction": return `${name} se présente à ${peer()}`;

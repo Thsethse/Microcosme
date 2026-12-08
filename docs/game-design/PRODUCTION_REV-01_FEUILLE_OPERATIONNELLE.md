@@ -1,0 +1,11 @@
+# Feuille opérationnelle J01–J06 — adoptée
+Autorisation explicite du porteur à la clôture REV-01. Remplace l'ordre immédiat de production, non les documents historiques GD04/GD05 ni la vision cible. Base technique MP08 : ba82e9b582c30e1d278561ebe28494f8038428b9. Une application cumulative, adaptation progressive, remplacement ciblé seulement sur incompatibilité démontrée.
+| Jalon | Livraison et expérience | Recette de sortie |
+|---|---|---|
+| J01 Un monde habitable | Territoire vectoriel généré, six fondateurs consultables et régénérables, ressources, autonomie, interface, slots manuels, confirmation écrasement, export/import | Créer, observer, sauvegarder, fermer, rouvrir, charger et vérifier état ; viabilité et compréhension |
+| J02 Devenir un dieu | Foi, prières, reconnaissance, pool disponible/investi/gelé, évolutions eau/nourriture | Investir, constater effet et gain conditionnel, réallouer, reprendre sauvegarde |
+| J03 Guider les habitants | Inventaire fonctionnel commencé dès J01, aptitudes, réceptivité, balises, rêves, signes, transmission | Orienter sans contrôler, comprendre acceptation/refus, sauvegarder/reprendre |
+| J04 Affronter le monde | Deux fragments, récupération autonome, déblocage, contreparties, épreuve | Atteindre fragments, comprendre pression et fin d'épreuve, reprise en cours |
+| J05 Une partie complète | Incarnation, extinction, abandon, bilan, nouvelle partie | Partie gagnable et perdable, état terminal persistant, recette complète |
+| J06 Un jeu auquel on veut rejouer | Équilibrage, rythme, ergonomie, corrections | Recettes physiques et grille expérientielle, envie de rejouer |
+J05 objectif prioritaire ; J06 sans enrichissement indéfini. Les critères ci-dessus déclinent les décisions, pas des seuils chiffrés nouveaux. Chaque jalon : contrat maître ciblé, mission intégrée, branche dédiée, PR, CI, publication automatique PPLE-02, recette Safari iPad, validation porteur, fusion autorisée séparément, clôture documentaire. Relecture après chaque écriture. Bloquants corrigés, réserves acceptées explicitement, enrichissements différés. Codex Medium correction, High intégration, Extra High architecture complexe si nécessaire, Low/Medium valeurs ; J01 High prévisionnel. Aucun lancement autorisé ici. MP09 réorienté, non réalisé, contenu redistribué J02–J04 et exigences transversales J01–J06.
