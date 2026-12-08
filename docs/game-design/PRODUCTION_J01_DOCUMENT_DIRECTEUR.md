@@ -78,3 +78,11 @@ Livrables adoptés, chacun relu à son commit avec égalité exacte :
 - PRODUCTION_J01_RECETTE.md : 84813b50c9532efa8e004a3aca646231c29467f8
 - PRODUCTION_J01_MISSION_CODEX.md : a48f23e4baba81da60b4e4fb504c7783b1f8cfb7
 Cadrage clos, production non lancée. 14 arbitrages conservés ; aucune réserve levée. High adopté. Attente transmission humaine à Codex. Aucun audit exhaustif, développement, lancement Codex ni fusion.
+
+## Retour physique J01 — synthèse avant clôture
+Retours originaux du porteur :
+> Ok. Il ya une régression au niveau du zoom. Plus je zoom sur un habitant plus il devient petit. C’est le principal bug. Ensuite, je remarque qu’on a pas gardé la phase création de personnage, on est directement en génération par lot de 6 ou individuel. Cela ne me gêne pas pour les test, mais pouvoir créer ses personnages restera une part du plaisir de jeu. Ensuite le reste est à affiné plus tard, artistiquement, et les fiches de perso. On avance petit à petit
+> Ok c’est réglé on continue
+> C’est bon pour la sauvegarde. Pour les prochain test je veux limiter les sources d’eau à 2, qui sont réparties dans la map et idem pour les buissons. On continue
+
+Zoom corrigé selon porteur ; sauvegarde/reprise confirmées selon porteur, détails export/import et autres critères physiques non documentés, ne pas inventer de résultats. Création personnalisée à réintégrer ultérieurement (jalon précis non adopté), affinage artistique et fiches différés. Demande J02 : deux sources et deux buissons répartis sur carte pour prochains tests ; profil de test proposé, sans modification rétroactive J01. Deux buissons à règles inchangées : renouvellement 40 points/6h face à demande maximale théorique 108 ; viabilité et délai d'intervention à vérifier avant adoption technique. Dernier SHA vérifié 2bcb348c2e13e89b7e315ac1b6f6ac5642d28b60, CI #400 réussie, PR #111 ouverte et fusionnable lors du contrôle précédent. Publication dernier SHA à vérifier indépendamment. Toutes réserves historiques conservées, aucune recette exhaustive déclarée. Clôture et fusion en attente d'autorisation explicite.
