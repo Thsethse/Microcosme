@@ -6,7 +6,6 @@ import { experience, learnPreference, recognize } from "./experience.mjs";
 import { P01S } from "./profile.mjs";
 
 const { duration, motivation } = P01S;
-const near = (a, b) => distance(a.pos, b.pos) <= 1 && visibleCells(a.pos).has(b.pos);
 const pairing = (a, b) => [a, b].sort().join("/");
 const needFor = (type) => type === "spring" ? "water" : "food";
 
@@ -16,7 +15,8 @@ function manifestation(person) {
   return null;
 }
 
-export function createSocial({ state, people, peopleById, emit, finish, planMovement, history }) {
+export function createSocial({ state, people, peopleById, emit, finish, planMovement, history, passable }) {
+  const near = (a, b) => distance(a.pos, b.pos) <= 1 && visibleCells(a.pos, passable).has(b.pos);
   const running = state.social.episodes;
   const local = new Map(people.map(({ id }) => [id, Object.create(null)]));
   const personAt = (id) => peopleById.get(id);

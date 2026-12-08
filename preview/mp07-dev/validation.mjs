@@ -1,4 +1,4 @@
-import { passable } from "../mp03-dev/territory.mjs";
+import { passable as legacyPassable } from "../mp03-dev/territory.mjs";
 import { exact } from "../mp05-dev/validation.mjs";
 import { families, P01S, traits, validDispositions } from "./profile.mjs";
 
@@ -21,7 +21,7 @@ export function requireSocial(ok, message) {
   if (!ok) throw new Error("Sauvegarde MP07 invalide · " + message);
 }
 
-export function intention(value, actor, eventId) {
+export function intention(value, actor, eventId, passable = legacyPassable) {
   const data = value.evidence?.social;
   return object(data) && family(data.kind) && text(data.key) && text(data.motive) &&
     data.peer === value.target && passable(data.cell) &&
@@ -37,7 +37,7 @@ export function holder(state, actor, portion) {
   return changed.owner === actor.id && changed.source === portion.source && changed.at === portion.at;
 }
 
-export function validate(state, base, { ids, when, eventId, resource }) {
+export function validate(state, base, { ids, when, eventId, resource, passable = legacyPassable }) {
   const { social } = state;
   requireSocial(exact(social, ["profile", "episodes", "custody"]) && social.profile === P01S.id &&
     object(social.episodes) && object(social.custody), "profil et format de la vie sociale");

@@ -1,9 +1,12 @@
-import { kind, size, witness } from "../mp03-dev/territory.mjs";
+import * as territory from "../mp03-dev/territory.mjs";
+
 import { available, distance, groundAt, neighbors, visibleCells } from "./ecology.mjs";
 import { capacity, degree, vitalCritical } from "./biology.mjs";
 import { P01 } from "./profile.mjs";
 
 import { walkingDistance } from "./mobility.mjs";
+
+const { size } = territory;
 
 export const labels = Object.freeze({ drink: "Boire", eat: "Manger", rest: "Se reposer",
   explore: "Explorer", wait: "Attendre", gather: "Cueillir", travel: "Se déplacer", dead: "Décédé" });
@@ -14,16 +17,17 @@ export const needLabels = Object.freeze({ water: "Hydratation", food: "Alimentat
 export const emptyMemory = () => ({ terrain: {}, visited: {}, places: {}, effects: {}, categories: {},
   failures: {}, routes: {}, people: {} });
 
-export function perceive(person, world, emit, observePeople) {
+export function perceive(person, world, emit, observePeople, domain = territory) {
+  const { passable, kind, witness } = domain;
   const { pos, memory, id } = person;
-  const visible = visibleCells(pos);
-  const local = new Set([groundAt(pos).id]);
+  const visible = visibleCells(pos, passable);
+  const local = new Set([groundAt(pos, passable).id]);
   for (const cell of visible) {
     const feature = kind(world, cell);
     const before = memory.terrain[cell];
     if (before?.feature === feature) continue;
     const seen = { kind: feature === "blocked" ? "blocked" : "land", at: world.time, feature };
-    if (before?.feature && cell === witness.cell && feature !== before.feature) {
+    if (before?.feature && cell === witness?.cell && feature !== before.feature) {
       const wasRemoved = world.witnessEvent?.type === "remove-field" && before.feature === "field";
       seen.event = emit({ type: "terrain-revision", actor: id, target: witness.id,
         because: wasRemoved ? world.witnessEvent.id : undefined,
@@ -142,9 +146,9 @@ function resourceCandidate(person, { id, cell, task, type, firstAt, event, disco
   return candidate;
 }
 
-export function candidates(person, local, time, corrective = false, extension, traces) {
+export function candidates(person, local, time, corrective = false, extension, traces, passage) {
   const { pos, body, memory, portion } = person;
-  const ground = groundAt(pos);
+  const ground = groundAt(pos, passage);
   const critical = vitalCritical(body);
   const list = [];
   for (const [id, source] of Object.entries(memory.places)) {
@@ -191,9 +195,9 @@ export function candidates(person, local, time, corrective = false, extension, t
 const same = (left, right) => left?.task === right.task && left?.target === right.target &&
   left.cell === right.cell && left.evidence?.social?.key === right.evidence?.social?.key;
 
-export function choose(person, local, time, random, corrective = false, extension, observeChoice) {
+export function choose(person, local, time, random, corrective = false, extension, observeChoice, passage) {
   const traces = observeChoice && new WeakMap();
-  const list = candidates(person, local, time, corrective, extension, traces);
+  const list = candidates(person, local, time, corrective, extension, traces, passage);
   const active = person.intention;
   const critical = vitalCritical(person.body);
   const goalValid = active && (!critical.length || critical.includes(active.need));

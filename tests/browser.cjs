@@ -11,9 +11,16 @@ const path = require("node:path");
   const verifyR02 = require("./mp04-r02-browser.cjs");
   const verifyMP05 = require("./mp05-browser.cjs");
   const verifyMP06 = require("./mp06-browser.cjs");
+  const j01Package = "/preview/pple/j01-pr999-" + "1".repeat(40);
   const server = http.createServer((req, res) => {
-    const requestPath = new URL(req.url, "http://localhost").pathname.replace(/^\/Microcosme/, "");
+    const pathname = new URL(req.url, "http://localhost").pathname.replace(/^\/Microcosme/, "");
+    const packaged = pathname.startsWith(j01Package + "/");
+    const requestPath = packaged ? pathname.slice(j01Package.length) : pathname;
     const name = requestPath.endsWith("/") ? requestPath.slice(1) + "index.html" : requestPath.slice(1);
+    if (packaged && name === "pple-storage.js") {
+      res.setHeader("Content-Type", "text/javascript");
+      return res.end(fs.readFileSync(path.resolve(root, "scripts/pple/storage.js")));
+    }
     const type = { ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css",
       ".html": "text/html", ".svg": "image/svg+xml" }[path.extname(name)];
     const candidate = path.resolve(root, name);
@@ -35,6 +42,10 @@ const path = require("node:path");
       return;
     }
     res.setHeader("Content-Type", type);
+    if (packaged && name === "preview/j01/index.html") {
+      const entry = fs.readFileSync(candidate, "utf8");
+      return res.end(entry.replace("<!doctype html>", '<!doctype html>\n<script src="../../pple-storage.js"></script>'));
+    }
     res.end(fs.readFileSync(candidate));
   });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
@@ -219,6 +230,7 @@ const path = require("node:path");
         await verifyR02(browser, "http://127.0.0.1:" + server.address().port);
         await verifyMP05(browser, "http://127.0.0.1:" + server.address().port);
         await verifyMP06(browser, "http://127.0.0.1:" + server.address().port);
+        await require("./j01-browser.cjs")(browser, "http://127.0.0.1:" + server.address().port + "/Microcosme" + j01Package);
         await require("./mp07-browser.cjs")(browser, "http://127.0.0.1:" + server.address().port);
         await require("./mp08-browser.cjs")(browser, "http://127.0.0.1:" + server.address().port);
         console.log(

@@ -23,8 +23,8 @@ export function walkingLeg(from, to) {
   return legs[from]?.find((leg) => leg.to === to);
 }
 
-export function blockingCell(leg) {
-  return [...leg.flanks, leg.to].find((cell) => !passable(cell));
+export function blockingCell(leg, passage = passable) {
+  return [...leg.flanks, leg.to].find((cell) => !passage(cell));
 }
 
 export function nextStep(from, to, known) {

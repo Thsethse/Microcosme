@@ -51,10 +51,10 @@ function attach(session, history) {
   return { ...session, history };
 }
 
-export function incarnate(draft, allocate, onEvent) {
+export function incarnate(draft, allocate, onEvent, domain) {
   const history = createHistory();
   const trace = receive(history, onEvent);
-  const session = mp07.incarnate(draft, allocate, trace.onEvent, history.hooks);
+  const session = mp07.incarnate(draft, allocate, trace.onEvent, history.hooks, domain);
   trace.bind(session.world);
   history.record(firstBreath(session.base));
   history.settle(session.world);
@@ -116,14 +116,14 @@ function validate(data, session) {
   }
 }
 
-export function restore(raw, onEvent) {
+export function restore(raw, onEvent, domain) {
   const data = JSON.parse(raw);
   if (!exact(data, ["schema", "simulation", "heritage"]) || data.schema !== schema) invalid();
   // MP07 still validates the entire authoritative simulation state.
   if (data.heritage !== null && (!Array.isArray(data.heritage?.events) || !Array.isArray(data.heritage.groups))) invalid();
   const history = createHistory(data.heritage);
   const trace = receive(history, onEvent);
-  const session = mp07.restore(JSON.stringify(data.simulation), trace.onEvent, history.hooks);
+  const session = mp07.restore(JSON.stringify(data.simulation), trace.onEvent, history.hooks, domain);
   validate(data.heritage, session);
   trace.bind(session.world);
   return attach(session, history);

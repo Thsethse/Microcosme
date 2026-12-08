@@ -21,12 +21,12 @@ const requireValid = (ok, message) => {
   if (!ok) throw new Error(message);
 };
 
-export function getPlace(id) {
-  return territory.places.find((place) => place.id === id);
+export function getPlace(id, domain = territory) {
+  return domain.places.find((place) => place.id === id);
 }
 
-export function usablePlace(id) {
-  return territory.birthCells(getPlace(id), founderCount).length === founderCount;
+export function usablePlace(id, domain = territory) {
+  return territory.birthCells(getPlace(id, domain), founderCount, null, domain).length === founderCount;
 }
 
 export function placeFacts(id, world) {
@@ -49,10 +49,11 @@ export function placeFacts(id, world) {
   };
 }
 
-export function newStory({ id = identifier(), rngState = crypto.getRandomValues(new Uint32Array(1))[0] || 1 } = {}) {
+export function newStory({ id = identifier(), rngState = crypto.getRandomValues(new Uint32Array(1))[0] || 1,
+  domain = territory } = {}) {
   requireValid(opaque(id) && validRng(rngState), "Identité de partie ou hasard invalide.");
   return {
-    schema, version: 1, territory: territory.id, id, phase: "genesis", rngState,
+    schema, version: 1, territory: domain.id, id, phase: "genesis", rngState,
     place: null, founders: Array(founderCount).fill(null),
   };
 }
@@ -119,34 +120,34 @@ export function ready(founder) {
   return Boolean(founder?.name.trim() && Object.hasOwn(matters, founder.matter) && founder.appearance);
 }
 
-export function firstBreath(story, allocate = identifier, placement = territory.birthCells) {
+export function firstBreath(story, allocate = identifier, placement = territory.birthCells, domain = territory) {
   requireValid(story?.phase === "genesis", "Le premier souffle a déjà eu lieu.");
-  const { story: draft } = restore(JSON.stringify(story));
-  const place = getPlace(draft.place);
+  const { story: draft } = restore(JSON.stringify(story), placement, domain);
+  const place = getPlace(draft.place, domain);
   const cells = placement(place, founderCount);
   requireValid(cells.length === founderCount && draft.founders.every(ready),
     "Choisissez un lieu utilisable et préparez six fiches complètes.");
   const people = draft.founders.map(({ name, matter, appearance }, index) =>
     initialResident(asResident(appearance, allocate()), name.trim(), { place: place.id, matter }, cells[index]));
-  const world = createTerritoryGame(people, draft.rngState);
+  const world = createTerritoryGame(people, draft.rngState, domain);
   const { day, hour } = world.state;
   const event = { id: "premier-souffle", place: place.id, day, hour };
   const traces = Object.fromEntries(people.map(({ id }) => [id, event.id]));
   const born = {
-    schema, version: 1, territory: territory.id, id: draft.id, phase: "living",
+    schema, version: 1, territory: domain.id, id: draft.id, phase: "living",
     event, traces, world: world.state,
   };
-  return restore(JSON.stringify(born), placement);
+  return restore(JSON.stringify(born), placement, domain);
 }
 
-export function restore(raw, placement = territory.birthCells) {
+export function restore(raw, placement = territory.birthCells, domain = territory) {
   const story = JSON.parse(raw);
   const shared = ["schema", "version", "territory", "id", "phase"];
-  requireValid(story?.schema === schema && story.version === 1 && story.territory === territory.id &&
+  requireValid(story?.schema === schema && story.version === 1 && story.territory === domain.id &&
     opaque(story.id), "Partie, territoire ou version non pris en charge.");
   if (story.phase === "genesis") {
     requireValid(exact(story, [...shared, "rngState", "place", "founders"]) &&
-      validRng(story.rngState) && (story.place === null || usablePlace(story.place)) &&
+      validRng(story.rngState) && (story.place === null || usablePlace(story.place, domain)) &&
       Array.isArray(story.founders) && story.founders.length === founderCount, "Genèse invalide.");
     for (const founder of story.founders) if (founder !== null) validateFounder(founder);
     return { story, world: null };
@@ -154,9 +155,9 @@ export function restore(raw, placement = territory.birthCells) {
   const { event, traces } = story;
   requireValid(story.phase === "living" && exact(story, [...shared, "event", "traces", "world"]) &&
     exact(event, ["id", "place", "day", "hour"]) && event.id === "premier-souffle" &&
-    usablePlace(event.place) && event.day === initialTime.day && event.hour === initialTime.hour,
+    usablePlace(event.place, domain) && event.day === initialTime.day && event.hour === initialTime.hour,
   "Événement fondateur invalide.");
-  const world = restoreWorld(JSON.stringify(story.world));
+  const world = restoreWorld(JSON.stringify(story.world), domain);
   const { people, day, hour } = world.state;
   requireValid(exact(traces, people.map(({ id }) => id)) &&
     people.every(({ id, name, origin }) => traces[id] === event.id && name === name.trim() &&
@@ -165,7 +166,7 @@ export function restore(raw, placement = territory.birthCells) {
   const initialHour = day === initialTime.day && hour === initialTime.hour;
   requireValid(day > initialTime.day || hour >= initialTime.hour, "Horloge antérieure au premier souffle.");
   if (initialHour) {
-    const cells = placement(getPlace(event.place), founderCount);
+    const cells = placement(getPlace(event.place, domain), founderCount);
     requireValid(people.every(({ position }, index) => territory.index(position) === cells[index]),
       "Placement de naissance incohérent.");
   }

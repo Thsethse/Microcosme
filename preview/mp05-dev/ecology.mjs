@@ -24,14 +24,15 @@ export const neighbors = (i) => [
 ].filter(inside);
 export const distance = (a, b) => Math.abs(a % W - b % W) + Math.abs(Math.floor(a / W) - Math.floor(b / W));
 
-export function makeResource({ id, type, cell: at, properties = {} }, now) {
+export function makeResource({ id, type, cell: at, properties = {} }, now, passage = passable) {
   const rule = { ...P01.resources[type], ...properties };
-  if (!passable(at) || !P01.resources[type]) throw new Error("Ressource initiale incompatible avec le terrain.");
+  if (!passage(at) || !P01.resources[type]) throw new Error("Ressource initiale incompatible avec le terrain.");
   return { id, type, cell: at, rule, stock: rule.initialStock ?? null, reservations: {},
     nextRenewal: rule.renewalMinutes ? now + rule.renewalMinutes : null };
 }
 
-export const initialResources = (now) => Object.fromEntries(resources.map((source) => [source.id, makeResource(source, now)]));
+export const initialResources = (now, sites = resources, passage = passable) =>
+  Object.fromEntries(sites.map((source) => [source.id, makeResource(source, now, passage)]));
 
 export function renew(resources, at, observe) {
   for (const source of Object.values(resources)) {
@@ -46,8 +47,8 @@ export function renew(resources, at, observe) {
 }
 
 export const available = (source) => source.stock === null || source.stock > Object.keys(source.reservations).length;
-export const canReach = (source, at) => source && source.cell === at && passable(at);
-export const groundAt = (at) => passable(at) ? { id: "sol:" + at, type: "ground", cell: at,
+export const canReach = (source, at, passage = passable) => source && source.cell === at && passage(at);
+export const groundAt = (at, passage = passable) => passage(at) ? { id: "sol:" + at, type: "ground", cell: at,
   rule: P01.resources.ground } : null;
 
 const rays = [];
@@ -71,18 +72,23 @@ for (let dy = -radius; dy <= radius; dy++) {
     rays.push({ dx, dy, cells });
   }
 }
-const views = new Map();
+const views = new WeakMap();
 
 // The underlying territory is immutable. Cache line of sight by grid cell,
 // without giving any actor access to terrain outside their own observations.
-export function visibleCells(from) {
-  if (views.has(from)) return views.get(from);
+export function visibleCells(from, passage = passable) {
+  let cache = views.get(passage);
+  if (!cache) {
+    cache = new Map();
+    views.set(passage, cache);
+  }
+  if (cache.has(from)) return cache.get(from);
   const { x, y } = position(from);
   const visible = new Set();
   for (const ray of rays) {
     const at = cell(x + ray.dx, y + ray.dy);
-    if (inside(at) && ray.cells.every(([dx, dy]) => passable(cell(x + dx, y + dy)))) visible.add(at);
+    if (inside(at) && ray.cells.every(([dx, dy]) => passage(cell(x + dx, y + dy)))) visible.add(at);
   }
-  views.set(from, visible);
+  cache.set(from, visible);
   return visible;
 }
