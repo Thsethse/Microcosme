@@ -211,7 +211,7 @@ export function resourceName(resource) {
   return labels[resource.type];
 }
 
-function resourceMark(ctx, resource) {
+function resourceMark(ctx, resource, active) {
   const x = resource.cell % W + .5;
   const y = Math.floor(resource.cell / W) + .5;
   const count = resource.stock;
@@ -219,6 +219,13 @@ function resourceMark(ctx, resource) {
   if (resource.id.startsWith("fruit-depose:")) {
     if (count) dot(ctx, x + .2, y + .17, .08, .08, "#e7ad80");
     return;
+  }
+  if (active) {
+    ctx.beginPath();
+    ctx.ellipse(x, y, .43, .29, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = "#ffda8d";
+    ctx.lineWidth = .045;
+    ctx.stroke();
   }
   dot(ctx, x + .06, y + .13, .33, .18, "#22392da0");
   if (spring) {
@@ -303,7 +310,10 @@ export function createMap({ canvas, layer, drawings, onPick, onSelect }) {
     ctx.translate(corner.x, corner.y);
     ctx.scale(scale, scale);
     ctx.drawImage(mapBitmap, 0, 0, W, H);
-    for (const source of Object.values(world.state.resources)) resourceMark(ctx, source);
+    const projects = world.divine?.projects();
+    const evolved = projects && new Set(Object.keys(projects).filter((key) => projects[key].active)
+      .map((key) => key.split("/")[0]));
+    for (const source of Object.values(world.state.resources)) resourceMark(ctx, source, evolved?.has(source.id));
     ctx.fillStyle = "#111d245c";
     ctx.fill(fog);
     const light = forestLighting(world.state.hour * 60 + world.state.minute);

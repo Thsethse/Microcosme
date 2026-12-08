@@ -30,9 +30,9 @@ const eventTypes = ["decision", "reservation", "outcome", "discovery", "revision
   "learning", "death", "portion-returned", "extinction", "remove-field", "terrain-revision"];
 
 export function validateAutonomy(state, base, corrective = false, extension, domain = territory) {
-  const { passable, witness: field } = domain;
+  const { passable, witness: field, mechanics } = domain;
   requireValid(exact(state, ["version", "profile", "time", "startedAt", "rngState", "stock", "resources",
-    "nextEvent", "events", "witnessEvent", "extinction", "actors", ...(extension ? ["social"] : [])]) &&
+    "nextEvent", "events", "witnessEvent", "extinction", "actors", ...(extension ? ["social"] : []), ...(mechanics ? ["divine"] : [])]) &&
     state.version === 1 && state.profile === P01.id, "version ou profil");
   const started = ((base.day - 1) * 24 + base.hour) * 60;
   requireValid(state.startedAt === started && int(state.time, started) &&
@@ -46,7 +46,7 @@ export function validateAutonomy(state, base, corrective = false, extension, dom
   const eventId = (id) => int(id, 1, state.nextEvent - 1);
   const event = (value) => object(value) && eventId(value.id) && when(value.at) &&
     (eventTypes.includes(value.type) || corrective && experienceTypes.includes(value.type) ||
-      extension?.eventTypes.includes(value.type)) && (value.actor === null || ids.has(value.actor)) &&
+      extension?.eventTypes.includes(value.type) || mechanics?.eventTypes.includes(value.type)) && (value.actor === null || ids.has(value.actor)) &&
     (value.target === null || text(value.target)) && object(value.facts) &&
     (value.because === undefined || int(value.because, 1, value.id - 1));
 
@@ -63,6 +63,7 @@ export function validateAutonomy(state, base, corrective = false, extension, dom
     witness.facts.amount === base.stock[field?.id] && witness.facts.amount > 0 &&
     state.stock[field?.id] === 0, "témoin hérité");
 
+  const reconstructed = mechanics?.validate(state, domain, { ids, when, eventId, event, agrees });
   const expected = new Map((domain.sites ?? resources).map((source) => [source.id, source]));
   const held = new Set();
   requireValid(entries(state.resources, (id, value) => {
@@ -73,16 +74,16 @@ export function validateAutonomy(state, base, corrective = false, extension, dom
         (site ? site.cell !== value.cell || site.type !== value.type :
           !dropped || !eventId(Number(dropped[1])) || value.type !== "shrub")) return false;
     const { rule } = value;
-    const defaults = { ...P01.resources[value.type], ...site?.properties };
+    const defaults = reconstructed?.[id]?.rule ?? { ...P01.resources[value.type], ...site?.properties };
     const validRule = exact(rule, Object.keys(defaults)) && rule.mode === defaults.mode &&
       rule.task === defaults.task && int(rule.duration, 1) &&
       entries(rule.effects, (key, effect) => P01.needs.includes(key) && number(effect, 0, 100)) &&
       number(rule.effects[taskNeeds[rule.task]], Number.MIN_VALUE, 100);
-    if (!validRule || (domain.sites && site && !sameRule(rule, defaults))) return false;
+    if (!validRule || (domain.sites && (site || mechanics) && !sameRule(rule, defaults))) return false;
     if (rule.mode === "flow") return value.stock === null && value.nextRenewal === null && exact(value.reservations, []);
     if (!int(rule.maxStock, 1) || !int(rule.initialStock, 0, rule.maxStock) ||
         (rule.task === "eat" && !int(rule.gather, 1)) || !int(rule.renewalMinutes) || !int(rule.renewalAmount) ||
-        !int(value.stock, 0, rule.maxStock) ||
+        !int(value.stock, 0, reconstructed?.[id]?.stock ?? rule.maxStock) ||
         !entries(value.reservations, (actor, ref) => ids.has(actor) && eventId(ref)) ||
         Object.keys(value.reservations).length > value.stock) return false;
     if (dropped) return rule.maxStock === 1 && rule.renewalMinutes === 0 && value.nextRenewal === null;

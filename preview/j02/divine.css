@@ -1,0 +1,55 @@
+.divine-bar {
+  position: absolute;
+  top: calc(max(.75rem, env(safe-area-inset-top)) + 58px);
+  left: max(.75rem, env(safe-area-inset-left));
+  right: max(.75rem, env(safe-area-inset-right));
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: .35rem;
+  pointer-events: none;
+}
+.divine-power, .divine-tool, #recognition-note {
+  background: #192a23f4;
+  border: 1px solid #b2b99b63;
+  border-radius: 9px;
+  pointer-events: auto;
+}
+.divine-power { padding: .3rem .6rem; font-size: .85rem; min-height: 44px; }
+.divine-power output { display: block; color: var(--gold); font-variant-numeric: tabular-nums; }
+.divine-power small { display: block; color: var(--muted); font-size: .76rem; }
+.divine-tool { padding-inline: .62rem; font-size: .85rem; }
+#recognition-note {
+  flex-basis: max-content;
+  margin: 0;
+  padding: .48rem .7rem;
+  color: var(--gold);
+  font-size: .82rem;
+  pointer-events: none;
+}
+.evolution-link { margin-top: .25rem; }
+.divine-dialog-power, .faith { color: var(--gold); }
+.divine-stats { font-size: .88rem; }
+.evolution { padding: .65rem 0; border-top: 1px solid var(--outline); }
+.evolution p { margin: .25rem 0; color: var(--muted); font-size: .88rem; }
+.evolution > strong { margin-right: .55rem; }
+.allocation { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .5rem; }
+.allocation label { display: grid; color: var(--muted); font-size: .82rem; gap: .2rem; }
+.allocation input {
+  width: 7rem;
+  min-height: 44px;
+  border: 1px solid var(--outline);
+  border-radius: 9px;
+  background: #23392d;
+  color: var(--ink);
+  padding: .45rem;
+  font: inherit;
+  font-size: 1rem;
+}
+.site-list { display: grid; gap: .45rem; }
+.site-list button { text-align: left; }
+.prayer { display: flex; align-items: center; gap: .7rem; border-top: 1px solid var(--outline); padding: .4rem 0; }
+.prayer svg { width: 44px; height: 48px; flex-shrink: 0; }
+.prayer small { display: block; color: var(--muted); margin-top: .16rem; }
+.recognition-list { padding-inline-start: 1.25rem; }
+.recognition-list li { margin-bottom: .55rem; }

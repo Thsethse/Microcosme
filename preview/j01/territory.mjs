@@ -32,30 +32,37 @@ const at = (x, y) => y * W + x;
 const xy = (cell) => [cell % W, Math.floor(cell / W)];
 const validSeed = (seed) => Number.isInteger(seed) && seed > 0 && seed <= 0xffffffff;
 
-export function openTerritory(data) {
-  if (!data || Object.keys(data).length !== 5 || data.version !== 1 || !validSeed(data.seed) ||
+const j01 = Object.freeze({ version: 1, name: "J01", count: 8, distribution: false });
+const j02 = Object.freeze({ version: 2, name: "J02", count: 4, distribution: true,
+  shrub: Object.freeze({ initialStock: 12, maxStock: 12, renewalAmount: 2 }) });
+
+export const openTerritory = (data) => open(data, j01);
+export const openDivineTerritory = (data, mechanics) => open(data, j02, mechanics);
+
+function open(data, profile, mechanics) {
+  if (!data || Object.keys(data).length !== 5 || data.version !== profile.version || !validSeed(data.seed) ||
       !inside(data.sanctuary) || typeof data.tiles !== "string" || data.tiles.length !== size ||
       ![...data.tiles].every((tile) => tileKinds.includes(tile)) || data.tiles[data.sanctuary] !== "o" ||
       data.tiles.indexOf("o") !== data.tiles.lastIndexOf("o") || !Array.isArray(data.locations) ||
-      data.locations.length !== 8 || !data.locations.every(inside) ||
-      new Set([data.sanctuary, ...data.locations]).size !== 9) {
-    throw new InvalidTerritory("Territoire J01 invalide.");
+      data.locations.length !== profile.count || !data.locations.every(inside) ||
+      new Set([data.sanctuary, ...data.locations]).size !== profile.count + 1) {
+    throw new InvalidTerritory(`Territoire ${profile.name} invalide.`);
   }
   const { sanctuary, tiles } = data;
   const passable = (cell) => inside(cell) && traversable.includes(tiles[cell]);
   const sites = data.locations.map((cell, index) => {
     const spring = index < 2;
     return Object.freeze({ cell, id: spring ? "source-" + (index + 1) : "arbuste-" + (index - 1),
-      type: spring ? "spring" : "shrub", ...(spring ? { properties: basin } : {}) });
+      type: spring ? "spring" : "shrub", properties: spring ? basin : profile.shrub });
   });
   const place = Object.freeze({ id: "sanctuaire", name: "Sanctuaire", cells: Object.freeze([sanctuary]) });
   const domain = Object.freeze({
-    id: "j01-foret-des-sources", data: Object.freeze({ ...data, locations: Object.freeze([...data.locations]) }),
-    W, H, size, position, next, passable, places: Object.freeze([place]),
+    id: profile.name.toLowerCase() + "-foret-des-sources", data: Object.freeze({ ...data, locations: Object.freeze([...data.locations]) }),
+    W, H, size, position, next, passable, ...(mechanics ? { mechanics } : {}), places: Object.freeze([place]),
     resources: Object.freeze([]), stockInitial: () => ({}), sites: Object.freeze(sites),
     kind: (_, cell) => !passable(cell) ? "blocked" : cell === sanctuary ? "home" : "grass",
   });
-  if (!viability(domain)) throw new InvalidTerritory("Le territoire J01 ne permet pas le départ des six fondateurs.");
+  if (!viability(domain)) throw new InvalidTerritory(`Le territoire ${profile.name} ne permet pas le départ des six fondateurs.`);
   return domain;
 }
 
@@ -91,7 +98,11 @@ export function viability(domain) {
     const initial = opening.reduce((total, { stock }) => total + stock, 0);
     const renewed = supplies.reduce((total, { rule }) => total +
       Math.floor(cycle / rule.renewalMinutes) * rule.renewalAmount * rule.effects[need], 0);
-    return initial >= founderCount * portions && renewed >= founderCount * cycle * maxLoss &&
+    const required = founderCount * cycle * maxLoss;
+    const openingMargin = initial >= founderCount * portions;
+    const j02Food = domain.data.version === j02.version && need === "food";
+    const production = j02Food ? renewed + supplies[0].rule.renewalAmount * supplies[0].rule.effects.food : renewed;
+    return openingMargin && production >= required &&
       starters.every((start) => {
         const steps = distances(start, passable);
         const sight = visibleCells(start, passable);
@@ -102,7 +113,7 @@ export function viability(domain) {
   });
 }
 
-function candidate(seed, roll) {
+function candidate(seed, roll, profile) {
   const centerX = 12 + Math.floor(roll() * 15);
   const centerY = 8 + Math.floor(roll() * 14);
   const sanctuary = at(centerX, centerY);
@@ -129,25 +140,30 @@ function candidate(seed, roll) {
 
   // Alternate a spring and a bush across each clear approach. More distant
   // bushes give exploration an opportunity to reveal further food.
-  const close = [[-1, -1], [1, 1], [-1, 1], [1, -1]];
+  const close = profile.distribution ?
+    [[-2, -1], [2, 1], [-1, 2], [1, -2]] : [[-1, -1], [1, 1], [-1, 1], [1, -1]];
   const turn = Math.floor(roll() * close.length);
   const locations = [...close.slice(turn), ...close.slice(0, turn)]
     .map(([dx, dy]) => at(centerX + dx, centerY + dy));
   const remote = [...reach.keys()].filter((cell) => reach[cell] >= 6 && reach[cell] <= 20);
-  for (let index = 0; index < 4 && remote.length; index++) {
+  while (locations.length < profile.count && remote.length) {
     const cell = remote.splice(Math.floor(roll() * remote.length), 1)[0];
     locations.push(cell);
   }
-  return { version: 1, seed, sanctuary, tiles: tiles.join(""), locations };
+  return { version: profile.version, seed, sanctuary, tiles: tiles.join(""), locations };
 }
 
-export function generateTerritory(seed = randomSeed(), makeCandidate = candidate) {
+export const generateTerritory = (seed = randomSeed(), makeCandidate = candidate) => generate(seed, makeCandidate, j01);
+export const generateDivineTerritory = (seed = randomSeed(), mechanics, makeCandidate = candidate) =>
+  generate(seed, makeCandidate, j02, mechanics);
+
+function generate(seed, makeCandidate, profile, mechanics) {
   if (!validSeed(seed)) throw new Error("Graine de territoire invalide.");
   const roll = random(seed);
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
-    const data = makeCandidate(seed, roll);
+    const data = makeCandidate(seed, roll, profile);
     try {
-      return openTerritory(data);
+      return open(data, profile, mechanics);
     } catch (error) {
       if (!(error instanceof InvalidTerritory)) throw error;
     }

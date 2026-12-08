@@ -20,6 +20,7 @@ export function participants(event, ids) {
 }
 
 export function families({ type, facts, acquisitions = [] }) {
+  if (type === "divine-recognition") return ["environnementale"];
   if (type === "harvest" && facts.stock === 0) return ["comportementale", "environnementale"];
   return [...new Set([...(familiesByType[type] ?? ["comportementale"]),
     ...(acquisitions.some(({ kind }) => ["trust", "affinity", "attachment"].includes(kind)) ? ["relationnelle"] : [])])];
@@ -62,14 +63,16 @@ export function references(event) {
   if (eventRef(because)) {
     const kind = ["death", "revision", "decision"].includes(type) ? "chronologie" :
       type === "outcome" || type === "social-request" ? "intention" :
-        ["experiment", "learning", "confirmation", "reservation", "harvest", "portion-returned"].includes(type) ?
-          "cause directe" : "épisode attesté";
+        type === "divine-recognition" ? "consommation effective" :
+          ["experiment", "learning", "confirmation", "reservation", "harvest", "portion-returned"].includes(type) ?
+            "cause directe" : "épisode attesté";
     links.push({ kind, id: because });
   }
   if (eventRef(choice?.request)) links.push({ kind: "sollicitation entendue", id: choice.request });
   if (eventRef(facts.social)) links.push({ kind: "résultat social", id: facts.social });
   if (eventRef(facts.effect?.event)) links.push({ kind: "effet attesté", id: facts.effect.event });
   if (eventRef(facts.observed)) links.push({ kind: "observation à la source", id: facts.observed });
+  if (eventRef(facts.resolution)) links.push({ kind: "résolution du besoin", id: facts.resolution });
   if (eventRef(facts.harvest)) links.push({ kind: "portion prélevée", id: facts.harvest });
   if (eventRef(facts.portion)) links.push({ kind: "portion prélevée", id: facts.portion });
   if (eventRef(facts.death)) links.push({ kind: "cause directe", id: facts.death });
@@ -94,7 +97,8 @@ function classify(event) {
   if (type === "decision" && choice?.factors.some(({ event, kind }) =>
     event && kind !== "observation") &&
     (critical || choice.factors.some(({ kind }) => ["transmission", "confiance", "relation", "strategie"].includes(kind)))) return "significatif";
-  if (type === "harvest" && facts.stock === 0) return "significatif";
+  if (["prayer", "prayer-closed", "divine-recognition"].includes(type) ||
+      type === "harvest" && facts.stock === 0) return "significatif";
   if ((type === "outcome" && !facts.social) || type === "social-result") {
     if (type === "social-result" && (facts.effect || facts.status === "refused" ||
       acquisitions.some(({ kind }) => ["trust", "affinity", "attachment"].includes(kind)))) return "significatif";

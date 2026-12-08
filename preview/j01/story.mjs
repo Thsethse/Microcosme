@@ -15,8 +15,9 @@ export const speeds = Object.freeze([...O01.speeds, O01.candidateSpeed]);
 export const initialTempo = Object.freeze({ speed: 1, paused: false, remaining: O01.stepMs });
 export const maxSaveBytes = 12 * 1024 * 1024;
 
-export function prepare({ seed = randomSeed(), id, rngState, allocate = identifier } = {}) {
-  const territory = generateTerritory(seed);
+export function prepare({ seed = randomSeed(), id, rngState, allocate = identifier } = {},
+    generate = generateTerritory) {
+  const territory = generate(seed);
   const draft = mp08.newStory({ id, rngState, domain: territory });
   return regenerate({ territory, draft: { ...draft, place: territory.places[0].id,
     anchor: territory.data.sanctuary }, founders: Array(founderCount).fill(null) }, null, allocate);
@@ -53,22 +54,22 @@ export function birth(group) {
 
 export const founderResident = ({ appearance, id }) => asResident(appearance, id);
 
-export function snapshot(session, tempo = session.tempo) {
-  return JSON.stringify({ schema, territory: session.territory.data, tempo,
+export function snapshot(session, tempo = session.tempo, version = schema) {
+  return JSON.stringify({ schema: version, territory: session.territory.data, tempo,
     game: JSON.parse(mp08.snapshot(session)) });
 }
 
-export function restore(raw) {
+export function restore(raw, edition = { schema, name: "J01", open: openTerritory }) {
   if (typeof raw !== "string" || raw.length > maxSaveBytes) throw new Error("Taille de sauvegarde invalide.");
   const data = JSON.parse(raw);
-  if (!exact(data, ["schema", "territory", "tempo", "game"]) || data.schema !== schema) {
-    throw new Error("Cette sauvegarde ne correspond pas à Microcosme J01.");
+  if (!exact(data, ["schema", "territory", "tempo", "game"]) || data.schema !== edition.schema) {
+    throw new Error(`Cette sauvegarde ne correspond pas à Microcosme ${edition.name}.`);
   }
   const { tempo } = data;
   if (!exact(tempo, ["speed", "paused", "remaining"]) || !speeds.includes(tempo.speed) ||
       typeof tempo.paused !== "boolean" || !Number.isFinite(tempo.remaining) ||
       tempo.remaining < 0 || tempo.remaining > O01.stepMs / tempo.speed) throw new Error("Horloge invalide.");
-  const territory = openTerritory(data.territory);
+  const territory = edition.open(data.territory);
   const session = mp08.restore(JSON.stringify(data.game), undefined, territory);
   if (!session.world) throw new Error("Cette sauvegarde ne contient pas de partie jouable.");
   return { ...session, territory, tempo };

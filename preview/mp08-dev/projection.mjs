@@ -123,6 +123,9 @@ export function titleOf(event, world) {
     case "renewal": return `Des fruits sont de nouveau disponibles · ${place()}`;
     case "harvest": return facts.stock === 0 ? `${name} cueille le dernier fruit · ${place()}` :
       `${name} cueille un fruit · ${place()}`;
+    case "prayer": return `${name} prie · ${needWords(facts.need)}`;
+    case "prayer-closed": return `${name} · prière clôturée · ${needWords(facts.need)}`;
+    case "divine-recognition": return `${name} reconnaît une intervention · ${place()} · +1 puissance`;
     case "recognition": return `${name} repère ${peer()} pour la première fois`;
     case "social-introduction": return `${name} se présente à ${peer()}`;
     case "social-death-seen": return `${name} constate le décès de ${peer()}`;
