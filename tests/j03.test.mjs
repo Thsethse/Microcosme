@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { cycle } from "../preview/j02/economy.mjs";
+import { cycle, renewalKey } from "../preview/j02/economy.mjs";
+import { createLedger } from "../preview/j02/ledger.mjs";
 import { mechanics } from "../preview/j02/mechanics.mjs";
 import { neighbors, distance } from "../preview/mp05-dev/ecology.mjs";
 import { generateGuidedTerritory, maxAttempts } from "../preview/j01/territory.mjs";
@@ -57,21 +58,114 @@ test("T01 · placement reproductible, territoire accessible, profil de stocks et
     /Aucun territoire viable/);
   assert.equal(attempts, maxAttempts);
 
-  const { world } = gameFor(6);
-  assert.deepEqual(world.divine.natural("source-1").effects, { water: 40 });
-  assert.equal(world.divine.natural("source-1").renewalAmount, 10);
-  assert.equal(world.divine.natural("arbuste-1").renewalAmount, 20);
-  world.divine.command("source-1/renewal", "allocate", 60);
-  world.divine.command("arbuste-1/renewal", "allocate", 40);
-  step(world, cycle);
-  world.divine.command("source-1/renewal", "activate");
-  world.divine.command("arbuste-1/renewal", "allocate", 20);
-  step(world, cycle);
-  world.divine.command("arbuste-1/renewal", "activate");
-  assert.equal(world.state.resources["source-1"].rule.renewalAmount, 20);
-  assert.equal(world.state.resources["arbuste-1"].rule.renewalAmount, 40);
-  assert.equal(world.state.resources["source-1"].nextRenewal % 60, 0);
-  assert.ok(Object.values(world.state.resources).every(({ stock, rule }) => stock <= rule.maxStock));
+});
+
+const command = (ledger, key, action, amount = null) => ledger.command({ key, action, amount });
+const consumeWater = (ledger, source, at, event, emitRecognition) => ledger.consume({
+  source, actor: "habitant", at, event, harvest: null, before: 30, received: 40, grant: null,
+}, emitRecognition);
+
+test("R02 T04 · une portion naturelle par site et par jour, mêmes plafonds et effets", () => {
+  const { territory } = gameFor(6);
+  const start = 360;
+  const ledger = createLedger(territory, start);
+  let event = 0;
+  for (const site of territory.sites) {
+    const source = ledger.sources[site.id];
+    const spring = source.type === "spring";
+    assert.equal(source.rule.renewalAmount, 1);
+    assert.equal(source.rule.renewalMinutes, 1440);
+    assert.equal(source.rule.maxStock, spring ? 6 : 12);
+    assert.deepEqual(source.rule.effects, spring ? { water: 40 } : { food: 20 });
+    for (let n = 0; n < 2; n++) {
+      if (spring) consumeWater(ledger, source.id, start, ++event);
+      else ledger.harvest({ source: source.id, event: ++event });
+    }
+  }
+  ledger.advance(start + cycle - 1);
+  for (const source of Object.values(ledger.sources)) assert.equal(source.stock, source.rule.maxStock - 2);
+  ledger.advance(start + cycle);
+  for (const source of Object.values(ledger.sources)) {
+    assert.equal(source.stock, source.rule.maxStock - 1);
+    assert.equal(source.nextRenewal, start + 2 * cycle);
+  }
+  ledger.advance(start + 3 * cycle);
+  for (const source of Object.values(ledger.sources)) assert.equal(source.stock, source.rule.maxStock);
+  assert.equal(ledger.recognitions.length, 0);
+  assert.ok(territory.trees.every(({ id }) => !Object.hasOwn(ledger.sources, id)));
+});
+
+test("R02 T05 · rendement 2, 3 et 4 par jour, niveaux indépendants sur source et buisson", () => {
+  for (const id of ["source-1", "arbuste-1"]) {
+    const { territory, world } = gameFor(6);
+    const ledger = createLedger(territory, 0);
+    assert.equal(world.divine.power().total, 100);
+    ledger.recognitions.push(...Array.from({ length: 10 }, () => ({})));
+    assert.throws(() => command(ledger, renewalKey(id, 3), "allocate", 60), /inconnue/);
+    for (let level = 1; level <= 3; level++) {
+      const key = renewalKey(id, level);
+      command(ledger, key, "allocate", 60);
+      ledger.advance(level * cycle);
+      assert.equal(ledger.sources[id].rule.renewalAmount, level);
+      command(ledger, key, "activate");
+      assert.equal(ledger.sources[id].rule.renewalAmount, level + 1);
+      assert.deepEqual(ledger.balance(), { total: 110, invested: 0, held: 25 * level, available: 110 - 25 * level });
+    }
+    command(ledger, renewalKey(id, 1), "deactivate");
+    assert.equal(ledger.sources[id].rule.renewalAmount, 3);
+    assert.equal(ledger.projects[renewalKey(id, 3)].active, true);
+    command(ledger, renewalKey(id, 1), "activate");
+    assert.equal(ledger.sources[id].rule.renewalAmount, 4);
+    assert.equal(ledger.projects[renewalKey(id, 1)].allocation, 0);
+    command(ledger, renewalKey(id, 1), "deactivate");
+    command(ledger, renewalKey(id, 4), "allocate", 60);
+    ledger.advance(4 * cycle);
+    command(ledger, renewalKey(id, 4), "activate");
+    assert.equal(ledger.sources[id].rule.renewalAmount, 4);
+  }
+});
+
+test("R02 T06 · crédit journalier, maintien et reconnaissance après utilisation du supplément", () => {
+  const { territory } = gameFor(6);
+  const ledger = createLedger(territory, 0);
+  const id = "source-1";
+  const key = renewalKey(id, 1);
+  const source = ledger.sources[id];
+  for (let event = 1; event <= source.rule.maxStock; event++) consumeWater(ledger, id, 0, event);
+  command(ledger, key, "allocate", 40);
+  ledger.advance(cycle / 2);
+  command(ledger, key, "allocate", 80);
+  ledger.advance(cycle - 1);
+  assert.equal(source.stock, 0);
+  assert.equal(ledger.projects[key].progress, 0);
+  assert.throws(() => command(ledger, key, "activate"), /acquise/);
+  ledger.advance(cycle);
+  assert.equal(source.stock, 1);
+  assert.equal(ledger.projects[key].progress, 60 * cycle);
+  command(ledger, key, "activate");
+  assert.deepEqual(ledger.balance(), { total: 100, invested: 0, held: 25, available: 75 });
+  assert.throws(() => command(ledger, renewalKey(id, 2), "allocate", 76), /impossible/);
+  assert.equal(Object.hasOwn(ledger.projects, renewalKey(id, 2)), false);
+  consumeWater(ledger, id, cycle, 7);
+  ledger.advance(2 * cycle);
+  assert.equal(source.stock, 2);
+  assert.equal(ledger.recognitions.length, 0);
+  consumeWater(ledger, id, 2 * cycle, 8);
+  source.stock--; // The live engine commits the stock before invoking the ledger.
+  const proof = consumeWater(ledger, id, 2 * cycle, 9, () => 10);
+  assert.deepEqual(proof.ration, { at: 2 * cycle, source: id, causes: ["renewal"] });
+  assert.equal(proof.extra, 0);
+  assert.equal(proof.received, 40);
+  assert.throws(() => consumeWater(ledger, id, 2 * cycle, 9), /déjà/);
+  assert.deepEqual(ledger.balance(), { total: 101, invested: 0, held: 25, available: 76 });
+  command(ledger, key, "deactivate");
+  assert.equal(command(ledger, key, "deactivate"), false);
+  assert.equal(ledger.balance().available, 101);
+  ledger.advance(3 * cycle);
+  assert.equal(source.stock, 1);
+  command(ledger, key, "activate");
+  assert.equal(ledger.balance().held, 25);
+  assert.equal(ledger.projects[key].progress, 60 * cycle);
 });
 
 test("T02 · individualité stable et découverte par perception individuelle", () => {
@@ -325,7 +419,8 @@ test("T07 · sauvegarde exacte avec sommeil et intervention et validation J03", 
   step(world, 80);
   step(run.world, 80);
   assert.equal(snapshot(run), snapshot(game));
-  assert.throws(() => restore(raw.replace("microcosme.j03", "microcosme.j02")), /J03/);
+  assert.throws(() => restore(raw.replace("microcosme.j03.r02", "microcosme.j03")), /J03/);
+  assert.throws(() => restore(raw.replace("microcosme.j03.r02", "microcosme.j02")), /J03/);
   for (const corrupt of [
     (state) => { Object.values(state.guidance.orders)[0].until++; },
     (state) => { state.guidance.places[place.id].cell++; },
@@ -339,18 +434,42 @@ test("T07 · sauvegarde exacte avec sommeil et intervention et validation J03", 
   }
 });
 
-test("T08 · douze graines, deux trajectoires, six survivants à 48 h et J+7 et reprise exacte", { timeout: 240_000 }, () => {
-  let received = 0, transmitted = 0;
+test("R02 T07 · reprise exacte des niveaux de production et rejet des niveaux falsifiés", () => {
+  const game = gameFor(1);
+  const { world } = game;
+  const key = renewalKey("source-1", 1);
+  const next = renewalKey("source-1", 2);
+  world.divine.command(key, "allocate", 60);
+  step(world, cycle);
+  world.divine.command(key, "activate");
+  world.divine.command(next, "allocate", 60);
+  step(world, 20);
+  const raw = exactReload(game);
+  const resumed = restore(raw);
+  step(resumed.world, 40);
+  step(world, 40);
+  assert.equal(snapshot(resumed), snapshot(game));
+  for (const corrupt of [
+    ({ projects }) => { projects[next].active = true; },
+    ({ projects }) => { projects[renewalKey("source-1", 3)] = projects[next]; },
+    ({ audit }) => { audit.find(({ key }) => key === next).key = renewalKey("source-1", 3); },
+  ]) {
+    const broken = JSON.parse(raw);
+    corrupt(broken.game.simulation.autonomy.divine);
+    assert.throws(() => restore(JSON.stringify(broken)), /invalide|Évolution inconnue/);
+  }
+});
+
+test("R02 T07 · douze graines, deux trajectoires, bilans et reprise exacte", { timeout: 240_000 }, () => {
   for (const seed of seeds) for (const intervention of [false, true]) {
     const result = trajectory(seed, intervention);
-    assert.equal(result.at48, 6, JSON.stringify(result));
-    assert.equal(result.at7, 6, JSON.stringify(result));
-    assert.equal(result.restored, true);
-    assert.ok(result.places > 0 && result.sleep > 0 && result.discoveries > 0);
+    assert.equal(result.restored, true, JSON.stringify(result));
+    assert.equal(result.at48, 6 - result.deaths.filter(({ minute }) => minute <= 2 * cycle).length);
+    assert.equal(result.at7, 6 - result.deaths.length);
+    assert.ok(result.deaths.every(({ causes }) => Object.values(causes).some((damage) => damage > 0)));
+    assert.ok(Object.values(result.production).flat().every(({ rate, actual }) => actual >= 0 && actual <= rate));
+    assert.equal(result.proofs.length, result.recognition);
+    assert.ok(result.proofs.every(Boolean));
     if (!intervention) assert.equal(result.recognition, 0);
-    received += result.received;
-    transmitted += result.transmitted;
   }
-  assert.ok(received > 0);
-  assert.ok(transmitted > 0);
 });

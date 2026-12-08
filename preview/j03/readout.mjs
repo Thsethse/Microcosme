@@ -1,7 +1,7 @@
 import { resourceName } from "../j01/map.mjs";
 import { button, node, pairs } from "../j01/readout.mjs";
 import * as j02 from "../j02/readout.mjs";
-import { branches } from "../j02/economy.mjs";
+import { branches, cycle, renewalKey } from "../j02/economy.mjs";
 import { quality } from "../mp07-dev/profile.mjs";
 import { catalog, categories, properties, skills } from "./knowledge.mjs";
 import { J03 } from "./profile.mjs";
@@ -108,13 +108,22 @@ export function actions(options) {
       controls.append(actions);
       body.push(controls);
     }
-    const projects = Object.entries(divine.projects()).filter(([key]) => key.startsWith(site.id + "/") ||
+    const registered = divine.projects();
+    const projects = Object.keys(registered).filter((key) => key.startsWith(site.id + "/") ||
       guidance.beacons().some((beacon) => beacon.target === id && key === beacon.key + "/beacon"));
-    for (const [key] of projects) {
-      const branch = key.split("/")[1];
-      const spec = branches[branch] ?? J03.projects[branch];
+    if (resource) {
+      const { project } = J03.production;
+      let level = 1;
+      while (registered[renewalKey(id, level)]?.progress === project.work * cycle) level++;
+      const next = renewalKey(id, level);
+      if (!Object.hasOwn(registered, next)) projects.push(next);
+    }
+    for (const key of projects) {
+      const [, branch, level = "1"] = key.split("/");
+      const spec = branch === "renewal" ? { ...J03.production.project, label: `Régénération · niveau ${level}` } :
+        branches[branch] ?? J03.projects[branch];
       const beacon = guidance.beacons().find((entry) => entry.key + "/beacon" === key);
-      const description = branch === "renewal" ? `+${spec[site.type] * J03.regenMultiplier} par renouvellement` :
+      const description = branch === "renewal" ? `+${J03.production.perLevel} unité par jour si actif` :
         branch === "recovery" ? `+${J03.rest.recovery} énergie par heure de sommeil` :
           branch === "reception" ? `+${J03.rest.receptivity} points de réceptivité pendant le sommeil` :
             beacon ? (properties[beacon.property]?.label ?? "Orientation") : undefined;

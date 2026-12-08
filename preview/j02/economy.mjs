@@ -9,6 +9,8 @@ export const branches = Object.freeze({
 
 export const blankProject = () => ({ allocation: 0, progress: 0, pending: 0, active: false });
 
+export const renewalKey = (id, level) => id + "/renewal" + (level === 1 ? "" : "/" + level);
+
 export function projectsFor(sites) {
   return Object.fromEntries(sites.flatMap(({ id }) =>
     Object.keys(branches).map((branch) => [id + "/" + branch, blankProject()])));
@@ -38,9 +40,9 @@ export function credit(projects, from, to, definitions = branches) {
   }
 }
 
-export function applyCommand(divine, key, action, amount, definitions = branches) {
-  if (!Object.hasOwn(divine.projects, key)) throw new Error("Évolution inconnue.");
-  const project = divine.projects[key];
+export function applyCommand(divine, key, action, amount, definitions = branches, canStart = false) {
+  const project = Object.hasOwn(divine.projects, key) ? divine.projects[key] : canStart ? blankProject() : null;
+  if (!project) throw new Error("Évolution inconnue.");
   const { work, upkeep } = definitions[key.split("/")[1]];
   const acquired = project.progress === work * cycle;
   if (action === "allocate") {
@@ -48,6 +50,7 @@ export function applyCommand(divine, key, action, amount, definitions = branches
         amount > power(divine, definitions).available + project.allocation) throw new Error("Allocation impossible.");
     if (amount === project.allocation) return false;
     project.allocation = amount;
+    divine.projects[key] = project;
   } else {
     if (amount !== null || !["activate", "deactivate"].includes(action) || !acquired) {
       throw new Error("Cette évolution doit d’abord être acquise.");
@@ -60,13 +63,22 @@ export function applyCommand(divine, key, action, amount, definitions = branches
   return true;
 }
 
-export function effectiveRule(source, natural, projects, regenMultiplier = 1) {
+export function activeRenewalLevels(id, projects) {
+  let active = 0;
+  for (let level = 1; Object.hasOwn(projects, renewalKey(id, level)); level++) {
+    if (projects[renewalKey(id, level)].active) active++;
+  }
+  return active;
+}
+
+export function effectiveRule(source, natural, projects, production) {
   const active = (branch) => projects[source.id + "/" + branch]?.active;
   const need = source.type === "spring" ? "water" : "food";
   return {
     ...natural,
     maxStock: active("capacity") ? branches.capacity[source.type] : natural.maxStock,
-    renewalAmount: active("renewal") ? branches.renewal[source.type] * regenMultiplier : natural.renewalAmount,
+    renewalAmount: production ? natural.renewalAmount + production.perLevel * activeRenewalLevels(source.id, projects) :
+      active("renewal") ? branches.renewal[source.type] : natural.renewalAmount,
     effects: { [need]: active("effect") ? branches.effect[source.type] : natural.effects[need] },
   };
 }

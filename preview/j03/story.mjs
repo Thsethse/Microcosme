@@ -4,7 +4,7 @@ import { mechanics } from "../j02/mechanics.mjs";
 import { J03 } from "./profile.mjs";
 import { guidance } from "./guidance.mjs";
 
-const schema = "microcosme.j03";
+const schema = "microcosme.j03.r02";
 export { birth, founderResident, maxSaveBytes, regenerate, speeds } from "../j01/story.mjs";
 export const prepare = (options) => j01.prepare(options, (seed) =>
   generateGuidedTerritory(seed, mechanics, guidance, J03));

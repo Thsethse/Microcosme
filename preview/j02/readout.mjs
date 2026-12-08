@@ -2,11 +2,13 @@ import { resourceName } from "../j01/map.mjs";
 import { button, node } from "../j01/readout.mjs";
 import { needLabels } from "../mp05-dev/cognition.mjs";
 import { moment } from "../mp06-dev/projection.mjs";
-import { branches, cycle } from "./economy.mjs";
+import { blankProject, branches, cycle } from "./economy.mjs";
 import { prayerThreshold } from "./prayers.mjs";
 
 const el = (id) => document.getElementById(id);
 const siteName = (site) => resourceName(site) + (site.id.startsWith("fruit-depose:") ? "" : " " + site.id.split("-")[1]);
+const prayerSite = (id, resources) => Object.hasOwn(resources, id) ? siteName(resources[id]) :
+  id.startsWith("sol:") ? "Sol de repos" : "Lieu visé";
 export const duration = (minutes) => minutes >= 60 ? `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, "0")}` : `${minutes} min`;
 const decimal = (n) => n.toLocaleString("fr-FR", { maximumFractionDigits: 2 });
 export const describePower = ({ available, invested, held }) => `${available} disponibles · ${invested} investis · ${held} gelés`;
@@ -34,7 +36,9 @@ export function render({ world }) {
   el("divine-power").value = describePower(divine.power());
   el("divine-cycle").textContent = `Jour divin ${1 + Math.floor(divine.elapsed / cycle)} · prochain crédit dans ${duration(divine.nextCycle)}`;
   const count = divine.prayers().filter(({ close }) => !close).length;
-  el("prayers").textContent = count ? `Prières (${count})` : "Prières";
+  const prayers = el("prayers");
+  const label = count ? `Prières (${count})` : "Prières";
+  if (prayers.textContent !== label) prayers.textContent = label;
   const proof = divine.recognitions().at(-1);
   const note = el("recognition-note");
   if (lastRecognition !== undefined && proof && proof.id !== lastRecognition) {
@@ -59,7 +63,7 @@ export function resourceStats(site, natural, now) {
   const current = site.rule;
   const need = site.type === "spring" ? "water" : "food";
   const free = site.stock - Object.keys(site.reservations).length;
-  const rate = (rule) => `+${rule.renewalAmount} / ${duration(rule.renewalMinutes)}`;
+  const rate = (rule) => `+${rule.renewalAmount} ${rule.renewalMinutes === cycle ? "par jour" : "/ " + duration(rule.renewalMinutes)}`;
   const terms = [
     ["Stock", `${site.stock} portions, dont ${free} libres`],
     ["Capacité", `${natural.maxStock} naturelle · ${current.maxStock} effective`],
@@ -73,7 +77,7 @@ export function resourceStats(site, natural, now) {
 }
 
 export function projectCard(divine, key, spec, type, description) {
-  const { progress, pending, allocation, active } = divine.projects()[key];
+  const { progress, pending, allocation, active } = divine.projects()[key] ?? blankProject();
   const acquired = progress === spec.work * cycle;
   const card = node("section", undefined, "evolution");
   const title = node("h3", spec.label);
@@ -156,7 +160,7 @@ export function actions({ game, showDialog, closeDialog, inspect, drawings, chan
         const info = node("div");
         const reason = open.facts.reason === "need" ?
           `${Math.round(open.facts.value)}/100 au moment de la prière (seuil ${prayerThreshold})` :
-          `Accès difficile · ${siteName(world.state.resources[open.target])}`;
+          `Accès difficile · ${prayerSite(open.target, world.state.resources)}`;
         info.append(node("strong", `${person.name} · ${needLabels[open.facts.need]}`),
           node("small", `${moment(open.at)} · ${reason}`),
           node("small", close ? close.facts.reason === "death" ? "Clôturée au décès" : "Besoin satisfait" : "En cours"));

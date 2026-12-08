@@ -1,7 +1,7 @@
 import { clamp } from "../mp05-dev/biology.mjs";
 import { initialResources, makeResource, renew } from "../mp05-dev/ecology.mjs";
 import { P01 } from "../mp05-dev/profile.mjs";
-import { applyCommand, branches, credit, effectiveRule, power, projectsFor } from "./economy.mjs";
+import { applyCommand, branches, credit, cycle, effectiveRule, power, projectsFor, renewalKey } from "./economy.mjs";
 
 export const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
 
@@ -12,7 +12,9 @@ export function createLedger(domain, startedAt, additionalBranches) {
   const recognitions = [];
   const portions = new Map();
   const reservations = new Map();
-  const definitions = additionalBranches ? { ...branches, ...additionalBranches } : branches;
+  const { production } = domain;
+  const definitions = production ? { ...branches, ...additionalBranches, renewal: production.project } :
+    additionalBranches ? { ...branches, ...additionalBranches } : branches;
   const accounting = { projects, recognitions, reservations };
   const balance = () => power(accounting, definitions);
   const stocks = new Map(Object.values(sources).map(({ id, stock }) => [id,
@@ -42,9 +44,14 @@ export function createLedger(domain, startedAt, additionalBranches) {
   }
 
   function command({ key, action, amount }) {
-    if (!applyCommand(accounting, key, action, amount, definitions)) return false;
-    const source = sources[key.split("/")[0]];
-    if (source) source.rule = effectiveRule(source, natural[source.id], projects, domain.regenMultiplier);
+    const [id, branch, number] = key.split("/");
+    const level = Number(number);
+    const canStart = production && action === "allocate" && branch === "renewal" && Object.hasOwn(natural, id) &&
+      Number.isSafeInteger(level) && level > 1 && key === renewalKey(id, level) &&
+      projects[renewalKey(id, level - 1)]?.progress === production.project.work * cycle;
+    if (!applyCommand(accounting, key, action, amount, definitions, canStart)) return false;
+    const source = sources[id];
+    if (source) source.rule = effectiveRule(source, natural[id], projects, production);
     return true;
   }
 

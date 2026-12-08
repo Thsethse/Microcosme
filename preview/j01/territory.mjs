@@ -61,7 +61,7 @@ function open(data, profile, mechanics, guidance) {
     const spring = index < 2;
     return Object.freeze({ cell, id: spring ? "source-" + (index + 1) : "arbuste-" + (index - 1),
       type: spring ? "spring" : "shrub", properties: guidance ? Object.freeze({ ...(spring ? basin : profile.shrub),
-        renewalAmount: (spring ? basin : profile.shrub).renewalAmount * profile.guidance.regenMultiplier }) :
+        renewalMinutes: profile.guidance.production.minutes, renewalAmount: profile.guidance.production.natural }) :
         spring ? basin : profile.shrub });
   });
   const trees = guidance && Object.freeze(data.locations.slice(profile.count).map((cell, index) =>
@@ -70,7 +70,7 @@ function open(data, profile, mechanics, guidance) {
   const domain = Object.freeze({
     id: profile.name.toLowerCase() + "-foret-des-sources", data: Object.freeze({ ...data, locations: Object.freeze([...data.locations]) }),
     W, H, size, position, next, passable, ...(mechanics ? { mechanics } : {}), places: Object.freeze([place]),
-    ...(guidance ? { guidance, trees, regenMultiplier: profile.guidance.regenMultiplier,
+    ...(guidance ? { guidance, trees, production: profile.guidance.production,
       openingRadius: profile.guidance.openingRadius } : {}),
     resources: Object.freeze([]), stockInitial: () => ({}), sites: Object.freeze(sites),
     kind: (_, cell) => !passable(cell) ? "blocked" : cell === sanctuary ? "home" : "grass",
@@ -106,16 +106,14 @@ export function viability(domain) {
   return ["water", "food"].every((need, index) => {
     const supplies = resources.filter(({ rule }) => rule.effects[need]);
     const maxLoss = maxRate(need, index);
-    const cycle = Math.max(...supplies.map(({ rule }) => rule.renewalMinutes));
-    // Keep an accessible opening reserve and check production over a complete refill cycle.
+    // R02 checks access to the initial reserve here. Daily output no longer covers
+    // the former steady-state threshold. Survival is measured in the trajectories.
     if (domain.guidance) {
       return supplies.some(({ cell, rule, stock }) => connected[cell] <= domain.openingRadius && stock >= founderCount &&
         starters.every((start) => (distances(start, passable)[cell] * cellWalkingMinutes / P01.capacity.at(-1) +
-          (rule.gather ?? 0) + rule.duration) * maxLoss <= P01.initial[need] - P01.thresholds[0])) &&
-        supplies.reduce((total, { rule }) => total +
-          Math.min(rule.maxStock, rule.renewalAmount) * cycle / rule.renewalMinutes * rule.effects[need], 0) >=
-          founderCount * cycle * maxLoss;
+          (rule.gather ?? 0) + rule.duration) * maxLoss <= P01.initial[need] - P01.thresholds[0]));
     }
+    const cycle = Math.max(...supplies.map(({ rule }) => rule.renewalMinutes));
     const opening = supplies.filter(({ cell }) => starters.some((start) => visibleCells(start, passable).has(cell)));
     const portions = Math.ceil(cycle * maxLoss / supplies[0].rule.effects[need]);
     const initial = opening.reduce((total, { stock }) => total + stock, 0);

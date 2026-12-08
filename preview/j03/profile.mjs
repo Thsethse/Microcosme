@@ -1,7 +1,10 @@
 import { P01 } from "../mp05-dev/profile.mjs";
 
 export const J03 = Object.freeze({
-  regenMultiplier: 10,
+  production: Object.freeze({
+    minutes: P01.minutesPerDay, natural: 1, perLevel: 1,
+    project: Object.freeze({ label: "Régénération", work: 60, upkeep: 25 }),
+  }),
   openingRadius: 16,
   day: 6 * 60, night: 20 * 60, anticipation: 18 * 60, prudenceLead: 60,
   critical: 25, nightRange: 3, influence: 10,
