@@ -14,3 +14,6 @@ PR #111 ouverte, fusionnable, base ba82e9b582c30e1d278561ebe28494f8038428b9, hea
 
 ## Fusion
 PR #111 fusionnée avec méthode merge, contrôle expected_head_sha 2bcb348c2e13e89b7e315ac1b6f6ac5642d28b60. Commit main 664d39f0923b34d59a1f68d5555998135e98db36, état merged confirmé. CI post-fusion #401 (48018818995) en cours au contrôle ; PPLE-02 post-fusion à vérifier. Clôture définitive en attente, aucun lancement J02.
+
+## Clôture définitive
+CI #401 (48018818995) et PPLE-02 #22 (48019501332) terminées avec succès sur le SHA main 664d39f0923b34d59a1f68d5555998135e98db36. J01 définitivement clôturé selon autorisation existante. Toutes réserves et améliorations différées conservées ; aucune preuve physique supplémentaire supposée. J02 autorisé au cadrage uniquement, sans développement ni Codex.
