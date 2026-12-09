@@ -1,0 +1,23 @@
+# CL-01.01 — Prières : décisions fonctionnelles et ouverture 03
+Autorisation explicite du 09/12/2026. Méthode désormais par chantier autonome : exposition, conception, confrontation ciblée, contrat, réalisation intégrée, recette. 49 arbitrages adoptés, épreuves différées. Aucun développement, Codex, fusion ni audit exhaustif.
+## Registre opposable
+### 02.01 Signe (6)
+A01 parcours de signes généré vers destination sélectionnée par le dieu ; A02 marqueurs physiques fixes lumineux ; A03 perception progressive sans connaissance globale du parcours ; A04 tous les habitants peuvent percevoir et suivre, croisements et confusion possibles ; A05 réception initiale puis poursuite contextuelle autonome, sans tirage répété systématique ; A06 fin à arrivée du priant, expiration ou retrait, libération du gel. Maîtrise : espacement, durée, visibilité, intelligibilité. Détermination aide à persévérer, sans neutraliser les urgences.
+### 02.02 Vision (5)
+A01 repère connu, direction et durée uniquement (tranches +1h/-1h, coût par heure) ; A02 composition manuelle ; A03 réception immédiate possible éveillé ; A04 intention autonome interruptible ; A05 maîtrise intelligibilité, précision, portée. Retour au repère puis déplacement directionnel ; destination inconnue, découverte possible en chemin ; détermination favorise persistance. Temps de marche effectif versus écoulé reste à préciser. Rêves existants préservés.
+### 02.03 Don (7)
+A01 état interne uniquement, aucune matière créée ; A02 gel intégral libéré lorsque bénéfice entièrement consommé ; A03 satiété, hydratation, énergie ; A04 dons multiples tracés FIFO ; A05 retrait volontaire soustrait bénéfice restant et libère gel ; A06 décès libère gel ; A07 maîtrise efficience/amplitude. Repas naturels ne suppriment pas le gel ; baisse effective consomme le bénéfice.
+### 02.04 Exaltation (7)
+A01 aptitudes, savoir-faire et savoir-être fonctionnels ; A02 une capacité, intensité et durée choisies ; A03 gel temporel ; A04 retrait volontaire libère gel ; A05 capacité existante uniquement ; A06 plusieurs capacités simultanées sans cumul sur une même ; A07 maîtrise intensité, durée, efficience.
+### 02.05 Épreuve
+Report explicite : aucun des sept arbitrages adopté ; affliction, inhibition et épreuves extérieures non engagées. J04 inchangé.
+### 02.06 Réactions (6)
+A01 constat, prière, arbitrage, pensée de réception ; A02 découverte de personnalité par interaction, sans préférence affichée avant choix ; A03 pensée naturelle sans score affiché ; A04 distinguer réception immédiate et expérience ultérieure ; A05 pause jusqu'à fermeture ; A06 caractéristiques et situation existantes, aucun moteur psychologique supplémentaire. Dieu non nommé. Réception, jugement, appréciation distincts.
+### 02.07 Modèles (8)
+A01 problème vécu ou aspiration réelle ; A02 ignorance, incapacité, échec, aspiration selon capacités réelles ; A03 trois blocs modulaires ; A04 faits réellement vécus ou connus ; A05 urgence critique sans échec préalable ; A06 quatre pouvoirs accessibles si applicables, sans filtrage de pertinence ; A07 réponse distincte de résolution ; A08 limitations existantes puis ajustement en recette.
+### 02.08 Économie et interface (10)
+A01 vision gelée jusqu'à fin, abandon ou expiration de l'intention ; A02 puissance gagnée uniquement sur bénéfice réel attribuable ; A03 foi positive ou négative selon réception et expérience (évolution explicite de J02) ; A04 maîtrise par pratique significative ; A05 efficience vision améliorable ; A06 flux éphémère gauche, visage, nom, objet ; A07 disponibilité liée à foi avec minimum à définir ; A08 fenêtre centrale, personnage en pied dans environnement réel, trois paragraphes et choix ; A09 silence/manquée sans sanction automatique ; A10 valeurs provisoires ajustées sur iPad.
+## Continuité et limites
+Références intégrales : PRODUCTION_CL-01.00_OUVERTURE.md, PRODUCTION_CL-01_MIGRATION.md, PRODUCTION_J03_CLOTURE.md, PRODUCTION_J03_R02_CONTRAT_CORRECTIF.md, PRODUCTION_REV-01_CONTRAT_DIRECTEUR.md, PRODUCTION_REV-01_CONTINUITE.md, GD04/GD05. Toutes réserves historiques conservées notamment O10–O12, viabilité non démontrée, sauvegarde et causalité. Puissance non consommable, investissements existants conservés, autorité simulation unique, autonomie, absence de double récompense. Les maquettes et chiffres illustratifs ne sont pas contractuels. Pas d'arbre complexe, alignement, création matérielle ou refonte générale.
+## Ouverture 03
+Confrontation ciblée : prières, perception/parcours, vision directionnelle, dons FIFO, modificateurs, dialogue, économie/reconnaissance, maîtrise, pause tactile, sauvegarde. Identifier uniquement décisions résiduelles indispensables. Contrat et réalisation non autorisés à ce stade.
