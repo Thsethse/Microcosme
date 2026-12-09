@@ -49,7 +49,9 @@ function attach(session, history) {
     return amount;
   };
   if (world.guidance) {
-    for (const [controls, key] of [[world.divine, "command"], [world.guidance, "create"], [world.guidance, "cancel"]]) {
+    const workshop = world.guidance.prayerWorkshop;
+    for (const [controls, key] of [[world.divine, "command"], [world.guidance, "create"], [world.guidance, "cancel"],
+      ...(workshop ? [[workshop, "create"], [workshop, "cancel"]] : [])]) {
       const action = controls[key];
       controls[key] = (...args) => {
         const result = action(...args);

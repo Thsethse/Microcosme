@@ -205,6 +205,26 @@ function woodland(domain) {
   return canvas;
 }
 
+export function paintPrayerTerrain(canvas, domain, world, cell = null) {
+  const bitmap = woodland(domain);
+  const width = cell === null ? W : 9;
+  const height = cell === null ? H : 5;
+  const left = cell === null ? 0 : bounds(cell % W - 4, 0, W - width);
+  const top = cell === null ? 0 : bounds(Math.floor(cell / W) - 2, 0, H - height);
+  canvas.width = width * unit;
+  canvas.height = height * unit;
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(bitmap, left * unit, top * unit, canvas.width, canvas.height, 0, 0, canvas.width, canvas.height);
+  ctx.save();
+  ctx.scale(unit, unit);
+  ctx.translate(-left, -top);
+  for (const resource of Object.values(world.state.resources)) resourceMark(ctx, resource, false);
+  ctx.restore();
+  const light = forestLighting(world.state.hour * 60 + world.state.minute);
+  ctx.fillStyle = `rgba(${light.color.join(",")},${light.opacity})`;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+}
+
 const labels = { spring: "Source d’eau potable", shrub: "Arbuste nourricier" };
 export function resourceName(resource) {
   if (resource.id.startsWith("fruit-depose:")) return "Fruit déposé";
@@ -347,6 +367,23 @@ export function createMap({ canvas, layer, drawings, onPick, onSelect }) {
     if (light.opacity) {
       ctx.fillStyle = `rgba(${light.color.join(",")},${light.opacity})`;
       ctx.fillRect(0, 0, W, H);
+    }
+    const markers = world.guidance?.prayerWorkshop?.markers(selected) ?? [];
+    for (const { cell, dx, dy } of markers) {
+      const x = cell % W + .5;
+      const y = Math.floor(cell / W) + .5;
+      dot(ctx, x, y, .35, .29, "#f7e28b54");
+      dot(ctx, x, y, .21, .19, "#f7e28bb5");
+      dot(ctx, x, y, .11, .11, "#fffce7");
+      if (dx || dy) {
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + dx * .43, y + dy * .43);
+        ctx.strokeStyle = "#fffce7";
+        ctx.lineWidth = .075;
+        ctx.stroke();
+        dot(ctx, x + dx * .43, y + dy * .43, .11, .11, "#fffce7");
+      }
     }
     const margin = 44 * Math.max(1, zoom);
     for (const [id, actor] of actors) {

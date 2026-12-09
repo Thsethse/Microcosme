@@ -52,44 +52,53 @@ export const canReach = (source, at, passage = passable) => source && source.cel
 export const groundAt = (at, passage = passable) => passage(at) ? { id: "sol:" + at, type: "ground", cell: at,
   rule: P01.resources.ground } : null;
 
-const rays = [];
 const radius = P01.sightWalkingMinutes / cellWalkingMinutes;
-for (let dy = -radius; dy <= radius; dy++) {
-  for (let dx = -radius; dx <= radius; dx++) {
-    if (Math.abs(dx) + Math.abs(dy) > radius) continue;
-    // Conservative supercover: both sides of a crossed corner can occlude it.
-    const cells = [];
-    let x = 0, y = 0;
-    while (x !== dx || y !== dy) {
-      const across = (1 + 2 * Math.abs(x)) * Math.abs(dy);
-      const down = (1 + 2 * Math.abs(y)) * Math.abs(dx);
-      if (across === down) {
-        cells.push([x + Math.sign(dx), y], [x, y + Math.sign(dy)]);
+const raySets = new Map();
+
+function sightRays(range) {
+  if (raySets.has(range)) return raySets.get(range);
+  const rays = [];
+  for (let dy = -range; dy <= range; dy++) {
+    for (let dx = -range; dx <= range; dx++) {
+      if (Math.abs(dx) + Math.abs(dy) > range) continue;
+      // Conservative supercover: both sides of a crossed corner can occlude it.
+      const cells = [];
+      let x = 0, y = 0;
+      while (x !== dx || y !== dy) {
+        const across = (1 + 2 * Math.abs(x)) * Math.abs(dy);
+        const down = (1 + 2 * Math.abs(y)) * Math.abs(dx);
+        if (across === down) {
+          cells.push([x + Math.sign(dx), y], [x, y + Math.sign(dy)]);
+        }
+        if (across <= down) x += Math.sign(dx);
+        if (across >= down) y += Math.sign(dy);
+        if (x !== dx || y !== dy) cells.push([x, y]);
       }
-      if (across <= down) x += Math.sign(dx);
-      if (across >= down) y += Math.sign(dy);
-      if (x !== dx || y !== dy) cells.push([x, y]);
+      rays.push({ dx, dy, cells });
     }
-    rays.push({ dx, dy, cells });
   }
+  raySets.set(range, rays);
+  return rays;
 }
+
 const views = new WeakMap();
 
 // The underlying territory is immutable. Cache line of sight by grid cell,
 // without giving any actor access to terrain outside their own observations.
-export function visibleCells(from, passage = passable) {
+export function visibleCells(from, passage = passable, range = radius) {
   let cache = views.get(passage);
   if (!cache) {
     cache = new Map();
     views.set(passage, cache);
   }
-  if (cache.has(from)) return cache.get(from);
+  const key = range * size + from;
+  if (cache.has(key)) return cache.get(key);
   const { x, y } = position(from);
   const visible = new Set();
-  for (const ray of rays) {
+  for (const ray of sightRays(range)) {
     const at = cell(x + ray.dx, y + ray.dy);
     if (inside(at) && ray.cells.every(([dx, dy]) => passage(cell(x + dx, y + dy)))) visible.add(at);
   }
-  cache.set(from, visible);
+  cache.set(key, visible);
   return visible;
 }

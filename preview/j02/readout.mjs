@@ -21,6 +21,12 @@ export function reset() {
 
 function recognitionText(world, proof) {
   const who = world.state.people.find(({ id }) => id === proof.actor);
+  if (proof.intervention) {
+    const order = world.guidance.prayerWorkshop.orders().find(({ id }) => id === proof.intervention);
+    const reason = { gift: "Besoin soulagé", vision: "Ressource découverte", sign: "Ressource découverte",
+      exaltation: "Capacité utilisée avec bénéfice" }[order?.mode];
+    return `${who.name} · ${reason} · +${proof.amount} puissance`;
+  }
   if (proof.type === "recovery") return `${who.name} · +${decimal(proof.extra)} énergie grâce au repos amélioré · +1 puissance`;
   if (proof.type === "discovery") return `${who.name} · propriété confirmée après une indication · +1 puissance`;
   const resource = world.state.resources[proof.source];

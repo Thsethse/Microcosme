@@ -5,14 +5,15 @@ import { seeds } from "./j02-viability.mjs";
 
 export { seeds };
 
-export function gameFor(seed) {
+export function gameFor(seed, edition = { birth, prepare }) {
   let index = 0;
-  return birth(prepare({ seed, rngState: seed + 1, id: seed.toString(16).padStart(32, "0"),
+  return edition.birth(edition.prepare({ seed, rngState: seed + 1, id: seed.toString(16).padStart(32, "0"),
     allocate: () => (seed * 64 + ++index).toString(16).padStart(32, "0") }));
 }
 
-export function trajectory(seed, intervention) {
-  const game = gameFor(seed);
+export function trajectory(seed, intervention, { edition = { birth, prepare, restore, snapshot },
+  compose = null, afterStep = null } = {}) {
+  const game = gameFor(seed, edition);
   const { world, territory } = game;
   const { divine, guidance, state, autonomy } = world;
   const tree = territory.trees[0].id;
@@ -62,11 +63,16 @@ export function trajectory(seed, intervention) {
     if (intervention && minute === cycle && !autonomy.extinction) {
       divine.command(beacon, "activate");
       divine.command(renewal, "activate");
-      guidance.create("sign", source, "hydration");
+      if (compose) compose(game, source, founder, actions);
+      else guidance.create("sign", source, "hydration");
       const place = guidance.objects().find((object) => object.type === "rest");
       if (place) {
         progress = place.id + "/recovery";
-        divine.command(progress, "allocate", 40);
+        if (divine.power().available >= 40) divine.command(progress, "allocate", 40);
+        else if (compose) {
+          actions.push({ minute, skipped: progress, available: divine.power().available });
+          progress = null;
+        } else divine.command(progress, "allocate", 40);
       }
       actions.push({ minute, activate: [beacon, renewal], sign: source, allocate: progress ?? null });
     }
@@ -74,6 +80,7 @@ export function trajectory(seed, intervention) {
       divine.command(progress, "activate");
       actions.push({ minute, activate: progress });
     }
+    if (intervention && afterStep && !autonomy.extinction) afterStep(game, actions);
     const { events, nextEvent } = autonomy;
     for (let index = Math.max(0, cursor + 1 - events[0].id); index < events.length; index++) {
       const { type, actor, at, facts } = events[index];
@@ -81,10 +88,10 @@ export function trajectory(seed, intervention) {
       if (type === "sleep-start") counts.sleep++;
       if (type === "property-discovered") counts.discoveries++;
       if (type === "property-transmitted" || type === "social-transmission") counts.transmitted++;
-      if (type === "guidance-attempt") counts[facts.accepted ? "received" : "failedReceipt"]++;
+      if (type === "cl-receive" || type === "guidance-attempt") counts[facts.accepted ? "received" : "failedReceipt"]++;
       if (type === "guidance-status" && facts.status === "refusé") counts.refused++;
       if (type === "guidance-status" && facts.status === "reporté") counts.deferred++;
-      if (type === "guidance-recognition" || type === "divine-recognition") {
+      if (type === "cl-benefit" || type === "guidance-recognition" || type === "divine-recognition") {
         counts.recognition++;
         const proof = divine.recognitions().find(({ id }) => id === events[index].id);
         proofs.push(proof);
@@ -98,8 +105,8 @@ export function trajectory(seed, intervention) {
       at48 = { alive: alive(), minima: rounded() };
     }
   }
-  const raw = snapshot(game);
-  const restored = snapshot(restore(raw)) === raw;
+  const raw = edition.snapshot(game);
+  const restored = edition.snapshot(edition.restore(raw)) === raw;
   return { seed, intervention, at48: at48.alive, minima48: at48.minima, at7: alive(), minima: rounded(),
     ...counts, places: guidance.objects().filter(({ type }) => type === "rest").length,
     elapsed: state.time - autonomy.startedAt, deaths, actions, production, proofs, restored };

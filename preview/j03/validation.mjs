@@ -203,7 +203,7 @@ export function validate(state, domain, checks, ledger) {
   const recent = new Map(state.events.map((item) => [item.id, item]));
   const matches = (id, type, actor, target) => eventId(id) && (!recent.has(id) ||
     recent.get(id).type === type && recent.get(id).actor === actor && recent.get(id).target === target);
-  check(exact(guidance, ["people", "places", "orders", "beacons", "lastResolution"]) &&
+  check(exact(guidance, ["people", "places", "orders", "beacons", "lastResolution", ...(domain.guidance.prayerRules ? ["cl"] : [])]) &&
     exact(guidance.people, [...ids]) &&
     same(guidance.places, saved.places) && same(guidance.orders, saved.pending) &&
     same(guidance.beacons, saved.beacons) && same(guidance.lastResolution, saved.lastResolution) &&
