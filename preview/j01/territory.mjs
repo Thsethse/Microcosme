@@ -36,12 +36,13 @@ const j01 = Object.freeze({ version: 1, name: "J01", count: 8, distribution: fal
 const j02 = Object.freeze({ version: 2, name: "J02", count: 4, distribution: true,
   shrub: Object.freeze({ initialStock: 12, maxStock: 12, renewalAmount: 2 }) });
 
-const guidanceProfile = (parameters) => ({ ...j02, version: 3, name: "J03", guidance: parameters });
+const guidanceProfile = (parameters, guidance) => ({ ...j02, version: 3, name: "J03",
+  ...guidance?.territory, guidance: parameters });
 
 export const openGuidedTerritory = (data, mechanics, guidance, parameters) =>
-  open(data, guidanceProfile(parameters), mechanics, guidance);
+  open(data, guidanceProfile(parameters, guidance), mechanics, guidance);
 export const generateGuidedTerritory = (seed, mechanics, guidance, parameters, makeCandidate = candidate) =>
-  generate(seed, makeCandidate, guidanceProfile(parameters), mechanics, guidance);
+  generate(seed, makeCandidate, guidanceProfile(parameters, guidance), mechanics, guidance);
 
 export const openTerritory = (data) => open(data, j01);
 export const openDivineTerritory = (data, mechanics) => open(data, j02, mechanics);
@@ -57,9 +58,10 @@ function open(data, profile, mechanics, guidance) {
   }
   const { sanctuary, tiles } = data;
   const passable = (cell) => inside(cell) && traversable.includes(tiles[cell]);
+  const springs = profile.springs ?? 2;
   const sites = data.locations.slice(0, profile.count).map((cell, index) => {
-    const spring = index < 2;
-    return Object.freeze({ cell, id: spring ? "source-" + (index + 1) : "arbuste-" + (index - 1),
+    const spring = index < springs;
+    return Object.freeze({ cell, id: spring ? "source-" + (index + 1) : "arbuste-" + (index - springs + 1),
       type: spring ? "spring" : "shrub", properties: guidance ? Object.freeze({ ...(spring ? basin : profile.shrub),
         renewalMinutes: profile.guidance.production.minutes, renewalAmount: profile.guidance.production.natural }) :
         spring ? basin : profile.shrub });
@@ -103,6 +105,7 @@ export function viability(domain) {
   if (domain.trees && !domain.trees.every(({ cell }) => tiles[cell] === "t" &&
       neighbors(cell).some((near) => connected[near] >= 0 && visibleCells(near, passable).has(cell)))) return false;
   const resources = Object.values(initialResources(0, sites, passable));
+  const starterDistances = domain.guidance && starters.map((start) => distances(start, passable));
   return ["water", "food"].every((need, index) => {
     const supplies = resources.filter(({ rule }) => rule.effects[need]);
     const maxLoss = maxRate(need, index);
@@ -110,7 +113,7 @@ export function viability(domain) {
     // the former steady-state threshold. Survival is measured in the trajectories.
     if (domain.guidance) {
       return supplies.some(({ cell, rule, stock }) => connected[cell] <= domain.openingRadius && stock >= founderCount &&
-        starters.every((start) => (distances(start, passable)[cell] * cellWalkingMinutes / P01.capacity.at(-1) +
+        starterDistances.every((from) => (from[cell] * cellWalkingMinutes / P01.capacity.at(-1) +
           (rule.gather ?? 0) + rule.duration) * maxLoss <= P01.initial[need] - P01.thresholds[0]));
     }
     const cycle = Math.max(...supplies.map(({ rule }) => rule.renewalMinutes));

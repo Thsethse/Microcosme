@@ -6,7 +6,6 @@ import * as j03 from "../j03/readout.mjs";
 import { moment } from "../mp06-dev/projection.mjs";
 import { directions } from "./navigation.mjs";
 import { capacities, parameters, powers } from "./parameters.mjs";
-import { standingResident } from "./standing.mjs";
 import { prayerText, subjects } from "./prayers.mjs";
 
 const el = (id) => document.getElementById(id);
@@ -31,7 +30,10 @@ export function render(session) {
   const { world } = session;
   const flux = el("prayer-flow");
   const available = world.guidance.prayerWorkshop.prayers();
-  el("prayers").textContent = available.length ? `Prières (${available.length})` : "Prières";
+  if (!session.territory.guidance.corrective) {
+    const label = available.length ? `Prières (${available.length})` : "Prières";
+    if (el("prayers").textContent !== label) el("prayers").textContent = label;
+  }
   const wanted = new Set(available.map(({ open }) => open.id));
   for (const [id, control] of visiblePrayers) {
     if (wanted.has(id)) continue;
@@ -135,12 +137,32 @@ function thought(order, person) {
     "J’ai aperçu une lueur et compris son indication. Je vais y réfléchir.";
 }
 
+const pauses = { night: "déplacement nocturne limité", sleep: "sommeil", priority: "urgence concurrente",
+  autonomous: "solution autonome" };
+
+function guidanceStatus(order, person) {
+  if (!["sign", "vision"].includes(order.mode)) return null;
+  const track = order.tracks[person.id];
+  if (!track) return "Aucune manifestation perçue.";
+  if (!track.accepted) return order.mode === "sign" ?
+    "Lueur perçue, indication non comprise." : "Vision non reçue.";
+  const walk = order.mode === "vision" && track.phase === "direction" ?
+    ` · ${track.walked}/${order.settings.hours * 60} min de marche` : "";
+  const stage = track.abandoned ? "Indication abandonnée" :
+    track.suspended ? `En pause · ${pauses[track.suspended.reason]}` :
+      track.resumed ? "Guidage repris" :
+        track.steps ? "Guidage suivi" : track.phase === "approach" ?
+          "Repère compris, approche à entreprendre" : "Indication comprise";
+  return stage + walk + (order.end ? ` · ${reasons[order.end.reason]}` : "") +
+    (order.award ? " · bénéfice attesté" : "");
+}
+
 function scene(person, session, drawings) {
   const setting = node("div", undefined, "encounter-scene");
   const canvas = node("canvas");
   canvas.setAttribute("aria-hidden", "true");
   paintPrayerTerrain(canvas, session.territory, session.world, person.pos);
-  setting.append(canvas, standingResident(person, drawings));
+  setting.append(canvas, drawings.draw(person.resident, "pawn"));
   setting.dataset.cell = String(person.pos);
   return setting;
 }
@@ -185,6 +207,8 @@ export function actions(options) {
       }
     }
     if (result) {
+      const follow = guidanceStatus(result, person);
+      if (follow && episode) pieces.push(node("p", follow));
       const feedback = result.award ? "Bénéfice attesté. La satisfaction du besoin reste évaluée séparément." :
         result.end ? reasons[result.end.reason] + "." : "Intervention en cours.";
       pieces.push(node("p", feedback, "command-cost"));
@@ -295,7 +319,8 @@ export function actions(options) {
       const { open, close } = episode;
       const response = workshop().response(open.id);
       const status = close?.facts.reason === "satisfied" ? "Besoin satisfait" :
-        close?.facts.reason === "death" ? "Clôturée au décès" : close ? "Délai écoulé" : "En cours";
+        close?.facts.reason === "death" ? "Clôturée au décès" : close?.facts.reason === "autonomous" ?
+          "Solution autonome engagée" : close ? "Délai écoulé" : "En cours";
       return button(`${inhabitant(open.actor).name} · ${subjects[open.facts.need]} · ${status}${response ? " · réponse donnée" : ""}`,
         "hear-prayer", "", String(open.id));
     }) : [node("p", "Aucune prière pour le moment.")]);
@@ -307,8 +332,10 @@ export function actions(options) {
       const row = node("section", undefined, "evolution");
       const time = order.until === null ? `${order.remainder.toFixed(1)} points restants` :
         duration(order.until - world().state.time) + " avant expiration";
-      row.append(node("strong", `${names[order.mode]} · ${inhabitant(order.actor).name}`),
-        node("p", `${order.cost} gelés · ${time}`), button("Retirer", "withdraw-power", "", String(order.id)));
+      const person = inhabitant(order.actor);
+      const status = guidanceStatus(order, person);
+      row.append(node("strong", `${names[order.mode]} · ${person.name}`),
+        node("p", `${order.cost} gelés · ${time}`), ...(status ? [node("p", status)] : []), button("Retirer", "withdraw-power", "", String(order.id)));
       return row;
     });
     const mastery = node("ul");

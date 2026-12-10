@@ -152,6 +152,7 @@ export function openGuidance(env, extend) {
       const index = item.need === "water" ? 0 : 1;
       const loss = -travel * P01.hourly[item.need] * P01.activity.travel[index] / 60;
       const urgency = P01.weights.urgency * loss / 100;
+      extra?.qualifyResource(person, item, known);
       item.score = Math.min(100, item.score + urgency - travel / 24 - (known === undefined ? 4 : 0));
       if (known === undefined && vital(person.body).includes(item.need)) {
         list.splice(list.indexOf(item), 1);
@@ -173,15 +174,16 @@ export function openGuidance(env, extend) {
     });
     if (!critical.length) list.push(...rest.options(person));
     intervention.proposals(person, list, critical.length > 0, nightNow);
-    extra?.proposals(person, list, critical.length > 0, nightNow);
-    for (const item of list) {
+    const permitted = extra?.prefer?.(person, list, critical) ?? list;
+    extra?.proposals(person, permitted, critical, nightNow);
+    for (const item of permitted) {
       if (item.task === "explore" && !item.evidence.guide) {
         item.score = Math.min(100, item.score + person.social.traits.curiosity / 20);
       }
       // Existing P01 scores can become slightly negative for badly placed options.
       item.score = Math.max(0, item.score);
     }
-    return list;
+    return permitted;
   }
 
   function skill(person, name, event) {
@@ -192,10 +194,11 @@ export function openGuidance(env, extend) {
   return {
     ...intervention,
     critical: (person) => vital(person.body),
-    candidates, resources: resourceOptions,
+    candidates, resources: resourceOptions, continueKnown: extra?.continueKnown,
     search(person, options, fallback) {
       const critical = vital(person.body);
       if (critical.length) return critical.includes(fallback) ? fallback : "curiosity";
+      if (extra?.search) return extra.search(person, options, fallback);
       if (fallback === "water" || !options.some((item) => item.need === "water") &&
           !person.memory.places["source-1"] && !person.memory.places["source-2"]) return "water";
       if (fallback === "food" || !options.some((item) => item.need === "food") &&
@@ -213,8 +216,11 @@ export function openGuidance(env, extend) {
     walked: extra?.walked,
     arrived: rest.arrived, restEffects: rest.effect, rested: rest.rested, wake: rest.wake, wakeReason: rest.wakeReason,
     nextStep(person) {
-      if (!night(state.time)) return undefined;
-      const { cell, need, task } = person.intention;
+      const { cell, need, task, evidence } = person.intention;
+      if (!night(state.time)) {
+        return domain.guidance.corrective && evidence.feasible && ["eat", "drink"].includes(task) ?
+          knownStep(person, cell, () => true) : undefined;
+      }
       if (!vital(person.body).includes(need)) return knownStep(person, cell, (next) => rest.limit(person).has(next));
       if (task === "explore" || routes(person).has(cell)) return knownStep(person, cell, () => true);
       return undefined;

@@ -12,7 +12,7 @@ export function gameFor(seed, edition = { birth, prepare }) {
 }
 
 export function trajectory(seed, intervention, { edition = { birth, prepare, restore, snapshot },
-  compose = null, afterStep = null } = {}) {
+  compose = null, afterStep = null, measure = null } = {}) {
   const game = gameFor(seed, edition);
   const { world, territory } = game;
   const { divine, guidance, state, autonomy } = world;
@@ -109,7 +109,7 @@ export function trajectory(seed, intervention, { edition = { birth, prepare, res
   const restored = edition.snapshot(edition.restore(raw)) === raw;
   return { seed, intervention, at48: at48.alive, minima48: at48.minima, at7: alive(), minima: rounded(),
     ...counts, places: guidance.objects().filter(({ type }) => type === "rest").length,
-    elapsed: state.time - autonomy.startedAt, deaths, actions, production, proofs, restored };
+    elapsed: state.time - autonomy.startedAt, deaths, actions, production, proofs, restored, ...(measure?.(game) ?? {}) };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

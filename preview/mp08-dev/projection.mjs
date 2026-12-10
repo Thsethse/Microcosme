@@ -133,6 +133,8 @@ export function titleOf(event, world) {
     case "cl-create": return `${name} · Intervention composée`;
     case "cl-receive": return `${name} · ${facts.accepted ? "Manifestation reçue" : "Manifestation non interprétée"}`;
     case "cl-arrive": return `${name} rejoint le point de départ de l’indication`;
+    case "cl-suspend": return `${name} interrompt le guidage`;
+    case "cl-resume": return `${name} peut reprendre le guidage`;
     case "cl-abandon": return `${name} cesse de suivre l’indication`;
     case "cl-benefit": return `${name} éprouve un bénéfice · +1 puissance`;
     case "cl-release": return `${name} · Intervention terminée`;

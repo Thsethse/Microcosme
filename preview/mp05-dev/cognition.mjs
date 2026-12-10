@@ -228,6 +228,8 @@ export function choose(person, local, time, random, corrective = false, extensio
   if (keepCriticalRoutes && goalValid && critical.includes(active.need) &&
       active.action?.phase === "move" && ["eat", "drink"].includes(active.task) &&
       list.some((item) => same(active, item)) && tied.every((item) => item.task === active.task)) return null;
+  if (goalValid && guidance?.continueKnown?.(person, active) &&
+      list.some((item) => same(active, item)) && tied.every((item) => item.need === active.need)) return null;
   const picked = tied.length > 1 ? tied[Math.floor(random() * tied.length)] : tied[0];
   observeChoice?.(person, picked, traces.get(picked));
   return { ...picked, cause: critical.length ? "privation-critique" : picked.evidence.social ? picked.evidence.social.motive :

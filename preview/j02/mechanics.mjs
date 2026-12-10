@@ -109,6 +109,10 @@ function validatePrayers(prayers, state, checks, recent, rules) {
         exact(close.facts, ["need", "value", "reason", "resolution"]) && close.facts.need === need && gauge(close.facts.value) &&
         (close.facts.reason === "death" ? actor?.death?.event === close.facts.resolution && actor.death.at === close.at :
           close.facts.reason === "expired" ? rules && close.at === Math.ceil(open.facts.until) && close.facts.resolution === null :
+          close.facts.reason === "autonomous" ? rules?.autonomous && close.at < open.facts.until &&
+            checks.eventId(close.facts.resolution) && close.facts.resolution < close.id &&
+            (!recent.has(close.facts.resolution) || recent.get(close.facts.resolution).type === "decision" &&
+              recent.get(close.facts.resolution).actor === close.actor && recent.get(close.facts.resolution).facts.need === need) :
           close.facts.reason === "satisfied" && close.facts.value >= target &&
           (close.facts.resolution === null || checks.eventId(close.facts.resolution) && close.facts.resolution < close.id)),
       "clôture de prière");

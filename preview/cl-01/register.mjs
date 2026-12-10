@@ -78,6 +78,18 @@ export function receiptScore(data, domain, order, actor, index) {
     exaltation: boost?.id ?? null };
 }
 
+export function followingElapsed(track, at) {
+  return at - track.lastProgress - (track.paused ?? 0) - (track.suspended ? at - track.suspended.at : 0);
+}
+
+function progressAt(track, at) {
+  track.lastProgress = at;
+  if (Object.hasOwn(track, "paused")) {
+    track.paused = 0;
+    if (track.suspended) track.suspended.at = at;
+  }
+}
+
 export function judgmentOf(order, accepted) {
   if (!accepted) return "opaque";
   return order.mode === "gift" || order.mode === "exaltation" ? "effect" : "to-explore";
@@ -163,13 +175,14 @@ export function reduce(data, entry, domain, state, available) {
       score.exaltation : null;
     const memory = track ?? { heard: event, accepted, judgment, appreciation, enabledBy, seen: [], marker: null, phase: order.mode === "vision" ? "approach" :
       signal ? "marker" : "effect", walked: 0, visits: {}, previous: null, lastMove: null, steps: 0,
-      lastProgress: at, abandoned: false, outcome: null, persistedBy: null, leg: null };
+      lastProgress: at, abandoned: false, outcome: null, persistedBy: null, leg: null,
+      ...(domain.guidance.corrective ? { paused: 0, suspended: null, resumed: null } : {}) };
     if (signal) {
       memory.seen.push(marker);
       if (accepted && (memory.marker === null || marker > memory.marker)) {
         memory.marker = marker;
         memory.phase = "marker";
-        memory.lastProgress = at;
+        progressAt(memory, at);
       }
     }
     order.tracks[actor] = memory;
@@ -182,7 +195,7 @@ export function reduce(data, entry, domain, state, available) {
       (order.mode === "sign" && track.phase === "marker" && order.markers[track.marker].cell === cell ||
         order.mode === "vision" && track.phase === "approach" && order.fact.cell === cell));
     track.phase = "direction";
-    track.lastProgress = at;
+    progressAt(track, at);
     return;
   }
   if (action === "walk") {
@@ -205,7 +218,23 @@ export function reduce(data, entry, domain, state, available) {
       track.previous = from;
       track.visits[to] = (track.visits[to] ?? 0) + 1;
       track.steps++;
-      track.lastProgress = at;
+      progressAt(track, at);
+    }
+    return;
+  }
+  if (action === "suspend" || action === "resume") {
+    const { reason } = entry;
+    check(domain.guidance.corrective && fields("event", "id", "actor", "reason") &&
+      ["sign", "vision"].includes(order.mode) && track?.accepted && !track.abandoned &&
+      ["night", "sleep", "priority", "autonomous"].includes(reason));
+    if (action === "suspend") {
+      check(!track.suspended);
+      track.suspended = { at, reason, event };
+    } else {
+      check(track.suspended?.reason === reason && at >= track.suspended.at);
+      track.paused += at - track.suspended.at;
+      track.suspended = null;
+      track.resumed = event;
     }
     return;
   }
@@ -215,7 +244,7 @@ export function reduce(data, entry, domain, state, available) {
     const { idleMinutes, idlePerPoint, revisitLimit, revisitPerPoints } = parameters.following;
     const base = person?.social.traits.perseverance;
     const effective = clamp(base * (1 + (boost?.settings.intensity ?? 0) / 100));
-    const exceeds = (score) => at - track.lastProgress > idleMinutes + idlePerPoint * score ||
+    const exceeds = (score) => followingElapsed(track, at) > idleMinutes + idlePerPoint * score ||
       Object.values(track.visits).some((count) => count > revisitLimit + Math.floor(score / revisitPerPoints));
     check(fields("event", "id", "actor", "exaltation") && boost?.id === modifier &&
       track?.accepted && !track.abandoned && track.persistedBy !== modifier && exceeds(base) && !exceeds(effective));
@@ -223,7 +252,7 @@ export function reduce(data, entry, domain, state, available) {
     return;
   }
   if (action === "abandon") {
-    check(fields("event", "id", "actor") && track?.accepted && !track.abandoned &&
+    check(fields("event", "id", "actor") && track?.accepted && !track.abandoned && !track.suspended &&
       ["vision", "sign"].includes(order.mode) && at > track.lastProgress);
     track.abandoned = true;
     if (order.mode === "sign" && track.steps > 0 && !track.outcome) changeFaith(data, actor, faith.experience.adverse);
@@ -361,4 +390,4 @@ export function validateState(state, ledger) {
   }
 }
 
-export const eventTypes = ["create", "release", "receive", "arrive", "persist", "abandon", "benefit"].map((kind) => "cl-" + kind);
+export const eventTypes = ["create", "release", "receive", "arrive", "suspend", "resume", "persist", "abandon", "benefit"].map((kind) => "cl-" + kind);

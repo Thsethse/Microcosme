@@ -57,7 +57,7 @@ module.exports = async function verifyCL01(browser, base) {
       const stopped = await time();
       const initialPower = await page.locator("#divine-power").textContent();
       assert.match(await title.textContent(), new RegExp(fixture.name));
-      assert.equal(await page.locator(".encounter-scene > svg[data-standing]").count(), 1);
+      assert.equal(await page.locator(".encounter-scene > svg").count(), 1);
       assert.equal(await page.locator(".encounter-scene > canvas").count(), 1);
       assert.equal(await page.locator(".encounter-words > p").count(), 2);
       for (const mode of ["Signe", "Vision", "Don", "Exaltation"]) {

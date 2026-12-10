@@ -4,13 +4,15 @@ import { distance } from "../mp05-dev/ecology.mjs";
 import { receiptChance } from "../j03/interventions.mjs";
 import { night, vital } from "../j03/rest.mjs";
 import { directionalStep, directions, markerSight, toward } from "./navigation.mjs";
-import { activeOrders, dispositionOf, exalted, judgmentOf, limits, practiceLevel, receiptScore, reduce, terms, validKey } from "./register.mjs";
+import { activeOrders, dispositionOf, exalted, followingElapsed, judgmentOf, limits, practiceLevel, receiptScore, reduce, terms, validKey } from "./register.mjs";
+import { engaged, knownSolutions, preferKnown, pressing } from "./autonomy.mjs";
 import { capacities, parameters, powers } from "./parameters.mjs";
 
 const epsilon = 1e-8;
 
 export function openInterventions({ state, domain, people, emit, mechanics, rest, personal, object }) {
   const data = state.guidance.cl;
+  const corrected = domain.guidance.corrective;
   const balance = mechanics.controls.power;
   const byId = new Map(people.map((person) => [person.id, person]));
   const active = () => activeOrders(data);
@@ -152,6 +154,23 @@ export function openInterventions({ state, domain, people, emit, mechanics, rest
   const perseverance = (person) => clamp(person.social.traits.perseverance *
     multiplier(exalted(data, person.id, "perseverance")));
 
+  function purpose(order, person) {
+    if (!corrected || order.actor !== person.id) return "curiosity";
+    const need = prayer(order.prayer)?.open.facts.need;
+    return need && person.body[need] < parameters.prayer.satisfied ? need : "curiosity";
+  }
+
+  function interruption(person, order, critical, nightNow) {
+    if (rest.sleeping(person)) return "sleep";
+    const need = purpose(order, person);
+    if (critical.length && !critical.includes(need)) return "priority";
+    if (nightNow && !critical.includes(need)) return "night";
+    const anchor = personal(person).anchor;
+    if (need !== "curiosity" && (engaged(person, need, state.time, anchor) ||
+        pressing(person, need) && knownSolutions(person, need, state.time, null, anchor).length)) return "autonomous";
+    return null;
+  }
+
   function advance() {
     for (const order of active()) {
       if (order.until === state.time) {
@@ -162,9 +181,15 @@ export function openInterventions({ state, domain, people, emit, mechanics, rest
         const person = byId.get(actor);
         if (!["sign", "vision"].includes(order.mode) || !track.accepted || track.abandoned || person.death) continue;
         const { idleMinutes, idlePerPoint, revisitLimit, revisitPerPoints } = parameters.following;
-        // A scheduled sleep or an urgent need interrupts walking without spending its duration.
-        if (rest.sleeping(person) || night(state.time) || vital(person.body).length) continue;
-        const exceeds = (score) => state.time - track.lastProgress > idleMinutes + score * idlePerPoint ||
+        if (corrected) {
+          const reason = interruption(person, order, vital(person.body), night(state.time));
+          if (reason) {
+            if (!track.suspended) record("suspend", actor, { id: order.id, reason });
+            continue;
+          }
+          if (track.suspended) record("resume", actor, { id: order.id, reason: track.suspended.reason });
+        } else if (rest.sleeping(person) || night(state.time) || vital(person.body).length) continue;
+        const exceeds = (score) => followingElapsed(track, state.time) > idleMinutes + score * idlePerPoint ||
           Object.values(track.visits).some((count) => count > revisitLimit + Math.floor(score / revisitPerPoints));
         if (!exceeds(person.social.traits.perseverance)) continue;
         if (!exceeds(perseverance(person))) {
@@ -192,10 +217,12 @@ export function openInterventions({ state, domain, people, emit, mechanics, rest
   }
 
   function proposals(person, list, critical, nightNow) {
-    if (critical || nightNow || rest.sleeping(person)) return;
+    if (rest.sleeping(person) || !corrected && (critical.length || nightNow)) return;
     for (const order of active()) {
       const track = order.tracks[person.id];
       if (!track?.accepted || track.abandoned || !["sign", "vision"].includes(order.mode)) continue;
+      if (corrected && interruption(person, order, critical, nightNow)) continue;
+      const need = purpose(order, person);
       const marker = order.mode === "sign" ? order.markers[track.marker] : null;
       const cell = track.phase === "marker" ? marker.cell : track.phase === "approach" ? order.fact.cell : null;
       const next = cell === null ? directionalStep(person, marker ? marker.heading : order.settings.direction,
@@ -205,8 +232,10 @@ export function openInterventions({ state, domain, people, emit, mechanics, rest
       const { following } = parameters;
       const inclination = (perseverance(person) + person.social.traits.curiosity) / 200;
       const influence = following.influence * inclination;
-      const score = following.baseline + influence - (cell === null ? 0 : distance(person.pos, cell) / 3);
-      list.push({ task: "explore", need: "curiosity", target: null, cell: next, score,
+      const urgency = need === "curiosity" ? 0 : (parameters.prayer.satisfied - person.body[need]) *
+        P01.weights.urgency / 100;
+      const score = clamp(following.baseline + influence + urgency - (cell === null ? 0 : distance(person.pos, cell) / 3));
+      list.push({ task: "explore", need, target: null, cell: next, score,
         evidence: { knowledge: order.mode === "sign" ? "lueur observée" : "repère de la vision",
           guide: track.heard, cl: order.id, influences: { divine: { value: influence, event: track.heard } } } });
     }
@@ -215,7 +244,8 @@ export function openInterventions({ state, domain, people, emit, mechanics, rest
   function canContinue(person, intention) {
     const order = fromIntention(intention);
     if (!order) return true;
-    return !order.end && !order.tracks[person.id]?.abandoned;
+    return !order.end && !order.tracks[person.id]?.abandoned &&
+      (!corrected || !interruption(person, order, vital(person.body), night(state.time)));
   }
 
   function finished(person, intention, event) {
@@ -272,7 +302,22 @@ export function openInterventions({ state, domain, people, emit, mechanics, rest
     else benefit(order, person, evidence);
   }
 
+  function qualifyResource(person, item, distance) {
+    if (!corrected) return;
+    const source = person.memory.places[item.target];
+    const held = item.need === "food" && person.portion?.source === item.target && item.cell === person.pos;
+    const reserved = person.intention?.target === item.target && person.intention.action?.reservation;
+    item.evidence.feasible = Boolean(held || reserved || distance !== undefined && source?.status === "available");
+  }
+
   return { perceive, advance, resolveSigns, departed, regulated, proposals, finished, walking, walked, discovered, canContinue,
+    qualifyResource,
+    prefer: corrected ? preferKnown : null,
+    continueKnown: corrected ? (person, active) => active.action && pressing(person, active.need) &&
+      (active.evidence.feasible && ["eat", "drink"].includes(active.task) || active.task === "rest") : null,
+    search: corrected ? (person, options) => ["water", "food"]
+      .filter((need) => pressing(person, need) && !options.some((item) => item.need === need && item.evidence.feasible))
+      .sort((a, b) => person.body[a] - person.body[b])[0] ?? "curiosity" : null,
     reconsider: (person) => Boolean(person.intention && !canContinue(person, person.intention)),
     controls: {
       create, cancel: (id) => Object.hasOwn(data.orders, id) ? release(data.orders[id], "withdrawn") : false,

@@ -6,7 +6,7 @@ import { moment } from "../mp06-dev/projection.mjs";
 import { createMap, paintLanding } from "./map.mjs";
 import { button, currentAction, founderProfile, inspectionOf, node, personProfile } from "./readout.mjs";
 
-export async function play({ edition, story, storageFactory, divine }) {
+export async function play({ edition, story, storageFactory, divine, camera }) {
   const { birth, founderResident, maxSaveBytes, prepare, regenerate, restore, snapshot } = story;
   const el = (id) => document.getElementById(id);
   const art = el("landing-art");
@@ -24,7 +24,7 @@ export async function play({ edition, story, storageFactory, divine }) {
   let tempo;
   let noteTimer;
   const map = createMap({
-    canvas: el("map"), layer: el("inhabitants"), drawings,
+    canvas: el("map"), layer: el("inhabitants"), drawings, camera,
     onPick(cell) { inspect(cell); },
     onSelect(id) { select(id); },
   });

@@ -262,7 +262,7 @@ function resourceMark(ctx, resource, active) {
   }
 }
 
-export function createMap({ canvas, layer, drawings, onPick, onSelect }) {
+export function createMap({ canvas, layer, drawings, onPick, onSelect, camera }) {
   let world, terrain, mapBitmap, center, frame, selected, focused, size, active = false;
   let zoom = 1;
   let tracking = false;
@@ -302,7 +302,7 @@ export function createMap({ canvas, layer, drawings, onPick, onSelect }) {
     if (active && !frame) frame = requestAnimationFrame(paint);
   }
   function setZoomLevel(value) {
-    zoom = bounds(value, .52, 2.55);
+    zoom = bounds(value, .52, camera?.maxZoom ?? 2.55);
     layer.style.setProperty("--map-zoom", zoom);
   }
   function setZoom(value, point = { x: canvas.clientWidth / 2, y: canvas.clientHeight / 2 }) {
@@ -311,10 +311,17 @@ export function createMap({ canvas, layer, drawings, onPick, onSelect }) {
     pin(focus, point);
     request();
   }
+  function containCenter(scale) {
+    if (!camera?.contain) return;
+    const halfWidth = Math.min(W / 2, canvas.clientWidth / (2 * scale));
+    const halfHeight = Math.min(H / 2, canvas.clientHeight / (2 * scale));
+    center = { x: bounds(center.x, halfWidth, W - halfWidth), y: bounds(center.y, halfHeight, H - halfHeight) };
+  }
   function pin(world, point) {
     const scale = moduleScale();
     center.x = bounds(world.x - (point.x - canvas.clientWidth / 2) / scale, 0, W);
     center.y = bounds(world.y - (point.y - canvas.clientHeight / 2) / scale, 0, H);
+    containCenter(scale);
   }
   function paint(now) {
     frame = undefined;
@@ -323,6 +330,7 @@ export function createMap({ canvas, layer, drawings, onPick, onSelect }) {
     const { ctx, width, height } = size;
     const scale = moduleScale();
     if (tracking && selected && actors.has(selected)) center = pose(actors.get(selected), now);
+    containCenter(scale);
     const corner = project({ x: 0, y: 0 }, scale);
     ctx.fillStyle = "#141f1b";
     ctx.fillRect(0, 0, width, height);

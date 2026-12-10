@@ -38,20 +38,23 @@ export function openPrayers(state, emit, rules) {
         if (prayer && !prayer.close) {
           const success = successes.get(key);
           const resolved = value >= target && (prayer.open.facts.value < target || success);
-          if (person.death || resolved || (rules && state.time >= prayer.open.facts.until)) {
+          const expired = rules && state.time >= prayer.open.facts.until;
+          const autonomous = rules?.autonomous?.(state, person, need);
+          if (person.death || resolved || expired || autonomous) {
             prayer.close = emit({ type: "prayer-closed", actor: person.id, target: null, because: prayer.open.id,
-              facts: { need, value, reason: person.death ? "death" : resolved ? "satisfied" : "expired",
-                resolution: person.death?.event ?? (resolved ? success?.id ?? null : null) } });
+              facts: { need, value, reason: person.death ? "death" : resolved ? "satisfied" : expired ? "expired" : "autonomous",
+                resolution: person.death?.event ?? (resolved ? success?.id ?? null : expired ? null : autonomous || null) } });
           }
           continue;
         }
         if (person.death || (prayer && state.time - prayer.close.at < delay)) continue;
         const difficulty = difficulties.get(key);
         if (!difficulty && value > threshold || rules && value >= target) continue;
-        const context = rules?.describe(state, person, need, value, difficulty) ?? {};
+        const context = rules?.describe(state, person, need, value, difficulty);
+        if (rules && !context) continue;
         const open = emit({ type: "prayer", actor: person.id, target: difficulty?.target ?? null,
           ...(difficulty ? { because: difficulty.id } : {}),
-          facts: { need, value, reason: difficulty ? "difficulty" : "need", ...context } });
+          facts: { need, value, reason: difficulty ? "difficulty" : "need", ...(context ?? {}) } });
         const episode = { open, close: null };
         latest.set(key, episode);
         prayers.push(episode);
