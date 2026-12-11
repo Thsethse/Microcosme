@@ -353,9 +353,10 @@ export function actions(options) {
 
   return { ...historical, prayers: history, pending,
     "historical-interventions": historical.pending,
-    "hear-prayer"(id) {
+    "hear-prayer"(id, control) {
       const episode = world().divine.prayers().find(({ open }) => open.id === Number(id));
       if (!episode) return closeDialog();
+      if (control.classList.contains("prayer-bubble") && !workshop().prayers().includes(episode)) return;
       encounter({ person: inhabitant(episode.open.actor), episode, result: workshop().response(episode.open.id) });
     },
     "direct-intervention": (id) => encounter({ person: inhabitant(id) }),

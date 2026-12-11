@@ -16,9 +16,11 @@ const path = require("node:path");
   const j03Package = "/preview/pple/j03-pr997-" + "3".repeat(40);
   const clPackage = "/preview/pple/cl-01-prieres-pr996-" + "4".repeat(40);
   const r02Package = "/preview/pple/cl-01-prieres-r02-pr995-" + "5".repeat(40);
+  const r03Package = "/preview/pple/cl-01-prieres-r03-pr994-" + "6".repeat(40);
   const server = http.createServer((req, res) => {
     const pathname = new URL(req.url, "http://localhost").pathname.replace(/^\/Microcosme/, "");
-    const packaged = [j01Package, j02Package, j03Package, clPackage, r02Package].find((candidate) => pathname.startsWith(candidate + "/"));
+    const packaged = [j01Package, j02Package, j03Package, clPackage, r02Package, r03Package]
+      .find((candidate) => pathname.startsWith(candidate + "/"));
     const requestPath = packaged ? pathname.slice(packaged.length) : pathname;
     const name = requestPath.endsWith("/") ? requestPath.slice(1) + "index.html" : requestPath.slice(1);
     if (packaged && name === "pple-storage.js") {
@@ -239,6 +241,7 @@ const path = require("node:path");
         await require("./j03-browser.cjs")(browser, "http://127.0.0.1:" + server.address().port + "/Microcosme" + j03Package);
         await require("./cl-01-browser.cjs")(browser, "http://127.0.0.1:" + server.address().port + "/Microcosme" + clPackage);
         await require("./cl-01-r02-browser.cjs")(browser, "http://127.0.0.1:" + server.address().port + "/Microcosme" + r02Package);
+        await require("./cl-01-r03-browser.cjs")(browser, "http://127.0.0.1:" + server.address().port + "/Microcosme" + r03Package);
         await require("./mp07-browser.cjs")(browser, "http://127.0.0.1:" + server.address().port);
         await require("./mp08-browser.cjs")(browser, "http://127.0.0.1:" + server.address().port);
         console.log(
