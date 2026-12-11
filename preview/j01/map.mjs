@@ -545,7 +545,7 @@ export function createMap({ canvas, layer, drawings, onPick, onSelect, camera })
   });
   new ResizeObserver(request).observe(canvas);
   return {
-    set, update, follow,
+    set, update, follow, refresh: request,
     show(value) { active = value; request(); },
     zoomBy(factor) { setZoom(zoom * factor); },
   };

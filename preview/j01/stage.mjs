@@ -7,7 +7,7 @@ import { createMap, paintLanding } from "./map.mjs";
 import { button, currentAction, founderProfile, inspectionOf, node, personProfile } from "./readout.mjs";
 import { protectReadout } from "./readout-press.mjs";
 
-export async function play({ edition, story, storageFactory, divine, camera, stableReadout }) {
+export async function play({ edition, story, storageFactory, divine, camera, stableInterface }) {
   const { birth, founderResident, maxSaveBytes, prepare, regenerate, restore, snapshot } = story;
   const el = (id) => document.getElementById(id);
   const art = el("landing-art");
@@ -15,7 +15,7 @@ export async function play({ edition, story, storageFactory, divine, camera, sta
   const dialogBody = el("dialog-body");
   const inspectionActions = el("inspection-actions");
   const time = el("time");
-  const press = stableReadout ? protectReadout(el("world"), time) : null;
+  const press = stableInterface ? protectReadout(el("world"), time) : null;
   const drawings = createDrawingCache();
   const dateFormat = new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium", timeStyle: "short" });
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -94,7 +94,10 @@ export async function play({ edition, story, storageFactory, divine, camera, sta
     if (!busy) dialog.close();
   }
 
-  dialog.addEventListener("close", syncClock);
+  dialog.addEventListener("close", () => {
+    syncClock();
+    if (stableInterface && scene === "world") map.refresh();
+  });
   dialog.addEventListener("cancel", (event) => {
     event.preventDefault();
     closeDialog();

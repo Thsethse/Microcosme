@@ -230,6 +230,7 @@ module.exports = async function verifyCL01R03(browser, base, { baseline = false 
       await buttons("pause").tap();
       const cadence = await page.evaluate(async () => {
         const clock = document.querySelector("#time");
+        const journal = document.querySelector("#prayers");
         const first = clock.value;
         const started = performance.now();
         trace.ticks.length = 0;
@@ -237,6 +238,12 @@ module.exports = async function verifyCL01R03(browser, base, { baseline = false 
         let frame;
         let previous = started;
         const gaps = [];
+        const journalPositions = [];
+        const moves = new MutationObserver(() => {
+          const { x, y } = journal.getBoundingClientRect();
+          journalPositions.push([x, y]);
+        });
+        moves.observe(clock, { childList: true });
         function sample(now) {
           gaps.push(now - previous);
           previous = now;
@@ -244,9 +251,10 @@ module.exports = async function verifyCL01R03(browser, base, { baseline = false 
         }
         frame = requestAnimationFrame(sample);
         await new Promise((resolve) => setTimeout(resolve, 1650));
+        moves.disconnect();
         cancelAnimationFrame(frame);
         return { first, last: clock.value, elapsed: performance.now() - started,
-          frames: gaps.length, maxFrameGap: Math.max(...gaps), ticks: trace.ticks, long: trace.long };
+          frames: gaps.length, maxFrameGap: Math.max(...gaps), ticks: trace.ticks, long: trace.long, journalPositions };
       });
       evidence.interactions.push({ target: "cadence", speed, ...cadence });
       const minutes = (clock) => {
@@ -254,8 +262,11 @@ module.exports = async function verifyCL01R03(browser, base, { baseline = false 
         return Number(day) * 1440 + Number(hour) * 60 + Number(minute);
       };
       const progress = minutes(cadence.last) - minutes(cadence.first);
-      if (!baseline) assert.ok(progress >= 2 * Number(speed) && progress <= 5 * Number(speed),
-        `×${speed} · ${progress} minutes simulées pendant ${Math.round(cadence.elapsed)} ms`);
+      if (!baseline) {
+        assert.ok(progress >= 2 * Number(speed) && progress <= 5 * Number(speed),
+          `×${speed} · ${progress} minutes simulées pendant ${Math.round(cadence.elapsed)} ms`);
+        assert.equal(new Set(cadence.journalPositions.map(String)).size, 1, "Le compte à rebours déplace le journal.");
+      }
 
       if (!baseline && cdp) {
         await load(fixture.insertion);
@@ -387,8 +398,22 @@ module.exports = async function verifyCL01R03(browser, base, { baseline = false 
           await page.setViewportSize(viewport.width > viewport.height ? { width: 820, height: 1180 } : { width: 1180, height: 820 });
           await page.keyboard.press("Escape");
           await dialog.waitFor({ state: "hidden" });
-          await page.waitForFunction(() => document.querySelector("#map").width === 2 * innerWidth);
-          assertFit(await view("fermeture après redimensionnement"));
+          const resizeStart = Date.now();
+          const beforeLayout = await view("fermeture après redimensionnement");
+          evidence.transitions.push({ speed, ...beforeLayout });
+          await page.waitForFunction(() => {
+            const viewport = window.visualViewport;
+            const header = document.querySelector(".world-controls").getBoundingClientRect();
+            const footer = document.querySelector(".world-footer").getBoundingClientRect();
+            const map = document.querySelector("#map");
+            return map.width === 2 * innerWidth && map.height === 2 * innerHeight &&
+              header.top >= viewport.offsetTop && header.left >= viewport.offsetLeft &&
+              footer.bottom <= viewport.offsetTop + viewport.height + 1 &&
+              footer.right <= viewport.offsetLeft + viewport.width + 1;
+          }, undefined, { timeout: 3000 });
+          const settled = await view("dimensions stabilisées");
+          evidence.transitions.push({ speed, ms: Date.now() - resizeStart, ...settled });
+          assertFit(settled);
           assert.equal(await zoom(), camera);
         }
       }

@@ -16,6 +16,7 @@
 .r02-world .world-controls { grid-row: 1; display: grid; gap: .35rem; min-width: 0; }
 .r02-world .world-header, .r02-world .divine-bar { position: static; }
 .r02-world .world-header { flex-wrap: wrap; }
+.r02-world .divine-power { inline-size: min(100%, 16rem); }
 .r02-world .world-footer { grid-row: 3; min-width: 0; }
 .r02-world #world-note {
   position: static;
