@@ -5,14 +5,17 @@ import { O01 } from "../mp06-dev/profile.mjs";
 import { moment } from "../mp06-dev/projection.mjs";
 import { createMap, paintLanding } from "./map.mjs";
 import { button, currentAction, founderProfile, inspectionOf, node, personProfile } from "./readout.mjs";
+import { protectReadout } from "./readout-press.mjs";
 
-export async function play({ edition, story, storageFactory, divine }) {
+export async function play({ edition, story, storageFactory, divine, camera, stableInterface }) {
   const { birth, founderResident, maxSaveBytes, prepare, regenerate, restore, snapshot } = story;
   const el = (id) => document.getElementById(id);
   const art = el("landing-art");
   const dialog = el("dialog");
   const dialogBody = el("dialog-body");
   const inspectionActions = el("inspection-actions");
+  const time = el("time");
+  const press = stableInterface ? protectReadout(el("world"), time) : null;
   const drawings = createDrawingCache();
   const dateFormat = new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium", timeStyle: "short" });
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -24,7 +27,7 @@ export async function play({ edition, story, storageFactory, divine }) {
   let tempo;
   let noteTimer;
   const map = createMap({
-    canvas: el("map"), layer: el("inhabitants"), drawings,
+    canvas: el("map"), layer: el("inhabitants"), drawings, camera,
     onPick(cell) { inspect(cell); },
     onSelect(id) { select(id); },
   });
@@ -33,7 +36,13 @@ export async function play({ edition, story, storageFactory, divine }) {
     const where = scene === "world" ? el("world-note") : el("home-note");
     where.textContent = message;
     clearTimeout(noteTimer);
-    if (scene === "world") noteTimer = setTimeout(() => { where.textContent = ""; }, 4500);
+    if (scene === "world") {
+      const timer = setTimeout(() => {
+        const clear = () => { if (noteTimer === timer) where.textContent = ""; };
+        if (!press?.defer(clear)) clear();
+      }, 4500);
+      noteTimer = timer;
+    }
   };
   const errorText = (error) => error?.message ?? "Une erreur est survenue.";
   const reportFailure = (error) => {
@@ -85,7 +94,10 @@ export async function play({ edition, story, storageFactory, divine }) {
     if (!busy) dialog.close();
   }
 
-  dialog.addEventListener("close", syncClock);
+  dialog.addEventListener("close", () => {
+    syncClock();
+    if (stableInterface && scene === "world") map.refresh();
+  });
   dialog.addEventListener("cancel", (event) => {
     event.preventDefault();
     closeDialog();
@@ -153,13 +165,12 @@ export async function play({ edition, story, storageFactory, divine }) {
     const { world } = session;
     const ended = Boolean(world.autonomy.extinction);
     const paused = tempo.paused || ended;
-    el("time").value = moment(world.state.time);
+    time.value = moment(world.state.time);
     el("pause").textContent = paused ? "▶" : "Ⅱ";
     el("pause").setAttribute("aria-label", paused ? "Relancer le temps" : "Mettre en pause");
     el("pause").setAttribute("aria-pressed", String(paused));
     el("pause").disabled = ended;
     el("speed").disabled = ended;
-    el("speed").value = String(tempo.speed);
     const person = selectedPerson();
     el("perspective").textContent = person ? `Vue de ${person.name}` : "Vue collective";
     el("selection").hidden = !person || inspected !== null;
@@ -183,11 +194,16 @@ export async function play({ edition, story, storageFactory, divine }) {
     divine?.render(session);
   }
 
+  function refreshReadout() {
+    if (scene === "world") renderWorld();
+  }
+
   function startWorld(game, isSaved) {
     suspend();
     drawings.clear();
     session = game;
     tempo = { ...game.tempo };
+    el("speed").value = String(tempo.speed);
     dirty = !isSaved;
     selected = null;
     inspected = null;
@@ -213,8 +229,10 @@ export async function play({ edition, story, storageFactory, divine }) {
       dirty = true;
     }
     map.update(Math.min(tempoInterval(), 500));
-    renderWorld();
-    if (session.world.autonomy.extinction) {
+    const ended = Boolean(session.world.autonomy.extinction);
+    if (!ended && press?.defer(refreshReadout)) time.value = moment(session.world.state.time);
+    else renderWorld();
+    if (ended) {
       syncClock();
       tell("Les six fondateurs sont décédés. Leur histoire reste consultable.");
     }
@@ -428,7 +446,7 @@ export async function play({ edition, story, storageFactory, divine }) {
 
   document.addEventListener("click", async (event) => {
     const control = event.target.closest("button[data-act]");
-    if (!control || busy) return;
+    if (!control || busy || control.disabled) return;
     try {
       await actions[control.dataset.act](control.dataset.value, control);
     } catch (error) {

@@ -19,7 +19,8 @@ function initialize(state, domain) {
 function open(state, emit, history, domain) {
   const ledger = ledgers.get(state);
   const { divine } = state;
-  const prayers = openPrayers(state, emit);
+  const rules = domain.guidance?.prayerRules;
+  const prayers = openPrayers(state, emit, rules);
   const domainAccount = (engine, entry) => domain.guidance.account(engine, entry, domain);
   const append = (entry) => divine.audit.push({ at: state.time, ...entry });
 
@@ -28,7 +29,7 @@ function open(state, emit, history, domain) {
       power: ledger.balance,
       projects: () => divine.projects,
       natural: (id) => ledger.natural[id],
-      faith: (id) => Math.min(100, 80 + 2 * divine.recognitions.filter(({ actor }) => actor === id).length),
+      faith: (id) => rules ? rules.faith(state, id) : Math.min(100, 80 + 2 * divine.recognitions.filter(({ actor }) => actor === id).length),
       prayers: () => divine.prayers,
       recognitions: () => divine.recognitions,
       get elapsed() { return state.time - state.startedAt; },
@@ -44,6 +45,7 @@ function open(state, emit, history, domain) {
     account(entry) {
       domainAccount(ledger, entry);
       append(entry);
+      if (entry.kind === "guidance" && entry.action === "award") rules?.recognized(state, entry.proof.actor);
     },
     advance() {
       ledger.advance(state.time, history?.renewal);
@@ -67,14 +69,17 @@ function open(state, emit, history, domain) {
         target: event.target, because: event.id, facts }).id);
       entry.grant = proof?.id ?? null;
       append(entry);
+      if (proof) rules?.recognized(state, proof.actor);
     },
     finished: prayers.finished,
     settle: prayers.settle,
   };
 }
 
-function validatePrayers(prayers, state, checks, recent) {
+function validatePrayers(prayers, state, checks, recent, rules) {
   const { agrees, event } = checks;
+  const { threshold, delay, satisfied: target } = rules?.parameters ??
+    { threshold: prayerThreshold, delay: prayerDelay, satisfied };
   requireDivine(Array.isArray(prayers), "prières");
   const latest = new Map();
   const recorded = new Set();
@@ -83,7 +88,8 @@ function validatePrayers(prayers, state, checks, recent) {
     requireDivine(exact(record, ["open", "close"]), "épisode de prière");
     const { open, close } = record;
     requireDivine(event(open) && agrees(open) && open.type === "prayer" && open.id > last &&
-      open.actor !== null && !recorded.has(open.id) && exact(open.facts, ["need", "value", "reason"]), "ouverture de prière");
+      open.actor !== null && !recorded.has(open.id) && exact(open.facts, ["need", "value", "reason", ...(rules ? rules.fields : [])]) &&
+      (!rules || rules.validate(open, state, checks)), "ouverture de prière");
     last = open.id;
     const { need, value, reason } = open.facts;
     const actor = state.actors.find(({ id }) => id === open.actor);
@@ -91,8 +97,8 @@ function validatePrayers(prayers, state, checks, recent) {
     const previous = latest.get(key);
     const failure = recent.get(open.because);
     requireDivine(prayerNeeds.includes(need) && gauge(value) && (!actor?.death || actor.death.at > open.at) &&
-      (!previous || previous.close && open.at - previous.close.at >= prayerDelay) &&
-      (reason === "need" ? value <= prayerThreshold && open.target === null && open.because === undefined :
+      (!previous || previous.close && open.at - previous.close.at >= delay) &&
+      (reason === "need" ? value <= threshold && open.target === null && open.because === undefined :
         reason === "difficulty" && typeof open.target === "string" && open.because !== undefined &&
         (!failure || failure.actor === open.actor && failure.at === open.at && failure.target === open.target &&
           failure.facts.need === need && isDifficulty(failure))), "motif ou répétition de prière");
@@ -102,12 +108,17 @@ function validatePrayers(prayers, state, checks, recent) {
         close.actor === open.actor && close.target === null && close.because === open.id && close.at >= open.at &&
         exact(close.facts, ["need", "value", "reason", "resolution"]) && close.facts.need === need && gauge(close.facts.value) &&
         (close.facts.reason === "death" ? actor?.death?.event === close.facts.resolution && actor.death.at === close.at :
-          close.facts.reason === "satisfied" && close.facts.value >= satisfied &&
+          close.facts.reason === "expired" ? rules && close.at === Math.ceil(open.facts.until) && close.facts.resolution === null :
+          close.facts.reason === "autonomous" ? rules?.autonomous && close.at < open.facts.until &&
+            checks.eventId(close.facts.resolution) && close.facts.resolution < close.id &&
+            (!recent.has(close.facts.resolution) || recent.get(close.facts.resolution).type === "decision" &&
+              recent.get(close.facts.resolution).actor === close.actor && recent.get(close.facts.resolution).facts.need === need) :
+          close.facts.reason === "satisfied" && close.facts.value >= target &&
           (close.facts.resolution === null || checks.eventId(close.facts.resolution) && close.facts.resolution < close.id)),
       "clôture de prière");
       requireDivine(!recorded.has(close.id), "clôture dupliquée");
       recorded.add(close.id);
-    } else requireDivine(!actor?.death, "prière ouverte après décès");
+    } else requireDivine(!actor?.death && (!rules || state.time < open.facts.until), "prière ouverte après décès");
     latest.set(key, record);
   }
   requireDivine(state.events.every(({ type, id }) =>
@@ -144,7 +155,7 @@ function validate(state, domain, checks) {
       time = entry.at;
       commandsStarted = false;
     }
-    if (entry.kind === "guidance") {
+    if (entry.kind === "guidance" || entry.kind === "cl-prayer" && domain.guidance?.prayerRules) {
       requireDivine(domain.guidance && domain.guidance.validateAccount(ledger, entry, domain, state, checks),
         "registre J03");
       domain.guidance.account(ledger, entry, domain);
@@ -183,6 +194,7 @@ function validate(state, domain, checks) {
           event.facts.effect?.[need] === entry.received);
         const proof = ledger.consume(entry);
         if (proof) {
+          domain.guidance?.recognized?.(ledger, proof.actor);
           const { id, at, actor, source, consumption, ...facts } = proof;
           match({ event: id, at, source }, "divine-recognition", (event) => event.actor === actor &&
             event.because === consumption && same(facts, event.facts));
@@ -205,7 +217,7 @@ function validate(state, domain, checks) {
   const holdings = state.actors.map(({ portion }) => portion).filter(Boolean);
   requireDivine(holdings.length === ledger.portions.size && holdings.every(({ harvest, source }) =>
     ledger.portions.get(harvest)?.source === source), "portions en cours");
-  validatePrayers(divine.prayers, state, checks, recent);
+  validatePrayers(divine.prayers, state, checks, recent, domain.guidance?.prayerRules);
   domain.guidance?.validate(state, domain, checks, ledger);
   state.divine.projects = ledger.projects;
   state.divine.recognitions = ledger.recognitions;

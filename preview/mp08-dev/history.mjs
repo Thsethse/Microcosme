@@ -77,6 +77,8 @@ export function references(event) {
   if (type === "property-transmitted" && eventRef(facts.origin)) links.push({ kind: "propriété observée", id: facts.origin });
   if (type === "guidance-recognition" && eventRef(facts.cause)) links.push({ kind: "intervention causale", id: facts.cause });
   if (type === "guidance-recognition" && eventRef(facts.followed)) links.push({ kind: "intention suivie", id: facts.followed });
+  if (type === "cl-benefit" && eventRef(facts.proof?.discovery)) links.push({ kind: "découverte corroborée", id: facts.proof.discovery });
+  if (type === "cl-benefit" && eventRef(facts.proof?.decision)) links.push({ kind: "intention suivie", id: facts.proof.decision });
   if (eventRef(facts.resolution)) links.push({ kind: "résolution du besoin", id: facts.resolution });
   if (eventRef(facts.harvest)) links.push({ kind: "portion prélevée", id: facts.harvest });
   if (eventRef(facts.portion)) links.push({ kind: "portion prélevée", id: facts.portion });
@@ -98,7 +100,7 @@ function classify(event) {
     (kind === "attachment" && before < 12 && after >= 12))) return "marquant";
   if (["discovery", "learning", "recognition", "social-transmission", "social-transfer",
     "terrain-revision", "remove-field", "renewal", "recovery", "rest-created", "property-discovered",
-    "property-transmitted", "guidance-attempt", "guidance-recognition"].includes(type)) return "significatif";
+    "property-transmitted", "guidance-attempt", "guidance-recognition", "cl-receive", "cl-benefit"].includes(type)) return "significatif";
   if (acquisitions.some(({ before, after, kind }) => before !== after && (kind === "effect" || kind === "category"))) return "significatif";
   if (type === "decision" && choice?.factors.some(({ event, kind }) =>
     event && kind !== "observation") &&

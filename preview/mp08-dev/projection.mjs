@@ -130,6 +130,14 @@ export function titleOf(event, world) {
     case "sleep-end": return `${name} se réveille · ${facts.reason}`;
     case "property-discovered": return `${name} confirme une propriété · ${place()}`;
     case "property-transmitted": return `${name} reçoit une information d’un habitant · ${place()}`;
+    case "cl-create": return `${name} · Intervention composée`;
+    case "cl-receive": return `${name} · ${facts.accepted ? "Manifestation reçue" : "Manifestation non interprétée"}`;
+    case "cl-arrive": return `${name} rejoint le point de départ de l’indication`;
+    case "cl-suspend": return `${name} interrompt le guidage`;
+    case "cl-resume": return `${name} peut reprendre le guidage`;
+    case "cl-abandon": return `${name} cesse de suivre l’indication`;
+    case "cl-benefit": return `${name} éprouve un bénéfice · +1 puissance`;
+    case "cl-release": return `${name} · Intervention terminée`;
     case "guidance-attempt": return `${name} · ${facts.accepted ? "Indication reçue" : "Manifestation non interprétée"}`;
     case "guidance-recognition": return `${name} reconnaît un bénéfice · +1 puissance`;
     case "divine-recognition": return `${name} reconnaît une intervention · ${place()} · +1 puissance`;

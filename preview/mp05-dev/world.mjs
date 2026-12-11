@@ -161,7 +161,9 @@ export function openAutonomy(base, state, onEvent, corrective = false, createExt
     const activity = phase === "move" ? "travel" : phase === "gather" ? "gather" : phase === "rest" ? "rest" : "idle";
     const restEffects = ground && (guidance?.restEffects(person) ?? ground.rule.effectsPerHour);
     const energyBefore = person.body.energy;
+    const before = guidance?.regulated ? { ...person.body } : null;
     const gained = regulate(person.body, activity, restEffects ?? undefined);
+    if (before) guidance.regulated(person, before, activity);
     if (ground) guidance?.rested(person, energyBefore, gained);
     if (phase === "rest") {
       action.gained += gained;
@@ -307,13 +309,21 @@ export function openAutonomy(base, state, onEvent, corrective = false, createExt
           break;
         }
         const cost = corrective ? legMinutes(person.pos, action.next) : cellWalkingMinutes;
-        action.elapsed += ability;
-        if (action.elapsed + 1e-10 < cost) return;
-        if (corrective) intention.distance = (intention.distance ?? intention.travelled) + cost / cellWalkingMinutes;
-        person.pos = action.next;
-        person.memory.visited[person.pos] = { at: state.time };
-        intention.travelled++;
-        action.elapsed = Math.max(0, action.elapsed - cost);
+        const progress = guidance?.walking?.(person, ability) ?? ability;
+        const prior = action.elapsed;
+        const from = person.pos;
+        const to = action.next;
+        action.elapsed += progress;
+        const moved = action.elapsed + 1e-10 >= cost;
+        if (moved) {
+          if (corrective) intention.distance = (intention.distance ?? intention.travelled) + cost / cellWalkingMinutes;
+          person.pos = to;
+          person.memory.visited[to] = { at: state.time };
+          intention.travelled++;
+          action.elapsed = Math.max(0, action.elapsed - cost);
+        }
+        guidance?.walked?.(person, intention, { cost, ability, progress, from, to, moved, prior });
+        if (!moved) return;
         planMovement(person);
         break;
       }

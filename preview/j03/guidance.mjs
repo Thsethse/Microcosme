@@ -62,7 +62,7 @@ function exchanges(state, person, nearby) {
   });
 }
 
-function open(env) {
+export function openGuidance(env, extend) {
   const { state, domain, people, emit, mechanics } = env;
   const data = state.guidance;
   const personal = (person) => data.people[person.id];
@@ -100,6 +100,7 @@ function open(env) {
       at: event.at, event: event.id, origin: cause?.id ?? null,
       received: previous?.status === "reported" ? previous.event : null, speaker: previous?.speaker ?? null };
     intervention.discovered(person, subject, property, event, followed);
+    extra?.discovered(person, subject, property, event, followed);
     return event;
   }
 
@@ -114,7 +115,9 @@ function open(env) {
   }
 
   const rest = restRules({ ...env, learn, award, createPlace });
-  const intervention = interventions({ ...env, object, personal, rest, award });
+  const context = { ...env, object, personal, rest, award };
+  const intervention = interventions(context);
+  const extra = extend?.(context);
 
   function perceive(person, visible) {
     if (rest.sleeping(person)) {
@@ -136,6 +139,7 @@ function open(env) {
       for (const property of Object.keys(factsOf(domain, subject))) learn(person, subject, property, "observation");
     }
     intervention.perceive(person, visible);
+    extra?.perceive(person);
   }
 
   function resourceOptions(person, local, list) {
@@ -148,6 +152,7 @@ function open(env) {
       const index = item.need === "water" ? 0 : 1;
       const loss = -travel * P01.hourly[item.need] * P01.activity.travel[index] / 60;
       const urgency = P01.weights.urgency * loss / 100;
+      extra?.qualifyResource(person, item, known);
       item.score = Math.min(100, item.score + urgency - travel / 24 - (known === undefined ? 4 : 0));
       if (known === undefined && vital(person.body).includes(item.need)) {
         list.splice(list.indexOf(item), 1);
@@ -169,14 +174,16 @@ function open(env) {
     });
     if (!critical.length) list.push(...rest.options(person));
     intervention.proposals(person, list, critical.length > 0, nightNow);
-    for (const item of list) {
+    const permitted = extra?.prefer?.(person, list, critical) ?? list;
+    extra?.proposals(person, permitted, critical, nightNow);
+    for (const item of permitted) {
       if (item.task === "explore" && !item.evidence.guide) {
         item.score = Math.min(100, item.score + person.social.traits.curiosity / 20);
       }
       // Existing P01 scores can become slightly negative for badly placed options.
       item.score = Math.max(0, item.score);
     }
-    return list;
+    return permitted;
   }
 
   function skill(person, name, event) {
@@ -187,10 +194,11 @@ function open(env) {
   return {
     ...intervention,
     critical: (person) => vital(person.body),
-    candidates, resources: resourceOptions,
+    candidates, resources: resourceOptions, continueKnown: extra?.continueKnown,
     search(person, options, fallback) {
       const critical = vital(person.body);
       if (critical.length) return critical.includes(fallback) ? fallback : "curiosity";
+      if (extra?.search) return extra.search(person, options, fallback);
       if (fallback === "water" || !options.some((item) => item.need === "water") &&
           !person.memory.places["source-1"] && !person.memory.places["source-2"]) return "water";
       if (fallback === "food" || !options.some((item) => item.need === "food") &&
@@ -200,19 +208,30 @@ function open(env) {
     searchUrgency: (person, need) => Math.min(1, (100 - person.body[need]) / 100 + .26),
     exploration: (_, need) => need === "water" || need === "food" ? { anchor: domain.data.sanctuary } : null,
     perceive,
-    advance() { rest.advance(); intervention.advance(); },
+    advance() { rest.advance(); intervention.advance(); extra?.advance(); },
+    resolveSigns() { intervention.resolveSigns(); extra?.resolveSigns(); },
+    departed(person) { intervention.departed(person); extra?.departed(person); },
+    regulated: extra?.regulated,
+    walking: extra?.walking,
+    walked: extra?.walked,
     arrived: rest.arrived, restEffects: rest.effect, rested: rest.rested, wake: rest.wake, wakeReason: rest.wakeReason,
     nextStep(person) {
-      if (!night(state.time)) return undefined;
-      const { cell, need, task } = person.intention;
+      const { cell, need, task, evidence } = person.intention;
+      if (!night(state.time)) {
+        return domain.guidance.corrective && evidence.feasible && ["eat", "drink"].includes(task) ?
+          knownStep(person, cell, () => true) : undefined;
+      }
       if (!vital(person.body).includes(need)) return knownStep(person, cell, (next) => rest.limit(person).has(next));
       if (task === "explore" || routes(person).has(cell)) return knownStep(person, cell, () => true);
       return undefined;
     },
-    sleeping: rest.sleeping, allowStep: rest.allowStep, canContinue: rest.canContinue, reconsider: rest.reconsider,
+    sleeping: rest.sleeping, allowStep: rest.allowStep,
+    canContinue: (person, choice) => rest.canContinue(person, choice) && (extra?.canContinue(person, choice) ?? true),
+    reconsider: (person) => rest.reconsider(person) || extra?.reconsider(person),
     finished(person, intention, event) {
       rest.finished(person, intention, event);
       intervention.finished(person, intention, event);
+      extra?.finished(person, intention, event);
       if (event.facts.status === "completed" &&
           (intention.task === "rest" && event.facts.effect?.energy > 0 || intention.task === "social")) {
         skill(person, intention.task, event);
@@ -237,9 +256,10 @@ function open(env) {
       beacons: () => Object.values(data.beacons),
       lastResolution: () => data.lastResolution,
       night: () => night(state.time),
+      ...(extra ? { prayerWorkshop: extra.controls } : {}),
     },
   };
 }
 
-export const guidance = { initialize, open, projects: J03.projects, isSleeping, exchanges, exchange,
+export const guidance = { initialize, open: openGuidance, projects: J03.projects, isSleeping, exchanges, exchange,
   account, validateAccount, validCommand, validate, eventTypes };
