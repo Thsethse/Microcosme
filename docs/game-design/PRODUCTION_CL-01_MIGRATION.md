@@ -1,5 +1,9 @@
 # CL-01 — Dossier de migration
 
+## État actuel — CL-01.02.02.08 · Mission préparée (12/12/2026)
+
+Contrat C01–C10, contrôles T01–T12, recette R01–R12 et appréciation ludique, livraison/exclusions/réserves validés sans remarque. Lire [contrat](PRODUCTION_CL-01.02.02_CONTRAT_REALISATION.md), [recette](PRODUCTION_CL-01.02.02_RECETTE_PHYSIQUE.md), [mission Codex](PRODUCTION_CL-01.02.02_MISSION_CODEX.md) et décisions D01–D10. Livraison intégrée Vision/gratitude, base main de reprise inchangée, niveau de raisonnement élevé recommandé. Mission préparée, non lancée ; aucun développement ni fusion autorisés à cette étape. Acquis et réserves conservés.
+
 ## État actuel — CL-01.02.02.06 · Décisions formalisées (12/12/2026)
 
 Expression libre, reformulation I01–I02, confrontation ciblée, conception amendée (rosace centrée sur repère, directions cliquables sur carte) et cinq arbitrages A01–A05 option A validés. Lire [les décisions Vision et gratitude](PRODUCTION_CL-01.02.02_DECISIONS.md). L01 harmonise la Vision avec le Signe sans refonte de simulation ; L02 introduit la rencontre automatique de gratitude commune aux quatre pouvoirs, sur bénéfice attesté, collecte au clic, bouton unique, rencontres successives en pause et persistance sans double gain. Préserver acquis et réserves, O16/O17 reportées, Signe clôturé. Base main de reprise inchangée. Prochaine étape : CL-01.02.02.07 contrat de réalisation et recette physique à valider. Autorisation actuelle limitée à la formalisation documentaire ; aucun développement, lancement Codex, fusion, registre supplémentaire ni anticipation des chantiers suivants.
