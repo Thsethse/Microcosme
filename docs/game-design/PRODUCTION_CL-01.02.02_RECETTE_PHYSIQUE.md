@@ -18,3 +18,6 @@ R10/R11 non rencontrés : noter non testés physiquement, jamais OK par défaut.
 ## Appréciation ludique
 Intuitivité : Vision aussi naturelle que Signe ? Observabilité : comprend-on ce que fait l'habitant de la Vision ? Satisfaction : gratitude rend-elle interventions et progression plus gratifiantes ? Fluidité : rencontres enrichissent-elles sans casser rythme x10 ?
 Consigner retours, écarts et réserves réels ; aucune clôture ni fusion automatique.
+
+## Résultat définitif du porteur — 12/12/2026
+SHA testé 86053e6aa6e822485646f3b8af63c89b5b70c695, PR #116. R01–R09 et R12 OK ; R10/R11 non testés physiquement ; aucun KO. Vision très intuitive, symbole sur carte et gratitude rendent les conséquences compréhensibles, progression beaucoup plus satisfaisante, rythme x10 respecté, plaisir confirmé. O18 arbres et roches comme repères connus, différée ; O19 complémentarité Signe/Vision à observer, différée. Maintien des deux pouvoirs en l'état. Porteur accepte explicitement R10/R11 non testés, intermittence IndexedDB de cause inconnue, isolation des sauvegardes et toutes réserves historiques. Clôture directe sans R02 autorisée, fusion conditionnée aux contrôles. Aucun nouvel audit ni développement.
