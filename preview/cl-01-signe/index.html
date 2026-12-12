@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <script>
+    // Keep the factory patched by PPLE-02 alive while the game modules load.
+    const signStorageFactory = window.indexedDB;
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172720">
+  <title>Microcosme — Le Signe</title>
+  <link rel="stylesheet" href="../j01/game.css">
+  <link rel="stylesheet" href="../j02/divine.css">
+  <link rel="stylesheet" href="../j03/guidance.css">
+  <link rel="stylesheet" href="../cl-01/prayers.css">
+  <link rel="stylesheet" href="../cl-01-r02/layout.css">
+  <link rel="stylesheet" href="./signs.css">
+</head>
+<body>
+  <canvas id="landing-art" aria-hidden="true"></canvas>
+  <main>
+    <section id="home" class="screen" aria-labelledby="home-title">
+      <header class="brand"><i aria-hidden="true"></i> MICROCOSME</header>
+      <div class="welcome">
+        <p class="eyebrow"><span></span> Forêt des Sources</p>
+        <h1 id="home-title">Le <em>Signe</em></h1>
+        <p class="intro">Écoutez les six fondateurs et découvrez ce que vos réponses changent dans leur vie.</p>
+        <div class="home-actions">
+          <button type="button" class="primary" data-act="new">Nouvelle partie <span aria-hidden="true">→</span></button>
+          <button type="button" class="quiet" id="resume" data-act="resume" hidden>Reprendre</button>
+          <div class="secondary-actions">
+            <button type="button" data-act="load">Charger une partie</button>
+            <button type="button" data-act="import">Importer une sauvegarde</button>
+          </div>
+        </div>
+        <p id="home-note" class="note" role="status"></p>
+      </div>
+    </section>
+    <section id="genesis" class="screen" aria-labelledby="genesis-title" hidden>
+      <header class="brand genesis-header"><button type="button" class="quiet" data-act="home">← Accueil</button><i aria-hidden="true"></i> MICROCOSME</header>
+      <div class="founder-page">
+        <div class="founder-heading">
+          <p class="eyebrow"><span></span> Genèse</p>
+          <h1 id="genesis-title">Les six fondateurs</h1>
+          <p class="intro">Découvrez chacun avant le premier souffle.</p>
+        </div>
+        <div id="founders" class="founders" aria-label="Les fondateurs"></div>
+        <div class="genesis-actions">
+          <button type="button" class="quiet" data-act="reroll-all">Régénérer le groupe</button>
+          <button type="button" class="primary" data-act="confirm">Confirmer le groupe <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+    <section id="ritual" class="screen ritual" aria-labelledby="ritual-title" hidden>
+      <div class="ritual-content">
+        <div class="ritual-light" aria-hidden="true">✦</div>
+        <h1 id="ritual-title">Le premier souffle</h1>
+        <p class="intro">Les six fondateurs vont apparaître ensemble au sanctuaire.</p>
+        <div class="genesis-actions">
+          <button type="button" class="quiet" data-act="back-genesis">← Revoir le groupe</button>
+          <button type="button" class="primary" data-act="birth">Donner le premier souffle <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+    <section id="world" class="screen r02-world" aria-label="Forêt des Sources" hidden>
+      <div class="territory">
+        <canvas id="map" aria-label="Carte du territoire. Glissez pour déplacer la vue, pincez pour zoomer." tabindex="0"></canvas>
+        <div id="inhabitants" class="inhabitants"></div>
+        <div id="lights"></div>
+      </div>
+      <aside class="world-controls" aria-label="Commandes">
+        <button type="button" class="panel-button" data-act="menu"><span aria-hidden="true">☰</span> Partie</button>
+        <section>
+          <h2>Temps <span id="day-phase"></span></h2>
+          <div class="clock" aria-label="Commandes temporelles">
+            <output id="time" aria-label="Heure du monde"></output>
+            <button type="button" id="pause" data-act="pause" aria-label="Mettre en pause">Ⅱ</button>
+            <select id="speed" aria-label="Vitesse du temps">
+              <option value="1">×1</option><option value="2">×2</option><option value="4">×4</option>
+              <option value="10">×10 expérimental</option>
+            </select>
+          </div>
+        </section>
+        <section>
+          <h2>Puissance divine</h2>
+          <output id="divine-power"></output>
+          <small id="divine-cycle"></small>
+        </section>
+        <section class="skills">
+          <h2>Compétences divines</h2>
+          <button data-act="skill" data-value="sign"><span aria-hidden="true">✦</span>Signe</button>
+          <button data-act="skill" data-value="vision"><span aria-hidden="true">◉</span>Vision</button>
+          <button data-act="skill" data-value="gift"><span aria-hidden="true">❖</span>Don</button>
+          <button data-act="skill" data-value="exaltation"><span aria-hidden="true">☼</span>Exaltation</button>
+        </section>
+        <div class="map-tools">
+          <button data-act="zoom-out" aria-label="Zoom arrière">−</button>
+          <button data-act="zoom-in" aria-label="Zoom avant">+</button>
+        </div>
+      </aside>
+      <aside id="prayer-flow" aria-label="Prières disponibles" hidden></aside>
+      <aside id="composer" aria-label="Composer un signe" hidden>
+        <div role="status"><strong id="step"></strong><small id="hint"></small></div>
+        <button data-act="cancel-sign" class="quiet">Annuler</button>
+        <button data-act="validate-actor" class="primary" hidden>Valider</button>
+        <button data-act="confirm-sign" class="primary" hidden>Confirmer</button>
+      </aside>
+      <div class="world-footer">
+        <p id="recognition-note" role="status" hidden></p>
+        <small id="perspective"></small>
+        <aside id="selection" class="selection" aria-label="Habitant suivi" hidden>
+          <div><p id="selected-name"></p><strong id="selected-action"></strong><small id="selected-motive"></small></div>
+          <button type="button" data-act="profile">Fiche</button>
+          <button type="button" class="icon" data-act="deselect" aria-label="Désélectionner">×</button>
+        </aside>
+        <aside id="inspection" class="selection" aria-labelledby="inspection-title" hidden>
+          <div><p id="inspection-title"></p><div id="inspection-copy"></div><div id="inspection-actions"></div></div>
+          <button type="button" class="icon" data-act="close-inspection" aria-label="Fermer l’inspection">×</button>
+        </aside>
+        <aside class="roster" aria-label="Habitants">
+          <div id="portraits" class="portraits"></div>
+          <button type="button" id="fold" data-act="fold" aria-expanded="true" aria-controls="portraits" aria-label="Réduire les portraits">⌄</button>
+        </aside>
+        <p id="world-note" class="note world-note" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <header><h2 id="dialog-title"></h2><button type="button" class="icon" data-act="close-dialog" aria-label="Fermer">×</button></header>
+      <div id="dialog-body"></div>
+    </div>
+  </dialog>
+  <input id="import-file" type="file" accept=".json,application/json" hidden>
+  <script type="module" src="./play.mjs"></script>
+</body>
+</html>

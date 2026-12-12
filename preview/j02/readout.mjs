@@ -43,8 +43,8 @@ export function render({ world }) {
   el("divine-cycle").textContent = `Jour divin ${1 + Math.floor(divine.elapsed / cycle)} · prochain crédit dans ${duration(divine.nextCycle)}`;
   const count = divine.prayers().filter(({ close }) => !close).length;
   const prayers = el("prayers");
-  const label = prayers.dataset.label ?? (count ? `Prières (${count})` : "Prières");
-  if (prayers.textContent !== label) prayers.textContent = label;
+  const label = prayers?.dataset.label ?? (count ? `Prières (${count})` : "Prières");
+  if (prayers && prayers.textContent !== label) prayers.textContent = label;
   const proof = divine.recognitions().at(-1);
   const note = el("recognition-note");
   if (lastRecognition !== undefined && proof && proof.id !== lastRecognition) {

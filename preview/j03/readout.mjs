@@ -104,7 +104,8 @@ export function actions(options) {
         .map((person) => [person.id, person.name])));
       const actions = node("div", undefined, "object-actions");
       actions.append(button("Préparer une balise · 20 travail, 10 maintien", "beacon", "", id),
-        button("Préparer un rêve · 10 gelés", "dream", "", id), button(guidance.prayerWorkshop ?
+        button("Préparer un rêve · 10 gelés", "dream", "", id));
+      if (!options.signs) actions.append(button(guidance.prayerWorkshop ?
           "Composer un parcours de signes" : "Faire un signe · 5 gelés", "sign", "", id));
       controls.append(actions);
       body.push(controls);

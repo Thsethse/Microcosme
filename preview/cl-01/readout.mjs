@@ -27,6 +27,7 @@ export function reset() {
 
 export function render(session) {
   j03.render(session);
+  if (el("composer")) el("divine-power").value = describePower(session.world.divine.power()).replaceAll(" · ", "\n");
   const { world } = session;
   const flux = el("prayer-flow");
   const available = world.guidance.prayerWorkshop.prayers();
@@ -56,7 +57,7 @@ export function render(session) {
 
 export function profile(person, session) {
   const { world } = session;
-  const action = person.death ? [] : [button("Composer une intervention", "direct-intervention", "", person.id)];
+  const action = person.death || el("composer") ? [] : [button("Composer une intervention", "direct-intervention", "", person.id)];
   const orders = world.guidance.prayerWorkshop.orders().filter((order) => order.actor === person.id || order.tracks[person.id]);
   if (orders.length) action.push(...orders.slice(-4).reverse().map((order) =>
     node("p", `${names[order.mode]} · ${order.end ? reasons[order.end.reason] : "En cours"}${order.award ? " · bénéfice attesté" : ""}`)));
@@ -181,6 +182,30 @@ export function actions(options) {
     return `${site.type === "rest" ? "Repos" : site.type === "tree" ? "Arbre remarquable" : resourceName(site)} · ${x}, ${y}`;
   };
   let context;
+  const { signs } = options;
+
+  function applicable(person, mode) {
+    if (person.death) return false;
+    if (mode === "vision") return workshop().landmarks(person.id).length > 0;
+    if (mode === "gift") return Object.keys(needs).some((need) =>
+      workshop().limits(person.id, mode, need).max >= parameters.gift.step);
+    if (mode === "exaltation") return capacities.some((capacity) => !workshop().capacity(person, capacity));
+    return true;
+  }
+
+  function skill(mode) {
+    if (mode === "sign") return signs.start();
+    const people = world().state.people.filter((person) => !person.death);
+    const choices = people.map((person) => {
+      const choice = button(person.name, "choose-recipient", "", person.id);
+      choice.disabled = !applicable(person, mode);
+      choice.dataset.mode = mode;
+      return choice;
+    });
+    const details = { vision: "Un repère connu est nécessaire.", gift: "Une jauge doit pouvoir recevoir le don.",
+      exaltation: "Une capacité doit être disponible." };
+    showDialog(names[mode] + " · Choisir un habitant", [node("p", details[mode]), ...choices]);
+  }
 
   function encounter({ person, episode = null, result = null, direct = null }) {
     context = { person, episode, direct };
@@ -199,10 +224,7 @@ export function actions(options) {
     if (!person.death && available && !result) {
       for (const mode of direct === null ? powers : ["sign"]) {
         const control = button(names[mode], "compose-power", "", mode);
-        if (mode === "vision") control.disabled = workshop().landmarks(person.id).length === 0;
-        if (mode === "gift") control.disabled = Object.keys(needs).every((need) =>
-          workshop().limits(person.id, mode, need).max < parameters.gift.step);
-        if (mode === "exaltation") control.disabled = capacities.every((capacity) => workshop().capacity(person, capacity));
+        control.disabled = !applicable(person, mode);
         choices.append(control);
       }
     }
@@ -221,6 +243,9 @@ export function actions(options) {
 
   function compose(mode) {
     const { person, episode, direct } = context;
+    if (signs && mode === "sign") {
+      return signs.start(person, episode, (result) => encounter({ person, episode, result }));
+    }
     const prayerId = episode?.open.id ?? null;
     const api = workshop();
     const bound = api.limits(person.id, mode);
@@ -352,6 +377,12 @@ export function actions(options) {
   }
 
   return { ...historical, prayers: history, pending,
+    ...signs?.actions(options),
+    skill,
+    "choose-recipient"(id, choice) {
+      context = { person: inhabitant(id), episode: null, skill: choice.dataset.mode };
+      compose(context.skill);
+    },
     "historical-interventions": historical.pending,
     "hear-prayer"(id, control) {
       const episode = world().divine.prayers().find(({ open }) => open.id === Number(id));
@@ -361,7 +392,7 @@ export function actions(options) {
     },
     "direct-intervention": (id) => encounter({ person: inhabitant(id) }),
     "compose-power": compose,
-    "back-to-encounter": () => encounter(context),
+    "back-to-encounter": () => context.skill ? skill(context.skill) : encounter(context),
     "withdraw-power"(id) {
       if (workshop().cancel(Number(id))) changed();
       pending();
