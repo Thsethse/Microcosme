@@ -1,5 +1,9 @@
 # CL-01 — Dossier de migration
 
+## Reprise actuelle — CL-01.02.03 · Le Don (12/12/2026)
+
+CL-01.02.02 définitivement clôturé sans R02 : [clôture](PRODUCTION_CL-01.02.02_CLOTURE.md), [recette](PRODUCTION_CL-01.02.02_RECETTE_PHYSIQUE.md). PR #116 fusionnée, main `73760d0f1a40df7f1f938e200539496c097de535`, CI #415 et PPLE-02 #38 réussies. Toutes réserves acceptées maintenues, O18/O19 différées avec O16/O17. Signe et Vision maintenus en l'état. Ouvrir [migration vers Le Don](PRODUCTION_CL-01.02.03_MIGRATION.md), expression libre avant conception. Les sections suivantes sont historiques ; aucune autorisation de réalisation du Don à ce stade.
+
 ## État actuel — CL-01.02.02.08 · Mission préparée (12/12/2026)
 
 Contrat C01–C10, contrôles T01–T12, recette R01–R12 et appréciation ludique, livraison/exclusions/réserves validés sans remarque. Lire [contrat](PRODUCTION_CL-01.02.02_CONTRAT_REALISATION.md), [recette](PRODUCTION_CL-01.02.02_RECETTE_PHYSIQUE.md), [mission Codex](PRODUCTION_CL-01.02.02_MISSION_CODEX.md) et décisions D01–D10. Livraison intégrée Vision/gratitude, base main de reprise inchangée, niveau de raisonnement élevé recommandé. Mission préparée, non lancée ; aucun développement ni fusion autorisés à cette étape. Acquis et réserves conservés.
