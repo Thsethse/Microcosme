@@ -7,7 +7,7 @@ import { createMap, paintLanding } from "./map.mjs";
 import { button, currentAction, founderProfile, inspectionOf, node, personProfile } from "./readout.mjs";
 import { protectReadout } from "./readout-press.mjs";
 
-export async function play({ edition, story, storageFactory, divine, camera, stableInterface, signs }) {
+export async function play({ edition, story, storageFactory, divine, camera, stableInterface, signs, gratitude }) {
   const { birth, founderResident, maxSaveBytes, prepare, regenerate, restore, snapshot } = story;
   const el = (id) => document.getElementById(id);
   const art = el("landing-art");
@@ -70,7 +70,24 @@ export async function play({ edition, story, storageFactory, divine, camera, sta
 
   const tempoInterval = () => O01.stepMs / tempo.speed;
 
+  // The slot belongs to this edition only and is never a manual save target.
+  const recovery = "gratitude";
+  const thanks = gratitude?.({
+    game: () => session, showDialog, closeDialog, drawings, tell,
+    changed() { dirty = true; renderWorld(); },
+    async checkpoint() {
+      if (!saves) throw new Error("Stockage local inaccessible.");
+      const entry = saves.entries().find(({ key }) => key === recovery);
+      await saves.save(recovery, snapshot(session, tempo), entry.revision);
+    },
+  });
+
   function syncClock() {
+    if (scene === "world" && thanks?.pending()) {
+      suspend();
+      if (!signs?.active && !dialog.open) thanks.open();
+      return;
+    }
     const dead = Boolean(session?.world.autonomy.extinction);
     if (scene !== "world" || dialog.open || signs?.active || tempo.paused || dead || document.hidden) {
       suspend();
@@ -91,7 +108,7 @@ export async function play({ edition, story, storageFactory, divine, camera, sta
   }
 
   function closeDialog() {
-    if (!busy) dialog.close();
+    if (!busy && !thanks?.locked) dialog.close();
   }
 
   dialog.addEventListener("close", () => {
@@ -164,7 +181,7 @@ export async function play({ edition, story, storageFactory, divine, camera, sta
   function renderWorld() {
     const { world } = session;
     const ended = Boolean(world.autonomy.extinction);
-    const paused = tempo.paused || ended || Boolean(signs?.active);
+    const paused = tempo.paused || ended || Boolean(signs?.active || thanks?.pending());
     time.value = moment(world.state.time);
     el("pause").textContent = paused ? "▶" : "Ⅱ";
     el("pause").setAttribute("aria-label", paused ? "Relancer le temps" : "Mettre en pause");
@@ -228,11 +245,17 @@ export async function play({ edition, story, storageFactory, divine, camera, sta
     for (let step = 0; step < count && !session.world.autonomy.extinction; step++) {
       session.world.step();
       dirty = true;
+      // Finish the entire minute (all actors), then stop even in a catch-up batch.
+      if (thanks?.pending()) {
+        suspend();
+        break;
+      }
     }
     map.update(Math.min(tempoInterval(), 500));
     const ended = Boolean(session.world.autonomy.extinction);
     if (!ended && press?.defer(refreshReadout)) time.value = moment(session.world.state.time);
     else renderWorld();
+    if (thanks?.pending()) syncClock();
     if (ended) {
       syncClock();
       tell("Les six fondateurs sont décédés. Leur histoire reste consultable.");
@@ -276,7 +299,7 @@ export async function play({ edition, story, storageFactory, divine, camera, sta
   function slots(mode) {
     if (!saves) throw new Error("Le stockage local est indisponible sur cet appareil.");
     slotMode = mode;
-    const rows = saves.entries().map(({ key, revision, savedAt, time, damaged }) => {
+    const rows = saves.entries().filter(({ key }) => key !== recovery).map(({ key, revision, savedAt, time, damaged }) => {
       const wrap = node("div", undefined, "slot");
       const description = node("div");
       description.append(node("strong", `Emplacement ${key}`),
@@ -400,6 +423,7 @@ export async function play({ edition, story, storageFactory, divine, camera, sta
     confirm: () => enter("ritual"),
     "back-genesis": () => enter("genesis"),
     birth: ritualStart,
+    collect: thanks?.collect,
     follow: choosePerson,
     deselect: () => select(null),
     "close-inspection"() {
@@ -467,7 +491,8 @@ export async function play({ edition, story, storageFactory, divine, camera, sta
 
   document.addEventListener("click", async (event) => {
     const control = event.target.closest("button[data-act]");
-    if (!control || busy || control.disabled) return;
+    if (!control || busy || control.disabled || !control.isConnected) return;
+    if (thanks?.locked && control.dataset.act !== "collect") return;
     try {
       await actions[control.dataset.act](control.dataset.value, control);
     } catch (error) {
@@ -506,7 +531,7 @@ export async function play({ edition, story, storageFactory, divine, camera, sta
   const loading = el("home").querySelector('[data-act="load"]');
   loading.disabled = true;
   try {
-    saves = await connectSlots({ name: `microcosme-${edition.toLowerCase()}`, keys, decode: restore, factory: storageFactory });
+    saves = await connectSlots({ name: `microcosme-${edition.toLowerCase()}`, keys: thanks ? [...keys, recovery] : keys, decode: restore, factory: storageFactory });
     refreshResume();
     loading.disabled = false;
   } catch {

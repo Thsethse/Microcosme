@@ -18,7 +18,7 @@ function destinationName({ world, territory }, cell) {
   return (names[site?.type] ?? land[territory.data.tiles[cell]] ?? "Terrain") + " · " + region;
 }
 
-export function createSigns() {
+export function createSigns(vision) {
   let ui, draft;
   const lights = el("lights");
   const paths = new WeakMap();
@@ -41,14 +41,16 @@ export function createSigns() {
     el("composer").hidden = !value;
     for (const item of document.querySelectorAll(".skills button, .panel-button")) {
       item.disabled = value;
-      if (item.dataset.value === "sign") item.setAttribute("aria-pressed", String(value));
+      if (item.dataset.value === "sign" || vision && item.dataset.value === "vision") {
+        item.setAttribute("aria-pressed", String(value && item.dataset.value === draft.mode));
+      }
     }
   }
 
-  function start(person, episode, returnToPrayer) {
+  function start(person, episode, returnToPrayer, mode = "sign") {
     if (draft) return;
-    if (world().autonomy.extinction) return ui.tell("Aucun habitant ne peut recevoir de signe.");
-    draft = { key: crypto.randomUUID(), prayer: episode?.open.id ?? null, returnToPrayer };
+    if (world().autonomy.extinction) return ui.tell("Aucun habitant ne peut recevoir cette intervention.");
+    draft = { mode, title: mode === "vision" ? "Vision" : "Signe", key: crypto.randomUUID(), prayer: episode?.open.id ?? null, returnToPrayer };
     toggle(true);
     ui.refresh();
     ui.closeDialog();
@@ -56,7 +58,7 @@ export function createSigns() {
     if (person) {
       choose(person.id);
       validateActor();
-    } else panel("Signe · Choisir un habitant", "Touchez un habitant ou son portrait.");
+    } else panel(draft.title + " · Choisir un habitant", "Touchez un habitant ou son portrait.");
   }
 
   function choose(id) {
@@ -66,12 +68,17 @@ export function createSigns() {
     draft.person = person;
     ui.select(id);
     ui.map.closeUp();
-    panel("Signe · " + person.name, "Validez ce destinataire ou touchez un autre habitant.");
+    if (draft.mode === "vision" && !workshop().landmarks(id).length) {
+      draft.person = null;
+      return panel("Vision · " + person.name, "Aucun repère connu. Touchez un autre habitant.");
+    }
+    panel(draft.title + " · " + person.name, "Validez ce destinataire ou touchez un autre habitant.");
   }
 
   function validateActor() {
     if (!draft?.person || draft.placing) return;
     draft.placing = true;
+    if (draft.mode === "vision") return vision.begin(draft, panel);
     panel(draft.person.name + " · Choisir une destination", "Déplacez la carte et touchez une case accessible.");
   }
 
@@ -81,6 +88,7 @@ export function createSigns() {
       if (person) choose(person.id);
       return;
     }
+    if (draft.mode === "vision") return vision.pickCell(destination);
     const { person, prayer } = draft;
     draft.quote = null;
     const title = "Signe · " + person.name;
@@ -102,6 +110,7 @@ export function createSigns() {
   function finish(result) {
     if (!draft) return;
     const { returnToPrayer } = draft;
+    if (draft.mode === "vision") vision.reset();
     draft = null;
     toggle(false);
     // Reopen the encounter before allowing the clock to resume.
@@ -111,9 +120,11 @@ export function createSigns() {
 
   function confirm() {
     if (!draft?.quote) return;
-    const { person, destination, prayer, key } = draft;
-    const id = workshop().create(person.id, "sign", { destination }, prayer, key);
-    finish(workshop().orders().find((order) => order.id === id));
+    const { person, mode, settings, destination, prayer, key } = draft;
+    const id = workshop().create(person.id, mode, settings ?? { destination }, prayer, key);
+    const order = workshop().orders().find((item) => item.id === id);
+    finish(order);
+    if (!prayer && order.end?.reason === "unreceived") ui.tell(person.name + " n’a pas reçu la Vision.");
   }
 
   function inspect(light) {
@@ -165,13 +176,14 @@ export function createSigns() {
   // determines the god's view, and the layer writes nothing to the simulation.
   function paint(ctx, project, scale) {
     const orders = active();
-    if (!orders.length && !draft?.quote && !elements.size) return;
+    const proposal = draft?.mode === "sign" ? draft.quote : null;
+    if (!orders.length && !proposal && !elements.size) return;
     const seen = new Set();
     const groups = new Map();
     const used = new Set();
     ctx.save();
-    for (const order of [...orders, ...(draft?.quote ? [draft.quote] : [])]) {
-      const preview = order === draft?.quote;
+    for (const order of [...orders, ...(proposal ? [proposal] : [])]) {
+      const preview = order === proposal;
       if (!paths.has(order)) {
         const path = new Path2D();
         const origin = preview ? draft.person.pos : order.origin;
@@ -217,8 +229,9 @@ export function createSigns() {
   return {
     get active() { return Boolean(draft); },
     get placing() { return Boolean(draft?.placing); },
-    start, choose, pick, paint, inspect,
+    vision, start, choose, pick, paint, inspect,
     reset() {
+      vision?.reset();
       draft = null;
       toggle(false);
       lights.replaceChildren();
@@ -227,6 +240,7 @@ export function createSigns() {
     actions(options) {
       ui = options;
       return {
+        ...vision?.actions(options),
         "validate-actor": validateActor,
         "confirm-sign": confirm,
         "cancel-sign": () => finish(),

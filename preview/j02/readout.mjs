@@ -47,7 +47,7 @@ export function render({ world }) {
   if (prayers && prayers.textContent !== label) prayers.textContent = label;
   const proof = divine.recognitions().at(-1);
   const note = el("recognition-note");
-  if (lastRecognition !== undefined && proof && proof.id !== lastRecognition) {
+  if (lastRecognition !== undefined && proof && proof.collectedAt === undefined && proof.id !== lastRecognition) {
     note.textContent = recognitionText(world, proof);
     note.hidden = false;
   }
