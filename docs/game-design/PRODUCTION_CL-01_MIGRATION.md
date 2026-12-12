@@ -1,5 +1,9 @@
 # CL-01 — Dossier de migration
 
+## État actuel — CL-01.02.02.06 · Décisions formalisées (12/12/2026)
+
+Expression libre, reformulation I01–I02, confrontation ciblée, conception amendée (rosace centrée sur repère, directions cliquables sur carte) et cinq arbitrages A01–A05 option A validés. Lire [les décisions Vision et gratitude](PRODUCTION_CL-01.02.02_DECISIONS.md). L01 harmonise la Vision avec le Signe sans refonte de simulation ; L02 introduit la rencontre automatique de gratitude commune aux quatre pouvoirs, sur bénéfice attesté, collecte au clic, bouton unique, rencontres successives en pause et persistance sans double gain. Préserver acquis et réserves, O16/O17 reportées, Signe clôturé. Base main de reprise inchangée. Prochaine étape : CL-01.02.02.07 contrat de réalisation et recette physique à valider. Autorisation actuelle limitée à la formalisation documentaire ; aucun développement, lancement Codex, fusion, registre supplémentaire ni anticipation des chantiers suivants.
+
 ## Reprise actuelle du 12 décembre 2026 — CL-01.02.02 · La Vision
 
 Commencer par le [dossier de migration vers la Vision](PRODUCTION_CL-01.02.02_MIGRATION.md). Il précise les références à lire et les limites du prochain chat. Le porteur s’exprime librement avant toute proposition ou tout arbitrage. Aucune réalisation ni aucun lancement Codex à l’ouverture.
