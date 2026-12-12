@@ -4,7 +4,7 @@ import { distance } from "../mp05-dev/ecology.mjs";
 import { receiptChance } from "../j03/interventions.mjs";
 import { night, vital } from "../j03/rest.mjs";
 import { directionalStep, directions, markerSight, toward } from "./navigation.mjs";
-import { activeOrders, dispositionOf, exalted, followingElapsed, judgmentOf, limits, practiceLevel, receiptScore, reduce, terms, validKey } from "./register.mjs";
+import { activeOrders, dispositionOf, exalted, followingElapsed, judgmentOf, limits, nextGratitude, practiceLevel, receiptScore, reduce, terms, validKey } from "./register.mjs";
 import { engaged, knownSolutions, preferKnown, pressing } from "./autonomy.mjs";
 import { capacities, parameters, powers } from "./parameters.mjs";
 
@@ -310,6 +310,14 @@ export function openInterventions({ state, domain, people, emit, mechanics, rest
     item.evidence.feasible = Boolean(held || reserved || distance !== undefined && source?.status === "available");
   }
 
+  const gratitude = () => nextGratitude(state.divine.recognitions);
+  function collect(recognition) {
+    const proof = gratitude();
+    if (!proof || proof.id !== recognition) return false;
+    mechanics.account({ kind: "cl-prayer", action: "collect", recognition, at: state.time });
+    return true;
+  }
+
   return { perceive, advance, resolveSigns, departed, regulated, proposals, finished, walking, walked, discovered, canContinue,
     qualifyResource,
     prefer: corrected ? preferKnown : null,
@@ -320,6 +328,7 @@ export function openInterventions({ state, domain, people, emit, mechanics, rest
       .sort((a, b) => person.body[a] - person.body[b])[0] ?? "curiosity" : null,
     reconsider: (person) => Boolean(person.intention && !canContinue(person, person.intention)),
     controls: {
+      ...(domain.guidance.gratitude ? { gratitude, collect } : {}),
       create, cancel: (id) => Object.hasOwn(data.orders, id) ? release(data.orders[id], "withdrawn") : false,
       quote: (actor, mode, settings, prayerId = null) => requirements(byId.get(actor), mode, settings, prayerId).terms,
       prayers: () => state.divine.prayers.filter(prayerAvailable),

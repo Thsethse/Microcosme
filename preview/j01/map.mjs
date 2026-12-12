@@ -267,7 +267,7 @@ export function createMap({ canvas, layer, drawings, onPick, onSelect, camera, s
   let zoom = 1;
   let tracking = false;
   const surface = canvas.parentElement;
-  let pressActor, pressLight;
+  let pressActor, pressLight, pressVision;
   let changeAt = 0;
   let duration = 0;
   const actors = new Map();
@@ -313,8 +313,10 @@ export function createMap({ canvas, layer, drawings, onPick, onSelect, camera, s
   }
   function containCenter(scale) {
     if (!camera?.contain) return;
-    const halfWidth = Math.min(W / 2, canvas.clientWidth / (2 * scale));
-    const halfHeight = Math.min(H / 2, canvas.clientHeight / (2 * scale));
+    // Leave room for all eight bearings even at the edge of the territory.
+    const inset = signs?.vision?.choosing ? 108 : 0;
+    const halfWidth = Math.min(W / 2, Math.max(0, canvas.clientWidth / 2 - inset) / scale);
+    const halfHeight = Math.min(H / 2, Math.max(0, canvas.clientHeight / 2 - inset) / scale);
     center = { x: bounds(center.x, halfWidth, W - halfWidth), y: bounds(center.y, halfHeight, H - halfHeight) };
   }
   function pin(world, point) {
@@ -377,6 +379,7 @@ export function createMap({ canvas, layer, drawings, onPick, onSelect, camera, s
       ctx.fillRect(0, 0, W, H);
     }
     signs?.paint(ctx, project, scale);
+    signs?.vision?.paint(project, scale, signs.active);
     const markers = signs ? [] : world.guidance?.prayerWorkshop?.markers(selected) ?? [];
     for (const { cell, dx, dy } of markers) {
       const x = cell % W + .5;
@@ -416,6 +419,7 @@ export function createMap({ canvas, layer, drawings, onPick, onSelect, camera, s
         ctx.ellipse(p.x, p.y + .15, .41, .24, 0, 0, Math.PI * 2);
         ctx.stroke();
       }
+      signs?.vision?.position(id, point, zoom);
       actor.button.style.left = point.x + "px";
       actor.button.style.top = point.y + "px";
       actor.button.hidden = point.x < -margin || point.x > width + margin || point.y < -margin || point.y > height + margin;
@@ -493,11 +497,13 @@ export function createMap({ canvas, layer, drawings, onPick, onSelect, camera, s
   surface.addEventListener("pointerdown", (event) => {
     const pawn = event.target.closest(".pawn");
     const light = event.target.closest(".lumen");
-    if (event.button !== 0 || pointers.size >= 2 || (event.target !== canvas && !pawn && !light)) return;
+    const vision = event.target.closest(".vision-target");
+    if (event.button !== 0 || pointers.size >= 2 || (event.target !== canvas && !pawn && !light && !vision)) return;
     if (!pointers.size) {
       dragged = false;
       pressActor = pawn?.dataset.actor;
       pressLight = light;
+      pressVision = vision;
     }
     pointers.set(event.pointerId, coordinates(event));
     surface.setPointerCapture(event.pointerId);
@@ -520,7 +526,8 @@ export function createMap({ canvas, layer, drawings, onPick, onSelect, camera, s
   function release(event) {
     if (!pointers.delete(event.pointerId)) return;
     if (!pointers.size && !dragged && event.type === "pointerup") {
-      if (pressLight) signs.inspect(pressLight);
+      if (pressVision) signs.vision.tap(pressVision);
+      else if (pressLight) signs.inspect(pressLight);
       else if (pressActor && !signs?.placing) onSelect(pressActor);
       else {
         const point = worldPoint(coordinates(event));

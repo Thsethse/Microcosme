@@ -27,6 +27,7 @@ export function reset() {
 
 export function render(session) {
   j03.render(session);
+  if (el("divine-total")) el("divine-total").value = "Total · " + session.world.divine.power().total;
   if (el("composer")) el("divine-power").value = describePower(session.world.divine.power()).replaceAll(" · ", "\n");
   const { world } = session;
   const flux = el("prayer-flow");
@@ -158,7 +159,7 @@ function guidanceStatus(order, person) {
     (order.award ? " · bénéfice attesté" : "");
 }
 
-function scene(person, session, drawings) {
+export function encounterScene(person, session, drawings) {
   const setting = node("div", undefined, "encounter-scene");
   const canvas = node("canvas");
   canvas.setAttribute("aria-hidden", "true");
@@ -194,7 +195,7 @@ export function actions(options) {
   }
 
   function skill(mode) {
-    if (mode === "sign") return signs.start();
+    if (mode === "sign" || mode === "vision" && signs.vision) return signs.start(undefined, null, null, mode);
     const people = world().state.people.filter((person) => !person.death);
     const choices = people.map((person) => {
       const choice = button(person.name, "choose-recipient", "", person.id);
@@ -215,7 +216,7 @@ export function actions(options) {
       const words = node("div", undefined, "encounter-words");
       words.append(...prayerText(person, episode).map((text) => node("p", text)));
       if (result) words.append(node("p", thought(result, person), "reception"));
-      pair.append(scene(person, game(), drawings), words);
+      pair.append(encounterScene(person, game(), drawings), words);
       pieces.push(pair);
     }
     const choices = node("div", undefined, "power-choices");
@@ -243,8 +244,8 @@ export function actions(options) {
 
   function compose(mode) {
     const { person, episode, direct } = context;
-    if (signs && mode === "sign") {
-      return signs.start(person, episode, (result) => encounter({ person, episode, result }));
+    if (signs && (mode === "sign" || mode === "vision" && signs.vision)) {
+      return signs.start(person, episode, (result) => encounter({ person, episode, result }), mode);
     }
     const prayerId = episode?.open.id ?? null;
     const api = workshop();
@@ -360,7 +361,9 @@ export function actions(options) {
       const person = inhabitant(order.actor);
       const status = guidanceStatus(order, person);
       row.append(node("strong", `${names[order.mode]} · ${person.name}`),
-        node("p", `${order.cost} gelés · ${time}`), ...(status ? [node("p", status)] : []), button("Retirer", "withdraw-power", "", String(order.id)));
+        node("p", `${order.cost} gelés · ${time}`), ...(status ? [node("p", status)] : []));
+      if (signs?.vision && order.mode === "vision") row.append(button("Consulter", "inspect-vision", "", order.actor));
+      else row.append(button("Retirer", "withdraw-power", "", String(order.id)));
       return row;
     });
     const mastery = node("ul");

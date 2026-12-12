@@ -28,7 +28,7 @@ export const guidance = {
     return engine;
   },
   account(ledger, entry, domain) {
-    if (entry.kind === "cl-prayer") account(ledger, entry);
+    if (entry.kind === "cl-prayer") account(ledger, entry, domain);
     else j03.account(ledger, entry, domain);
   },
   recognized(ledger, actor) {

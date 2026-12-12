@@ -327,11 +327,22 @@ export function reduce(data, entry, domain, state, available) {
   check(false);
 }
 
-export function account(ledger, entry) {
+export const nextGratitude = (recognitions) => recognitions.find((proof) => proof.collectedAt === null);
+
+export function account(ledger, entry, domain) {
+  if (entry.action === "collect") {
+    // Live and replayed transactions must settle the same outstanding proof.
+    const proof = nextGratitude(ledger.recognitions);
+    check(domain.guidance.gratitude && exact(entry, ["kind", "at", "action", "recognition"]) &&
+      proof && proof.id === entry.recognition && entry.at >= proof.at);
+    proof.collectedAt = entry.at;
+    return;
+  }
   if (entry.action === "create") ledger.reservations.set(entry.event, entry.terms.cost);
   if (entry.action === "release") ledger.reservations.delete(entry.id);
   if (entry.action === "benefit") ledger.recognitions.push({ id: entry.event, at: entry.at, actor: entry.actor,
-    source: "prière", intervention: entry.id, ...entry.proof, amount: parameters.recognition });
+    source: "prière", intervention: entry.id, ...entry.proof, amount: parameters.recognition,
+    ...(domain.guidance.gratitude ? { collectedAt: null } : {}) });
 }
 
 const replays = new WeakMap();
@@ -341,6 +352,9 @@ export function replay(ledger) {
 }
 
 export function validateAccount(ledger, entry, domain, state, checks) {
+  // Collection is checked by account() against the journal in replay order.
+  // It adds no simulation event, preserving the deterministic event sequence.
+  if (entry.action === "collect") return domain.guidance.gratitude === true;
   const saved = replay(ledger);
   if (entry.event !== undefined) {
     check(checks.eventId(entry.event) && entry.event > saved.event);
