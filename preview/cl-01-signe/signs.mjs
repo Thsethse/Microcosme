@@ -18,7 +18,7 @@ function destinationName({ world, territory }, cell) {
   return (names[site?.type] ?? land[territory.data.tiles[cell]] ?? "Terrain") + " · " + region;
 }
 
-export function createSigns(vision) {
+export function createSigns(vision, gift) {
   let ui, draft;
   const lights = el("lights");
   const paths = new WeakMap();
@@ -27,6 +27,8 @@ export function createSigns(vision) {
   const workshop = () => world().guidance.prayerWorkshop;
   const inhabitant = (id) => world().state.people.find((person) => person.id === id);
   const active = () => workshop().orders().filter((order) => order.mode === "sign" && !order.end);
+
+  const supports = (mode) => mode === "sign" || mode === "vision" && vision || mode === "gift" && gift;
 
   function panel(title, hint) {
     el("step").textContent = title;
@@ -41,7 +43,7 @@ export function createSigns(vision) {
     el("composer").hidden = !value;
     for (const item of document.querySelectorAll(".skills button, .panel-button")) {
       item.disabled = value;
-      if (item.dataset.value === "sign" || vision && item.dataset.value === "vision") {
+      if (supports(item.dataset.value)) {
         item.setAttribute("aria-pressed", String(value && item.dataset.value === draft.mode));
       }
     }
@@ -50,7 +52,7 @@ export function createSigns(vision) {
   function start(person, episode, returnToPrayer, mode = "sign") {
     if (draft) return;
     if (world().autonomy.extinction) return ui.tell("Aucun habitant ne peut recevoir cette intervention.");
-    draft = { mode, title: mode === "vision" ? "Vision" : "Signe", key: crypto.randomUUID(), prayer: episode?.open.id ?? null, returnToPrayer };
+    draft = { mode, title: { vision: "Vision", sign: "Signe", gift: "Don" }[mode], key: crypto.randomUUID(), prayer: episode?.open.id ?? null, returnToPrayer };
     toggle(true);
     ui.refresh();
     ui.closeDialog();
@@ -78,6 +80,7 @@ export function createSigns(vision) {
   function validateActor() {
     if (!draft?.person || draft.placing) return;
     draft.placing = true;
+    if (draft.mode === "gift") return gift.begin(draft, panel, world());
     if (draft.mode === "vision") return vision.begin(draft, panel);
     panel(draft.person.name + " · Choisir une destination", "Déplacez la carte et touchez une case accessible.");
   }
@@ -88,6 +91,7 @@ export function createSigns(vision) {
       if (person) choose(person.id);
       return;
     }
+    if (draft.mode === "gift") return;
     if (draft.mode === "vision") return vision.pickCell(destination);
     const { person, prayer } = draft;
     draft.quote = null;
@@ -110,11 +114,12 @@ export function createSigns(vision) {
   function finish(result) {
     if (!draft) return;
     const { returnToPrayer } = draft;
+    if (draft.mode === "gift") gift.reset();
     if (draft.mode === "vision") vision.reset();
     draft = null;
     toggle(false);
     // Reopen the encounter before allowing the clock to resume.
-    returnToPrayer?.(result);
+    if (!result?.costs) returnToPrayer?.(result);
     ui.refresh(Boolean(result));
   }
 
@@ -229,8 +234,9 @@ export function createSigns(vision) {
   return {
     get active() { return Boolean(draft); },
     get placing() { return Boolean(draft?.placing); },
-    vision, start, choose, pick, paint, inspect,
+    supports, vision, start, choose, pick, paint, inspect,
     reset() {
+      gift?.reset();
       vision?.reset();
       draft = null;
       toggle(false);

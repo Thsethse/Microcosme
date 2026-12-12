@@ -1,3 +1,4 @@
+import { heldGift, reaction } from "./gift.mjs";
 import { H, W } from "../j01/territory.mjs";
 import { paintPrayerTerrain, resourceName } from "../j01/map.mjs";
 import { button, node } from "../j01/readout.mjs";
@@ -121,6 +122,7 @@ function stepper(label, unit, { min, max, step = 1 }, update) {
 function thought(order, person) {
   const track = order?.tracks[person.id];
   if (!order) return person.death ? "La prière a été interrompue par son décès." : "J’attends encore.";
+  if (order.costs) return reaction(order, person);
   if (!track) return order.mode === "gift" ? "Le don agit pendant son sommeil." :
     order.mode === "exaltation" ? "L’effet pourra être éprouvé au cours de ses actions." :
       "L’habitant n’a encore perçu aucune indication.";
@@ -195,7 +197,7 @@ export function actions(options) {
   }
 
   function skill(mode) {
-    if (mode === "sign" || mode === "vision" && signs.vision) return signs.start(undefined, null, null, mode);
+    if (signs.supports(mode)) return signs.start(undefined, null, null, mode);
     const people = world().state.people.filter((person) => !person.death);
     const choices = people.map((person) => {
       const choice = button(person.name, "choose-recipient", "", person.id);
@@ -244,7 +246,7 @@ export function actions(options) {
 
   function compose(mode) {
     const { person, episode, direct } = context;
-    if (signs && (mode === "sign" || mode === "vision" && signs.vision)) {
+    if (signs?.supports(mode)) {
       return signs.start(person, episode, (result) => encounter({ person, episode, result }), mode);
     }
     const prayerId = episode?.open.id ?? null;
@@ -356,6 +358,13 @@ export function actions(options) {
     const api = workshop();
     const rows = api.orders().filter(({ end }) => !end).map((order) => {
       const row = node("section", undefined, "evolution");
+      if (order.costs) {
+        row.append(node("strong", `Don · ${inhabitant(order.actor).name} · ${heldGift(order)} gelés`));
+        for (const [need, left] of Object.entries(order.remainder)) {
+          row.append(node("p", `${needs[need]} · ${left.toLocaleString("fr-FR", { maximumFractionDigits: 2 })} points restants · ${order.costs[need]} gelés`));
+        }
+        return row;
+      }
       const time = order.until === null ? `${order.remainder.toFixed(1)} points restants` :
         duration(order.until - world().state.time) + " avant expiration";
       const person = inhabitant(order.actor);
