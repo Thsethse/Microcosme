@@ -1,5 +1,9 @@
 # CL-01 — Dossier de migration
 
+## Reprise actuelle — CL-01.02.03.07 · Contrat de réalisation du Don (12/12/2026)
+
+Étapes .01–.05 validées, .06 formalisée et relue : [décisions définitives du Don](PRODUCTION_CL-01.02.03_DECISIONS.md), commit `56856b329dba29d329b7ff96b42bda5c8c3da45b`. Base technique main `73760d0f1a40df7f1f938e200539496c097de535` inchangée. Composition multi-besoins en pause, curseurs libres et ±1, six états, coût initial 1, gratitude immédiate 0–9 cumulée dans une rencontre, réaction qualitative unique, retrait volontaire supprimé. A01–A08 validés. Préserver acquis et réserves des clôtures précédentes, V01–V03 à éprouver. Ouvrir uniquement .07 contrat de réalisation et recette physique à valider. Aucun développement, lancement Codex, fusion, audit exhaustif ni registre supplémentaire autorisé. Les sections suivantes sont historiques.
+
 ## Reprise actuelle — CL-01.02.03 · Le Don (12/12/2026)
 
 CL-01.02.02 définitivement clôturé sans R02 : [clôture](PRODUCTION_CL-01.02.02_CLOTURE.md), [recette](PRODUCTION_CL-01.02.02_RECETTE_PHYSIQUE.md). PR #116 fusionnée, main `73760d0f1a40df7f1f938e200539496c097de535`, CI #415 et PPLE-02 #38 réussies. Toutes réserves acceptées maintenues, O18/O19 différées avec O16/O17. Signe et Vision maintenus en l'état. Ouvrir [migration vers Le Don](PRODUCTION_CL-01.02.03_MIGRATION.md), expression libre avant conception. Les sections suivantes sont historiques ; aucune autorisation de réalisation du Don à ce stade.
