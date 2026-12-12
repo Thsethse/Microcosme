@@ -5,7 +5,7 @@ Carte miniature et coordonnées abstraites, habitant mal localisé, signes insuf
 ## Décisions
 D01 — Commandes principales dans un bandeau à droite.
 D02 — Ordre : Partie, Temps (pause/vitesse), Puissance, Compétences divines.
-D03 — Retirer les boutons permanents Territoire, Journal, Reconnaissances, Interventions ; leur devenir fonctionnel reste à préciser, aucune suppression fonctionnelle implicite.
+D03 — Retirer les boutons permanents Territoire, Journal, Reconnaissances, Interventions ; A04 option A validée : Journal, Reconnaissances et Interventions accessibles depuis Partie ; bouton Territoire retiré de l'interface permanente, territoire toujours interactif ; aucune suppression fonctionnelle implicite.
 D04 — Centraliser les interventions spontanées dans les compétences divines.
 D05 — Conserver accès depuis les prières ; destinataire déjà identifié, composition commune.
 D06 — Pause pendant toute la composition, caméra libre.
@@ -21,4 +21,4 @@ D15 — Jauge de durée restante au-dessus de chaque signe, disparition anticip�
 D16 — Toucher un signe actif ouvre une fiche contextuelle du parcours : habitant initial, destination, durée restante, puissance gelée, retrait du parcours complet selon mécanique existante.
 D17 — Préserver calcul, espacement, perception, autonomie, croisements/confusion, économie, foi, maîtrise, conditions de fin et reconnaissance ; aucun enrichissement fonctionnel.
 ## Continuité
-D01–D05 transversaux ; préciser le devenir des accès historiques et préserver flux, portraits, fiches, zoom, réactivité x10, sauvegardes et tests existants. Maquettes, couleurs et valeurs illustratives non contractuelles. Toutes réserves de clôture CL-01.01 et historiques conservées, sans registre supplémentaire. Aucun arbitrage implicite sur les autres pouvoirs. Conception du Signe validée ; ouvrir CL-01.02.02 Vision en exposition libre. Réalisation intégrée après validation des quatre pouvoirs et autorisation ultérieure. Aucun développement, lancement Codex, fusion, audit exhaustif ni anticipation J04 autorisés.
+D01–D05 transversaux ; appliquer A04 et préserver flux, portraits, fiches, zoom, réactivité x10, sauvegardes et tests existants. Maquettes, couleurs et valeurs illustratives non contractuelles. Toutes réserves de clôture CL-01.01 et historiques conservées, sans registre supplémentaire. Aucun arbitrage implicite sur les autres pouvoirs. Conception du Signe validée ; réalisation séquentielle adoptée, Vision suspendue jusqu'à clôture du Signe. Contrat et recette physique validés par le porteur ; préparation documentaire et prompt autorisés, exécution Codex distincte. Aucun développement, lancement Codex, fusion, audit exhaustif ni anticipation J04 autorisés.
