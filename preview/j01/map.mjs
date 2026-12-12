@@ -262,12 +262,12 @@ function resourceMark(ctx, resource, active) {
   }
 }
 
-export function createMap({ canvas, layer, drawings, onPick, onSelect, camera }) {
+export function createMap({ canvas, layer, drawings, onPick, onSelect, camera, signs }) {
   let world, terrain, mapBitmap, center, frame, selected, focused, size, active = false;
   let zoom = 1;
   let tracking = false;
   const surface = canvas.parentElement;
-  let pressActor;
+  let pressActor, pressLight;
   let changeAt = 0;
   let duration = 0;
   const actors = new Map();
@@ -376,7 +376,8 @@ export function createMap({ canvas, layer, drawings, onPick, onSelect, camera })
       ctx.fillStyle = `rgba(${light.color.join(",")},${light.opacity})`;
       ctx.fillRect(0, 0, W, H);
     }
-    const markers = world.guidance?.prayerWorkshop?.markers(selected) ?? [];
+    signs?.paint(ctx, project, scale);
+    const markers = signs ? [] : world.guidance?.prayerWorkshop?.markers(selected) ?? [];
     for (const { cell, dx, dy } of markers) {
       const x = cell % W + .5;
       const y = Math.floor(cell / W) + .5;
@@ -491,10 +492,12 @@ export function createMap({ canvas, layer, drawings, onPick, onSelect, camera })
   }
   surface.addEventListener("pointerdown", (event) => {
     const pawn = event.target.closest(".pawn");
-    if (event.button !== 0 || pointers.size >= 2 || (event.target !== canvas && !pawn)) return;
+    const light = event.target.closest(".lumen");
+    if (event.button !== 0 || pointers.size >= 2 || (event.target !== canvas && !pawn && !light)) return;
     if (!pointers.size) {
       dragged = false;
       pressActor = pawn?.dataset.actor;
+      pressLight = light;
     }
     pointers.set(event.pointerId, coordinates(event));
     surface.setPointerCapture(event.pointerId);
@@ -517,7 +520,8 @@ export function createMap({ canvas, layer, drawings, onPick, onSelect, camera })
   function release(event) {
     if (!pointers.delete(event.pointerId)) return;
     if (!pointers.size && !dragged && event.type === "pointerup") {
-      if (pressActor) onSelect(pressActor);
+      if (pressLight) signs.inspect(pressLight);
+      else if (pressActor && !signs?.placing) onSelect(pressActor);
       else {
         const point = worldPoint(coordinates(event));
         const x = Math.floor(point.x);
@@ -528,8 +532,9 @@ export function createMap({ canvas, layer, drawings, onPick, onSelect, camera })
     origin = pointers.size ? gesture() : null;
   }
   for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) surface.addEventListener(type, release);
-  canvas.addEventListener("wheel", (event) => {
+  (signs ? surface : canvas).addEventListener("wheel", (event) => {
     event.preventDefault();
+    if (pointers.size) dragged = true;
     tracking = false;
     setZoom(zoom * Math.exp(bounds(-event.deltaY, -170, 170) * .002), coordinates(event));
   }, { passive: false });
@@ -547,6 +552,12 @@ export function createMap({ canvas, layer, drawings, onPick, onSelect, camera })
   return {
     set, update, follow, refresh: request,
     show(value) { active = value; request(); },
+    focusCell(cell) {
+      tracking = false;
+      center = { x: cell % W + .5, y: Math.floor(cell / W) + .5 };
+      request();
+    },
+    closeUp() { setZoomLevel(Math.max(zoom, 2.4)); request(); },
     zoomBy(factor) { setZoom(zoom * factor); },
   };
 }

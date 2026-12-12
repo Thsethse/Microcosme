@@ -7,7 +7,7 @@ import { createMap, paintLanding } from "./map.mjs";
 import { button, currentAction, founderProfile, inspectionOf, node, personProfile } from "./readout.mjs";
 import { protectReadout } from "./readout-press.mjs";
 
-export async function play({ edition, story, storageFactory, divine, camera, stableInterface }) {
+export async function play({ edition, story, storageFactory, divine, camera, stableInterface, signs }) {
   const { birth, founderResident, maxSaveBytes, prepare, regenerate, restore, snapshot } = story;
   const el = (id) => document.getElementById(id);
   const art = el("landing-art");
@@ -27,9 +27,9 @@ export async function play({ edition, story, storageFactory, divine, camera, sta
   let tempo;
   let noteTimer;
   const map = createMap({
-    canvas: el("map"), layer: el("inhabitants"), drawings, camera,
-    onPick(cell) { inspect(cell); },
-    onSelect(id) { select(id); },
+    canvas: el("map"), layer: el("inhabitants"), drawings, camera, signs,
+    onPick(cell) { if (signs?.active) signs.pick(cell); else inspect(cell); },
+    onSelect: choosePerson,
   });
 
   const tell = (message) => {
@@ -72,7 +72,7 @@ export async function play({ edition, story, storageFactory, divine, camera, sta
 
   function syncClock() {
     const dead = Boolean(session?.world.autonomy.extinction);
-    if (scene !== "world" || dialog.open || tempo.paused || dead || document.hidden) {
+    if (scene !== "world" || dialog.open || signs?.active || tempo.paused || dead || document.hidden) {
       suspend();
       return;
     }
@@ -164,13 +164,13 @@ export async function play({ edition, story, storageFactory, divine, camera, sta
   function renderWorld() {
     const { world } = session;
     const ended = Boolean(world.autonomy.extinction);
-    const paused = tempo.paused || ended;
+    const paused = tempo.paused || ended || Boolean(signs?.active);
     time.value = moment(world.state.time);
     el("pause").textContent = paused ? "▶" : "Ⅱ";
     el("pause").setAttribute("aria-label", paused ? "Relancer le temps" : "Mettre en pause");
     el("pause").setAttribute("aria-pressed", String(paused));
-    el("pause").disabled = ended;
-    el("speed").disabled = ended;
+    el("pause").disabled = ended || Boolean(signs?.active);
+    el("speed").disabled = ended || Boolean(signs?.active);
     const person = selectedPerson();
     el("perspective").textContent = person ? `Vue de ${person.name}` : "Vue collective";
     el("selection").hidden = !person || inspected !== null;
@@ -214,6 +214,7 @@ export async function play({ edition, story, storageFactory, divine, camera, sta
     el("fold").setAttribute("aria-label", "Réduire les portraits");
     el("fold").textContent = "⌄";
     el("world-note").textContent = "";
+    signs?.reset();
     divine?.reset();
     map.set(session);
     renderRoster();
@@ -250,6 +251,11 @@ export async function play({ edition, story, storageFactory, divine, camera, sta
     el("inspection-copy").replaceChildren();
     el("inspection").hidden = false;
     renderWorld();
+  }
+
+  function choosePerson(id) {
+    if (signs?.active) signs.choose(id);
+    else select(id);
   }
 
   function select(id) {
@@ -335,6 +341,8 @@ export async function play({ edition, story, storageFactory, divine, camera, sta
     const actions = node("div", undefined, "dialog-actions");
     const save = button("Sauvegarder", "save", "primary");
     save.disabled = !saves;
+    if (signs) actions.append(button("Journal des prières", "prayers"), button("Reconnaissances", "recognitions"),
+      button("Interventions", "pending"), button("Territoire", "objects"));
     actions.append(save, button("Exporter la partie", "export", "quiet"), button("Retour à l’accueil", "leave", "quiet"));
     showDialog("Partie en cours", [actions]);
   }
@@ -392,7 +400,7 @@ export async function play({ edition, story, storageFactory, divine, camera, sta
     confirm: () => enter("ritual"),
     "back-genesis": () => enter("genesis"),
     birth: ritualStart,
-    follow: select,
+    follow: choosePerson,
     deselect: () => select(null),
     "close-inspection"() {
       inspected = null;
@@ -433,7 +441,13 @@ export async function play({ edition, story, storageFactory, divine, camera, sta
     export: () => exportRaw(snapshot(session, tempo), session.story.id.slice(0, 8)),
     import: () => el("import-file").click(),
     ...divine?.actions({
-      game: () => session, showDialog, closeDialog, inspect, drawings,
+      game: () => session, showDialog, closeDialog, inspect, drawings, signs, select, map, tell,
+      refresh(committed) {
+        if (committed) dirty = true;
+        map.update(0);
+        renderWorld();
+        syncClock();
+      },
       changed() { dirty = true; map.update(0); renderWorld(); },
     }),
     leave() {
@@ -443,6 +457,13 @@ export async function play({ edition, story, storageFactory, divine, camera, sta
       showDialog("Quitter la partie ?", [node("p", "Les changements depuis la dernière sauvegarde manuelle seront perdus."), footer]);
     },
   };
+
+  if (signs) document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && signs.active) {
+      event.preventDefault();
+      actions["cancel-sign"]();
+    }
+  });
 
   document.addEventListener("click", async (event) => {
     const control = event.target.closest("button[data-act]");

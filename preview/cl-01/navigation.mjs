@@ -19,7 +19,7 @@ function heading(from, to) {
   return directions.find(([, dx, dy]) => offset(from, dx, dy) === to)?.[0] ?? null;
 }
 
-function route(from, to, passable) {
+export function route(from, to, passable) {
   const parents = new Map([[from, null]]);
   const queue = [from];
   for (let i = 0; i < queue.length; i++) {
