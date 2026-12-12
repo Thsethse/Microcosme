@@ -1,4 +1,17 @@
-# CL-01 — Dossier de migration définitif
+# CL-01 — Dossier de migration
+
+## Reprise actuelle du 12 décembre 2026 — CL-01.02.02 · La Vision
+
+Commencer par le [dossier de migration vers la Vision](PRODUCTION_CL-01.02.02_MIGRATION.md). Il précise les références à lire et les limites du prochain chat. Le porteur s’exprime librement avant toute proposition ou tout arbitrage. Aucune réalisation ni aucun lancement Codex à l’ouverture.
+
+**CL-01.02.01 — Le Signe est définitivement clôturé.** [Recette iPad](PRODUCTION_CL-01.02.01_RECETTE_PHYSIQUE.md) R01–R12 réussie, [PR #115](https://github.com/Thsethse/Microcosme/pull/115) fusionnée dans `main` à `27f315a776642045fb7d41501879452f34c01810`. CI #412 et PPLE-02 #35 avant fusion, CI #413 et PPLE-02 #36 après fusion, toutes réussies. Voir la [clôture définitive](PRODUCTION_CL-01.02.01_CLOTURE.md) au commit documentaire `fe7c141437f013e20900d228acb35dfdd6e1e92c`.
+
+Le porteur a validé la clôture directe sans correctif R02 du Signe. Les réserves historiques demeurent. O16 et O17 sont reportées sans développement immédiat. La réalisation séquentielle reste en vigueur. Le Don et l’Exaltation suivront chacun à leur tour. J04–J06 demeurent inchangés.
+
+## Historique des migrations antérieures
+
+Les bases et autorisations ci-dessous sont celles de chaque étape passée. La reprise actuelle remplace les anciennes consignes d’ouverture et la recommandation de réalisation groupée.
+
 Objectif : consolider le cœur de jeu existant avant J04 fragments/contreparties/épreuves, J05 boucle complète, J06 finition. Exposition libre de toutes les propositions du porteur avant arbitrages et réalisation groupée. Ne pas enrichir la simulation par défaut.
 Références docs/game-design sur docs/j03 : PRODUCTION_J03_R02_RECETTE_PHYSIQUE.md, PRODUCTION_J03_RECETTE_PHYSIQUE.md, PRODUCTION_J03_R02_CONTRAT_CORRECTIF.md, PRODUCTION_J03_CONTRAT_MAITRE.md, PRODUCTION_REV-01_CONTRAT_DIRECTEUR.md, PRODUCTION_REV-01_FEUILLE_OPERATIONNELLE.md, PRODUCTION_REV-01_CONTINUITE.md. Rapport R02 sur SHA 61cde7da648a773ad60700be68b95132830d3393 : PRODUCTION_J03_R02_RAPPORT_LIVRAISON.md.
 CL-001 effets balises/rêves/signes illisibles ; CL-002 décisions individuelles ; CL-003 motivation couchages ; CL-004 histoire personnelle appréciée ; CL-005 progression divine ; CL-006 plaisir/parcours. O10 fenêtres x10, O11 boutons x10, O12 superposition habitant/élément : priorité haute, non résolus. Jour/nuit acquis. Rendement +1/jour +1/niveau actif, travail60 maintien25 provisoires. Viabilité : 138 décès sur 144, J+7 2 témoins/4 essais, 30 portions supplémentaires consommées, survie durable non démontrée. Filtre de génération seuil production retiré, schéma R02 incompatible R01, test pause MP06 intermittent. Toutes réserves historiques du rapport conservées, GD04/GD05 intacts.
