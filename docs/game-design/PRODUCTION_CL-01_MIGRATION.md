@@ -1,3 +1,7 @@
+# Reprise actuelle — CL-01.02.04 — L’Exaltation (13/12/2026)
+
+Don définitivement clôturé : PR #117, main e3d198bb2ac84e0284b001f055eac1f42959b912, CI #417 et PPLE-02 #40 réussies. Recette 11/12, R11 non testé accepté, P01–P04 validés, toutes réserves maintenues. [Clôture](PRODUCTION_CL-01.02.03_CLOTURE.md), [migration](PRODUCTION_CL-01.02.04_MIGRATION.md), [prompt](PRODUCTION_CL-01.02.04_PROMPT_MIGRATION.md). Ouvrir exclusivement expression libre .01. Sections suivantes historiques.
+
 # CL-01 — Dossier de migration
 
 ## Reprise actuelle — CL-01.02.03.08 · Préparation du prompt Codex (12/12/2026)
