@@ -1,0 +1,131 @@
+/* Keep the resident in the camera's own viewport above the controls. */
+#world:has(#gift:not([hidden])) .world-footer { display: none; }
+#gift {
+  grid-area: 3 / 1;
+  background: linear-gradient(160deg, #21382e, #11221e);
+  border-top: 1px solid #efcf9766;
+  padding: .8rem 1rem max(.7rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  max-height: 65dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  user-select: none;
+  -webkit-user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+#gift > div { max-width: 46rem; margin-inline: auto; }
+.gift-states {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  font-size: .79rem;
+  text-align: center;
+  gap: 3px;
+  margin-bottom: .6rem;
+}
+.gift-states span { padding: .3rem 0; border-top: 4px solid #ff9185; }
+.gift-states span:nth-child(2) { border-color: #ffb57d; }
+.gift-states span:nth-child(3) { border-color: #e9cd74; }
+.gift-states span:nth-child(4) { border-color: #b6d790; }
+.gift-states span:nth-child(5) { border-color: #8bd6c3; }
+.gift-states span:nth-child(6) { border-color: #a4d7ff; }
+.gift-states small { display: block; color: var(--muted); font-size: .76rem; }
+.gift-row {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: .25rem .65rem;
+  border-top: 1px solid var(--outline);
+  padding-top: .5rem;
+}
+.gift-row + .gift-row { margin-top: .5rem; }
+.gift-summary {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 1fr auto auto auto 3rem;
+  align-items: center;
+  gap: .6rem;
+  color: var(--muted);
+  font-size: .87rem;
+}
+.gift-summary b { color: var(--ink); font: 1.18rem var(--display); }
+.gift-summary strong, .gift-summary output { color: var(--gold); }
+.gift-summary output { text-align: right; font-weight: bold; }
+.gift-row button { padding: 0; font-size: 1rem; }
+.gift-track { position: relative; margin-inline: 14px; height: 46px; }
+.gift-track::before, .gift-track::after {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 0;
+  right: 0;
+  height: 14px;
+  border-radius: 7px;
+  background: linear-gradient(to right, #90d9c3 var(--now), var(--gold) var(--now) var(--then), #40544c var(--then));
+}
+.gift-track::after {
+  pointer-events: none;
+  background: linear-gradient(to right, transparent 10%, #15241d 10% calc(10% + 2px),
+    transparent calc(10% + 2px) 25%, #15241d 25% calc(25% + 2px), transparent calc(25% + 2px) 45%,
+    #15241d 45% calc(45% + 2px), transparent calc(45% + 2px) 65%, #15241d 65% calc(65% + 2px),
+    transparent calc(65% + 2px) 85%, #15241d 85% calc(85% + 2px), transparent calc(85% + 2px));
+}
+.gift-track input {
+  position: absolute;
+  z-index: 1;
+  inset: 0 -14px;
+  width: calc(100% + 28px);
+  height: 46px;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  touch-action: none;
+  background: transparent;
+  cursor: pointer;
+}
+.gift-track input::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 28px;
+  height: 32px;
+  border: 2px solid #49381f;
+  border-radius: 12px;
+  background: #ffe2aa;
+  box-shadow: 0 2px 6px #0006;
+}
+.gift-burst {
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  left: var(--then);
+  color: #ffdf97;
+  text-shadow: 0 1px 3px black;
+  font: bold 1.2rem system-ui;
+  opacity: 0;
+  z-index: 2;
+}
+.receipt strong { color: var(--gold); }
+.receipt + button { margin-top: 1rem; width: 100%; }
+@media (max-width: 760px) {
+  .gift-states { grid-template-columns: repeat(3, 1fr); }
+  .gift-summary { grid-template-columns: auto auto 1fr; gap: .2rem; }
+  .gift-summary b { grid-column: span 2; }
+  .gift-summary output { grid-area: 1 / 3; }
+}
+.gift-key {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1.2rem;
+  padding-bottom: .4rem;
+  font-size: .82rem;
+}
+.gift-key span::before {
+  content: "";
+  display: inline-block;
+  margin-right: .4rem;
+  width: .9rem;
+  height: .55rem;
+  border-radius: .2rem;
+  background: #90d9c3;
+}
+.gift-key span:last-child::before { background: var(--gold); }
+.gift-summary b + span { color: #90d9c3; }

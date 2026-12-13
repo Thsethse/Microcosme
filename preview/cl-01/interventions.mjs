@@ -1,10 +1,11 @@
+import { giftResult, needs } from "./gift.mjs";
 import { clamp } from "../mp05-dev/biology.mjs";
 import { P01 } from "../mp05-dev/profile.mjs";
 import { distance } from "../mp05-dev/ecology.mjs";
 import { receiptChance } from "../j03/interventions.mjs";
 import { night, vital } from "../j03/rest.mjs";
 import { directionalStep, directions, markerSight, toward } from "./navigation.mjs";
-import { activeOrders, dispositionOf, exalted, followingElapsed, judgmentOf, limits, nextGratitude, practiceLevel, receiptScore, reduce, terms, validKey } from "./register.mjs";
+import { activeOrders, dispositionOf, exalted, followingElapsed, judgmentOf, limits, nextEncounter, nextGratitude, practiceLevel, receiptScore, reduce, terms, validKey } from "./register.mjs";
 import { engaged, knownSolutions, preferKnown, pressing } from "./autonomy.mjs";
 import { capacities, parameters, powers } from "./parameters.mjs";
 
@@ -52,9 +53,11 @@ export function openInterventions({ state, domain, people, emit, mechanics, rest
     const available = balance().available;
     const origin = person.pos;
     const quote = terms(data, domain, person.id, mode, settings, origin);
-    const before = mode === "gift" ? person.body[settings.need] : null;
-    const currentBounds = limits(data, person.id, mode, available, before);
-    if (mode === "gift" && settings.amount > currentBounds.max || quote.cost > available) {
+    const before = quote.costs ? Object.fromEntries(needs.map((need) => [need, person.body[need]])) :
+      mode === "gift" ? person.body[settings.need] : null;
+    if (quote.costs) giftResult(before, settings);
+    if (quote.cost > available || mode === "gift" && !quote.costs &&
+        settings.amount > limits(data, person.id, mode, available, before).max) {
       throw new Error("La jauge ou la puissance disponible ne suffit pas.");
     }
     const landmark = mode === "vision" ? landmarks(person).find(({ id }) => id === settings.landmark) : null;
@@ -69,9 +72,16 @@ export function openInterventions({ state, domain, people, emit, mechanics, rest
     record("benefit", person.id, { id: order.id, proof });
   }
 
-  function release(order, reason) {
+  function release(order, reason, spentNeed) {
     if (order.end) return false;
     const person = byId.get(order.actor);
+    if (order.costs) {
+      if (reason === "withdrawn") return false;
+      for (const need of spentNeed ? [spentNeed] : Object.keys(order.remainder)) {
+        record("release", order.actor, { id: order.id, reason, cell: person.pos, need });
+      }
+      return true;
+    }
     const remaining = order.remainder;
     record("release", order.actor, { id: order.id, reason, cell: person.pos });
     if (reason === "withdrawn" && order.mode === "gift") {
@@ -124,7 +134,11 @@ export function openInterventions({ state, domain, people, emit, mechanics, rest
     const details = requirements(person, mode, settings, prayerId);
     const id = record("create", actor, { command: { mode, settings: { ...settings }, prayer: prayerId, key }, ...details });
     const order = data.orders[id];
-    if (mode === "gift") {
+    if (order.costs) {
+      Object.assign(person.body, order.after);
+      if (!rest.sleeping(person)) receive(order, person);
+      if (order.amount) benefit(order, person, { key: "gift:" + id, after: order.after, amount: order.amount });
+    } else if (mode === "gift") {
       person.body[settings.need] = clamp(details.before + settings.amount);
       if (!rest.sleeping(person)) receive(order, person);
     } else if (mode === "vision" && !rest.sleeping(person)) receive(order, person);
@@ -137,10 +151,14 @@ export function openInterventions({ state, domain, people, emit, mechanics, rest
   function regulated(person, before, activity) {
     for (const need of P01.needs) {
       const pending = active().filter((order) => order.mode === "gift" && order.actor === person.id &&
-        order.settings.need === need);
+        (order.costs ? order.remainder[need] > 0 : order.settings.need === need));
       if (!pending.length || before[need] <= person.body[need]) continue;
       record("loss", person.id, { need, before: before[need], after: person.body[need], activity }, false);
       for (const order of pending) {
+        if (order.costs) {
+          if (order.remainder[need] === 0) release(order, "spent", need);
+          continue;
+        }
         const used = order.settings.amount - order.remainder;
         if (order.before <= parameters.prayer.threshold && used >= parameters.gift.step - epsilon) {
           benefit(order, person, { key: "gift:" + order.id, before: order.before,
@@ -311,9 +329,16 @@ export function openInterventions({ state, domain, people, emit, mechanics, rest
   }
 
   const gratitude = () => nextGratitude(state.divine.recognitions);
+  const encounter = () => nextEncounter(data, state.divine.recognitions);
+  function acknowledge(id) {
+    const current = encounter();
+    if (!current || current.amount || current.id !== id) return false;
+    record("acknowledge", current.actor, { id }, false);
+    return true;
+  }
   function collect(recognition) {
     const proof = gratitude();
-    if (!proof || proof.id !== recognition) return false;
+    if (!proof || proof.id !== recognition || domain.guidance.compositeGift && encounter() !== proof) return false;
     mechanics.account({ kind: "cl-prayer", action: "collect", recognition, at: state.time });
     return true;
   }
@@ -329,6 +354,7 @@ export function openInterventions({ state, domain, people, emit, mechanics, rest
     reconsider: (person) => Boolean(person.intention && !canContinue(person, person.intention)),
     controls: {
       ...(domain.guidance.gratitude ? { gratitude, collect } : {}),
+      ...(domain.guidance.compositeGift ? { encounter, acknowledge } : {}),
       create, cancel: (id) => Object.hasOwn(data.orders, id) ? release(data.orders[id], "withdrawn") : false,
       quote: (actor, mode, settings, prayerId = null) => requirements(byId.get(actor), mode, settings, prayerId).terms,
       prayers: () => state.divine.prayers.filter(prayerAvailable),

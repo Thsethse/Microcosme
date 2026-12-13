@@ -18,7 +18,7 @@ export function projectsFor(sites) {
 
 export function power({ projects, recognitions, reservations }, definitions = branches) {
   // Only CL intervention proofs awaiting collection carry an explicit null.
-  const total = 100 + recognitions.reduce((sum, proof) => sum + (proof.collectedAt === null ? 0 : 1), 0);
+  const total = 100 + recognitions.reduce((sum, proof) => sum + (proof.collectedAt === null ? 0 : proof.intervention ? proof.amount : 1), 0);
   let invested = 0;
   let held = reservations ? [...reservations.values()].reduce((sum, amount) => sum + amount, 0) : 0;
   for (const [id, project] of Object.entries(projects)) {

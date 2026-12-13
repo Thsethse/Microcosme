@@ -1,3 +1,4 @@
+import { giftResult, giftTerms, reservation } from "./gift.mjs";
 import { clamp } from "../mp05-dev/biology.mjs";
 import { P01 } from "../mp05-dev/profile.mjs";
 import { blockingCell, legMinutes, walkingLeg } from "../mp05-dev/mobility.mjs";
@@ -53,6 +54,7 @@ export function terms(data, domain, actor, mode, settings, origin) {
     return { level, duration: vision.expiresHours * 60, cost: costOf(bounds.hourly * hours) };
   }
   if (mode === "gift") {
+    if (domain.guidance?.compositeGift) return giftTerms(settings, level);
     const { need, amount } = settings;
     check(exact(settings, ["need", "amount"]) && P01.needs.includes(need) && range(amount, gift.step, 100));
     return { level, duration: null, cost: costOf(amount * gift.cost[level]) };
@@ -129,12 +131,22 @@ export function reduce(data, entry, domain, state, available) {
       check(exact(fact, ["cell", "event"]) && domain.passable(fact.cell) && range(fact.event, 1, event - 1) &&
         known?.value === fact.cell && known.status !== "obsolete" && known.event === fact.event && known.at <= at);
     } else check(fact === null);
-    check(mode === "gift" ? gauge(before) && before + settings.amount <= 100 + epsilon : before === null);
+    const composite = mode === "gift" && domain.guidance.compositeGift;
+    const result = composite ? giftResult(before, settings) : null;
+    if (!composite) check(mode === "gift" ? gauge(before) && before + settings.amount <= 100 + epsilon : before === null);
     if (prayer !== null) data.responses[prayer] = event;
     data.requests[key] = event;
     data.orders[event] = { id: event, actor, mode, settings, prayer, at, origin, ...measured,
       until: measured.duration === null ? null : at + measured.duration, fact, before,
-      remainder: mode === "gift" ? settings.amount : null, tracks: {}, end: null, award: null };
+      remainder: composite ? Object.fromEntries(Object.keys(measured.costs).map((need) => [need, settings[need]])) :
+        mode === "gift" ? settings.amount : null, tracks: {}, end: null, award: null,
+      ...(composite ? { ...result, pendingReceipt: result.amount === 0 } : {}) };
+    return;
+  }
+  if (action === "acknowledge") {
+    check(fields("actor", "id") && order?.pendingReceipt && actor === order.actor && at >= order.at &&
+      nextReceipt(data)?.id === id);
+    order.pendingReceipt = false;
     return;
   }
   if (action === "loss") {
@@ -145,10 +157,13 @@ export function reduce(data, entry, domain, state, available) {
       Math.abs(after - clamp(before + P01.hourly[need] * P01.activity[activity][P01.needs.indexOf(need)] / 60)) < epsilon);
     let loss = before - after;
     for (const gift of activeOrders(data)) {
-      if (gift.mode !== "gift" || gift.actor !== actor || gift.settings.need !== need) continue;
-      const used = Math.min(loss, gift.remainder);
-      gift.remainder = Math.max(0, gift.remainder - used);
-      if (gift.remainder < epsilon) gift.remainder = 0;
+      if (gift.mode !== "gift" || gift.actor !== actor) continue;
+      const left = gift.costs ? gift.remainder[need] : gift.settings.need === need ? gift.remainder : 0;
+      if (!left) continue;
+      const used = Math.min(loss, left);
+      const remaining = left - used < epsilon ? 0 : left - used;
+      if (gift.costs) gift.remainder[need] = remaining;
+      else gift.remainder = remaining;
       loss -= used;
       if (loss <= 0) break;
     }
@@ -262,7 +277,10 @@ export function reduce(data, entry, domain, state, available) {
     const { proof } = entry;
     check(fields("event", "id", "actor", "proof") && actorAlive && order.award === null &&
       typeof proof?.key === "string" && !Object.hasOwn(data.proofs, proof.key));
-    if (order.mode === "gift") {
+    if (order.costs) {
+      check(actor === order.actor && at === order.at && order.amount > 0 &&
+        same(proof, { key: "gift:" + id, after: order.after, amount: order.amount }));
+    } else if (order.mode === "gift") {
       check(exact(proof, ["key", "before", "after", "used"]) && actor === order.actor && proof.before === order.before &&
         proof.before <= parameters.prayer.threshold && proof.after === clamp(proof.before + order.settings.amount) &&
         proof.after > proof.before && proof.key === "gift:" + id && at > order.at &&
@@ -309,6 +327,15 @@ export function reduce(data, entry, domain, state, available) {
   }
   if (action === "release") {
     const { reason, cell } = entry;
+    if (order.costs) {
+      const { need } = entry;
+      check(fields("event", "id", "actor", "reason", "cell", "need") && actor === order.actor &&
+        Object.hasOwn(order.remainder, need) && (reason === "death" && person.death?.at === at ||
+          reason === "spent" && order.remainder[need] === 0));
+      delete order.remainder[need];
+      if (!Object.keys(order.remainder).length) order.end = { at, reason, event };
+      return;
+    }
     check(fields("event", "id", "actor", "reason", "cell") && actor === order.actor &&
       (reason === "withdrawn" || reason === "expired" && at === order.until ||
         reason === "death" && person.death?.at === at ||
@@ -327,7 +354,15 @@ export function reduce(data, entry, domain, state, available) {
   check(false);
 }
 
+const nextReceipt = (data) => Object.values(data.orders).find((order) => order.pendingReceipt);
 export const nextGratitude = (recognitions) => recognitions.find((proof) => proof.collectedAt === null);
+
+export function nextEncounter(data, recognitions) {
+  const proof = nextGratitude(recognitions);
+  const receipt = nextReceipt(data);
+  if (!receipt || proof && proof.id < receipt.id) return proof;
+  return { id: receipt.id, intervention: receipt.id, actor: receipt.actor, amount: 0 };
+}
 
 export function account(ledger, entry, domain) {
   if (entry.action === "collect") {
@@ -338,10 +373,16 @@ export function account(ledger, entry, domain) {
     proof.collectedAt = entry.at;
     return;
   }
-  if (entry.action === "create") ledger.reservations.set(entry.event, entry.terms.cost);
-  if (entry.action === "release") ledger.reservations.delete(entry.id);
+  if (entry.action === "create") {
+    if (entry.terms.costs) {
+      for (const [need, cost] of Object.entries(entry.terms.costs)) {
+        ledger.reservations.set(reservation(entry.event, need), cost);
+      }
+    } else ledger.reservations.set(entry.event, entry.terms.cost);
+  }
+  if (entry.action === "release") ledger.reservations.delete(reservation(entry.id, entry.need));
   if (entry.action === "benefit") ledger.recognitions.push({ id: entry.event, at: entry.at, actor: entry.actor,
-    source: "prière", intervention: entry.id, ...entry.proof, amount: parameters.recognition,
+    source: "prière", intervention: entry.id, ...entry.proof, amount: entry.proof.amount ?? parameters.recognition,
     ...(domain.guidance.gratitude ? { collectedAt: null } : {}) });
 }
 
@@ -354,8 +395,13 @@ export function replay(ledger) {
 export function validateAccount(ledger, entry, domain, state, checks) {
   // Collection is checked by account() against the journal in replay order.
   // It adds no simulation event, preserving the deterministic event sequence.
-  if (entry.action === "collect") return domain.guidance.gratitude === true;
   const saved = replay(ledger);
+  if (domain.guidance.compositeGift && ["acknowledge", "collect"].includes(entry.action)) {
+    const current = nextEncounter(saved.data, ledger.recognitions);
+    check(current && (entry.action === "collect" ? current.amount > 0 && current.id === entry.recognition :
+      current.amount === 0 && current.id === entry.id));
+  }
+  if (entry.action === "collect") return domain.guidance.gratitude === true;
   if (entry.event !== undefined) {
     check(checks.eventId(entry.event) && entry.event > saved.event);
     const event = state.events.find(({ id }) => id === entry.event);
@@ -375,7 +421,7 @@ export function validateAccount(ledger, entry, domain, state, checks) {
     check(!saved.losses.has(key));
     saved.losses.add(key);
   }
-  if (entry.action === "release") check(ledger.reservations.has(entry.id));
+  if (entry.action === "release") check(ledger.reservations.has(reservation(entry.id, entry.need)));
   if (entry.action === "benefit" && entry.proof?.discovery) {
     const source = state.events.find(({ id }) => id === entry.proof.discovery);
     check((!source || source.actor === entry.actor && source.type === "property-discovered" &&
@@ -388,15 +434,48 @@ export function validateAccount(ledger, entry, domain, state, checks) {
 
 export function validateState(state, ledger) {
   const saved = replay(ledger);
+  // A Don is applied synchronously. Check the entire causal sequence, including
+  // receipts that have since fallen out of the short event history.
+  const asleep = new Set();
+  const last = new Map();
+  for (const [index, entry] of state.divine.audit.entries()) {
+    if (entry.kind === "guidance" && entry.action === "sleep") asleep.add(entry.actor);
+    if (entry.kind === "guidance" && entry.action === "wake") asleep.delete(entry.actor);
+    if (entry.kind !== "cl-prayer" || entry.action !== "create") continue;
+    const order = saved.data.orders[entry.event];
+    if (!order.costs) continue;
+    const prior = last.get(order.actor);
+    if (prior?.at === order.at) check(same(prior.after, order.before));
+    last.set(order.actor, order);
+    let cursor = index;
+    const following = (action) => {
+      const row = state.divine.audit[++cursor];
+      check(row?.kind === "cl-prayer" && row.id === order.id && row.at === order.at &&
+        row.actor === order.actor && row.action === action && row.event === order.id + cursor - index);
+    };
+    if (!asleep.has(order.actor)) following("receive");
+    else check(!order.tracks[order.actor]);
+    if (order.amount) following("benefit");
+    check((order.award !== null) === (order.amount > 0));
+    for (const [need, cost] of Object.entries(order.costs)) {
+      const held = ledger.reservations.get(reservation(order.id, need));
+      check(Object.hasOwn(order.remainder, need) ? order.remainder[need] > 0 && held === cost : held === undefined);
+    }
+  }
   check(same(state.guidance.cl, saved.data) &&
     state.events.every((event) => !event.type.startsWith("cl-") || saved.events.has(event.id)) &&
     activeOrders(saved.data).every((order) => (order.until === null || order.until > state.time) &&
-      !state.actors.find(({ id }) => order.actor === id).death && ledger.reservations.get(order.id) === order.cost &&
-      (order.mode !== "gift" || order.remainder > 0)));
+      !state.actors.find(({ id }) => order.actor === id).death &&
+      (order.costs ? Object.keys(order.remainder).length > 0 : ledger.reservations.get(order.id) === order.cost &&
+        (order.mode !== "gift" || order.remainder > 0))));
   for (const person of state.actors) {
+    const recent = last.get(person.id);
+    if (recent?.at === state.time) {
+      for (const [need, value] of Object.entries(recent.after)) check(person.body[need] === value);
+    }
     const pending = activeOrders(saved.data).filter((order) => order.mode === "gift" && order.actor === person.id);
-    for (const need of P01.needs) check(person.body[need] + epsilon >= pending.filter((order) =>
-      order.settings.need === need).reduce((sum, order) => sum + order.remainder, 0));
+    for (const need of P01.needs) check(person.body[need] + epsilon >= pending.reduce((sum, order) =>
+      sum + (order.costs ? order.remainder[need] ?? 0 : order.settings.need === need ? order.remainder : 0), 0));
     const evidence = person.intention?.evidence;
     if (!evidence?.cl) continue;
     const order = saved.data.orders[evidence.cl];

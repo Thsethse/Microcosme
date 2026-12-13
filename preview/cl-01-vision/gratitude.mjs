@@ -1,3 +1,4 @@
+import { reaction } from "../cl-01/gift.mjs";
 import { button, node } from "../j01/readout.mjs";
 import { encounterScene } from "../cl-01/readout.mjs";
 
@@ -21,6 +22,7 @@ export function gratitude({ game, drawings, showDialog, checkpoint, changed, clo
   const dialog = document.getElementById("dialog");
   const dismiss = dialog.querySelector('[data-act="close-dialog"]');
   const api = () => game()?.world.guidance.prayerWorkshop;
+  const pending = () => api()?.encounter ? api().encounter() : api()?.gratitude();
   let current;
   async function save() {
     try {
@@ -38,13 +40,16 @@ export function gratitude({ game, drawings, showDialog, checkpoint, changed, clo
     const session = game();
     const person = session.world.state.people.find((p) => p.id === proof.actor);
     const order = api().orders().find((item) => item.id === proof.intervention);
-    const pair = node("div", undefined, "encounter gratitude");
+    const rewarded = proof.amount > 0;
+    const pair = node("div", undefined, rewarded ? "encounter gratitude" : "encounter receipt");
     const speech = node("div", undefined, "encounter-words");
-    speech.append(node("strong", names[order.mode]), node("p", words(order, proof)), node("p", "Merci.", "reception"));
+    speech.append(node("strong", names[order.mode]), node("p", order.costs ? reaction(order, person) : words(order, proof)));
+    if (rewarded) speech.append(node("p", "Merci.", "reception"));
     pair.append(encounterScene(person, session, drawings), speech);
-    const collect = button(`Recueillir +${proof.amount} de puissance`, "collect", "primary", proof.id);
+    const collect = rewarded ? button(`Recueillir +${proof.amount} de puissance`, "collect", "primary", proof.id) :
+      button("Continuer", "acknowledge", "primary", proof.id);
     collect.disabled = true;
-    showDialog(person.name + " · Gratitude", [pair, collect]);
+    showDialog(person.name + (rewarded ? " · Gratitude" : " · Réception"), [pair, collect]);
     if (first) await save();
     // A second tap from the preceding encounter must not accept the next one.
     if (!first) await new Promise((resolve) => setTimeout(resolve, 420));
@@ -54,19 +59,19 @@ export function gratitude({ game, drawings, showDialog, checkpoint, changed, clo
 
   return {
     get locked() { return Boolean(current); },
-    pending: () => api()?.gratitude(),
+    pending,
     open() {
-      const proof = api()?.gratitude();
+      const proof = pending();
       if (current || !proof || dialog.open) return;
       show(proof, true);
     },
     async collect(value, control) {
       if (!current || Number(value) !== current.id || !control.isConnected) return;
       control.disabled = true;
-      if (!api().collect(current.id)) return;
+      if (!(current.amount ? api().collect(current.id) : api().acknowledge(current.id))) return;
       changed();
       await save();
-      const next = api().gratitude();
+      const next = pending();
       if (next) return show(next, false);
       current = null;
       dismiss.hidden = false;

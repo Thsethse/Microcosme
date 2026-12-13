@@ -424,6 +424,7 @@ export async function play({ edition, story, storageFactory, divine, camera, sta
     "back-genesis": () => enter("genesis"),
     birth: ritualStart,
     collect: thanks?.collect,
+    acknowledge: thanks?.collect,
     follow: choosePerson,
     deselect: () => select(null),
     "close-inspection"() {
@@ -492,7 +493,7 @@ export async function play({ edition, story, storageFactory, divine, camera, sta
   document.addEventListener("click", async (event) => {
     const control = event.target.closest("button[data-act]");
     if (!control || busy || control.disabled || !control.isConnected) return;
-    if (thanks?.locked && control.dataset.act !== "collect") return;
+    if (thanks?.locked && !["collect", "acknowledge"].includes(control.dataset.act)) return;
     try {
       await actions[control.dataset.act](control.dataset.value, control);
     } catch (error) {
