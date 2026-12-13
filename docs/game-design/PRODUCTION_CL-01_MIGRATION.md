@@ -1,3 +1,7 @@
+# Reprise actuelle — CL-01.02.04.06 · Décisions de l’Exaltation formalisées (13/12/2026)
+
+Étapes .01–.05 validées, aucun arbitrage résiduel ; .06 autorisée. [Décisions définitives](PRODUCTION_CL-01.02.04_DECISIONS.md), commit `51060a3a6c9ff472632a77c4215918f75ad46561`, relues à l’identique. L01 et D01–D05 validés : harmonisation du parcours commun, petites jauges décroissantes sous l’habitant, symbole par capacité, lignes indépendantes pour effets simultanés, temps simulé, affichage discret. Détails graphiques mineurs délégués ; mécaniques inchangées. Base main e3d198bb2ac84e0284b001f055eac1f42959b912 vérifiée. Toutes réserves acceptées maintenues ; Signe, Vision, Don clôturés, révision du Signe suspendue. Prochaine étape après validation : .07 contrat de réalisation et recette physique uniquement. Aucun nouvel audit, registre, développement, lancement Codex, fusion ni anticipation J04–J06. Sections suivantes historiques.
+
 # Reprise actuelle — CL-01.02.04 — L’Exaltation (13/12/2026)
 
 Suspension validée le 13/12/2026 : CL-01.02.01-R01 suspendu à l’étape 02 (reformulation et clarification). Signe maintenu dans sa version définitivement clôturée ; portée collective par rayon (rayon non arbitré) et symbole de suivi différés. Autres suggestions abandonnées pour le moment. Aucun arbitrage de conception, changement technique ni réouverture des acquis. Toutes réserves précédemment acceptées restent conservées. Reprendre exclusivement CL-01.02.04.01 — Expression libre.
