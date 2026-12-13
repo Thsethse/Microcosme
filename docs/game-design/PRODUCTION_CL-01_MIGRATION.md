@@ -1,3 +1,7 @@
+# Reprise actuelle — CL-01.02.04 définitivement clôturé (13/12/2026)
+
+PR #118 fusionnée, main 425908da5f5a8807815c34c0b8d70d5fe03a94d0. CI #419 tentative 2 et PPLE-02 #43 réussies. Recette simplifiée et toutes réserves acceptées ; aucun correctif. [Clôture](PRODUCTION_CL-01.02.04_CLOTURE.md), [recette](PRODUCTION_CL-01.02.04_RECETTE_PHYSIQUE.md). Quatre pouvoirs clôturés, CL-01.02 achevé. [Migration de transition](PRODUCTION_CL-01_TRANSITION_MIGRATION.md) et [prompt](PRODUCTION_CL-01_TRANSITION_PROMPT_MIGRATION.md) : bilan proportionné avant J04, sans présumer clôture globale CL-01 ni inventer CL-01.03. Aucun audit, registre, développement, Codex ni fusion. Sections suivantes historiques.
+
 # Reprise actuelle — CL-01.02.04.07 · Contrat et recette validés (13/12/2026)
 
 Contrat C01–C10, T01–T09, R01–R11, P01–P03, livraison/exclusions/réserves intégralement validés sans remarque. [Contrat](PRODUCTION_CL-01.02.04_CONTRAT_REALISATION.md) commit `3e387c312572b3370ed75c493d5634fd4f7042e3` ; [protocole de recette](PRODUCTION_CL-01.02.04_RECETTE_PROTOCOLE.md) commit `7e72169a58ef7684335ad0375015c0d617e73cd6` ; relus à l’identique. Base main e3d198bb2ac84e0284b001f055eac1f42959b912 vérifiée. Périmètre restreint, toutes réserves conservées. Prochaine étape après validation : .08 préparation du prompt Codex et recommandation de raisonnement, sans lancement. Aucun développement, audit, registre supplémentaire, fusion ni anticipation J04–J06. Sections suivantes historiques.
