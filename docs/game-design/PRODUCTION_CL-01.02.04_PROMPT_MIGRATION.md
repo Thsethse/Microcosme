@@ -1,4 +1,6 @@
 # Ouverture CL-01.02.04 — L’Exaltation
+
+Suspension validée le 13/12/2026 : CL-01.02.01-R01 suspendu à l’étape 02 (reformulation et clarification). Signe maintenu dans sa version définitivement clôturée ; portée collective par rayon (rayon non arbitré) et symbole de suivi différés. Autres suggestions abandonnées pour le moment. Aucun arbitrage de conception, changement technique ni réouverture des acquis. Toutes réserves précédemment acceptées restent conservées. Reprendre exclusivement CL-01.02.04.01 — Expression libre.
 Projet Microcosme, dépôt Thsethse/Microcosme. Base technique main e3d198bb2ac84e0284b001f055eac1f42959b912. Branche documentaire docs/cl-01, lire son HEAD et vérifier les références de migration.
 Lire intégralement docs/game-design/PRODUCTION_CL-01_MIGRATION.md, PRODUCTION_CL-01.02.04_MIGRATION.md, PRODUCTION_CL-01.02.03_CLOTURE.md et PRODUCTION_CL-01.02.03_RECETTE_PHYSIQUE.md. Consulter ensuite uniquement les références ciblées nécessaires à l’Exaltation (décisions CL-01.01, arbitrages et contrat de réalisation, décisions Don et Vision pour le socle partagé).
 Ouvrir exclusivement CL-01.02.04.01 — Expression libre : inviter le porteur à exprimer son expérience et ses intentions, sans proposition avant qu’il ait terminé.
