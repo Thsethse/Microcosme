@@ -17,12 +17,13 @@ const path = require("node:path");
   const clPackage = "/preview/pple/cl-01-prieres-pr996-" + "4".repeat(40);
   const r02Package = "/preview/pple/cl-01-prieres-r02-pr995-" + "5".repeat(40);
   const r03Package = "/preview/pple/cl-01-prieres-r03-pr994-" + "6".repeat(40);
+  const exaltationPackage = "/preview/pple/cl-01-02-04-exaltation-pr990-" + "a".repeat(40);
   const donPackage = "/preview/pple/cl-01-02-03-don-pr991-" + "9".repeat(40);
   const visionPackage = "/preview/pple/cl-01-02-02-vision-pr992-" + "8".repeat(40);
   const signPackage = "/preview/pple/cl-01-02-01-signe-pr993-" + "7".repeat(40);
   const server = http.createServer((req, res) => {
     const pathname = new URL(req.url, "http://localhost").pathname.replace(/^\/Microcosme/, "");
-    const packaged = [j01Package, j02Package, j03Package, clPackage, r02Package, r03Package, signPackage, visionPackage, donPackage]
+    const packaged = [j01Package, j02Package, j03Package, clPackage, r02Package, r03Package, signPackage, visionPackage, donPackage, exaltationPackage]
       .find((candidate) => pathname.startsWith(candidate + "/"));
     const requestPath = packaged ? pathname.slice(packaged.length) : pathname;
     const name = requestPath.endsWith("/") ? requestPath.slice(1) + "index.html" : requestPath.slice(1);
@@ -51,7 +52,7 @@ const path = require("node:path");
       return;
     }
     res.setHeader("Content-Type", type);
-    if (packaged && /^preview\/(?:j0[123]|cl-01(?:-r02|-signe|-vision|-don)?)\/index.html$/.test(name)) {
+    if (packaged && /^preview\/(?:j0[123]|cl-01(?:-r02|-signe|-vision|-don|-exaltation)?)\/index.html$/.test(name)) {
       const entry = fs.readFileSync(candidate, "utf8");
       return res.end(entry.replace("<!doctype html>", '<!doctype html>\n<script src="../../pple-storage.js"></script>'));
     }
@@ -248,6 +249,7 @@ const path = require("node:path");
         await require("./cl-01-signe-browser.cjs")(browser, "http://127.0.0.1:" + server.address().port + "/Microcosme" + signPackage);
         await require("./cl-01-vision-browser.cjs")(browser, "http://127.0.0.1:" + server.address().port + "/Microcosme" + visionPackage);
         await require("./cl-01-don-browser.cjs")(browser, "http://127.0.0.1:" + server.address().port + "/Microcosme" + donPackage);
+        await require("./cl-01-exaltation-browser.cjs")(browser, "http://127.0.0.1:" + server.address().port + "/Microcosme" + exaltationPackage);
         await require("./mp07-browser.cjs")(browser, "http://127.0.0.1:" + server.address().port);
         await require("./mp08-browser.cjs")(browser, "http://127.0.0.1:" + server.address().port);
         console.log(

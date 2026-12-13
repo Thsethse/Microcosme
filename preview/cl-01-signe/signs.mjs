@@ -18,7 +18,8 @@ function destinationName({ world, territory }, cell) {
   return (names[site?.type] ?? land[territory.data.tiles[cell]] ?? "Terrain") + " · " + region;
 }
 
-export function createSigns(vision, gift) {
+export function createSigns(vision, gift, exaltation) {
+  const composers = { gift, exaltation };
   let ui, draft;
   const lights = el("lights");
   const paths = new WeakMap();
@@ -28,7 +29,7 @@ export function createSigns(vision, gift) {
   const inhabitant = (id) => world().state.people.find((person) => person.id === id);
   const active = () => workshop().orders().filter((order) => order.mode === "sign" && !order.end);
 
-  const supports = (mode) => mode === "sign" || mode === "vision" && vision || mode === "gift" && gift;
+  const supports = (mode) => mode === "sign" || mode === "vision" && vision || composers[mode];
 
   function panel(title, hint) {
     el("step").textContent = title;
@@ -52,7 +53,7 @@ export function createSigns(vision, gift) {
   function start(person, episode, returnToPrayer, mode = "sign") {
     if (draft) return;
     if (world().autonomy.extinction) return ui.tell("Aucun habitant ne peut recevoir cette intervention.");
-    draft = { mode, title: { vision: "Vision", sign: "Signe", gift: "Don" }[mode], key: crypto.randomUUID(), prayer: episode?.open.id ?? null, returnToPrayer };
+    draft = { mode, title: { vision: "Vision", sign: "Signe", gift: "Don", exaltation: "Exaltation" }[mode], key: crypto.randomUUID(), prayer: episode?.open.id ?? null, returnToPrayer };
     toggle(true);
     ui.refresh();
     ui.closeDialog();
@@ -74,13 +75,17 @@ export function createSigns(vision, gift) {
       draft.person = null;
       return panel("Vision · " + person.name, "Aucun repère connu. Touchez un autre habitant.");
     }
+    if (draft.mode === "exaltation" && !exaltation.available(person, workshop())) {
+      draft.person = null;
+      return panel("Exaltation · " + person.name, "Toutes les capacités sont déjà exaltées. Touchez un autre habitant.");
+    }
     panel(draft.title + " · " + person.name, "Validez ce destinataire ou touchez un autre habitant.");
   }
 
   function validateActor() {
     if (!draft?.person || draft.placing) return;
     draft.placing = true;
-    if (draft.mode === "gift") return gift.begin(draft, panel, world());
+    if (composers[draft.mode]) return composers[draft.mode].begin(draft, panel, world());
     if (draft.mode === "vision") return vision.begin(draft, panel);
     panel(draft.person.name + " · Choisir une destination", "Déplacez la carte et touchez une case accessible.");
   }
@@ -91,7 +96,7 @@ export function createSigns(vision, gift) {
       if (person) choose(person.id);
       return;
     }
-    if (draft.mode === "gift") return;
+    if (composers[draft.mode]) return;
     if (draft.mode === "vision") return vision.pickCell(destination);
     const { person, prayer } = draft;
     draft.quote = null;
@@ -114,7 +119,7 @@ export function createSigns(vision, gift) {
   function finish(result) {
     if (!draft) return;
     const { returnToPrayer } = draft;
-    if (draft.mode === "gift") gift.reset();
+    composers[draft.mode]?.reset();
     if (draft.mode === "vision") vision.reset();
     draft = null;
     toggle(false);
@@ -234,9 +239,10 @@ export function createSigns(vision, gift) {
   return {
     get active() { return Boolean(draft); },
     get placing() { return Boolean(draft?.placing); },
-    supports, vision, start, choose, pick, paint, inspect,
+    supports, vision, exaltation, start, choose, pick, paint, inspect,
     reset() {
       gift?.reset();
+      exaltation?.reset();
       vision?.reset();
       draft = null;
       toggle(false);
