@@ -436,6 +436,7 @@ export function createMap({ canvas, layer, drawings, onPick, onSelect, camera, s
       actor.button.classList.toggle("dead", Boolean(person.death));
       actor.button.setAttribute("aria-label", `Suivre ${person.name}`);
     }
+    signs?.exaltation?.render(world, actors);
     changeAt = now;
     duration = reduceMotion.matches ? 0 : interval;
     const knowledge = spatialKnowledge(world.state.people, selected);

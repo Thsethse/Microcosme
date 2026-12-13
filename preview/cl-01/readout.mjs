@@ -12,7 +12,7 @@ import { prayerText, subjects } from "./prayers.mjs";
 const el = (id) => document.getElementById(id);
 const names = { sign: "Signe", vision: "Vision", gift: "Don", exaltation: "Exaltation" };
 const needs = { water: "Hydratation", food: "Satiété", energy: "Énergie" };
-const abilities = { speed: "Vitesse de marche", receptivity: "Réceptivité", perseverance: "Persévérance" };
+export const abilities = { speed: "Vitesse de marche", receptivity: "Réceptivité", perseverance: "Persévérance" };
 const reasons = { withdrawn: "Retiré", expired: "Délai écoulé", death: "Habitant décédé", spent: "Bénéfice consommé",
   arrived: "Destination atteinte", completed: "Marche accomplie", abandoned: "Intention abandonnée", unreceived: "Vision non reçue" };
 const coordinates = (cell) => [cell % W + 1, Math.floor(cell / W) + 1];
@@ -92,7 +92,7 @@ function number(label, min, max, value) {
   return { wrapper, input };
 }
 
-function stepper(label, unit, { min, max, step = 1 }, update) {
+export function stepper(label, unit, { min, max, step = 1 }, update) {
   const labelId = crypto.randomUUID();
   const wrapper = node("div");
   wrapper.append(node("label", label));
@@ -369,7 +369,8 @@ export function actions(options) {
         duration(order.until - world().state.time) + " avant expiration";
       const person = inhabitant(order.actor);
       const status = guidanceStatus(order, person);
-      row.append(node("strong", `${names[order.mode]} · ${person.name}`),
+      const ability = signs?.exaltation && order.mode === "exaltation" ? " · " + abilities[order.settings.capacity] : "";
+      row.append(node("strong", `${names[order.mode]} · ${person.name}${ability}`),
         node("p", `${order.cost} gelés · ${time}`), ...(status ? [node("p", status)] : []));
       if (signs?.vision && order.mode === "vision") row.append(button("Consulter", "inspect-vision", "", order.actor));
       else row.append(button("Retirer", "withdraw-power", "", String(order.id)));

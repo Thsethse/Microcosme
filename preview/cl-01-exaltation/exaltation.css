@@ -1,0 +1,62 @@
+#world:has(#exaltation:not([hidden])) .world-footer { display: none; }
+#exaltation {
+  grid-area: 3 / 1;
+  background: linear-gradient(160deg, #21382e, #11221e);
+  border-top: 1px solid #efcf9766;
+  padding: .8rem 1rem max(.8rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: .8rem 2rem;
+  max-height: 60dvh;
+  overflow: auto;
+  font-variant-numeric: tabular-nums;
+}
+.capacities {
+  flex: 1 1 100%;
+  max-width: 39rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .55rem;
+}
+.capacities button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .2rem;
+  padding: .5rem .3rem;
+  font-size: .9rem;
+}
+.capacities button[aria-pressed=true] { border-color: var(--accent); background: #36493a; }
+.capacities small { font-weight: normal; }
+#exaltation label { display: block; color: var(--gold); text-align: center; margin-bottom: .3rem; }
+#exaltation .stepper button { width: 44px; padding: 0; font-size: 1.15rem; }
+#exaltation output { min-width: 3.2rem; }
+[data-capacity=speed] { --accent: #ffda87; }
+[data-capacity=receptivity] { --accent: #92ecdf; }
+[data-capacity=perseverance] { --accent: #ff9a76; }
+[data-capacity] svg { width: 26px; height: 26px; fill: var(--accent); }
+[data-capacity=receptivity] path { stroke: var(--accent); fill: none; stroke-width: 3; stroke-linecap: round; }
+.exaltations {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: #10211cf2;
+  border-radius: 6px;
+  padding: 1px 5px 1px 2px;
+}
+.exaltations span { display: flex; align-items: center; gap: 3px; }
+.r02-world .pawn .exaltations svg { width: 16px; height: 16px; filter: none; }
+.exaltations i {
+  width: 32px;
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(to right, var(--accent) var(--left), #53645d var(--left));
+}
+@media (max-width: 600px) {
+  .capacities { grid-template-columns: 1fr; }
+  .capacities button { flex-direction: row; gap: .5rem; }
+}
