@@ -1,5 +1,7 @@
 # Reprise actuelle — CL-01.02.04 — L’Exaltation (13/12/2026)
 
+Suspension validée le 13/12/2026 : CL-01.02.01-R01 suspendu à l’étape 02 (reformulation et clarification). Signe maintenu dans sa version définitivement clôturée ; portée collective par rayon (rayon non arbitré) et symbole de suivi différés. Autres suggestions abandonnées pour le moment. Aucun arbitrage de conception, changement technique ni réouverture des acquis. Toutes réserves précédemment acceptées restent conservées. Reprendre exclusivement CL-01.02.04.01 — Expression libre.
+
 Don définitivement clôturé : PR #117, main e3d198bb2ac84e0284b001f055eac1f42959b912, CI #417 et PPLE-02 #40 réussies. Recette 11/12, R11 non testé accepté, P01–P04 validés, toutes réserves maintenues. [Clôture](PRODUCTION_CL-01.02.03_CLOTURE.md), [migration](PRODUCTION_CL-01.02.04_MIGRATION.md), [prompt](PRODUCTION_CL-01.02.04_PROMPT_MIGRATION.md). Ouvrir exclusivement expression libre .01. Sections suivantes historiques.
 
 # CL-01 — Dossier de migration
