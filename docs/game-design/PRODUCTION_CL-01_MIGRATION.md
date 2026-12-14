@@ -1,3 +1,7 @@
+# Reprise actuelle — CL-01 définitivement clôturé (14/12/2026)
+
+A01 option B validée, clôture globale et migration explicitement autorisées. [Bilan](PRODUCTION_CL-01_BILAN_TRANSITION.md), [clôture](PRODUCTION_CL-01_CLOTURE.md), [migration](PRODUCTION_CL-01_REEXAMEN_MIGRATION.md), [prompt](PRODUCTION_CL-01_REEXAMEN_PROMPT_MIGRATION.md). Main 425908da5f5a8807815c34c0b8d70d5fe03a94d0 inchangé par cette opération documentaire. Ouvrir exclusivement le réexamen de la feuille de route — Vie des habitants et richesse du monde ; expression libre terminée. J04 différé, J04–J06 inchangés. Toutes réserves maintenues, Signe suspendu. Aucun audit exhaustif, registre supplémentaire, développement, Codex, fusion ni CL-01.03. Sections suivantes historiques.
+
 # Reprise actuelle — CL-01.02.04 définitivement clôturé (13/12/2026)
 
 PR #118 fusionnée, main 425908da5f5a8807815c34c0b8d70d5fe03a94d0. CI #419 tentative 2 et PPLE-02 #43 réussies. Recette simplifiée et toutes réserves acceptées ; aucun correctif. [Clôture](PRODUCTION_CL-01.02.04_CLOTURE.md), [recette](PRODUCTION_CL-01.02.04_RECETTE_PHYSIQUE.md). Quatre pouvoirs clôturés, CL-01.02 achevé. [Migration de transition](PRODUCTION_CL-01_TRANSITION_MIGRATION.md) et [prompt](PRODUCTION_CL-01_TRANSITION_PROMPT_MIGRATION.md) : bilan proportionné avant J04, sans présumer clôture globale CL-01 ni inventer CL-01.03. Aucun audit, registre, développement, Codex ni fusion. Sections suivantes historiques.
