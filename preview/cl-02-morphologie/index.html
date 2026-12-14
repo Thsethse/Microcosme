@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formes naturelles · Microcosme</title>
+  <link rel="stylesheet" href="./lab.css">
+  <script type="module" src="./lab.mjs"></script>
+</head>
+<body>
+  <header>
+    <div><svg aria-hidden="true" viewBox="0 0 42 42" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.8">
+      <circle cx="21" cy="21" r="19"/><path d="M12 32Q28 21 29 10Q11 12 12 28Q23 31 29 10M13 30L23 18M17 25L17 19M19 23L24 22"/>
+    </svg><strong>Microcosme</strong><span>Laboratoire environnemental</span></div>
+    <button id="recover">Retrouver une forme</button>
+  </header>
+  <main>
+    <div class="heading">
+      <h1>Formes naturelles</h1>
+      <form id="generation">
+        <label>Famille<select id="family"></select></label>
+        <label>Graine de départ<input id="seed" inputmode="numeric" value="310" maxlength="10" required></label>
+        <button class="primary" type="submit">Générer</button>
+        <button type="button" id="random" title="Nouvelle graine et nouveau lot" aria-label="Nouvelle graine et nouveau lot">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <circle cx="7.5" cy="7.5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="16.5" cy="16.5" r="1.6"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+    <p id="error" role="alert"></p>
+    <div class="layout">
+      <section>
+        <div class="row"><h2 id="title"></h2><span id="hint">Touchez une forme pour l’observer</span></div>
+        <div id="grid"></div>
+        <div class="row"><h2>Formes retenues <small id="count"></small></h2><span>Jusqu’à la fermeture de cette page</span></div>
+        <div id="pins"></div>
+      </section>
+      <aside>
+        <section class="actions">
+          <div class="row"><h2 id="target"></h2><button class="link" id="clear">Désélectionner</button></div>
+          <button id="compare" hidden>Comparer la sélection</button>
+          <label>Direction<select id="direction"></select></label>
+          <button class="primary" id="derive">Décliner</button>
+          <label class="row" for="amplitude">Amplitude individuelle <output id="percent">65 %</output></label>
+          <input type="range" min="0" max="100" step="5" value="65" id="amplitude">
+          <button id="vary">Varier les individus</button>
+          <div role="status" id="status"></div>
+        </section>
+        <section id="inspector">
+          <small>Forme observée</small>
+          <h3 id="name"></h3>
+          <div id="palette"></div>
+          <dl id="summary"></dl>
+          <button id="inspect">Agrandir et consulter</button>
+        </section>
+      </aside>
+    </div>
+    <footer>CL-02.01.01 · Lot 01 &nbsp; / &nbsp; Modèles provisoires · Expérience indépendante des parties</footer>
+  </main>
+  <dialog id="detail">
+    <form method="dialog" class="row"><h2>Spécimen</h2><button>Fermer</button></form>
+    <div class="sheet">
+      <div><canvas id="large"></canvas><label>Référence de reproduction<input id="code" readonly></label>
+        <p>Gardez cette référence pour retrouver la forme sur cette version.</p>
+      </div>
+      <div id="data"></div>
+    </div>
+  </dialog>
+  <dialog id="lookup">
+    <form method="dialog" class="row"><h2>Retrouver une forme</h2><button>Fermer</button></form>
+    <form id="restore">
+      <label>Référence de reproduction<input id="reference" maxlength="96" required spellcheck="false" autocapitalize="off" autocomplete="off"></label>
+      <p>Le code de la fiche comprend la version, le profil, la graine, les déclinaisons et les réglages individuels.</p>
+      <p role="alert" id="invalid"></p>
+      <button class="primary">Retrouver</button>
+    </form>
+  </dialog>
+</body>
+</html>
