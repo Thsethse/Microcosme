@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compositions · Microcosme</title>
+  <link rel="stylesheet" href="./lab.css">
+  <script type="module" src="./lab.mjs"></script>
+</head>
+<body>
+  <header><div>
+    <svg aria-hidden="true" width="36" height="36" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.8">
+      <circle cx="21" cy="21" r="19"/><path d="M12 32Q28 21 29 10Q11 12 12 28Q23 31 29 10M13 30L23 18M17 25L17 19M19 23L24 22"/>
+    </svg>
+    <strong>Microcosme</strong><span>Laboratoire environnemental</span>
+    <button id="recover">Retrouver un lieu</button>
+  </div></header>
+  <main>
+    <div class="heading">
+      <h1>Compositions</h1>
+      <nav aria-label="Générer un lieu">
+        <button data-kind="forest">Forêt dense</button>
+        <button data-kind="clearing">Clairière</button>
+        <button data-kind="edge">Transition</button>
+      </nav>
+    </div>
+    <div id="notice" role="alert" hidden></div>
+    <div class="work">
+      <section aria-label="Lieu observé">
+        <div id="plates">
+          <figure id="pin" hidden><canvas></canvas><figcaption></figcaption></figure>
+          <figure id="current">
+            <canvas id="scene" aria-label="Composition générée"></canvas>
+            <figcaption id="caption">Génération en cours…</figcaption>
+          </figure>
+        </div>
+        <div class="tools">
+          <button id="path" aria-pressed="false">Passage</button>
+          <button id="groupView" aria-pressed="false">Groupe</button>
+          <button id="compare">Épingler pour comparer</button>
+        </div>
+        <p id="legend"></p>
+        <div id="summary"></div>
+        <div class="state">
+          <div><h2>État réel</h2><p id="delta"></p></div>
+          <button id="remove">Retirer un arbre</button><button id="read">Relire l’état</button>
+        </div>
+        <p id="status" role="status"></p>
+        <div id="transition" hidden></div>
+        <details id="details" open>
+          <summary>Propriétés et objectifs</summary>
+          <div id="facts"></div>
+          <p>La couverture estime l’union des surfaces projetées. Une couronne peut en recouvrir une autre.
+            Seules les cases bloquées empêchent le passage. Aucune protection déduite du dessin.</p>
+        </details>
+        <details>
+          <summary>Référence de départ</summary>
+          <input id="code" aria-label="Référence initiale" readonly>
+          <p>Ce code reproduit la composition initiale, y compris ses réglages et ses dépendances.
+            L’état modifié et la comparaison restent en mémoire pendant la séance.</p>
+          <div id="refs"></div>
+        </details>
+      </section>
+      <form id="settings">
+        <h2>Génération</h2>
+        <label for="seed">Graine</label>
+        <div class="seed">
+          <input id="seed" inputmode="numeric" pattern="[0-9]{1,10}" required value="310" maxlength="10">
+          <button type="button" id="next">Variante +1</button>
+        </div>
+        <label for="density">Densité <output id="densityOut"></output></label>
+        <input type="range" min="75" max="140" step="5" id="density" value="100">
+        <label for="conifers"><span id="weight">Part de conifères</span><output id="conifersOut"></output></label>
+        <input type="range" min="0" max="100" step="5" id="conifers" value="65">
+        <label for="spacing">Entre les arbres <output id="spacingOut"></output></label>
+        <input type="range" min="10" max="30" step="1" id="spacing" value="15">
+        <label for="mode">Répartition</label>
+        <select id="mode">
+          <option value="mixed">Combinée</option><option value="scatter">Dispersée</option>
+          <option value="cluster">Groupée</option><option value="line">Linéaire</option>
+          <option value="edge">Périphérique</option>
+        </select>
+        <label for="group">Groupe partagé</label>
+        <select id="group"><option value="berries">Baies et fleurs</option><option value="stones">Rocaille et baies</option></select>
+        <label for="passage">Largeur du passage</label>
+        <select id="passage"><option value="1">1 case</option><option value="2" selected>2 cases</option><option value="3">3 cases</option></select>
+        <label class="check"><input type="checkbox" id="rock">Rocher remarquable</label>
+        <button class="primary" id="generate" type="submit">Générer</button>
+        <button type="button" id="impossible">Tester un passage impossible</button>
+        <p>Chaque génération initialise un nouveau lieu. Épinglez la vue actuelle pour la conserver à côté.</p>
+      </form>
+    </div>
+  </main>
+  <dialog id="dialog">
+    <form id="restore">
+      <h2>Retrouver un lieu</h2>
+      <label for="reference">Référence initiale de cette édition</label>
+      <input id="reference" maxlength="96" required spellcheck="false" autocapitalize="off" autocomplete="off">
+      <p id="invalid" role="alert"></p>
+      <div class="tools"><button type="button" id="cancel">Annuler</button><button class="primary">Reproduire</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
