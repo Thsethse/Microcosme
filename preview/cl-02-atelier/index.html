@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<!-- Garder la façade isolée posée par PPLE avant le chargement des modules (WebKit). -->
+<script>try { window.atelierStorage = window.indexedDB; } catch { /* refus signalé par openLibrary */ }</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atelier environnemental · Microcosme</title>
+<link rel="stylesheet" href="atelier.css">
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 42 46" width="38" height="42" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 43V7M21 31Q3 30 3 12Q18 14 21 31M21 37Q39 36 39 18Q24 20 21 37M21 20Q11 12 21 2Q31 12 21 20"/></g></svg><div>Microcosme<small>Atelier · 03</small></div></div>
+  <nav aria-label="Espaces"></nav>
+  <button id="panel" aria-expanded="true">Réglages</button>
+</header>
+<section id="bar"></section>
+<main>
+  <section id="workspace">
+    <div id="tools"></div>
+    <div id="surface"></div>
+    <div id="caption"></div>
+    <div id="light">
+      <label for="hour" id="time"></label>
+      <button data-hour="7">Aube</button>
+      <button data-hour="12">Midi</button>
+      <input id="hour" type="range" min="0" max="23.75" value="12" step=".25" aria-label="Heure locale">
+      <button data-hour="19.5">Soir</button>
+      <button data-hour="0">Nuit</button>
+    </div>
+  </section>
+  <aside></aside>
+</main>
+<footer><span role="status" id="status"></span><a href="../cl-02-morphologie/">L01</a><a href="../cl-02-compositions/">L02</a></footer>
+<script type="module" src="atelier.mjs"></script>
+</body>
+</html>
