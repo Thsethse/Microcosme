@@ -84,7 +84,11 @@ export function derive(original, direction) {
   }
   if (direction === "c") {
     const names = Object.keys(palettes);
-    model.palette = colors(names[(names.indexOf(model.palette.name) + 1) % names.length]);
+    const next = colors(names[(names.indexOf(model.palette.name) + 1) % names.length]);
+    // Les rôles ajoutés par une greffe n’ont pas d’équivalent dans la palette cible.
+    for (const [role, color] of Object.entries(model.palette.roles))
+      if (!Object.hasOwn(next.roles, role)) next.roles[role] = color;
+    model.palette = next;
   }
   validate(model);
   return model;

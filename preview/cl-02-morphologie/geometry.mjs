@@ -72,7 +72,7 @@ function offset(link, i, rules, random) {
   return result;
 }
 
-export function realize(model, seed = 0, amplitude = .65, context = { scale: 1 }) {
+export function realize(model, seed = 0, amplitude = .65, context = { scale: 1 }, onAnchor) {
   const metrics = validate(model);
   requireValid(seedValid(seed) && between(amplitude, 0, 1) && context && Object.keys(context).length === 1 &&
     between(context.scale, .1, 10), "Graine, amplitude ou contexte invalide.");
@@ -128,6 +128,13 @@ export function realize(model, seed = 0, amplitude = .65, context = { scale: 1 }
         if (part.cover) intervals.push([left, right]);
         const layer = parent.layer + (link.layer ?? 0);
         const index = shapes.length;
+        // Jacobienne locale de l’attache pour l’éditeur. Aucun changement de
+        // géométrie ni de référence pour les consommateurs historiques.
+        if (onAnchor) {
+          const delta = (x, y) => project(parent.map(pose.at, 0,
+            (pose.x+x)*parent.scale + drift, (pose.y+y)*parent.scale)).map((v,i) => v-project(origin)[i]);
+          onAnchor(index, delta(1,0), delta(0,1));
+        }
         shapes.push({ index, parent: parent.index, component: link.to, layer, at: round(pose.at),
           anchor: project(origin), base: project(map(0)), tip: project(map(1)), center: project(map(.5)),
           points, tone: round(signed(random) * 8), textureSeed: Math.floor(random() * 2 ** 32) });

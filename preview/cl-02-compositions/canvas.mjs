@@ -63,7 +63,7 @@ function soil(ctx, view, unit, base) {
 
 // Cadrer toutes les silhouettes, même après retrait. Le cadre de comparaison
 // reste celui de l'initialisation, sans changement de zoom à la relecture.
-function frame(plan) {
+export function frame(plan) {
   let left = -1.5, right = plan.site.width + .5;
   let top = -3.27, bottom = plan.site.height + .08;
   for (const { individual, model, x, y, dx, dy, mirror } of plan.items) {
@@ -81,13 +81,14 @@ function frame(plan) {
 
 // Échelonner les dessins complexes en interface. La mesure groupée utilise les
 // mêmes tracés et la même résolution, sans inclure les attentes entre images.
-export async function prepareScene(plan) {
+export async function prepareScene(plan, active = () => true) {
   const { unit } = frame(plan);
   let cost = 0;
   for (const item of plan.items) {
     if (cache.has(item.individual)) continue;
     if (cost && cost + item.individual.metrics.cost > 720) {
       await new Promise(resolve => requestAnimationFrame(resolve));
+      if (!active()) return;
       cost = 0;
     }
     sprite(item, unit);
@@ -95,7 +96,7 @@ export async function prepareScene(plan) {
   }
 }
 
-export function paintPlace(canvas, view, overlay = "") {
+export function paintPlace(canvas, view, overlay = "", light = null) {
   const { site } = view.plan, { items, space } = view;
   const { unit, left, top, width, height } = frame(view.plan);
   canvas.width = width;
@@ -103,6 +104,26 @@ export function paintPlace(canvas, view, overlay = "") {
   const ctx = canvas.getContext("2d");
   const base = ({ x, y, dx = 0, dy = 0 }) => [(x + dx - left) * unit, (y + dy - top) * unit];
   soil(ctx, view, unit, base);
+  if (light?.sun) {
+    // Une silhouette projetée au pied de chaque objet. Réflexion de la forme
+    // avant projection pour conserver la même direction dans tout le lieu.
+    const mask = document.createElement("canvas");
+    mask.width = width;
+    mask.height = height;
+    const shade = mask.getContext("2d");
+    for (const item of items) {
+      if (["ground", "spring"].includes(item.model.family)) continue;
+      const { image, x, y } = sprite(item, unit);
+      shade.setTransform(item.mirror ? -1 : 1, 0, -light.shadow.x, -light.shadow.y, ...base(item));
+      shade.drawImage(image, x, y);
+    }
+    shade.resetTransform();
+    shade.globalCompositeOperation = "source-in";
+    shade.fillStyle = "rgba(25,33,51," + (.14 + .26 * light.day) + ")";
+    shade.fillRect(0, 0, width, height);
+    ctx.drawImage(mask, 0, 0);
+    mask.width = 0;
+  }
   const ordered = [...items].sort((a, b) => a.y + a.dy - b.y - b.dy);
   for (const item of ordered) {
     const { image, x, y } = sprite(item, unit);
@@ -112,6 +133,7 @@ export function paintPlace(canvas, view, overlay = "") {
     ctx.drawImage(image, x, y);
     ctx.restore();
   }
+  light?.grade(ctx, light);
   if (overlay === "path") {
     const path = site.path;
     for (const { x, y, cell } of site.cells) {

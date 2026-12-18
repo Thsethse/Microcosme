@@ -106,7 +106,7 @@ export function validateInitial(plan) {
   const space = validateSpatial(plan);
   const grouped = items.filter(item => item.group === params.group);
   requireValid(grouped.length === members.length && members.every((rule, i) =>
-    grouped[i].profile === rule.profile && (!i || related(grouped[0], grouped[i], rule))),
+    grouped[i].profile === rule.profile && (!rule.ref || grouped[i].ref === rule.ref) && (!i || related(grouped[0], grouped[i], rule))),
     "Groupe incomplet ou relation impérative non satisfaite.");
   const spring = items.filter(item => item.profile === "vasque");
   requireValid(spring.length === +rules.spring && (!rules.spring || distance(spring[0], site.basin) === 0),

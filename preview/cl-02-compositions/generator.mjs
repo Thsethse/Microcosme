@@ -11,16 +11,18 @@ const scale = { tree: 1.09, ground: .8, shrub: 1.28, rock: .49, spring: 2.15 };
 
 // Une petite série d'individus L01 par profil, instanciés à plusieurs poses.
 // Aucune altération du modèle pour faire entrer son emprise dans une case.
-function specimens(seed) {
+function specimens(seed, sources) {
   const cache = new Map();
   let cost = 0;
-  return (profile, slot) => {
-    const key = profile + slot;
+  return (profile, slot, ref) => {
+    const source = ref && sources.get(ref);
+    requireValid(!ref || source?.model.profile === profile, "Référence de spécimen incompatible.");
+    const key = ref || profile + slot;
     if (!cache.has(key)) {
       const random = stream("spécimen", seed, key);
-      const model = generate(profile, pick(random, 2 ** 32));
-      const context = { scale: round(scale[model.family] * (.82 + .25 * random())) };
-      const individual = realize(model, pick(random, 2 ** 32), .75, context);
+      const model = source?.model ?? generate(profile, pick(random, 2 ** 32));
+      const context = source?.context ?? { scale: round(scale[model.family] * (.82 + .25 * random())) };
+      const individual = realize(model, source?.seed ?? pick(random, 2 ** 32), source?.amplitude ?? .75, context);
       cost += individual.metrics.cost;
       requireValid(cost <= limits.forms, "Budget global de formes dépassé.");
       cache.set(key, { model, individual });
@@ -66,7 +68,8 @@ function arrange(definition, site, bands, specimen, attempt) {
   function place(profile, { band, member, feature, required = true } = {}) {
     const type = profiles[profile].family;
     const slot = type === "spring" ? 0 : pick(random, type === "tree" ? limits.variants : 3);
-    const item = { id: "e" + items.length, profile, ...specimen(profile, slot),
+    const ref = member?.ref ?? definition.replacements?.[profile];
+    const item = { ...(ref && { ref }), id: "e" + items.length, profile, ...specimen(profile, slot, ref),
       mirror: random() < .5, group: member ? params.group : null, feature: feature ?? null };
     const offset = stream("ancrage", seed, item.id);
     const margin = Math.max(0, Math.min(.23, .49 - item.individual.objective.footprint.diameter / 2));
@@ -77,7 +80,7 @@ function arrange(definition, site, bands, specimen, attempt) {
       if (band && (p.x < band.left || p.x >= band.right)) continue;
       if (type === "spring" && distance(p, site.basin) !== 0) continue;
       if (type !== "ground" && type !== "spring" && opening(definition, p)) continue;
-      if (member && member.min !== undefined && !related(items.find(v => v.group), p, member)) continue;
+      if (member && items.some(v => v.group) && member.min !== undefined && !related(items.find(v => v.group), p, member)) continue;
       if (!fits(site, { ...item, ...p }, items)) continue;
       const nearest = type === "tree" && trees.length ? Math.min(...trees.map(other => distance(other, p))) : Infinity;
       // L'espacement demandé domine le dessin du bosquet, sans supprimer un indispensable.
@@ -103,9 +106,9 @@ function arrange(definition, site, bands, specimen, attempt) {
     if (type === "tree") trees.push(item);
     if (best.nearest < spacing) relaxed++;
   }
-  if (rules.spring) place("vasque", { feature: "source" });
+  if (rules.spring && !members.some(m => m.profile === "vasque")) place("vasque", { feature: "source" });
   if (params.rock) place("bloc", { feature: "monolithe" });
-  for (const member of members) place(member.profile, { member });
+  for (const member of members) place(member.profile, { member, feature: member.profile === "vasque" ? "source" : null });
   for (const band of bands) {
     // Tirage systématique à départ aléatoire, erreur de quota inférieure à une unité.
     const start = random();
@@ -128,11 +131,36 @@ function arrange(definition, site, bands, specimen, attempt) {
 export function compose(definition, onValidation) {
   const def = decode(definition.ref);
   requireValid(JSON.stringify(def) === JSON.stringify(definition), "Définition, contexte ou dépendances incompatibles.");
+  return build(def, onValidation);
+}
+
+// Extension explicite de C1. Le client résout les versions, sans modifier les tables historiques.
+export function composeLibrary(base, { members, replacements, opening, sources, ref }) {
+  const def = decode(base.ref);
+  requireValid(JSON.stringify(def) === JSON.stringify(base) && ref.startsWith("A1."),
+    "Contrat de lieu incompatible.");
+  def.ref = ref;
+  def.replacements = replacements;
+  if (opening != null) {
+    requireValid(Number.isFinite(opening) && opening >= 0 && opening <= .85 && def.kind === "clearing",
+      "Ouverture incompatible avec le lieu.");
+    def.rules.opening = opening;
+  }
+  if (members) {
+    requireValid(members.length && members.length <= limits.members, "Groupe vide ou trop grand.");
+    def.params.group = "atelier";
+    def.members = members;
+    if (members.some(m => m.profile === "vasque")) def.rules.spring = true;
+  }
+  return build(def, null, sources);
+}
+
+function build(def, onValidation, sources) {
   const site = terrain(def), bands = targets(def, site);
-  const extra = def.members.length + Number(def.rules.spring) + Number(def.params.rock);
+  const extra = def.members.length + Number(def.rules.spring && !def.members.some(m => m.profile === "vasque")) + Number(def.params.rock);
   const requested = bands.reduce((n, b) => n + b.trees + b.floor, extra);
   requireValid(requested <= limits.elements, "Densité excessive · " + requested + " éléments pour " + limits.elements + " possibles.");
-  const specimen = specimens(def.seed);
+  const specimen = specimens(def.seed, sources);
   let error;
   for (let attempt = 0; attempt < limits.attempts; attempt++) {
     try {
